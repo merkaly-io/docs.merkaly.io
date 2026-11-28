@@ -5,4 +5,4 @@ summary: 'Una fuente de dropshipping: su catálogo aparece en la tienda y los pe
 owner: api
 relations: [aliexpress, supplier-account, supplier-connection, gateway, integration, settings]
 details: 'Merkaly crea y opera una cuenta en cada proveedor por organización; el comerciante no la conecta ni la desconecta. No es una integración (eso es lo opcional que conecta el comerciante). Es parte de la configuración en el sentido de cómo está conectada la tienda, pero con su propia colección y su propio esquema, porque tiene secretos, tokens que se renuevan seguido y estado operativo que el comerciante no puede editar. En el api vive en settings/providers: un documento por proveedor en cada tienda (colección settings.providers) con su cuenta en account.'
-source: api.merkaly.io src/domain/settings/providers
+source: api.merkaly.io src/domain/settings

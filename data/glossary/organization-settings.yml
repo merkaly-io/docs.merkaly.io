@@ -5,4 +5,4 @@ summary: 'La parte organización de la configuración: los valores de cada tiend
 owner: api
 relations: [settings, store-profile, market, gateway, sale-sequence]
 details: 'Cada clave tiene un contrato con su forma. La cuenta del proveedor, las cuentas de pago y la configuración de gateways no viven acá: son otras partes de la configuración, cada una con su propia colección, porque tienen credenciales, tokens o estado operativo.'
-source: api.merkaly.io src/domain/settings/organization
+source: api.merkaly.io src/domain/settings

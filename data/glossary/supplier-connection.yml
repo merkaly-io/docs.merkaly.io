@@ -5,4 +5,4 @@ summary: 'La cuenta de AliExpress de la organización (la cuenta del proveedor),
 owner: api
 relations: [provider, supplier-account, aliexpress, supplier-vendor, market]
 details: 'Se conecta y desconecta solo desde el dashboard, por el equipo de Merkaly. Guarda los tokens (nunca salen en una respuesta), su vencimiento y el id de vendedor, que también se guarda en la organización de Auth0 para que los avisos encuentren la tienda. Una cuenta de AliExpress conectada a dos tiendas resuelve solo a una.'
-source: api.merkaly.io src/domain/settings/providers
+source: api.merkaly.io src/domain/settings

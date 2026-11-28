@@ -6,4 +6,4 @@ owner: api
 relations:
   - payment-charge
   - operador
-source: api.merkaly.io src/domain/settings/gateways/enums/charge.enum.ts
+source: api.merkaly.io src/domain/settings/enums/gateway.charge.enum.ts

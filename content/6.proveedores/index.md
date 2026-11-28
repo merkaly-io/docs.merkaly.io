@@ -10,7 +10,7 @@ navigation:
 
 De dónde salen los productos y a quién se le compra cada venta.
 
-- Un [proveedor](/glosario/provider) es una fuente de dropshipping: su catálogo aparece en la tienda y los pedidos se hacen ahí automáticamente. No es una [integración](/glosario/integration) ni [configuración](/glosario/settings) ([la decisión](/proveedores/decisiones/proveedor-no-es-integracion)).
+- Un [proveedor](/glosario/provider) es una fuente de dropshipping: su catálogo aparece en la tienda y los pedidos se hacen ahí automáticamente. No es una [integración](/glosario/integration): es una parte de la [configuración](/glosario/settings) de la tienda, con su propia colección porque guarda secretos, tokens y estado operativo ([la decisión](/proveedores/decisiones/proveedor-no-es-integracion)).
 - Hoy el único proveedor es [AliExpress](/glosario/aliexpress), con **una cuenta por organización**, creada y operada por Merkaly ([cuenta del proveedor](/glosario/supplier-account)), que se conecta desde el dashboard. No hay una cuenta compartida de respaldo.
 - El proveedor alimenta el [catálogo](/catalogo) (importar y sincronizar) y los [pedidos](/pedidos) (cotizar, comprar, seguir y cancelar).
 - Cada tienda vende en un solo [mercado](/glosario/market) (hoy Brasil). Las lecturas usan ese país; el costo real se recotiza con el destino del pedido.
@@ -78,8 +78,8 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 
 | Dónde | Qué hay |
 | --- | --- |
-| [api.merkaly.io `src/domain/provider`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/provider) | Cuenta del proveedor, importación, sincronización, cotización y pedidos |
-| [api.merkaly.io `src/domain/provider/aliexpress`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/provider/aliexpress) | Un archivo por rol: transporte, conexión, adaptadores y mappers |
+| [api.merkaly.io `src/domain/settings/providers`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings/providers) | Cuenta del proveedor, importación, sincronización, cotización y pedidos |
+| [api.merkaly.io `src/domain/settings/providers/aliexpress`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings/providers/aliexpress) | Un archivo por rol: transporte, conexión, adaptadores y mappers |
 | [api.merkaly.io `src/application/dashboard/providers`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/application/dashboard/providers) | Conexión de la cuenta desde el dashboard (solo el equipo de Merkaly) |
 | [webhooks.merkaly.io `src`](https://github.com/merkaly-io/webhooks.merkaly.io/tree/master/src) | La puerta de los avisos de AliExpress |
 

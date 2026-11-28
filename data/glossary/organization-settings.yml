@@ -1,8 +1,8 @@
 name: configuración de la organización
 type: entity
 domain: tienda
-summary: 'La configuración de cada tienda, guardada en su propia base como documentos por clave (settings): perfil, marca, contacto, localización, pagos (gateway y métodos), secuencias.'
+summary: 'La parte organización de la configuración: los valores de cada tienda, guardados en su propia base como documentos por clave (colección settings): perfil, marca, contacto, localización, dirección, facturación, secuencias.'
 owner: api
 relations: [settings, store-profile, market, gateway, sale-sequence]
-details: 'Cada clave tiene un contrato con su forma. La clave payment guarda el gateway principal, el orden de respaldo y los métodos habilitados por gateway; solo valores. Las cuentas de pago y la del proveedor no viven acá porque tienen credenciales.'
-source: api.merkaly.io src/domain/settings
+details: 'Cada clave tiene un contrato con su forma. La cuenta del proveedor, las cuentas de pago y la configuración de gateways no viven acá: son otras partes de la configuración, cada una con su propia colección, porque tienen credenciales, tokens o estado operativo.'
+source: api.merkaly.io src/domain/settings/organization

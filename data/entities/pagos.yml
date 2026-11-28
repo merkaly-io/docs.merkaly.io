@@ -8,7 +8,7 @@ entities:
     summary: El comerciante. Recibe el dinero de las ventas de su tienda en su propia cuenta de pago.
   - id: account
     label: Cuenta de pago
-    caption: payment.accounts
+    caption: settings.gateways
     col: 1
     row: 0
     term: payment-account

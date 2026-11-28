@@ -9,7 +9,7 @@ entities:
     summary: La tienda. Guarda en Auth0 el id de vendedor de su cuenta de AliExpress.
   - id: supplier
     label: Proveedor
-    caption: providers
+    caption: settings.providers
     col: 1
     row: 0
     term: provider

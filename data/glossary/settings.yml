@@ -1,0 +1,8 @@
+name: configuración (settings)
+type: concept
+domain: tienda
+summary: 'Cómo está armada la tienda. Es un espacio con cuatro partes, cada una con su propia colección: organización (los valores por clave: perfil, marca, contacto, mercado), proveedores (la cuenta que Merkaly opera en cada proveedor), gateways (una cuenta de pago por gateway y la configuración de gateways) e integraciones (reservada).'
+owner: api
+relations: [organization-settings, gateway, provider, integration, payment-account]
+details: 'Proveedores y gateways no son claves sueltas de la tabla de valores: cada uno tiene su propia colección y su propio esquema (settings.providers, settings.gateways y settings.gateways.config) porque guardan secretos, tokens y estado operativo. Los valores de la organización siguen en la colección settings, un documento por clave. La configuración de gateways empieza con Asaas como principal, sin respaldo y con Pix.'
+source: api.merkaly.io src/domain/settings

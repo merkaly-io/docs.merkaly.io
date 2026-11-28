@@ -21,7 +21,7 @@ entities:
     col: 1
     row: 1
     term: organization-settings
-    summary: Documentos por clave, cada uno con su contrato.
+    summary: La parte organización de la configuración. Documentos por clave, cada uno con su contrato.
     fields:
       - name: identity, branding, contact
         note: el perfil público de la tienda
@@ -29,8 +29,6 @@ entities:
         note: el mercado (país, moneda, idioma)
       - name: sequence
         note: numeración de ventas y compras
-      - name: payments
-        note: la cuenta de pago (nunca se sirve)
   - id: profile
     label: Perfil de la tienda
     caption: público
@@ -47,7 +45,7 @@ entities:
     summary: Un país, una moneda y un idioma por tienda (hoy Brasil).
   - id: payment-account
     label: Cuenta de pago
-    caption: pagos
+    caption: settings.gateways
     outside: true
     col: 2
     row: 2
@@ -63,7 +61,7 @@ entities:
     summary: La home que el comerciante edita.
   - id: connection
     label: Conexión con AliExpress
-    caption: proveedores
+    caption: settings.providers
     outside: true
     col: 2
     row: 0
@@ -74,6 +72,6 @@ relations:
   - { from: organization, to: settings, label: se configura con }
   - { from: settings, to: profile, label: publica }
   - { from: settings, to: market, label: fija }
-  - { from: settings, to: payment-account, label: guarda }
+  - { from: organization, to: payment-account, label: cobra con }
   - { from: organization, to: page, label: muestra, many: true }
   - { from: organization, to: connection, label: compra con }

@@ -13,7 +13,7 @@ steps:
   - from: admin
     to: api
     kind: http
-    label: POST /admin/settings/gateways/account
+    label: POST /admin/settings/gateways/subaccount
     title: Paso 1, la cuenta de pago
     description: Lo detalla el flujo "Abrir la cuenta de pago de la tienda".
   - from: api

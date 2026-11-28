@@ -13,7 +13,7 @@ steps:
   - from: admin
     to: api
     kind: http
-    label: POST /admin/settings/payments
+    label: POST /admin/settings/gateways/account
     title: El admin pide la cuenta
     description: 409 si la organización ya tiene una.
   - node: api

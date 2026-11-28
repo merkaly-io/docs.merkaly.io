@@ -11,17 +11,23 @@ steps:
     title: Se pide la conexión
     description: 'Clientes > la organización > Proveedores, en el dashboard. Solo el equipo de Merkaly; el admin de la tienda solo ve si la cuenta está lista.'
   - from: dashboard
+    to: api
+    kind: http
+    label: GET /dashboard/clients/:client/providers/:provider/connection
+    title: El api firma un state
+    description: 'Junto con el estado de la conexión, el api entrega un state firmado (organización, proveedor, un valor al azar y vencimiento de 10 minutos). No se guarda nada.'
+  - from: dashboard
     to: aliexpress
     kind: http
     label: oauth/authorize
     title: AliExpress pide permiso
-    description: 'Se entra con la cuenta de la organización y se autoriza a Merkaly; vuelve al dashboard con un código. Antes, la cuenta tiene que haber aceptado los términos del Dropshipping Center. Si el navegador muestra un error propio (no de AliExpress), son cookies viejas de aliexpress.com: incógnito o borrarlas.'
+    description: 'Se entra con la cuenta de la organización y se autoriza a Merkaly; vuelve al dashboard con un código y el mismo state. Antes, la cuenta tiene que haber aceptado los términos del Dropshipping Center. Si el navegador muestra un error propio (no de AliExpress), son cookies viejas de aliexpress.com: incógnito o borrarlas.'
   - from: dashboard
     to: api
     kind: http
-    label: POST /dashboard/clients/:client/providers/aliexpress/connection { code }
+    label: POST /dashboard/clients/:client/providers/:provider/connection { code, state }
     title: El dashboard manda el código
-    description: El api lo hace en la base de esa organización.
+    description: 'El api lo hace en la base de esa organización. Primero verifica el state: firma, organización, proveedor y vencimiento; si algo no coincide responde 400 y el código no se usa.'
   - from: api
     to: aliexpress
     kind: http

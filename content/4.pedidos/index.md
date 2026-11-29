@@ -39,7 +39,7 @@ La primera regla que se cumple gana.
 | `TO_ORDER` | Pagada, sin compra viva pedida todavía (ninguna, o todas `TO_PLACE` o `FAILED`). |
 | `DELIVERED` | Todas las compras vivas despachadas y todos los envíos entregados. |
 | `SHIPPED` | Todas las compras vivas despachadas y cada envío en tránsito o entregado. |
-| `TO_PAY` | Una compra viva está pedida pero sin pagar en el proveedor. |
+| `TO_PAY` | Una compra viva está pedida pero sin pagar en el proveedor. La paga Merkaly, en la cuenta del proveedor que opera para la tienda; el comerciante no tiene nada que hacer. |
 | `ORDERED` | En cualquier otro caso: pedida y pagada, esperando el despacho. |
 
 Un envío `PENDING` se ignora si otro ya se mueve. Un envío en `EXCEPTION` nunca mueve la venta solo: el admin lo marca y el comerciante decide.

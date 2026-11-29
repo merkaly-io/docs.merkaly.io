@@ -35,7 +35,7 @@ La primera regla que se cumple gana.
 | `CANCELLED` | La venta fue cancelada, el pago está cancelado, o está reembolsado o contracargado sin compra viva pagada en el proveedor. |
 | `AWAITING_PAYMENT` | El pago no está pagado (ni en disputa). |
 | `DELIVERED` | Sin compras vivas y todos los envíos del comerciante entregados. |
-| `SUPPLIER_CANCELLED` | Sin compras vivas y una compra ya pedida fue cancelada por el proveedor. |
+| `PROVIDER_CANCELLED` | Sin compras vivas y una compra ya pedida fue cancelada por el proveedor. |
 | `TO_ORDER` | Pagada, sin compra viva pedida todavía (ninguna, o todas `TO_PLACE` o `FAILED`). |
 | `DELIVERED` | Todas las compras vivas despachadas y todos los envíos entregados. |
 | `SHIPPED` | Todas las compras vivas despachadas y cada envío en tránsito o entregado. |
@@ -48,7 +48,7 @@ Un envío `PENDING` se ignora si otro ya se mueve. Un envío en `EXCEPTION` nunc
 
 | Acción | Quién | Cuándo | Qué pasa |
 | --- | --- | --- | --- |
-| Cancelar | comerciante | `AWAITING_PAYMENT`, `TO_ORDER`, `TO_PAY`, `ORDERED` o `SUPPLIER_CANCELLED`, sin compra viva pagada en el proveedor (si no, 409) | Compras sin pagar canceladas; pago pendiente cancelado o pagado reembolsado |
+| Cancelar | comerciante | `AWAITING_PAYMENT`, `TO_ORDER`, `TO_PAY`, `ORDERED` o `PROVIDER_CANCELLED`, sin compra viva pagada en el proveedor (si no, 409) | Compras sin pagar canceladas; pago pendiente cancelado o pagado reembolsado |
 | Cancelar | comprador (pedido propio del store) | `AWAITING_PAYMENT`, o pagada sin compra pagada en el proveedor | Igual que el comerciante, sin aprobación; reembolso total |
 | Pedir reembolso | comprador | `DELIVERED`, pagada, dentro de los 7 días de la entrega | Venta cancelada por el comprador; las compras se mantienen (ya están pagadas); reembolso total |
 | Confirmar recibido | comprador | `SHIPPED`, o `DELIVERED` dentro de los 7 días si todavía no confirmó | Envíos entregados por el comprador; venta `DELIVERED` |

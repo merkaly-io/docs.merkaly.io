@@ -21,7 +21,7 @@ entities:
       - name: source
         note: CHECKOUT o IMPORT
       - name: cancelledBy
-        note: MERCHANT, BUYER o SUPPLIER
+        note: MERCHANT, BUYER o PROVIDER
   - id: payment
     label: Pago
     caption: pagos
@@ -55,7 +55,7 @@ entities:
         note: TO_PLACE, PLACED, AWAITING_PAYMENT, PAID, SHIPPED, FAILED o CANCELLED
       - name: shippingCost / taxCost
         note: estimados en el checkout, reales cuando el proveedor cobra
-      - name: supplierOrder.error
+      - name: providerOrder.error
         note: código estable del error del proveedor
   - id: supplier-order
     label: Pedido en el proveedor
@@ -75,7 +75,7 @@ entities:
       - name: status
         note: PENDING, IN_TRANSIT, DELIVERED o EXCEPTION
       - name: receivedBy
-        note: SUPPLIER, CARRIER, MERCHANT o BUYER
+        note: PROVIDER, CARRIER, MERCHANT o BUYER
       - name: items
         note: los ítems de la venta que lleva
   - id: event

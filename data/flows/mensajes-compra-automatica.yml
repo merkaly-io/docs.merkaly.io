@@ -65,7 +65,7 @@ steps:
     term: retry-queue
   - node: api
     kind: error
-    label: ack + SUPPLIER_ORDER_FAILED
+    label: ack + PROVIDER_ORDER_FAILED
     title: Si falla de forma definitiva
     description: 'Cuenta bloqueada, CPF que no coincide, SKU que ya no existe: reintentar no lo arregla. El error queda en la compra, el mensaje se confirma y el admin lo marca.'
     term: sale-attention

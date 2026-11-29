@@ -32,7 +32,7 @@ steps:
     description: Las que el proveedor ya no ofrece se informan, no se borran. Las nuevas se informan, no se crean.
   - node: api
     kind: event
-    label: supplier.state
+    label: provider.state
     title: Marca la salud del producto
     description: 'La más urgente: OUT_OF_STOCK, SYNC_NEEDED, PRICE_CHANGED u OK. Si el proveedor dice que no existe: UNAVAILABLE.'
     term: product-supplier-state

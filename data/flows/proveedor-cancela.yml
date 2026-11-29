@@ -34,13 +34,13 @@ steps:
     title: Pide esos reembolsos
   - node: api
     kind: event
-    label: CANCELLED (SUPPLIER)
+    label: CANCELLED (PROVIDER)
     title: Todos los pedidos cancelados
     description: La compra queda CANCELLED. Si era la única viva, la venta se cancela por el mismo camino que la del comerciante y reembolsa lo que queda (nunca más de lo pagado).
     term: sale-status-cancelled
   - node: api
     kind: error
-    label: SUPPLIER_CANCELLED
+    label: PROVIDER_CANCELLED
     title: ¿Y si la cancelación automática falla?
-    description: La venta queda SUPPLIER_CANCELLED y el admin lo marca. El comerciante cancela y reembolsa, o vuelve a pedir.
+    description: La venta queda PROVIDER_CANCELLED y el admin lo marca. El comerciante cancela y reembolsa, o vuelve a pedir.
     term: sale-status-supplier-cancelled

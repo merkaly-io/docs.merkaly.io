@@ -48,7 +48,7 @@ steps:
     term: retry-queue
   - node: api
     kind: error
-    label: SUPPLIER_ORDER_FAILED
+    label: PROVIDER_ORDER_FAILED
     title: ¿Y si AliExpress rechaza la cuenta o al comprador?
     description: No se arreglan reintentando. Si es de la cuenta (incompleta, bloqueada o con la sesión vencida), la resuelve Merkaly desde el dashboard; el comerciante solo ve que Merkaly ya fue avisada. Si es del comprador (CPF que no coincide con el nombre, dirección inválida), el error queda en la compra, el admin lo marca y el comerciante lo corrige y pide de nuevo con el botón.
     term: sale-attention

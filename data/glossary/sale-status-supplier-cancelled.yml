@@ -1,4 +1,4 @@
-name: SUPPLIER_CANCELLED
+name: PROVIDER_CANCELLED
 type: status
 domain: pedidos
 summary: 'El proveedor canceló y la cancelación automática de la venta falló. El comerciante cancela y reembolsa, o vuelve a pedir.'

@@ -18,7 +18,7 @@ entities:
         note: si el store lo ofrece
       - name: variant
         note: la variante principal
-      - name: supplier
+      - name: provider
         note: id en el proveedor, días de preparación, rating, vendidos y salud (state)
   - id: brand
     label: Marca

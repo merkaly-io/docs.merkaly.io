@@ -23,7 +23,7 @@ Lo que la tienda vende y cómo lo muestra.
 | Nombre, descripción, categoría, marca, póster, activo | el comerciante (admin) |
 | Precio de venta | el comerciante; se guarda el margen que implica |
 | Costo, imágenes, opciones, origen, atributos, rating y vendidos | el proveedor (importación y sincronización) |
-| Salud del producto (supplier.state) | el proveedor |
+| Salud del producto (provider.state) | el proveedor |
 
 ## Precio
 

@@ -52,6 +52,12 @@ steps:
     title: payments le pregunta al api
     description: Aprueba solo si Merkaly registró un reembolso de ese cobro por el mismo monto.
     term: payment-refund-authorize
+  - node: api
+    kind: error
+    label: REFUND_DENIED
+    title: ¿Y si el proveedor niega el reembolso?
+    description: Si el proveedor niega un reembolso que ya había aceptado, o alguien lo descarta en su panel, el cobro lo muestra cancelado y no se mueve dinero. El pago pasa a REFUND_DENIED y el reembolso a DENIED. La deuda con el comprador sigue; el admin marca la venta y el comerciante lo reintenta. El proveedor no informa el motivo.
+    term: sale-attention
   - from: payments
     to: api
     kind: event

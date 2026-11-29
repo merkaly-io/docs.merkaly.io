@@ -11,8 +11,9 @@ states:
   - { id: PENDING, col: 0, row: 1, initial: true, summary: 'Sin pagar. Puede tener un cobro Pix vigente.' }
   - { id: PAID, col: 1, row: 1, summary: 'Pagado: un cobro APPROVED o SETTLED por el total exacto (más la tarifa).' }
   - { id: CANCELLED, col: 0, row: 2, summary: 'La venta se canceló antes de pagar. Se borraron los cobros que se podían pagar.' }
-  - { id: REFUND_PENDING, col: 2, row: 0, summary: 'Reembolso debido. Todavía no se pidió, o el proveedor lo rechazó; el admin lo puede reintentar.' }
+  - { id: REFUND_PENDING, col: 2, row: 0, summary: 'Reembolso debido. Todavía no se pidió, o el proveedor lo rechazó al pedirlo; el admin lo puede reintentar.' }
   - { id: REFUND_PROCESSING, col: 3, row: 0, summary: 'El proveedor aceptó el reembolso; el dinero todavía no volvió.' }
+  - { id: REFUND_DENIED, col: 3, row: 1, summary: 'Reembolso negado: el proveedor lo había aceptado y después lo negó, o alguien lo descartó en su panel. Sigue debido al comprador; el admin lo marca y lo puede reintentar.' }
   - { id: REFUNDED, col: 4, row: 1, summary: 'Reembolsado: en línea, desde el panel del proveedor o a mano (MANUAL).' }
   - { id: DISPUTED, col: 2, row: 2, flags: [held], term: chargeback, summary: 'El comprador abrió un contracargo.' }
   - { id: CHARGED_BACK, col: 3, row: 2, summary: 'Contracargo perdido.' }
@@ -23,7 +24,10 @@ transitions:
   - { from: REFUND_PENDING, to: REFUND_PROCESSING, by: payments, trigger: 'El proveedor acepta el reembolso' }
   - { from: REFUND_PENDING, to: REFUNDED, by: payments, trigger: 'Reembolso inmediato, o manual' }
   - { from: REFUND_PROCESSING, to: REFUNDED, by: payments, trigger: 'El reembolso termina (DONE) o el cobro queda REFUNDED' }
-  - { from: REFUND_PROCESSING, to: REFUND_PENDING, by: payments, trigger: 'El proveedor niega el reembolso' }
+  - { from: REFUND_PROCESSING, to: REFUND_DENIED, by: payments, trigger: 'El proveedor niega el reembolso, o alguien lo descarta en su panel' }
+  - { from: REFUND_PENDING, to: REFUND_DENIED, by: payments, trigger: 'El cobro ya muestra el reembolso negado (respuesta perdida, o negado en la misma respuesta)' }
+  - { from: REFUND_DENIED, to: REFUND_PROCESSING, by: payments, trigger: 'El admin reintenta y el proveedor acepta' }
+  - { from: REFUND_DENIED, to: REFUNDED, by: payments, trigger: 'El reintento termina en el momento, o se reembolsa en el panel del proveedor' }
   - { from: PAID, to: REFUNDED, by: operador, trigger: 'Reembolso hecho en el panel del proveedor' }
   - { from: PAID, to: DISPUTED, by: payments, trigger: 'Se abre un contracargo' }
   - { from: DISPUTED, to: PAID, by: payments, trigger: 'Contracargo ganado' }

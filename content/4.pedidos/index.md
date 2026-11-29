@@ -21,7 +21,7 @@ Cómo una venta pasa del carrito a la puerta del comprador.
 
 | Dominio | Pregunta | Estados |
 | --- | --- | --- |
-| Pagos | ¿Pagó el comprador? | `PENDING` `PAID` `DISPUTED` `CANCELLED` `REFUND_PENDING` `REFUND_PROCESSING` `REFUNDED` `CHARGED_BACK` |
+| Pagos | ¿Pagó el comprador? | `PENDING` `PAID` `DISPUTED` `CANCELLED` `REFUND_PENDING` `REFUND_PROCESSING` `REFUND_DENIED` `REFUNDED` `CHARGED_BACK` |
 | Pedidos | ¿Se compró al proveedor? | [Estado de la compra](/ciclos/purchase-status) |
 | Pedidos (logística) | ¿Dónde está el paquete? | [Estado del envío](/ciclos/shipment-status) |
 | Pedidos | Resumen para comerciante y comprador | [Estado de la venta](/ciclos/sale-status), derivado |

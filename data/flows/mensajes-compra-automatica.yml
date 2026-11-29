@@ -56,7 +56,7 @@ steps:
     kind: http
     label: ds.order.create
     title: Crea el pedido sin pagar
-    description: 'Cada intento manda el mismo id externo, así que AliExpress nunca crea un segundo pedido.'
+    description: 'Una solicitud por grupo de envío de la compra. Cada intento manda el mismo id externo para cada solicitud, así que AliExpress nunca crea un segundo pedido, y las solicitudes ya respondidas no se mandan de nuevo.'
   - node: api
     kind: error
     label: .retry 30 s × 5

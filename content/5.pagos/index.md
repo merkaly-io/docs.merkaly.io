@@ -94,6 +94,7 @@ El reembolso de una venta pagada:
 - [Merkaly presta lo que falta de un reembolso](/pagos/decisiones/merkaly-presta-reembolsos) (reemplazada)
 - [El split manda a la tienda solo su lucro](/pagos/decisiones/split-solo-el-lucro)
 - [Quién absorbe la tarifa del Pix en un reembolso](/pagos/decisiones/tarifa-en-reembolsos)
+- [Un reembolso negado tiene su propio estado](/pagos/decisiones/reembolso-negado)
 
 ## Por confirmar
 

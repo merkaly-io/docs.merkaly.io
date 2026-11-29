@@ -18,15 +18,15 @@ steps:
     to: aliexpress
     kind: http
     label: ds.product.get + flete
-    title: El api lee el producto
-    description: Con la cuenta del comerciante y para el país del mercado de la tienda. El flete más barato de una unidad es solo informativo.
+    title: El api lee el producto y comprueba la entrega
+    description: Con la cuenta del comerciante y para el país del mercado de la tienda. Consulta el flete una vez por país de origen (no por variante) para saber cuáles entregan en ese país, y solo los orígenes que hacen falta. Si AliExpress no responde por su límite de consultas, reintenta y, si sigue igual, pide intentar de nuevo en un momento. El flete más barato de una unidad de la variante principal es solo informativo.
     term: supplier-connection
   - from: api
     to: admin
     kind: reply
     label: vista previa
     title: El comerciante ve qué va a importar
-    description: Variantes, opciones, costo, flete, días de preparación y el margen por defecto (10 %). Avisa si ya está importado o si alguna opción no tiene un valor claro. No guarda nada.
+    description: Solo las variantes con un origen que entrega en el país del mercado, con sus opciones, costo, flete, días de preparación y el margen por defecto (10 %). Avisa si ya está importado o si alguna opción no tiene un valor claro. Si ningún origen entrega, responde que el producto no se puede importar (PROVIDER_NO_DELIVERY). No guarda nada.
   - from: admin
     to: api
     kind: http
@@ -35,14 +35,14 @@ steps:
   - from: api
     to: aliexpress
     kind: http
-    label: ds.product.get
+    label: ds.product.get + flete
     title: El api lo vuelve a leer
-    description: Nunca confía en los datos que manda el cliente. 409 si ya está importado.
+    description: Nunca confía en los datos que manda el cliente. Comprueba la entrega igual que la vista previa; la respuesta de cada origen se recuerda unos minutos, así que normalmente no vuelve a consultar el flete. 409 si ya está importado.
   - node: api
     kind: command
     label: una transacción
     title: Crea el producto y sus variantes
-    description: Todas las variantes del proveedor; la primera es la principal. Activo, precio = costo más el margen, sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El nombre de la tienda de AliExpress se quita del título (al principio o al final, tras un separador) y del inicio de la descripción. Cada combinación de opciones queda con un solo origen, el país del mercado si tiene stock y si no el de mayor stock. El vendedor de AliExpress queda guardado aparte.
+    description: Una variante por cada combinación de opciones con entrega; la primera es la principal. Activo, precio = costo más el margen, sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El nombre de la tienda de AliExpress se quita del título (al principio o al final, tras un separador) y del inicio de la descripción. Cada combinación de opciones queda con un solo origen, el primero que entrega en el país del mercado: el del mercado si tiene stock, si no el de mayor stock. Una combinación sin ningún origen con entrega no se importa. El vendedor de AliExpress queda guardado aparte.
     term: product
   - from: api
     to: store

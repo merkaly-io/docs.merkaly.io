@@ -19,7 +19,7 @@ steps:
     kind: http
     label: costo, flete, impuestos
     title: El api recotiza con el proveedor
-    description: Relee el costo, el stock y el flete de cada línea. Si faltan unidades, el comprador lee cuántas quedan y no puede seguir. Después reparte un flete por grupo de envío y calcula el impuesto de importación de cada pedido de AliExpress (uno por tienda).
+    description: Relee el costo, el stock y el flete de cada línea. Si faltan unidades, el comprador lee cuántas quedan y no puede seguir. Después reparte un flete por grupo de envío y calcula el impuesto de importación de cada pedido de AliExpress (uno por tienda y servicio de envío).
   - node: api
     kind: command
     label: precio al día

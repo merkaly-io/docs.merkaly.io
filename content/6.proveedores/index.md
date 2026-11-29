@@ -31,7 +31,7 @@ De dónde salen los productos y a quién se le compra cada venta.
 ## Lo que AliExpress no dice
 
 - **Choice**: no hay un campo que lo diga. Solo el flete lo insinúa (puede ser envío de plataforma) y trae el umbral de envío gratis en la moneda del mercado. Un umbral de 0 (como en AliExpress Selection Standard) se cotiza como envío gratis: en los pedidos reales AliExpress descuenta todo el flete. Sin ese dato, la línea paga el flete de su tienda. El flete cobrado se mide en cada pedido (flete base y descuento) y se avisa si un envío cotizado gratis termina cobrado.
-- **Impuesto de importación**: ninguna llamada lo cotiza. Cada proveedor trae sus reglas por país: AliExpress cobra por pedido (uno por tienda) con las reglas de la Receita y el ICMS del estado del comprador. Un envío desde el mismo país no paga. Ver [la decisión](/proveedores/decisiones/impuestos-de-importacion) y [el flujo](/flujos/calcular-impuestos).
+- **Impuesto de importación**: ninguna llamada lo cotiza. Cada proveedor trae sus reglas por país: AliExpress cobra por pedido (uno por tienda y servicio de envío) con las reglas de la Receita y el ICMS del estado del comprador. Un envío desde el mismo país no paga. Ver [la decisión](/proveedores/decisiones/impuestos-de-importacion) y [el flujo](/flujos/calcular-impuestos).
 - **Ciudades**: solo acepta las de su propia lista. El checkout y la edición de la entrega la validan; si la lista no responde, aceptan la ciudad con un aviso.
 - **Plazo de pago**: cada pedido sin pagar tiene el suyo, de 2 horas a 20 días.
 - **Sandbox**: no hay. En desarrollo y pruebas los pedidos se arman pero nunca se crean.

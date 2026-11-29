@@ -1,6 +1,6 @@
 title: Calcular los impuestos de importación
 domain: pedidos
-summary: Cada pedido que AliExpress va a crear (uno por tienda) paga su impuesto. El api agrupa las líneas por tienda, calcula el II y el ICMS de cada pedido y los reparte entre sus líneas.
+summary: Cada pedido que AliExpress va a crear (uno por tienda y servicio de envío) paga su impuesto. El api agrupa las líneas por tienda y servicio de envío, calcula el II y el ICMS de cada pedido y los reparte entre sus líneas.
 order: 6
 map: orders
 steps:
@@ -20,13 +20,13 @@ steps:
     kind: command
     label: un flete por grupo
     title: Reparte el flete
-    description: Un flete por grupo de envío (Choice junto, el resto con su tienda).
+    description: Un flete por grupo de envío (Choice junto, el resto con su tienda y su servicio de envío).
     term: shipping-group
   - node: api
     kind: command
-    label: un pedido por tienda
+    label: un pedido por tienda y servicio
     title: Arma los pedidos de AliExpress
-    description: 'AliExpress parte la compra en un pedido por tienda y cobra el impuesto de cada uno. El api agrupa las líneas igual. Ejemplo: dos relojes de la misma tienda son un solo pedido.'
+    description: 'AliExpress parte la compra en un pedido por tienda y servicio de envío, y cobra el impuesto de cada uno. El api agrupa las líneas igual, con el servicio que la cotización elige para cada línea (el flete más barato). Ejemplo: dos relojes de la misma tienda con el mismo servicio son un solo pedido; si usan servicios distintos son dos, cada uno con su propia exención de US$ 50.'
     term: supplier-order
   - node: api
     kind: command

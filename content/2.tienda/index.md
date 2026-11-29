@@ -34,7 +34,7 @@ Quién entra a cada una está en [Identidad](/identidad).
 | productos | cantidad de productos activos |
 | pagos | la [cuenta de pago](/glosario/payment-account) puede cobrar |
 | lista | productos > 0 y pagos |
-| proveedor (solo admin) | la [conexión con AliExpress](/glosario/supplier-connection) está vigente |
+| proveedor (el admin no lo usa) | la [conexión con AliExpress](/glosario/supplier-connection) está vigente; la gestiona Merkaly desde el dashboard |
 
 Todo sale de datos guardados, sin llamar a ningún proveedor. Sin pagos, el store muestra el checkout como no disponible, sin decir por qué.
 

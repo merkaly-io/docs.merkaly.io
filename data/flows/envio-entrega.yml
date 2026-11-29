@@ -12,9 +12,9 @@ steps:
   - from: webhooks
     to: api
     kind: event
-    label: supplier.order.status_changed
+    label: provider.order.status_changed
     title: El aviso llega al api
-    term: supplier-order-status-changed
+    term: provider-order-status-changed
   - from: api
     to: aliexpress
     kind: http

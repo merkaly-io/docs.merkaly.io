@@ -4,7 +4,7 @@ domain: plataforma
 summary: Exchange del api. Recibe los avisos de AliExpress, los eventos propios del api y los invokes que el api responde.
 owner: api
 relations:
-  - merkaly-api-supplier
+  - merkaly-api-provider
   - merkaly-api-invokes
   - merkaly-api-identity
   - merkaly-api-procurement

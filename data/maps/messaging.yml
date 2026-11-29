@@ -130,11 +130,11 @@ nodes:
     y: 375
     w: 210
     h: 44
-  - id: q-api-supplier
-    label: merkaly.api-supplier
+  - id: q-api-provider
+    label: merkaly.api-provider
     caption: cola
     kind: queue
-    term: merkaly-api-supplier
+    term: merkaly-api-provider
     x: 630
     y: 440
     w: 210

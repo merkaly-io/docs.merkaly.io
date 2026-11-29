@@ -1,8 +1,8 @@
 name: gateway
 type: concept
 domain: pagos
-summary: 'Quien procesa el cobro de una venta. Hoy Asaas; después un gateway de respaldo (por ejemplo Woovi). Cada tienda tiene una cuenta de pago por gateway, operada por Merkaly.'
+summary: 'Quien procesa el cobro de una venta. Hoy Asaas. Cada tienda cobra con un solo gateway y tiene ahí su cuenta de pago, operada por Merkaly. No hay gateway de respaldo.'
 owner: api
 relations: [asaas, payment-account, payment-charge, payments, settings, provider]
-details: 'El gateway principal, el orden de respaldo y los métodos habilitados están en la configuración de gateways de la tienda (colección settings.gateways.configs), que edita el equipo de Merkaly desde el dashboard. Un respaldo exige que la tienda tenga una cuenta aprobada en ese gateway. Cada cobro guarda su gateway: sus reembolsos, avisos y split pasan siempre por él, aunque después cambie el principal. El api nunca habla con el gateway: lo hace payments.merkaly.io.'
+details: 'El gateway de la tienda, sus métodos habilitados y su cuenta de pago están en un solo documento (colección settings.gateways, uno por tienda). El equipo de Merkaly lo ve sin secretos desde el dashboard y solo edita los métodos habilitados. Sin documento, la tienda responde los valores por defecto: Asaas y Pix. Cada cobro guarda su gateway: sus reembolsos, avisos y split pasan siempre por él. El api nunca habla con el gateway: lo hace payments.merkaly.io.'
 source: api.merkaly.io src/domain/settings

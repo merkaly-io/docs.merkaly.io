@@ -12,16 +12,18 @@ entities:
     col: 1
     row: 0
     term: payment-account
-    summary: La subcuenta de la tienda en un gateway. Una por gateway en cada organización (hoy Asaas); se crea desde el admin y solo sirve para recibir.
+    summary: La subcuenta de la tienda en su gateway (hoy Asaas), dentro del único documento de gateway de la tienda; se crea desde el admin y solo sirve para recibir.
     fields:
       - name: holder
         note: titular, persona física o empresa
-      - name: pixKey
-        note: la llave Pix a la que van los retiros
+      - name: pix
+        note: la llave Pix a la que van los retiros (type y key)
       - name: gateway
-        note: el gateway de la cuenta (ASAAS)
+        note: el gateway con el que cobra la tienda (ASAAS)
+      - name: methods
+        note: los métodos habilitados (PIX)
       - name: external
-        note: id de la subcuenta, wallet, credenciales y aprobación (KYC) en el gateway
+        note: id de la subcuenta, wallet, credenciales, estado de la llave Pix de recepción (pixStatus) y aprobación (KYC) en el gateway
   - id: withdrawal
     label: Retiro
     caption: finance.withdrawals

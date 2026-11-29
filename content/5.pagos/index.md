@@ -10,8 +10,8 @@ navigation:
 
 Cómo la tienda recibe el dinero de sus ventas, lo devuelve y lo retira.
 
-- Merkaly tiene la [cuenta principal](/glosario/merkaly-main-account) en el [gateway](/glosario/gateway) ([Asaas](/glosario/asaas) hoy). Cada tienda tiene una [cuenta de pago](/glosario/payment-account) por gateway, que solo sirve para recibir.
-- Qué gateway cobra y con qué métodos lo dice la configuración de gateways de la tienda, una parte de su [configuración](/glosario/settings) que edita el equipo de Merkaly desde el dashboard (hoy Asaas, Pix, sin respaldo).
+- Merkaly tiene la [cuenta principal](/glosario/merkaly-main-account) en el [gateway](/glosario/gateway) ([Asaas](/glosario/asaas) hoy). Cada tienda tiene una [cuenta de pago](/glosario/payment-account) en su gateway, que solo sirve para recibir.
+- Qué gateway cobra y con qué métodos lo dice el documento de gateway de la tienda, una parte de su [configuración](/glosario/settings). Una tienda cobra con un solo gateway, sin respaldo (hoy Asaas, Pix); el equipo de Merkaly solo edita los métodos habilitados desde el dashboard.
 - Cada [cobro](/glosario/payment-charge) se crea en la cuenta de Merkaly con un [split](/glosario/split) del 100 % a la tienda. Merkaly no cobra comisión.
 - El comprador paga con Pix (hoy el único método) y paga la [tarifa Pix](/glosario/pix-fee) encima del pedido.
 - El comerciante pasa su saldo a su llave Pix con un [retiro](/glosario/withdrawal), siempre manual.
@@ -104,7 +104,7 @@ El reembolso de una venta pagada:
 
 | Dónde | Qué hay |
 | --- | --- |
-| [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `gateway.*`: subcuenta por gateway, cobros, retiros y el puente con payments |
+| [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `gateway.*`: el documento de gateway de la tienda (con su subcuenta), cobros, retiros y el puente con payments |
 | [api.merkaly.io `src/domain/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/finance) | Registros: pagos, reembolsos, retiros, contracargos y deudas; saldo retirable |
 | [api.merkaly.io `src/domain/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/finance) | Reportes del dashboard: pagos de todas las tiendas y caja de Merkaly |
 | [payments.merkaly.io `docs/contract.md`](https://github.com/merkaly-io/payments.merkaly.io/blob/master/docs/contract.md) | Contrato entre api, webhooks y payments |

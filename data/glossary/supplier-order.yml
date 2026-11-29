@@ -1,7 +1,7 @@
 name: pedido en el proveedor
 type: entity
 domain: pedidos
-summary: 'Cada pedido que AliExpress devuelve por una compra: uno por tienda, con su estado, sus ítems y sus cargos reales. Cada uno paga su propio impuesto de importación.'
+summary: 'Cada pedido que AliExpress devuelve por una compra: uno por tienda y servicio de envío, con su estado, sus ítems y sus cargos reales. Cada uno paga su propio impuesto de importación.'
 owner: api
 relations: [purchase, provider-order-status-changed]
-details: 'Viven en providerOrder.orders[] de la compra. Si se cancelan algunos, se reembolsan sus ítems (precio más su parte de flete e impuestos), un reembolso por pedido. Si se cancelan todos, la compra queda CANCELLED.'
+details: 'Dos ítems de la misma tienda que usan servicios de envío distintos salen en pedidos separados; un depósito de otro país también va aparte. Viven en providerOrder.orders[] de la compra. Si se cancelan algunos, se reembolsan sus ítems (precio más su parte de flete e impuestos), un reembolso por pedido. Si se cancelan todos, la compra queda CANCELLED.'

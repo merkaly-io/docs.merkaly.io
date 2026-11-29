@@ -9,7 +9,7 @@ steps:
     kind: http
     label: Conectar
     title: Se pide la conexión
-    description: 'Clientes > la organización > Proveedores, en el dashboard. Solo el equipo de Merkaly; el admin de la tienda solo ve si la cuenta está lista.'
+    description: 'Clientes > la organización > Proveedores, en el dashboard. Solo el equipo de Merkaly; el admin de la tienda no muestra la cuenta ni su estado.'
   - from: dashboard
     to: api
     kind: http

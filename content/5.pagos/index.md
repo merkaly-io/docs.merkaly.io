@@ -106,7 +106,7 @@ El reembolso de una venta pagada:
 | --- | --- |
 | [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `gateway.*`: subcuenta por gateway, cobros, retiros y el puente con payments |
 | [api.merkaly.io `src/domain/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/finance) | Registros: pagos, reembolsos, retiros, contracargos y deudas; saldo retirable |
-| [api.merkaly.io `src/application/dashboard/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/application/dashboard/finance) | Reportes del dashboard: pagos de todas las tiendas y caja de Merkaly |
+| [api.merkaly.io `src/domain/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/finance) | Reportes del dashboard: pagos de todas las tiendas y caja de Merkaly |
 | [payments.merkaly.io `docs/contract.md`](https://github.com/merkaly-io/payments.merkaly.io/blob/master/docs/contract.md) | Contrato entre api, webhooks y payments |
 | [api.merkaly.io `docs/runbooks/asaas-account-setup.md`](https://github.com/merkaly-io/api.merkaly.io/blob/master/docs/runbooks/asaas-account-setup.md) | Cómo armar la cuenta principal en Asaas |
 

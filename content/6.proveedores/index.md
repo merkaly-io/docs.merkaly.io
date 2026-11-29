@@ -80,7 +80,7 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 | --- | --- |
 | [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `provider.*`: cuenta del proveedor, importación, sincronización, cotización y pedidos |
 | [api.merkaly.io `src/domain/settings/providers/aliexpress`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings/providers/aliexpress) | Un archivo por rol: transporte, conexión, adaptadores y mappers |
-| [api.merkaly.io `src/application/dashboard/providers`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/application/dashboard/providers) | Conexión de la cuenta desde el dashboard (solo el equipo de Merkaly) |
+| [api.merkaly.io `src/application/dashboard/settings/providers`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/application/dashboard/settings/providers) | Conexión de la cuenta desde el dashboard (solo el equipo de Merkaly) |
 | [webhooks.merkaly.io `src`](https://github.com/merkaly-io/webhooks.merkaly.io/tree/master/src) | La puerta de los avisos de AliExpress |
 
 ## Glosario

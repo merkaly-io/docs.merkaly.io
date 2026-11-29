@@ -6,6 +6,6 @@ details: 'No tiene sandbox: en desarrollo y pruebas los pedidos se arman pero nu
 owner: api
 relations:
   - webhooks
-  - supplier-order-status-changed
-  - supplier-product-updated
+  - provider-order-status-changed
+  - provider-product-updated
   - supplier-connection

@@ -32,7 +32,7 @@ steps:
     kind: event
     label: order.sale.paid
     title: Lo mismo con cualquier cola
-    description: 'Pasa en todas: payments, supplier, identity, procurement y las de invokes.'
+    description: 'Pasa en todas: payments, provider, identity, procurement y las de invokes.'
     term: merkaly-api-procurement
   - from: q-api-procurement
     to: api-local

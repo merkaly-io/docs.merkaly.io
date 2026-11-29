@@ -12,10 +12,10 @@ steps:
   - from: webhooks
     to: x-api
     kind: event
-    label: deliver supplier.order.status_changed
+    label: deliver provider.order.status_changed
     title: webhooks entrega en merkaly.api
     description: 'Hoy el dueño del dominio proveedor es el api. El id del mensaje sale de un hash del cuerpo: si AliExpress repite el aviso, el id es el mismo.'
-    term: supplier-order-status-changed
+    term: provider-order-status-changed
   - from: x-api
     to: webhooks
     kind: reply
@@ -28,12 +28,12 @@ steps:
     title: webhooks responde
     description: 'Si el broker no confirma, responde 503 y AliExpress reintenta.'
   - from: x-api
-    to: q-api-supplier
+    to: q-api-provider
     kind: event
-    label: supplier.order.status_changed
+    label: provider.order.status_changed
     title: Cola del api para el proveedor
-    term: merkaly-api-supplier
-  - from: q-api-supplier
+    term: merkaly-api-provider
+  - from: q-api-provider
     to: api
     kind: event
     label: '@HandleEvent'

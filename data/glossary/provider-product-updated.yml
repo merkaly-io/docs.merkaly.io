@@ -1,9 +1,9 @@
-name: supplier.product.updated
+name: provider.product.updated
 type: event
 domain: proveedores
 summary: Cambió un producto en el proveedor (por ejemplo, sin stock). Hoy solo se registra como pendiente.
 owner: api
 relations:
   - aliexpress
-  - merkaly-api-supplier
+  - merkaly-api-provider
 source: '@merkaly/nest docs/events.md'

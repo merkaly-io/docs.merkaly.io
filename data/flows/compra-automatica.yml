@@ -1,6 +1,6 @@
 title: Compra automática al proveedor
 domain: pedidos
-summary: Con el pago online confirmado, el api compra al proveedor solo, en dos pasos en cola (armar las compras y pedir cada una). El pedido queda creado sin pagar; el comerciante lo paga en su cuenta del proveedor.
+summary: Con el pago online confirmado, el api compra al proveedor solo, en dos pasos en cola (armar las compras y pedir cada una), en la cuenta de AliExpress que Merkaly opera para la tienda. Merkaly paga el pedido con el pago automático de AliExpress (try_to_pay); mientras ese pago no está habilitado, el pedido queda creado sin pagar.
 order: 2
 map: orders
 steps:
@@ -50,7 +50,7 @@ steps:
     kind: error
     label: SUPPLIER_ORDER_FAILED
     title: ¿Y si AliExpress rechaza la cuenta o al comprador?
-    description: Cuenta de AliExpress incompleta o bloqueada, sesión vencida, CPF que no coincide con el nombre o dirección inválida no se arreglan reintentando. El error queda en la compra, el admin lo marca y el comerciante lo corrige y pide de nuevo con el botón.
+    description: No se arreglan reintentando. Si es de la cuenta (incompleta, bloqueada o con la sesión vencida), la resuelve Merkaly desde el dashboard; el comerciante solo ve que Merkaly ya fue avisada. Si es del comprador (CPF que no coincide con el nombre, dirección inválida), el error queda en la compra, el admin lo marca y el comerciante lo corrige y pide de nuevo con el botón.
     term: sale-attention
   - from: aliexpress
     to: api
@@ -65,12 +65,12 @@ steps:
     title: La venta queda por pagar al proveedor
     description: La compra queda AWAITING_PAYMENT.
     term: sale-status-to-pay
-  - from: merchant
+  - from: api
     to: aliexpress
     kind: http
-    label: paga en su cuenta
-    title: El comerciante paga el pedido
-    description: Fuera de Merkaly, en su propia cuenta del proveedor.
+    label: try_to_pay
+    title: Merkaly paga el pedido
+    description: Con el pago automático de AliExpress, en la cuenta que Merkaly opera para la tienda. Mientras no está habilitado, el pedido se crea con try_to_pay false y queda esperando el pago.
   - from: aliexpress
     to: webhooks
     kind: http

@@ -20,7 +20,7 @@ De dónde salen los productos y a quién se le compra cada venta.
 
 | Qué | Cómo |
 | --- | --- |
-| Importar un producto | Vista previa y luego importación, siempre releyendo al proveedor |
+| Importar un producto | Vista previa y luego importación, siempre releyendo al proveedor. Solo entran las variantes con un origen que entrega en el país del mercado |
 | Sincronizar | A pedido del comerciante; no hay sondeo |
 | Cotizar | Costo, stock y flete por línea; el impuesto de importación sale de las reglas del proveedor |
 | Comprar | Una solicitud sin pagar por grupo de envío de la compra (tienda, servicio y origen; Choice junto); el comerciante la paga en su cuenta |
@@ -73,6 +73,7 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 - [Una cuenta de AliExpress por organización](/proveedores/decisiones/cuenta-por-organizacion)
 - [Solo la cuenta propia del comerciante](/proveedores/decisiones/solo-cuenta-propia) (reemplazada)
 - [Un solo mercado por tienda](/proveedores/decisiones/mercado-unico)
+- [Solo se importan orígenes con entrega](/proveedores/decisiones/solo-origenes-con-entrega)
 
 ## En el código
 

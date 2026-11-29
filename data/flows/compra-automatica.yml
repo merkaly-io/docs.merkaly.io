@@ -48,6 +48,12 @@ steps:
     term: retry-queue
   - node: api
     kind: error
+    label: DELIVERY_METHOD_NOT_EXIST
+    title: ¿Y si AliExpress rechaza el método de envío?
+    description: El método de envío de cada ítem se elige al armar la compra. Si AliExpress lo rechaza al pedir, el api recotiza el envío una vez (prefiere otro método para los ítems rechazados), guarda en la compra el método y el costo nuevos y vuelve a pedir en el mismo intento, también con el botón del admin. El costo recotizado queda visible en la compra como estimación; los cargos reales lo reemplazan al sincronizar. Si no hay otro método o AliExpress lo rechaza otra vez, el error queda en la compra.
+    term: purchase
+  - node: api
+    kind: error
     label: PROVIDER_ORDER_FAILED
     title: ¿Y si AliExpress rechaza la cuenta o al comprador?
     description: No se arreglan reintentando. Si es de la cuenta (incompleta, bloqueada o con la sesión vencida), la resuelve Merkaly desde el dashboard; el comerciante solo ve que Merkaly ya fue avisada. Si es del comprador (CPF que no coincide con el nombre, dirección inválida), el error queda en la compra, el admin lo marca y el comerciante lo corrige y pide de nuevo con el botón.

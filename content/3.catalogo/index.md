@@ -12,7 +12,7 @@ Lo que la tienda vende y cómo lo muestra.
 
 - Un [producto](/glosario/product) solo nace de una importación del proveedor. Tiene una o más [variantes](/glosario/variant), una por combinación de opciones.
 - El precio vive en la variante: [costo, precio de venta y margen](/glosario/variant-price). Cuando el proveedor cambia el costo, el precio de venta se recalcula con el mismo margen.
-- El catálogo no tiene stock propio: el stock es el del proveedor.
+- El catálogo no tiene stock propio: el stock es el del proveedor. Cada variante guarda el [último stock visto](/catalogo/decisiones/ultimo-stock-visto) para no ofrecer lo que ya no hay.
 - El comprador nunca ve el costo, el margen ni los datos del proveedor.
 - La home del store se arma con [páginas de la tienda](/glosario/store-page) que el comerciante edita.
 
@@ -23,6 +23,7 @@ Lo que la tienda vende y cómo lo muestra.
 | Nombre, descripción, categoría, marca, póster, activo | el comerciante (admin) |
 | Precio de venta | el comerciante; se guarda el margen que implica |
 | Costo, imágenes, opciones, origen, atributos, rating y vendidos | el proveedor (importación y sincronización) |
+| Stock de la variante | el proveedor (importación, sincronización, cotización y checkout) |
 | Salud del producto (provider.state) | el proveedor |
 
 ## Precio
@@ -77,6 +78,7 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 ## Decisiones
 
 - [El catálogo solo nace de una importación](/catalogo/decisiones/catalogo-solo-por-importacion)
+- [La variante guarda el último stock visto en el proveedor](/catalogo/decisiones/ultimo-stock-visto)
 
 ## En el código
 

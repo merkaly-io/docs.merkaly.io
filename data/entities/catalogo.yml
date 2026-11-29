@@ -49,6 +49,8 @@ entities:
         note: un valor por dimensión, por ejemplo Color Azul
       - name: sourcing
         note: id de la variante en el proveedor y desde dónde se envía
+      - name: stock
+        note: unidades vistas por última vez en el proveedor
   - id: asset
     label: Imagen o video
     caption: asset

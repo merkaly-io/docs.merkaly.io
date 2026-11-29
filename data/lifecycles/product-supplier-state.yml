@@ -1,6 +1,6 @@
 title: Salud del producto en el proveedor
 domain: catalogo
-summary: 'supplier.state de un producto importado. Solo lo escribe el proveedor (importación, sincronización, cotización del checkout o de la compra), nunca el admin. No hay sondeo: cambia cuando alguien lee al proveedor.'
+summary: 'provider.state de un producto importado. Solo lo escribe el proveedor (importación, sincronización, cotización del checkout o de la compra), nunca el admin. No hay sondeo: cambia cuando alguien lee al proveedor.'
 term: product-supplier-state
 order: 1
 flags:

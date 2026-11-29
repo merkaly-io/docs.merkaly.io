@@ -1,4 +1,4 @@
-name: supplier.state
+name: provider.state
 type: status
 domain: catalogo
 summary: 'Salud de un producto importado: OK, PRICE_CHANGED, SYNC_NEEDED, OUT_OF_STOCK o UNAVAILABLE. Solo la escribe el proveedor.'

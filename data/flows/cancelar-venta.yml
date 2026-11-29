@@ -32,7 +32,7 @@ steps:
     kind: command
     label: una transacción
     title: Cancela todo junto
-    description: 'Venta cancelada (quién: MERCHANT, BUYER o SUPPLIER), compras sin pagar canceladas, pago pendiente cancelado o pago pagado en REFUND_PENDING.'
+    description: 'Venta cancelada (quién: MERCHANT, BUYER o PROVIDER), compras sin pagar canceladas, pago pendiente cancelado o pago pagado en REFUND_PENDING.'
     term: sale-status-cancelled
   - from: api
     to: payments

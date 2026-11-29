@@ -4,9 +4,9 @@ summary: 'Cada organización usa su propia cuenta de AliExpress (la cuenta del p
 term: supplier-connection
 order: 1
 states:
-  - { id: NOT_CONNECTED, col: 0, row: 0, initial: true, summary: 'Sin conexión propia. No se puede importar, sincronizar, cotizar ni pedir (SUPPLIER_CONNECTION_REQUIRED).' }
+  - { id: NOT_CONNECTED, col: 0, row: 0, initial: true, summary: 'Sin conexión propia. No se puede importar, sincronizar, cotizar ni pedir (PROVIDER_CONNECTION_REQUIRED).' }
   - { id: READY, col: 1, row: 0, summary: 'Conectada y vigente. El token se renueva solo antes de vencer.' }
-  - { id: EXPIRED, col: 2, row: 0, summary: 'Venció y no se pudo renovar (SUPPLIER_CONNECTION_EXPIRED). Hay que reconectar.' }
+  - { id: EXPIRED, col: 2, row: 0, summary: 'Venció y no se pudo renovar (PROVIDER_CONNECTION_EXPIRED). Hay que reconectar.' }
 transitions:
   - { from: NOT_CONNECTED, to: READY, by: aliexpress, trigger: 'Se autoriza la cuenta de la organización desde su admin' }
   - { from: READY, to: EXPIRED, by: aliexpress, trigger: 'Vence el token y el refresh ya no sirve' }

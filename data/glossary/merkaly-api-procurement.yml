@@ -10,5 +10,5 @@ relations:
   - procurement
   - retry-queue
   - dead-letter-queue
-details: 'Cada paso se reintenta por su cuenta: una falla pasajera (límite de AliExpress, proveedor caído, red) vuelve por la .retry cada 30 segundos, hasta 5 veces, y termina en la .dlq. Un rechazo definitivo se confirma: al armar las compras queda en el log y la venta muestra AUTO_PROCUREMENT_FAILED a los 30 minutos; al pedir una compra queda en la compra (SUPPLIER_ORDER_FAILED).'
+details: 'Cada paso se reintenta por su cuenta: una falla pasajera (límite de AliExpress, proveedor caído, red) vuelve por la .retry cada 30 segundos, hasta 5 veces, y termina en la .dlq. Un rechazo definitivo se confirma: al armar las compras queda en el log y la venta muestra AUTO_PROCUREMENT_FAILED a los 30 minutos; al pedir una compra queda en la compra (PROVIDER_ORDER_FAILED).'
 source: '@merkaly/nest docs/events.md'

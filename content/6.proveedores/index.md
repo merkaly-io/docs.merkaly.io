@@ -23,7 +23,7 @@ De dónde salen los productos y a quién se le compra cada venta.
 | Importar un producto | Vista previa y luego importación, siempre releyendo al proveedor |
 | Sincronizar | A pedido del comerciante; no hay sondeo |
 | Cotizar | Costo, stock y flete por línea; el impuesto de importación sale de las reglas del proveedor |
-| Comprar | Un pedido sin pagar con todas las líneas; el comerciante lo paga en su cuenta |
+| Comprar | Una solicitud sin pagar por grupo de envío de la compra (tienda, servicio y origen; Choice junto); el comerciante la paga en su cuenta |
 | Seguir | Avisos de pedido (mensaje 53) más la relectura del pedido y del tracking |
 | Cancelar | AliExpress no lo permite por api: el pedido queda sin pagar y se cierra solo |
 | Importar un pedido externo | Venta IMPORT con su compra y sus envíos |

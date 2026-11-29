@@ -39,7 +39,13 @@ steps:
     kind: http
     label: ds.order.create
     title: Pide al proveedor
-    description: Un solo pedido con todas las líneas de la compra, sin pagar. Una compra ya pedida o cancelada se salta, y AliExpress reconoce el mismo id externo, así que repetir nunca duplica el pedido.
+    description: Una solicitud por grupo de envío de la compra, sin pagar y una después de la otra. El grupo es el mismo que reparte el flete (cada tienda, servicio de envío y país de origen aparte; las líneas Choice de un mismo origen juntas, para conservar su flete combinado). Una sola solicitud que mezclaba líneas que salen de China con líneas que salen de un depósito en Brasil fue rechazada por AliExpress, aunque cada ítem solo sí se podía pedir. Una compra ya pedida o cancelada se salta, y cada solicitud lleva su propio id externo, siempre el mismo para las mismas líneas, así que repetir nunca duplica un pedido.
+  - node: api
+    kind: error
+    label: FAILED con pedidos creados
+    title: ¿Y si una solicitud falla y otra ya se creó?
+    description: Cada respuesta se guarda en la compra apenas llega. La primera solicitud que falla frena el resto. La compra queda FAILED con el error y con los pedidos que ya se crearon, y la venta sigue por pedir. Al pedir de nuevo (reintento de la cola o botón del admin) solo se mandan las líneas que faltan, así que los pedidos ya creados no se pierden ni se repiten. Mientras falte una parte, esa compra no se sincroniza.
+    term: purchase
   - node: api
     kind: error
     label: .retry → .dlq
@@ -50,7 +56,7 @@ steps:
     kind: error
     label: DELIVERY_METHOD_NOT_EXIST
     title: ¿Y si AliExpress rechaza el método de envío?
-    description: El método de envío de cada ítem se elige al armar la compra. Si AliExpress lo rechaza al pedir, el api recotiza el envío una vez (prefiere otro método para los ítems rechazados), guarda en la compra el método y el costo nuevos y vuelve a pedir en el mismo intento, también con el botón del admin. El costo recotizado queda visible en la compra como estimación; los cargos reales lo reemplazan al sincronizar. Si no hay otro método o AliExpress lo rechaza otra vez, el error queda en la compra.
+    description: El método de envío de cada ítem se elige al armar la compra. Si AliExpress rechaza el de una solicitud, el api recotiza el envío una vez (prefiere otro método para los ítems de esa solicitud), guarda en la compra el método y el costo nuevos y vuelve a mandar esa solicitud en el mismo intento, también con el botón del admin. Cada paso queda en el log (ítems, método rechazado, método nuevo o que no hay alternativa). El costo recotizado queda visible en la compra como estimación; los cargos reales lo reemplazan al sincronizar. Si no hay otro método o AliExpress lo rechaza otra vez, el error queda en la compra.
     term: purchase
   - node: api
     kind: error
@@ -63,7 +69,7 @@ steps:
     kind: reply
     label: un pedido por ítem
     title: AliExpress responde
-    description: Cada ítem vuelve como su propio pedido, con su estado y sus cargos.
+    description: Cada solicitud vuelve como uno o más pedidos (uno por tienda y servicio de envío), y cada ítem queda en su propio pedido, con su estado y sus cargos.
     term: supplier-order
   - node: api
     kind: event

@@ -1,0 +1,46 @@
+title: El carrito de un comprador con sesión
+domain: pedidos
+summary: La tienda trabaja sobre una copia del carrito en el navegador. Con sesión, la carga desde el api al abrir la página y guarda cada cambio en segundo plano, sin enviar una petición por cada clic.
+order: 7
+map: orders
+steps:
+  - from: buyer
+    to: store
+    kind: http
+    label: Abre la tienda
+    title: El comprador abre la tienda con su sesión
+  - from: store
+    to: api
+    kind: http
+    label: GET /store/account/cart
+    title: La tienda pide el carrito guardado
+  - node: api
+    kind: command
+    label: líneas + catálogo
+    title: El api arma cada línea con el catálogo de ahora
+    description: Producto, variante con su imagen, cantidad y el precio de venta actual. Nunca el costo ni el margen. Una línea que la tienda ya no vende se deja fuera.
+    term: cart
+  - from: api
+    to: store
+    kind: reply
+    label: carrito
+    title: La tienda lo pone en el navegador
+    description: 'Reemplaza la copia local, con dos excepciones: si quedaron cambios sin guardar de una visita anterior gana la copia local, y si el comprador llenó un carrito antes de iniciar sesión se juntan las líneas de los dos (la cantidad local gana).'
+  - from: buyer
+    to: store
+    kind: http
+    label: Agrega, quita o cambia cantidades
+    title: El comprador cambia el carrito
+    description: El cambio se ve al instante porque va primero a la copia del navegador.
+  - from: store
+    to: api
+    kind: http
+    label: PUT /store/account/cart
+    title: La tienda guarda en segundo plano
+    description: Espera 1,5 segundos desde el último cambio (6 como máximo si el comprador no para) y manda la lista completa. El último guardado gana. Si falla, el cambio queda marcado y se reintenta en el próximo cambio o en la próxima carga.
+  - node: api
+    kind: command
+    label: settings.provider.product.sync
+    title: Lo nuevo se sincroniza con el proveedor
+    description: Cada producto o variante que no estaba en el carrito encola la sincronización de su producto. Cambiar una cantidad no encola nada, y un producto sincronizado en los últimos 10 minutos no se vuelve a leer.
+    term: settings-provider-product-sync

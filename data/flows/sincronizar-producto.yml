@@ -9,7 +9,7 @@ steps:
     kind: http
     label: Agregar al carrito
     title: Un comprador agrega el producto al carrito
-    description: La tienda avisa al api en segundo plano. Si el aviso falla, el comprador no ve nada. El api no vuelve a leer un producto que ya leyó en los últimos 10 minutos.
+    description: 'Con sesión, el aviso es el guardado del carrito; un invitado avisa con una llamada aparte. Si falla, el comprador no ve nada. El api no vuelve a leer un producto sincronizado en los últimos 10 minutos.'
   - from: merchant
     to: admin
     kind: http

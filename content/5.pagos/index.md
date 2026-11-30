@@ -44,8 +44,8 @@ flowchart LR
 
 | Pieza | Qué es |
 | --- | --- |
-| liberado | El neto de cada venta pagada en línea (pagado menos sus reembolsos), 7 días después de su entrega. Antes, nada. |
-| retenido | Lo pagado que no se liberó: ventas sin entregar, en los 7 días, o en disputa. |
+| liberado | La parte de la tienda de cada venta pagada en línea (su lucro, lo que el [split](/glosario/split) mandó a su cuenta), 7 días después de su entrega. Antes, nada. El resto del pedido queda en la cuenta de Merkaly y no cuenta. |
+| retenido | La parte de la tienda que no se liberó: ventas sin entregar, en los 7 días, o en disputa. |
 | retirado | Los retiros hechos o en curso, más las deudas ya cobradas. |
 | deudas | Las deudas abiertas con Merkaly. |
 | **retirable** | `min(liberado - retirado, saldo de la cuenta) - deudas`, nunca menos de 0. |

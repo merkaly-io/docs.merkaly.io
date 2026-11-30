@@ -3,5 +3,5 @@ type: concept
 domain: pagos
 summary: 'Lo que el comerciante puede retirar: lo liberado menos lo retirado, tope el saldo de la cuenta, menos las deudas abiertas.'
 relations: [withdrawal, debt, sale-status-delivered]
-details: 'Una venta libera su neto (pagado menos sus reembolsos) 7 días después de su entrega; antes no libera nada. Las ventas en disputa quedan retenidas. Las importadas y canceladas no liberan. Se calcula al leer, sin cron.'
+details: 'Una venta libera la parte de la tienda (su lucro, lo que el split mandó a su cuenta) 7 días después de su entrega; antes no libera nada. El resto del pedido queda en la cuenta de Merkaly y nunca cuenta. Si el split falló, la venta no libera nada. El lucro de los ítems de un reembolso parcial en curso queda retenido hasta que el reembolso termina y pasa a ser una deuda. Las ventas en disputa quedan retenidas. Las importadas y canceladas no liberan. Se calcula al leer, sin cron.'
 source: api.merkaly.io src/domain/finance/services/withdrawable.service.ts

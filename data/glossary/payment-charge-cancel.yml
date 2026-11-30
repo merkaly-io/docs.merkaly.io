@@ -1,0 +1,7 @@
+name: payment.charge.cancel
+type: invoke
+domain: pagos
+summary: 'Cancela un cobro que todavía no se pagó. Queda CANCELLED. Un boleto que espera su pago no se puede cancelar.'
+owner: payments
+relations: [merkaly-payments-invokes, payment-charge, charge-status-cancelled]
+source: payments.merkaly.io src/contract

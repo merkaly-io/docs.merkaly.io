@@ -1,0 +1,8 @@
+name: liberación
+type: entity
+domain: pagos
+summary: 'El paso de la ganancia de la tienda de un paquete, del saldo de la plataforma a la cuenta de la tienda. Ocurre cuando ese paquete se entrega. Un cobro puede tener varias, una por paquete.'
+owner: api
+relations: [payment-charge, payment-account, shipment, commission, debt, payment-release-create, payment-release-reverse, split]
+details: 'No hay espera de 7 días: se libera en el momento de la entrega. A la cuenta llega la ganancia menos la comisión de Merkaly. Si después hay un reembolso, la liberación se revierte, entera o en parte; lo que no se puede recuperar (porque la tienda ya lo retiró) queda como deuda de la tienda.'
+source: payments.merkaly.io src/contract

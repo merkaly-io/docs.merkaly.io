@@ -4,5 +4,5 @@ domain: tienda
 summary: 'Cómo está armada la tienda. Es un espacio con cuatro partes, cada una con su propia colección: organización (los valores por clave: perfil, marca, contacto, mercado), proveedores (la cuenta que Merkaly opera en cada proveedor), gateways (un solo documento con el gateway que cobra, sus métodos y la cuenta de pago) e integraciones (reservada).'
 owner: api
 relations: [organization-settings, gateway, provider, integration, payment-account]
-details: 'Proveedores y gateways no son claves sueltas de la tabla de valores: cada uno tiene su propia colección y su propio esquema (settings.providers y settings.gateways) porque guardan secretos, tokens y estado operativo. Los valores de la organización están en la colección settings.organizations, un documento por clave. El gateway tiene un solo documento por tienda; sin documento responde los valores por defecto: Asaas y Pix.'
+details: 'Proveedores y gateways no son claves sueltas de la tabla de valores: cada uno tiene su propia colección y su propio esquema (settings.providers y settings.gateways) porque guardan secretos, tokens y estado operativo. Los valores de la organización están en la colección settings.organizations, un documento por clave. El gateway tiene un solo documento por tienda; sin documento responde los valores por defecto.'
 source: api.merkaly.io src/domain/settings

@@ -1,9 +1,7 @@
 name: REFUNDED
 type: status
 domain: pagos
-summary: Reembolsado por completo.
-owner: api
-relations:
-  - payment-charge
-  - payment-refunded
-source: api.merkaly.io src/domain/settings/enums/gateway.charge.enum.ts
+summary: 'Reembolsado por completo. Un reembolso parcial no cambia el estado.'
+owner: payments
+relations: [payment-charge, refund, payment-refund-succeeded]
+source: payments.merkaly.io src/contract

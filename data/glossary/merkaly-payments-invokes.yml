@@ -1,9 +1,6 @@
 name: merkaly.payments-invokes
 type: queue
 domain: pagos
-summary: 'Cola de invokes de payments: todas las preguntas que payments responde (payment.charge.create, payment.movement.check...).'
+summary: 'Cola de invokes de payments: todas las preguntas que payments responde (cobros, reembolsos, liberaciones, disputas, cuenta, retiros y saldo).'
 owner: payments
-relations:
-  - merkaly-payments
-  - payment-charge-create
-  - payment-movement-check
+relations: [merkaly-payments, payment-charge-create, payment-charge-read, payment-refund-create, payment-release-create, payment-payout-create, payment-account-create]

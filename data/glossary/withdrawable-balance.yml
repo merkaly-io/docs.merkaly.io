@@ -1,7 +1,6 @@
 name: saldo retirable
 type: concept
 domain: pagos
-summary: 'Lo que el comerciante puede retirar: lo liberado menos lo retirado, tope el saldo de la cuenta, menos las deudas abiertas.'
-relations: [withdrawal, debt, sale-status-delivered]
-details: 'Una venta libera la parte de la tienda (su lucro, lo que el split mandó a su cuenta) 7 días después de su entrega; antes no libera nada. El resto del pedido queda en la cuenta de Merkaly y nunca cuenta. Si el split falló, la venta no libera nada. El lucro de los ítems de un reembolso parcial en curso queda retenido hasta que el reembolso termina y pasa a ser una deuda. Las ventas en disputa quedan retenidas. Las importadas y canceladas no liberan. Se calcula al leer, sin cron.'
-source: api.merkaly.io src/domain/finance/services/withdrawable.service.ts
+summary: 'Lo que la tienda puede retirar: el saldo de su cuenta de pago, formado por las ganancias liberadas menos lo revertido y lo ya retirado.'
+relations: [withdrawal, debt, release, payment-account]
+details: 'La ganancia de un paquete entra cuando ese paquete se entrega, sin espera de 7 días. Una tienda con deuda no puede retirar mientras su saldo sea negativo. El resto del dinero de la venta queda en la plataforma y nunca cuenta.'

@@ -1,9 +1,0 @@
-name: REFUNDING
-type: status
-domain: pagos
-summary: El reembolso está en camino.
-owner: api
-relations:
-  - payment-charge
-  - payment-charge-refund
-source: api.merkaly.io src/domain/settings/enums/gateway.charge.enum.ts

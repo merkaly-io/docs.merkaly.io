@@ -1,8 +1,8 @@
 name: gateway
 type: concept
 domain: pagos
-summary: 'Quien procesa el cobro de una venta. Hoy Asaas. Cada tienda cobra con un solo gateway y tiene ahí su cuenta de pago, operada por Merkaly. No hay gateway de respaldo.'
+summary: 'Quien procesa el cobro de una venta: el proveedor de pagos. Cada tienda cobra con un solo gateway y tiene ahí su cuenta de pago, registrada desde las pantallas de Merkaly. No hay gateway de respaldo.'
 owner: api
-relations: [asaas, payment-account, payment-charge, payments, settings, provider]
-details: 'El gateway de la tienda, sus métodos habilitados y su cuenta de pago están en un solo documento (colección settings.gateways, uno por tienda). El equipo de Merkaly lo ve sin secretos desde el dashboard y solo edita los métodos habilitados. Sin documento, la tienda responde los valores por defecto: Asaas y Pix. Cada cobro guarda su gateway: sus reembolsos, avisos y split pasan siempre por él. El api nunca habla con el gateway: lo hace payments.merkaly.io.'
+relations: [stripe, asaas, payment-account, payment-charge, payments, settings, provider]
+details: 'El modelo decidido el 2026-11-30 usa Stripe; el anterior usaba Asaas. El api nunca habla con el gateway ni ve su nombre: lo hace payments.merkaly.io. El nombre del proveedor tampoco llega al comerciante ni al comprador.'
 source: api.merkaly.io src/domain/settings

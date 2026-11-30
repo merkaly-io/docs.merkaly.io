@@ -1,8 +1,8 @@
 name: cuenta de pago
 type: entity
 domain: pagos
-summary: 'La subcuenta de la tienda en su gateway (hoy Asaas). Una por organización, creada desde el admin; solo sirve para recibir.'
+summary: 'La cuenta de la tienda en el proveedor de pagos. Una por organización, registrada en marca blanca desde las pantallas de Merkaly. Recibe las liberaciones y de ahí salen los retiros.'
 owner: api
-relations: [gateway, payment-account-readiness, merkaly-main-account, split, withdrawal, personal-identity]
-details: 'Se guarda en el documento del gateway de la tienda (colección settings.gateways, un solo documento), junto al gateway que cobra y los métodos habilitados: titular (holder), llave Pix de retiros (pix, con type y key) y los datos en el gateway (external: id, wallet, credenciales cifradas, estado de la llave Pix de recepción en pixStatus y aprobación). Tiene las credenciales, así que nunca se sirve tal cual. Las credenciales llegan una sola vez, al crearla. El email de registro no cambia: si está mal, se cierra la cuenta y se crea de nuevo.'
+relations: [gateway, payment-account-readiness, merkaly-main-account, release, withdrawal, personal-identity, payment-account-create, payment-account-updated]
+details: 'Se registra con los datos del titular (persona o empresa), la aceptación de los términos (cuándo y desde qué IP), la cuenta bancaria y los documentos. La tienda se identifica solo con el id de su cuenta: no hay credenciales por cuenta. El tipo de titular no cambia después de crearla.'
 source: api.merkaly.io src/domain/settings

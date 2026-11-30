@@ -1,9 +1,7 @@
 name: payment.charge.create
 type: invoke
 domain: pagos
-summary: El api le pide a payments crear un cobro Pix en la cuenta de Merkaly con split al vendedor. Responde el cobro en términos de Merkaly.
+summary: 'El api le pide a payments crear un cobro con tarjeta o boleto en la cuenta de la plataforma. Responde el cobro en términos de Merkaly.'
 owner: payments
-relations:
-  - merkaly-payments-invokes
-  - payment-charge
-source: payments.merkaly.io docs/contract.md
+relations: [merkaly-payments-invokes, payment-charge, charge-method-card, charge-method-boleto]
+source: payments.merkaly.io src/contract

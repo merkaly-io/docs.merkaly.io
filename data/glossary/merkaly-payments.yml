@@ -1,10 +1,7 @@
 name: merkaly.payments
 type: exchange
 domain: pagos
-summary: Exchange del dominio pagos. Recibe los avisos crudos de Asaas (vía webhooks) y los eventos payment.* que emite payments.
+summary: Exchange del dominio pagos. Recibe los avisos crudos del proveedor de pagos (vía webhooks), los eventos payment.* que emite payments y los invokes del api.
 owner: payments
-relations:
-  - merkaly-payments-asaas
-  - merkaly-payments-invokes
-  - merkaly-api-payments
-source: '@merkaly/nest docs/events.md'
+relations: [merkaly-payments-stripe, merkaly-payments-invokes, merkaly-api-payments]
+source: '@merkaly/nest'

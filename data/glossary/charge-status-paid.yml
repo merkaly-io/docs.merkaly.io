@@ -1,0 +1,7 @@
+name: PAID
+type: status
+domain: pagos
+summary: 'Cobro pagado. Un reembolso parcial lo deja PAID, con el monto reembolsado mayor que 0.'
+owner: payments
+relations: [payment-charge, payment-charge-paid]
+source: payments.merkaly.io src/contract

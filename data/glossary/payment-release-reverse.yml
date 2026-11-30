@@ -1,0 +1,7 @@
+name: payment.release.reverse
+type: invoke
+domain: pagos
+summary: 'Revierte una liberación, entera o en parte, para recuperar lo liberado en un reembolso. Si la tienda ya retiró ese dinero, falla y el api lo anota como deuda.'
+owner: payments
+relations: [merkaly-payments-invokes, release, debt, refund]
+source: payments.merkaly.io src/contract

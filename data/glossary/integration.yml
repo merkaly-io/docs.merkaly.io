@@ -3,4 +3,4 @@ type: concept
 domain: tienda
 summary: 'Solo lo opcional que conecta el comerciante: píxeles, webhooks, dominio propio. Todavía no hay ninguna implementada.'
 relations: [settings, provider, gateway]
-details: 'El proveedor (AliExpress) y el gateway (Asaas) no son integraciones: los opera Merkaly y la tienda no funciona sin ellos. En el api están reservadas en el dominio settings (solo mencionadas en su README); cuando llegue la primera tendrá su propia colección y su propio esquema.'
+details: 'El proveedor (AliExpress) y el gateway (el proveedor de pagos) no son integraciones: los opera Merkaly y la tienda no funciona sin ellos. En el api están reservadas en el dominio settings (solo mencionadas en su README); cuando llegue la primera tendrá su propia colección y su propio esquema.'

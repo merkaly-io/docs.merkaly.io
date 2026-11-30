@@ -1,0 +1,8 @@
+name: payment.stripe.webhook.received
+type: event
+domain: pagos
+summary: Aviso crudo de Stripe que webhooks entrega a payments, ya con la firma verificada. payments lo traduce a payment.*.
+owner: payments
+relations: [stripe, webhooks, merkaly-payments-stripe, payment-charge-paid]
+details: 'Entra por la ruta /stripe de webhooks. Un tipo y una cola por proveedor.'
+source: webhooks.merkaly.io src/app.routes.ts

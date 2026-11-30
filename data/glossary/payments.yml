@@ -2,10 +2,6 @@ name: payments
 type: service
 domain: pagos
 summary: 'Único servicio que habla con el proveedor de pagos. Sin estado ni base de datos: traduce los avisos del proveedor y responde invokes en términos de Merkaly.'
-relations:
-  - asaas
-  - merkaly-payments
-  - api
-  - payment-charge
-details: Corre un gateway a la vez detrás de un puerto (Asaas hoy). El api le manda en cada invoke lo que necesita (credenciales de la subcuenta, ids del proveedor), así que payments no guarda nada.
-source: payments.merkaly.io docs/contract.md
+relations: [stripe, merkaly-payments, api, payment-charge]
+details: 'El contrato es de Merkaly y describe el negocio; el proveedor se adapta a él. El api guarda los ids que payments responde (cobro, reembolso, liberación, cuenta, retiro) y los manda en cada invoke. payments no le pregunta nada a nadie.'
+source: payments.merkaly.io src/contract

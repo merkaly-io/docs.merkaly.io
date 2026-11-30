@@ -1,0 +1,7 @@
+name: payment.refund.create
+type: invoke
+domain: pagos
+summary: 'Reembolso total o parcial de un cobro pagado. Sale del saldo de la plataforma y nunca revierte una liberación por sí solo.'
+owner: payments
+relations: [merkaly-payments-invokes, refund, payment-release-reverse]
+source: payments.merkaly.io src/contract

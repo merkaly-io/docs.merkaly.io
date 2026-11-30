@@ -1,6 +1,6 @@
 name: split
 type: concept
 domain: pagos
-summary: 'El reparto del cobro: el 100 % del neto va a la cuenta de la tienda. Merkaly no se queda con nada.'
-relations: [merkaly-main-account, payment-account, finance-payment]
-details: 'Si el reparto falla, el pago se confirma igual (el comprador pagó), queda marcado en split.error y el dinero se transfiere a mano. El reporte de pagos del dashboard los cuenta.'
+summary: 'La ganancia de la tienda en cada línea de la venta, guardada en el pago. Es lo que se libera a la tienda cuando se entrega el paquete de esa línea.'
+relations: [finance-payment, release, merkaly-main-account]
+details: 'Se calcula en el checkout: precio de venta menos costo del proveedor. En el modelo anterior era un reparto que el proveedor de pagos hacía en el momento del cobro; ahora nada sale de la plataforma hasta la entrega.'

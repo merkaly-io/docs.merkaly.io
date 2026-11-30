@@ -1,0 +1,7 @@
+name: tarjeta (CARD)
+type: concept
+domain: pagos
+summary: 'Método de cobro con tarjeta, en una sola cuota. El pago se confirma en el navegador del comprador.'
+relations: [payment-charge, charge-method-boleto, payment-charge-create]
+details: 'El cobro nace PENDING con un dato de confirmación que el navegador usa para terminar el pago. Una vez pagado o cancelado, ese dato ya no existe.'
+source: payments.merkaly.io src/contract

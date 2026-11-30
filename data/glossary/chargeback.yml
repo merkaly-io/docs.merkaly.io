@@ -1,8 +1,8 @@
 name: contracargo
 type: entity
 domain: pagos
-summary: 'El comprador disputa un pago (finance.chargebacks). Un registro por apertura, con motivo y fecha límite. Nunca es un reembolso.'
+summary: 'El comprador disputa un cobro ante su banco (en el contrato, una disputa). Golpea a la plataforma; es deuda de la tienda solo si la disputa se pierde.'
 owner: api
-relations: [finance-payment, charge-status-disputed]
-details: 'Mientras dura, el pago entero queda fuera del saldo retirable. Los contracargos golpean primero la cuenta de Merkaly; el proveedor revierte el reparto de la tienda mientras tenga el dinero (qué pasa si no lo tiene está por confirmar).'
+relations: [finance-payment, charge-status-disputed, debt, payment-dispute-opened, payment-dispute-closed, merkaly-main-account]
+details: 'Cada disputa tiene su motivo, su monto y una fecha límite para responder. Las pruebas se mandan una sola vez. La regla vale también si el contracargo llega antes de la entrega. Nunca es un reembolso.'
 source: api.merkaly.io src/domain/finance/entities/chargeback.entity.ts

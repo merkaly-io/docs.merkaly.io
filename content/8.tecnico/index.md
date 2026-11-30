@@ -21,3 +21,4 @@ Cada repositorio conserva solo sus README de carpeta, junto al código que expli
 | [payments](/tecnico/payments) | Contrato entre api, webhooks y payments sobre RabbitMQ. |
 | [admin](/tecnico/admin) | El layout del admin y cómo se relacionan las páginas con él. |
 | [nest](/tecnico/nest) | Mensajería entre servicios con `@merkaly/nest` y la propuesta del paquete. |
+| [www](/tecnico/www) | Convenciones de la landing (tema, locales, componentes) y el flujo técnico de la creación de tienda. |

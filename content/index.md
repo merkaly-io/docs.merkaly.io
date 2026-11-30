@@ -111,7 +111,7 @@ class: mk-accent
     ::::u-page-card
     ---
     title: Glosario
-    description: ¿Qué es payment.confirmed? Una ficha por término, con su dominio, su dueño, sus relaciones y dónde aparece.
+    description: ¿Qué es payment.charge.paid? Una ficha por término, con su dominio, su dueño, sus relaciones y dónde aparece.
     icon: i-lucide-book-open
     to: /glosario
     ---

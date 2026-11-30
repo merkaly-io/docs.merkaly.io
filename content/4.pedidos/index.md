@@ -50,7 +50,7 @@ Un envío `PENDING` se ignora si otro ya se mueve. Un envío en `EXCEPTION` nunc
 | --- | --- | --- | --- |
 | Cancelar | comerciante | `AWAITING_PAYMENT`, `TO_ORDER`, `TO_PAY`, `ORDERED` o `PROVIDER_CANCELLED`, sin compra viva pagada en el proveedor (si no, 409) | Compras sin pagar canceladas; pago pendiente cancelado o pagado reembolsado |
 | Cancelar | comprador (pedido propio del store) | `AWAITING_PAYMENT`, o pagada sin compra pagada en el proveedor | Igual que el comerciante, sin aprobación; reembolso total |
-| Pedir reembolso | comprador | `DELIVERED`, pagada, dentro de los 7 días de la entrega | Venta cancelada por el comprador; las compras se mantienen (ya están pagadas); reembolso total |
+| Pedir reembolso | comprador | `DELIVERED`, pagada, dentro de los 7 días de la entrega | Venta cancelada por el comprador; las compras se mantienen (ya están pagadas); reembolso total. La ganancia ya estaba liberada: lo devuelto queda como [deuda](/glosario/debt) de la tienda |
 | Confirmar recibido | comprador | `SHIPPED`, o `DELIVERED` dentro de los 7 días si todavía no confirmó | Envíos entregados por el comprador; venta `DELIVERED` |
 | Marcar entregado | nadie | | No existe: ver la [decisión](/pedidos/decisiones/sin-entregado-manual) |
 

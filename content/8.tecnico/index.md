@@ -22,3 +22,4 @@ Cada repositorio conserva solo sus README de carpeta, junto al código que expli
 | [admin](/tecnico/admin) | El layout del admin y cómo se relacionan las páginas con él. |
 | [nest](/tecnico/nest) | Mensajería entre servicios con `@merkaly/nest` y la propuesta del paquete. |
 | [www](/tecnico/www) | Convenciones de la landing (tema, locales, componentes) y el flujo técnico de la creación de tienda. |
+| [webhooks](/tecnico/webhooks) | El gateway de proveedores: flujo, ruteo, logs y el contrato de AliExpress, Auth0 y Asaas. |

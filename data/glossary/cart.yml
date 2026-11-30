@@ -1,0 +1,10 @@
+name: carrito
+type: entity
+domain: pedidos
+summary: 'Lo que un comprador quiere comprar en una tienda: líneas de producto, variante y cantidad. La tienda lo tiene en el navegador y, si el comprador inició sesión, el api guarda una copia (account.cart) para que lo encuentre en otro navegador u otra sesión.'
+owner: api
+relations:
+  - variant-price
+  - settings-provider-product-sync
+details: 'Hay un carrito por comprador y tienda. Nunca guarda precios: cada lectura trae el precio de venta actual de la variante. Los invitados solo tienen el del navegador. El checkout no lee el carrito guardado: recibe las líneas desde la tienda y siempre vuelve a cotizar.'
+source: api.merkaly.io src/domain/account/entities/cart.entity.ts

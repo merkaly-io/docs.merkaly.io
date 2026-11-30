@@ -6,7 +6,7 @@ steps:
   - from: x-payments
     to: q-api-payments
     kind: event
-    label: payment.received
+    label: payment.charge.paid
     title: Llega un evento a la cola del api
     description: 'Hay una sola cola merkaly.api-payments por broker, no una por entorno.'
     term: merkaly-api-payments

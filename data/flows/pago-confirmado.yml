@@ -1,26 +1,26 @@
-title: Pago confirmado (Asaas)
+title: Pago confirmado
 domain: pagos
-summary: Asaas avisa que un cobro se pagó. El aviso cruza webhooks, payments lo traduce y el api actualiza el pedido sin ver nunca la palabra Asaas.
-order: 1
+summary: El proveedor de pagos avisa que un cobro se pagó. El aviso cruza webhooks, payments lo traduce y el api actualiza el pedido sin ver nunca el nombre del proveedor.
+order: 4
 steps:
-  - from: asaas
+  - from: stripe
     to: webhooks
     kind: http
-    label: POST /asaas
-    title: Asaas avisa por HTTP
-    description: 'Asaas no puede hablar con Rabbit: llama a nuestro webhook con PAYMENT_CONFIRMED. webhooks valida el token.'
+    label: POST /stripe
+    title: El proveedor avisa por HTTP
+    description: 'El proveedor no puede hablar con Rabbit: llama a nuestro webhook con su evento. webhooks verifica la firma.'
   - node: webhooks
     kind: event
-    label: quita datos personales
+    label: recorta el evento
     title: webhooks prepara el mensaje
-    description: 'Pasa el cuerpo por una lista blanca (sin datos del comprador) y no traduce nada: eso ya no es su trabajo.'
+    description: 'Deja lo mínimo del evento y no traduce nada: eso no es su trabajo.'
   - from: webhooks
     to: x-payments
     kind: event
-    label: payment.asaas.webhook.received
+    label: payment.stripe.webhook.received
     title: Entrega en el exchange del dueño
-    description: 'deliver({ service: "payments", type: "payment.asaas.webhook.received" }). El dueño de pagos es payments.'
-    term: payment-asaas-webhook-received
+    description: 'deliver({ service: "payments", type: "payment.stripe.webhook.received" }). El dueño de pagos es payments.'
+    term: payment-stripe-webhook-received
   - from: x-payments
     to: webhooks
     kind: reply
@@ -28,46 +28,46 @@ steps:
     title: Rabbit confirma
     description: El broker confirmó que el mensaje quedó en al menos una cola (mandatory). Recién ahí webhooks contesta.
   - from: webhooks
-    to: asaas
+    to: stripe
     kind: http
     label: '200'
     title: webhooks responde 200
-    description: Asaas ya no reintenta. Desde aquí webhooks se desentiende.
+    description: El proveedor ya no reintenta. Desde aquí webhooks se desentiende.
   - from: x-payments
-    to: q-payments-asaas
+    to: q-payments-stripe
     kind: event
     label: routing key
     title: El exchange enruta
-    description: Solo merkaly.payments-asaas está suscrita a payment.asaas.webhook.received.
-  - from: q-payments-asaas
+    description: Solo merkaly.payments-stripe está suscrita a payment.stripe.webhook.received.
+  - from: q-payments-stripe
     to: payments
     kind: event
     label: '@HandleEvent'
     title: payments consume
-    description: El mapper de Asaas traduce el aviso crudo al vocabulario de Merkaly.
+    description: El adaptador del proveedor traduce el aviso crudo al vocabulario de Merkaly.
   - node: payments
     kind: event
     label: traduce
     title: Traducción
-    description: PAYMENT_CONFIRMED de Asaas pasa a ser payment.confirmed, con montos en centavos.
+    description: El evento del proveedor pasa a ser payment.charge.paid, con montos en centavos.
   - from: payments
     to: x-payments
     kind: event
-    label: emit payment.confirmed
+    label: emit payment.charge.paid
     title: payments emite el hecho
     description: 'emit() publica en su propio exchange. No sabe quién lo escucha: pub/sub.'
-    term: payment-confirmed
+    term: payment-charge-paid
   - from: x-payments
     to: q-api-payments
     kind: event
-    label: payment.confirmed
+    label: payment.charge.paid
     title: Rabbit copia a los suscritos
     description: 'merkaly.api-payments está enlazada a merkaly.payments (from: "payments"). Si mañana signals también quiere enterarse, enlaza su cola y nadie más cambia.'
-    term: payment-confirmed
+    term: payment-charge-paid
   - from: q-api-payments
     to: api
     kind: event
     label: '@HandleEvent'
     title: El api actualiza sus registros
-    description: Relee el cobro con payment.charge.read, marca el pago como confirmado y el pedido avanza. El api nunca vio la palabra Asaas.
+    description: Relee el cobro con payment.charge.read, marca el pago como confirmado y el pedido avanza. El api nunca vio el nombre del proveedor.
 map: messaging

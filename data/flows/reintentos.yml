@@ -6,10 +6,10 @@ steps:
   - from: q-api-payments
     to: api
     kind: event
-    label: payment.confirmed
+    label: payment.charge.paid
     title: Llega un evento
     description: El api intenta procesarlo dentro de EventsConsumer.handle.
-    term: payment-confirmed
+    term: payment-charge-paid
   - node: api
     kind: error
     label: error (Mongo caído)

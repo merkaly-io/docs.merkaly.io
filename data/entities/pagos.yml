@@ -5,39 +5,39 @@ entities:
     outside: true
     col: 0
     row: 0
-    summary: El comerciante. Recibe el dinero de las ventas de su tienda en su propia cuenta de pago.
+    summary: El comerciante. Recibe la ganancia de sus ventas en su propia cuenta de pago.
   - id: account
     label: Cuenta de pago
-    caption: settings.gateways
+    caption: en el proveedor de pagos
     col: 1
     row: 0
     term: payment-account
-    summary: La subcuenta de la tienda en su gateway (hoy Asaas), dentro del único documento de gateway de la tienda; se crea desde el admin y solo sirve para recibir.
+    summary: La cuenta de la tienda en el proveedor de pagos, registrada en marca blanca desde el admin. Recibe las liberaciones y de ahí salen los retiros.
     fields:
       - name: holder
-        note: titular, persona física o empresa
-      - name: pix
-        note: la llave Pix a la que van los retiros (type y key)
-      - name: gateway
-        note: el gateway con el que cobra la tienda (ASAAS)
-      - name: methods
-        note: los métodos habilitados (PIX)
-      - name: external
-        note: id de la subcuenta, wallet, credenciales, estado de la llave Pix de recepción (pixStatus) y aprobación (KYC) en el gateway
+        note: titular, persona o empresa
+      - name: acceptance
+        note: cuándo y desde qué IP aceptó los términos
+      - name: bank
+        note: la cuenta bancaria a la que van los retiros
+      - name: status
+        note: PENDING, ACTIVE, RESTRICTED o REJECTED
+      - name: requirements
+        note: lo que falta completar, con su urgencia
   - id: withdrawal
     label: Retiro
     caption: finance.withdrawals
     term: withdrawal
     col: 2
     row: 0
-    summary: El comerciante pasa su saldo a su llave Pix, a mano desde el admin. Antes se cobran las deudas abiertas.
+    summary: La tienda pasa el saldo de su cuenta de pago a su cuenta bancaria registrada. Lo pide ella; no puede con el saldo negativo.
   - id: debt
     label: Deuda
     caption: finance.debts
     term: debt
     col: 3
     row: 0
-    summary: Lo que la tienda le debe a Merkaly, por ejemplo la tarifa del proveedor de un reembolso. Se cobra en el próximo retiro.
+    summary: Lo que la tienda le debe a Merkaly. Sigue vendiendo, pero no retira mientras su saldo sea negativo. Cómo se cobra está por definir.
   - id: sale
     label: Venta
     caption: pedidos
@@ -51,42 +51,49 @@ entities:
     col: 1
     row: 1
     term: finance-payment
-    summary: El registro del dinero de una venta. Guarda el cobro vigente, todos los intentos anteriores y cómo se reparte con la tienda.
+    summary: El registro del dinero de una venta. Guarda el cobro vigente, todos los intentos anteriores y la ganancia de la tienda por línea.
     fields:
       - name: gateway
         note: el cobro vigente, con su único estado
       - name: attempts
-        note: cada cobro online, del más viejo al más nuevo
-      - name: split
-        note: porcentaje para la tienda (100 %) y si el reparto falló
+        note: cada cobro, del más viejo al más nuevo
+      - name: split.lines
+        note: la ganancia de la tienda por línea (variante y ganancia)
   - id: refund
     label: Reembolso
     caption: finance.refunds
     term: refund
     col: 2
     row: 1
-    summary: Dinero que vuelve al comprador, parcial o total, cuando se cancela una venta pagada.
+    summary: Dinero que vuelve al comprador, parcial o total. Lo emite la plataforma en el momento.
+  - id: merkaly
+    label: Cuenta de la plataforma
+    caption: Merkaly, en el proveedor de pagos
+    col: 3
+    row: 1
+    term: merkaly-main-account
+    summary: Donde se cobra y donde queda el dinero hasta que se libera o se reembolsa. Los reembolsos y los contracargos salen de acá.
   - id: charge
     label: Cobro
     caption: en el proveedor, por payments
     col: 1
     row: 2
     term: payment-charge
-    summary: Lo que el comprador paga (Pix hoy). Se crea en la cuenta de Merkaly con un reparto del 100 % a la tienda. Tiene un solo estado.
+    summary: Lo que el comprador paga, con tarjeta o boleto. Se crea en la cuenta de la plataforma. Tiene un solo estado.
   - id: chargeback
     label: Contracargo
     caption: finance.chargebacks
     term: chargeback
     col: 2
     row: 2
-    summary: El comprador disputa el pago ante su banco o el proveedor.
-  - id: merkaly
-    label: Cuenta de Merkaly
-    caption: cuenta principal, CNPJ
+    summary: El comprador disputa el cobro ante su banco. Golpea a la plataforma; es deuda de la tienda solo si se pierde.
+  - id: release
+    label: Liberación
+    caption: una por paquete entregado
+    term: release
     col: 3
-    row: 1
-    term: merkaly-main-account
-    summary: Donde se crea cada cobro. Reparte el 100 % a la tienda y presta para los reembolsos.
+    row: 2
+    summary: La ganancia de la tienda de un paquete pasa de la plataforma a su cuenta de pago cuando ese paquete se entrega.
 relations:
   - { from: organization, to: account, label: tiene }
   - { from: sale, to: payment, label: se paga con }
@@ -95,7 +102,7 @@ relations:
   - { from: payment, to: chargeback, label: recibe, many: true }
   - { from: payment, to: debt, label: genera, many: true }
   - { from: account, to: withdrawal, label: retira, many: true }
-  - { from: withdrawal, to: debt, label: cobra, many: true }
   - { from: charge, to: merkaly, label: se crea en }
-  - { from: merkaly, to: account, label: reparte 100 % a }
-  - { from: merkaly, to: debt, label: presta y cobra }
+  - { from: charge, to: release, label: libera por paquete, many: true }
+  - { from: release, to: account, label: llega a }
+  - { from: merkaly, to: debt, label: anota }

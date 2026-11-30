@@ -1,0 +1,67 @@
+title: El comprador paga con boleto
+domain: pagos
+summary: El api pide un cobro con boleto y el comprador recibe el link y el código para pagarlo. El pago se confirma en hasta 3 días hábiles. Si el boleto vence sin pagarse, el cobro expira.
+order: 3
+map: money
+steps:
+  - from: buyer
+    to: store
+    kind: http
+    label: pagar con boleto
+    title: El comprador elige boleto
+    term: charge-method-boleto
+  - from: store
+    to: api
+    kind: http
+    label: checkout
+    title: El store pide cobrar
+  - from: api
+    to: payments
+    kind: invoke
+    label: payment.charge.create (BOLETO)
+    title: El api le pide el cobro a payments
+    description: Un boleto necesita el CPF o CNPJ y la dirección de quien paga.
+    term: payment-charge-create
+  - from: payments
+    to: stripe
+    kind: http
+    label: crear boleto
+    title: payments crea el cobro en la cuenta de la plataforma
+  - from: payments
+    to: api
+    kind: reply
+    label: PaymentCharge (PENDING) + boleto
+    title: Vuelve el boleto
+    description: Con el link, el código y la fecha de vencimiento.
+    term: charge-status-pending
+  - from: api
+    to: store
+    kind: reply
+    label: link y código
+    title: El comprador ve su boleto
+    description: Lo paga en su banco. Mientras espera el pago, el cobro no se puede cancelar.
+  - from: stripe
+    to: webhooks
+    kind: http
+    label: boleto pagado
+    title: El proveedor avisa, en hasta 3 días hábiles
+    description: Sigue en el flujo "Pago confirmado".
+  - from: payments
+    to: api
+    kind: event
+    label: payment.charge.paid
+    title: El pago se confirma
+    description: El api relee el cobro. El pago pasa a pagado y la venta avanza.
+    term: payment-charge-paid
+  - node: api
+    kind: error
+    label: EXPIRED
+    title: ¿Y si no lo paga?
+    description: El boleto vence, llega payment.charge.expired y el cobro queda EXPIRED. El comprador puede generar otro cobro.
+    term: charge-status-expired
+  - node: api
+    kind: error
+    label: reembolso por definir
+    title: ¿Y si hay que devolverlo?
+    description: Un boleto no se puede reembolsar por el proveedor de pagos. El proceso para devolver un boleto está por definir y se decide cuando llegue el primer pedido.
+    term: refund

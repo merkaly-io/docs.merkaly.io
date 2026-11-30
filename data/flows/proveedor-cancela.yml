@@ -30,7 +30,7 @@ steps:
   - from: api
     to: payments
     kind: invoke
-    label: payment.charge.refund
+    label: payment.refund.create
     title: Pide esos reembolsos
   - node: api
     kind: event

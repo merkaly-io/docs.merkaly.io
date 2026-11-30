@@ -1,0 +1,69 @@
+title: El comprador paga con tarjeta
+domain: pagos
+summary: El store pide cobrar. El api le pide el cobro a payments, que lo crea en la cuenta de la plataforma. El comprador confirma la tarjeta en su navegador, en una sola cuota, y el dinero queda en la plataforma.
+order: 2
+map: money
+steps:
+  - from: buyer
+    to: store
+    kind: http
+    label: pagar con tarjeta
+    title: El comprador elige tarjeta
+    description: Una sola cuota.
+    term: charge-method-card
+  - from: store
+    to: api
+    kind: http
+    label: checkout
+    title: El store pide cobrar
+    description: Los frontends siempre le hablan al api por HTTP. Nunca a webhooks ni a payments.
+  - node: api
+    kind: event
+    label: registra el intento
+    title: El api registra
+    description: 'Guarda el pago pendiente y arma la referencia del cobro: organización, venta e intento.'
+    term: charge-reference
+  - from: api
+    to: payments
+    kind: invoke
+    label: payment.charge.create (CARD)
+    title: El api le pide el cobro a payments
+    term: payment-charge-create
+  - from: payments
+    to: stripe
+    kind: http
+    label: crear cobro
+    title: payments crea el cobro en la cuenta de la plataforma
+    description: El dinero no va a la cuenta de la tienda. No hay reparto en el momento del cobro.
+    term: merkaly-main-account
+  - from: payments
+    to: api
+    kind: reply
+    label: PaymentCharge (PENDING)
+    title: payments responde al api
+    description: Montos en centavos, un solo estado y el dato que el navegador necesita para confirmar. Sin nombres del proveedor.
+    term: charge-status-pending
+  - from: api
+    to: store
+    kind: reply
+    label: confirmación
+    title: El store recibe el dato de confirmación
+  - from: store
+    to: stripe
+    kind: http
+    label: confirma la tarjeta
+    title: El comprador confirma en su navegador
+    description: Los datos de la tarjeta van del navegador al proveedor. Nunca pasan por el api.
+  - from: stripe
+    to: webhooks
+    kind: http
+    label: cobro pagado
+    title: El proveedor avisa
+    description: Sigue en el flujo "Pago confirmado".
+  - from: payments
+    to: api
+    kind: event
+    label: payment.charge.paid
+    title: El pago se confirma
+    description: El api relee el cobro. El pago pasa a pagado y la venta avanza. El dinero queda en el saldo de la plataforma hasta que se libera.
+    term: payment-charge-paid

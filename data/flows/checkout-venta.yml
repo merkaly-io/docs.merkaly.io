@@ -1,6 +1,6 @@
 title: Del carrito a la venta pagada
 domain: pedidos
-summary: El comprador cotiza, confirma el total y paga con Pix. La venta nace esperando el pago y pasa a "por pedir" cuando el pago se confirma.
+summary: El comprador cotiza, confirma el total y paga con tarjeta o boleto. La venta nace esperando el pago y pasa a "por pedir" cuando el pago se confirma.
 order: 1
 map: orders
 steps:
@@ -53,20 +53,20 @@ steps:
     kind: command
     label: email.send
     title: El comprador recibe "Pedido criado"
-    description: 'Con la venta ya guardada, el api le pide a signals el email de pedido creado (número y botón "Ver pedido", donde paga el Pix). Lleva la marca de la tienda para que el comprador sepa de dónde viene: nombre (también en el asunto), dirección, color principal y logo (solo PNG o JPG). Sale una vez por venta; si signals no responde, la venta sigue igual.'
+    description: 'Con la venta ya guardada, el api le pide a signals el email de pedido creado (número y botón "Ver pedido", donde paga). Lleva la marca de la tienda para que el comprador sepa de dónde viene: nombre (también en el asunto), dirección, color principal y logo (solo PNG o JPG). Sale una vez por venta; si signals no responde, la venta sigue igual.'
     term: email-send
   - from: api
     to: payments
     kind: invoke
     label: payment.charge.create
-    title: El api pide el cobro Pix
-    description: Lo detalla el flujo "El comprador paga (Pix)" de Pagos.
+    title: El api pide el cobro
+    description: Lo detallan los flujos "El comprador paga con tarjeta" y "El comprador paga con boleto" de Pagos.
   - from: payments
     to: api
     kind: event
-    label: payment.confirmed
+    label: payment.charge.paid
     title: El pago se confirma
-    description: El api relee el cobro y confirma el pago. El store sigue el cobro en vivo, sin preguntar.
+    description: La tarjeta se confirma en el navegador; el boleto, en hasta 3 días hábiles. El api relee el cobro y confirma el pago.
   - node: api
     kind: event
     label: TO_ORDER

@@ -13,11 +13,11 @@ columns:
   - label: servicios
     x: 1060
 nodes:
-  - id: asaas
-    label: Asaas
+  - id: stripe
+    label: Stripe
     caption: proveedor de pagos
     kind: provider
-    term: asaas
+    term: stripe
     x: 20
     y: 70
     w: 140
@@ -85,11 +85,11 @@ nodes:
     y: 470
     w: 170
     h: 64
-  - id: q-payments-asaas
-    label: merkaly.payments-asaas
+  - id: q-payments-stripe
+    label: merkaly.payments-stripe
     caption: cola
     kind: queue
-    term: merkaly-payments-asaas
+    term: merkaly-payments-stripe
     x: 630
     y: 30
     w: 210

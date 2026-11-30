@@ -1,52 +1,52 @@
-title: 'Mensajes de un pago Pix'
+title: 'Mensajes de un pago'
 domain: plataforma
-summary: 'El comprador paga el Pix y el aviso cruza cuatro servicios: Asaas avisa a webhooks, payments traduce, el api confirma el pago y publica order.sale.paid para la compra automática.'
+summary: 'El comprador paga y el aviso cruza cuatro servicios: el proveedor de pagos avisa a webhooks, payments traduce, el api confirma el pago y publica order.sale.paid para la compra automática.'
 order: 1
 steps:
-  - from: asaas
+  - from: stripe
     to: webhooks
     kind: http
-    label: POST /asaas PAYMENT_RECEIVED
-    title: Asaas avisa que el Pix entró
-    description: 'Un Pix se acredita al instante, por eso Asaas manda PAYMENT_RECEIVED. Asaas no habla con Rabbit: llama a webhooks por HTTP y webhooks valida el token.'
+    label: POST /stripe
+    title: El proveedor avisa que el cobro se pagó
+    description: 'Una tarjeta se confirma en el momento; un boleto, en hasta 3 días hábiles. El proveedor no habla con Rabbit: llama a webhooks por HTTP y webhooks verifica la firma.'
   - from: webhooks
     to: x-payments
     kind: event
-    label: deliver payment.asaas.webhook.received
+    label: deliver payment.stripe.webhook.received
     title: webhooks entrega en el exchange del dueño
     description: 'El dueño de los pagos es payments, así que el aviso va a merkaly.payments. La routing key es el nombre del mensaje.'
-    term: payment-asaas-webhook-received
+    term: payment-stripe-webhook-received
   - from: x-payments
     to: webhooks
     kind: reply
     label: confirm
     title: El broker confirma
-    description: 'Publish con confirm y mandatory: el broker dice "quedó en al menos una cola". Recién ahí webhooks responde 200 a Asaas. Si algo falla, responde 5xx y Asaas reintenta.'
+    description: 'Publish con confirm y mandatory: el broker dice "quedó en al menos una cola". Recién ahí webhooks responde 200. Si algo falla, responde 5xx y el proveedor reintenta.'
     term: mandatory
   - from: x-payments
-    to: q-payments-asaas
+    to: q-payments-stripe
     kind: event
-    label: payment.asaas.webhook.received
+    label: payment.stripe.webhook.received
     title: El exchange copia a la cola suscrita
-    description: Solo merkaly.payments-asaas está ligada a esa routing key.
+    description: Solo merkaly.payments-stripe está ligada a esa routing key.
     term: routing-key
-  - from: q-payments-asaas
+  - from: q-payments-stripe
     to: payments
     kind: event
     label: '@HandleEvent'
     title: payments consume y traduce
-    description: 'El mapper de Asaas convierte PAYMENT_RECEIVED en payment.received, con el id del cobro y en el vocabulario de Merkaly.'
+    description: 'El adaptador del proveedor convierte el aviso en payment.charge.paid, con el id del cobro y en el vocabulario de Merkaly.'
   - from: payments
     to: x-payments
     kind: event
-    label: emit payment.received
+    label: emit payment.charge.paid
     title: payments emite el hecho
     description: 'emit publica en su propio exchange. payments no sabe quién escucha: pub/sub.'
-    term: payment-received
+    term: payment-charge-paid
   - from: x-payments
     to: q-api-payments
     kind: event
-    label: payment.received
+    label: payment.charge.paid
     title: Llega a la cola del api
     description: 'merkaly.api-payments vive en el api pero está ligada al exchange de payments (from: "payments").'
     term: merkaly-api-payments
@@ -61,7 +61,7 @@ steps:
     kind: invoke
     label: invoke payment.charge.read
     title: El api pregunta el estado real
-    description: 'Un invoke es una pregunta con respuesta. Va a merkaly.payments-invokes y el api espera hasta 25 s.'
+    description: 'Un invoke es una pregunta con respuesta. Va a merkaly.payments-invokes y el api espera la respuesta con un tiempo límite.'
     term: payment-charge-read
   - from: x-payments
     to: q-payments-invokes
@@ -73,7 +73,7 @@ steps:
     to: payments
     kind: invoke
     label: '@HandleInvoke'
-    title: payments lee el cobro en Asaas
+    title: payments lee el cobro en el proveedor
   - from: payments
     to: api
     kind: reply

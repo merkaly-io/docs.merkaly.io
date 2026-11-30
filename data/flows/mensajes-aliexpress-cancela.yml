@@ -1,6 +1,6 @@
 title: 'Mensajes de un pedido cancelado en AliExpress'
 domain: plataforma
-summary: 'AliExpress manda el mensaje 53. webhooks lo entrega en merkaly.api, el api relee el pedido y, si quedó cancelado, le pide el reembolso a payments con un invoke.'
+summary: 'AliExpress manda el mensaje 53. webhooks lo entrega en merkaly.api, el api relee el pedido y, si quedó cancelado, le pide el reembolso a payments con un invoke. La plataforma lo emite en el momento.'
 order: 3
 steps:
   - from: aliexpress
@@ -54,14 +54,14 @@ steps:
   - from: api
     to: x-payments
     kind: invoke
-    label: invoke payment.charge.refund
+    label: invoke payment.refund.create
     title: Pide el reembolso a payments
     description: 'Es un invoke: el api espera la respuesta. Los invokes no tienen .retry; si no hay respuesta, el api decide (la venta queda marcada para el comerciante).'
-    term: payment-charge-refund
+    term: payment-refund-create
   - from: x-payments
     to: q-payments-invokes
     kind: invoke
-    label: payment.charge.refund
+    label: payment.refund.create
     title: Cola de invokes de payments
     term: merkaly-payments-invokes
   - from: q-payments-invokes
@@ -70,15 +70,15 @@ steps:
     label: '@HandleInvoke'
     title: payments recibe el pedido
   - from: payments
-    to: asaas
+    to: stripe
     kind: http
-    label: POST /payments/{id}/refund
-    title: payments reembolsa en Asaas
+    label: reembolso
+    title: payments pide el reembolso al proveedor de pagos
   - from: payments
     to: api
     kind: reply
-    label: REFUNDING
+    label: PaymentRefund
     title: La respuesta vuelve al api
-    description: 'Cuando Asaas termine, avisará por webhooks y llegará payment.refunded a merkaly.api-payments, como en el flujo del pago.'
-    term: payment-refunded
+    description: 'El reembolso sale del saldo de la plataforma. Cuando termine, el proveedor avisará por webhooks y llegará payment.refund.succeeded a merkaly.api-payments, como en el flujo del pago.'
+    term: payment-refund-succeeded
 map: messaging

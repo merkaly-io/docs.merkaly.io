@@ -1,46 +1,60 @@
 title: Contracargo
 domain: pagos
-summary: El comprador disputa un pago. El dinero queda retenido, el comerciante junta pruebas de entrega y el pago vuelve a pagado si gana o queda contracargado si pierde.
-order: 4
+summary: El comprador disputa un cobro ante su banco. El contracargo golpea a la plataforma, no a la tienda. Se mandan las pruebas una sola vez y solo si la disputa se pierde queda una deuda de la tienda.
+order: 7
 map: money
 steps:
-  - from: asaas
+  - from: stripe
     to: webhooks
     kind: http
-    label: contracargo
-    title: El proveedor avisa una disputa
+    label: disputa abierta
+    title: El proveedor de pagos avisa una disputa
   - from: webhooks
     to: payments
     kind: event
-    label: payment.asaas.webhook.received
+    label: payment.stripe.webhook.received
     title: payments lo traduce
+    term: payment-stripe-webhook-received
   - from: payments
     to: api
     kind: event
-    label: payment.*
-    title: El api relee el cobro
-    description: El cobro queda DISPUTED.
-    term: charge-status-disputed
+    label: payment.dispute.opened
+    title: El api relee la disputa
+    description: Con su motivo, su monto y la fecha límite para responder. El cobro queda DISPUTED.
+    term: payment-dispute-opened
   - node: api
     kind: event
     label: DISPUTED + OPEN
     title: Pago en disputa, contracargo abierto
-    description: Un registro de contracargo por cada apertura, con motivo y fecha límite. El pago entero queda retenido del saldo retirable.
+    description: El dinero en disputa sale del saldo de la plataforma. La tienda todavía no debe nada.
     term: chargeback
   - from: api
     to: admin
     kind: reply
     label: PAYMENT_DISPUTED
     title: El admin pide pruebas
-    description: Junta pruebas de entrega.
+    description: Pruebas de entrega, antes de la fecha límite.
     term: sale-attention
+  - from: api
+    to: payments
+    kind: invoke
+    label: payment.dispute.evidence.submit
+    title: Se mandan las pruebas
+    description: Un texto y hasta 3 archivos. El envío es definitivo, una sola vez por disputa.
+  - from: payments
+    to: api
+    kind: event
+    label: payment.dispute.closed
+    title: La disputa termina
+    term: payment-dispute-closed
   - node: api
     kind: reply
     label: WON → PAID
     title: Si gana
-    description: El pago vuelve a PAID y el dinero se libera con la regla de siempre.
+    description: El pago vuelve a pagado. La tienda no debe nada.
   - node: api
     kind: error
-    label: LOST → CHARGED_BACK
+    label: LOST → deuda
     title: Si pierde
-    description: 'El pago queda CHARGED_BACK. Si ya se compró al proveedor, el admin lo marca: el pedido sigue.'
+    description: 'El dinero volvió al comprador y el monto queda como deuda de la tienda. Vale igual si el contracargo llegó antes de la entrega. Si ya se compró al proveedor de productos, el admin lo marca: el pedido sigue.'
+    term: debt

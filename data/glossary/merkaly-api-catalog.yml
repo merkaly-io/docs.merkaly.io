@@ -1,0 +1,13 @@
+name: merkaly.api-catalog
+type: queue
+domain: catalogo
+summary: 'Cola del api que sincroniza con el proveedor un producto importado: recibe un comando por cada producto que un comprador agrega al carrito o que el comerciante pide sincronizar.'
+owner: api
+relations:
+  - merkaly-api
+  - settings-provider-product-sync
+  - product-supplier-state
+  - retry-queue
+  - dead-letter-queue
+details: 'Una falla pasajera (límite de AliExpress, proveedor caído, red) vuelve por la .retry cada 30 segundos, hasta 5 veces, y termina en la .dlq. Un rechazo definitivo se confirma sin reintento: el producto no existe en el catálogo, no fue importado o el proveedor ya no lo tiene (queda UNAVAILABLE).'
+source: '@merkaly/nest docs/events.md'

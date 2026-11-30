@@ -1,19 +1,33 @@
 title: Sincronizar un producto con el proveedor
 domain: catalogo
-summary: El comerciante pide releer un producto importado. El api actualiza solo lo que es del proveedor, mantiene el margen y marca la salud del producto.
+summary: Un producto importado se relee en el proveedor cuando un comprador lo agrega al carrito o cuando el comerciante lo pide. El api lo encola, responde al instante y actualiza en segundo plano solo lo que es del proveedor, manteniendo el margen.
 order: 2
 map: catalog
 steps:
+  - from: buyer
+    to: store
+    kind: http
+    label: Agregar al carrito
+    title: Un comprador agrega el producto al carrito
+    description: La tienda avisa al api en segundo plano. Si el aviso falla, el comprador no ve nada. El api no vuelve a leer un producto que ya leyó en los últimos 10 minutos.
   - from: merchant
     to: admin
     kind: http
     label: Sincronizar
-    title: El comerciante sincroniza
-  - from: admin
+    title: O el comerciante lo pide desde el listado
+    description: El admin muestra "Sincronização iniciada". La fila no cambia; los datos nuevos se ven al recargar.
+  - from: store
     to: api
     kind: http
     label: POST .../products/:id/syncs
-    title: El admin pide la sincronización
+    title: La tienda o el admin piden la sincronización
+    description: El api responde 202 al instante, sin esperar al proveedor.
+  - node: api
+    kind: command
+    label: settings.provider.product.sync
+    title: El api encola el producto
+    description: Publica el comando en su cola merkaly.api-catalog. Si el broker no responde, sincroniza en el mismo proceso para no perder el pedido.
+    term: settings-provider-product-sync
   - from: api
     to: aliexpress
     kind: http
@@ -28,16 +42,11 @@ steps:
   - node: api
     kind: event
     label: faltan / nuevas
-    title: Informa variantes que cambiaron
-    description: Las que el proveedor ya no ofrece se informan, no se borran. Las nuevas se informan, no se crean.
+    title: Deja para revisar las variantes que cambiaron
+    description: Las que el proveedor ya no ofrece no se borran y las nuevas no se crean. El producto queda en SYNC_NEEDED para que el comerciante las revise.
   - node: api
     kind: event
     label: provider.state
     title: Marca la salud del producto
-    description: 'La más urgente: OUT_OF_STOCK, SYNC_NEEDED, PRICE_CHANGED u OK. Si el proveedor dice que no existe: UNAVAILABLE.'
+    description: 'La más urgente: OUT_OF_STOCK, SYNC_NEEDED u OK. Un costo nuevo se aplica y queda OK. Si el proveedor dice que no existe: UNAVAILABLE.'
     term: product-supplier-state
-  - from: api
-    to: admin
-    kind: reply
-    label: cambios
-    title: El comerciante ve qué cambió

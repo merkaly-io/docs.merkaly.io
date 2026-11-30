@@ -21,7 +21,7 @@ De dónde salen los productos y a quién se le compra cada venta.
 | Qué | Cómo |
 | --- | --- |
 | Importar un producto | Vista previa y luego importación, siempre releyendo al proveedor. Solo entran las variantes con un origen que entrega en el país del mercado |
-| Sincronizar | A pedido del comerciante; no hay sondeo |
+| Sincronizar | En cola y en segundo plano: cuando un comprador agrega el producto al carrito o cuando el comerciante lo pide; no hay sondeo |
 | Cotizar | Costo, stock y flete por línea; el impuesto de importación sale de las reglas del proveedor |
 | Comprar | Una solicitud sin pagar por grupo de envío de la compra (tienda, servicio y origen; Choice junto); el comerciante la paga en su cuenta |
 | Seguir | Avisos de pedido (mensaje 53) más la relectura del pedido y del tracking |

@@ -32,7 +32,7 @@ Lo que la tienda vende y cómo lo muestra.
 | --- | --- |
 | Margen por defecto | 10 % al importar (se puede elegir de 0 a 1000 %) |
 | Precio de venta | costo más el margen, redondeado, en centavos |
-| Costo nuevo del proveedor | recalcula el precio de venta con el mismo margen (sincronización, cotización y checkout) |
+| Costo nuevo del proveedor | recalcula el precio de venta con el mismo margen (sincronización, cotización y checkout). No es un estado del producto: se aplica y listo |
 | Ventas ya hechas | guardan su precio; un cambio del catálogo no las toca |
 
 ## Páginas de la tienda

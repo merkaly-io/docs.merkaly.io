@@ -16,8 +16,6 @@ entities:
     fields:
       - name: app_metadata.merkaly.identity
         note: nombre completo, CPF y fecha de nacimiento; solo lo escribe el api
-      - name: app_metadata.merkaly.onboarded
-        note: ya pasó por el registro
       - name: user_metadata
         note: teléfono, idioma y foto propia; los edita la persona
   - id: membership

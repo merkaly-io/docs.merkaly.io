@@ -1,0 +1,6 @@
+name: merkaly.payments-stripe
+type: queue
+domain: pagos
+summary: Cola de payments con los avisos crudos de Stripe (payment.stripe.webhook.received).
+owner: payments
+relations: [merkaly-payments, payment-stripe-webhook-received, stripe]

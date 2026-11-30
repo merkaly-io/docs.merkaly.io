@@ -1,0 +1,7 @@
+name: payment.payout.failed
+type: event
+domain: pagos
+summary: 'El retiro falló.'
+owner: payments
+relations: [merkaly-api-payments, withdrawal]
+source: payments.merkaly.io src/contract

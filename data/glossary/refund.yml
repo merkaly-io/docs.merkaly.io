@@ -1,8 +1,8 @@
 name: reembolso
 type: entity
 domain: pagos
-summary: 'Dinero que vuelve al comprador (finance.refunds): de toda la venta al cancelarla, o de los ítems que el proveedor canceló.'
+summary: 'Dinero que vuelve al comprador (finance.refunds): de toda la venta al cancelarla, o de los ítems que el proveedor canceló. Lo emite la plataforma en el momento, sin esperar al proveedor de productos.'
 owner: api
-relations: [finance-payment, refund-cap, debt, payment-charge-refund]
-details: 'origin dice de dónde vino (cancelación, compra cancelada por el proveedor, panel, automático). La tienda devuelve lo que puede y Merkaly presta el resto; si entre las dos no alcanza, no se pide nada y queda PENDING. Si el proveedor lo acepta y después lo niega (o alguien lo descarta en su panel) queda DENIED: sigue debido al comprador y se puede reintentar. Un reembolso de ítems devuelve producto, flete e impuestos, nunca la tarifa.'
+relations: [finance-payment, refund-cap, debt, release, payment-refund-create, payment-refund-succeeded, charge-method-boleto]
+details: 'Sale del saldo de la plataforma. Si la ganancia de la tienda ya se había liberado, el api revierte esa liberación; lo que no se recupera queda como deuda de la tienda. La tarifa del proveedor de pagos del cobro reembolsado también es deuda de la tienda. La comisión de Merkaly se devuelve. Un boleto no se puede reembolsar por el proveedor: ese proceso está por definir.'
 source: api.merkaly.io src/domain/finance/entities/refund.entity.ts

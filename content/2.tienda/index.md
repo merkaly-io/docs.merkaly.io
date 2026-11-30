@@ -13,7 +13,7 @@ La [organización](/glosario/organization) vista como tienda.
 - Cada tienda tiene su propia base de datos y su [configuración](/glosario/organization-settings): perfil, marca, contacto, mercado y numeración.
 - Se ve en `<nombre>.merkaly.store` (o un dominio propio). El host dice qué tienda es; nunca el cliente.
 - Vende en un solo [mercado](/glosario/market) (hoy Brasil, BRL, pt).
-- Está lista para vender cuando tiene productos activos y su cuenta de pago puede cobrar ([readiness](/glosario/store-readiness)).
+- Está lista para vender cuando tiene productos activos y su [cuenta de pago](/glosario/payment-account) está en condiciones ([readiness](/glosario/store-readiness)). La plataforma cobra por ella y le libera su ganancia cuando se entrega cada paquete: ver [Pagos](/pagos).
 - Paga a Merkaly según su plan: Empezando, Vendiendo o Escalando ([Planes](/tienda/planes)).
 
 ## Las apps
@@ -32,7 +32,7 @@ Quién entra a cada una está en [Identidad](/identidad).
 | Pieza | De dónde sale |
 | --- | --- |
 | productos | cantidad de productos activos |
-| pagos | la [cuenta de pago](/glosario/payment-account) puede cobrar |
+| pagos | la [cuenta de pago](/glosario/payment-account) de la tienda está en condiciones ([su estado](/ciclos/payment-account)). La regla exacta con el modelo de pagos del 2026-11-30 está por definir en el api |
 | lista | productos > 0 y pagos |
 | proveedor (el admin no lo usa) | la [conexión con AliExpress](/glosario/supplier-connection) está vigente; la gestiona Merkaly desde el dashboard |
 

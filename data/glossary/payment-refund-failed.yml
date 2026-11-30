@@ -1,0 +1,7 @@
+name: payment.refund.failed
+type: event
+domain: pagos
+summary: 'El proveedor no pudo completar el reembolso. Sigue debido al comprador.'
+owner: payments
+relations: [merkaly-api-payments, refund]
+source: payments.merkaly.io src/contract

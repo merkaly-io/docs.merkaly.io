@@ -1,0 +1,7 @@
+name: FAILED
+type: status
+domain: pagos
+summary: 'El pago no pasó (por ejemplo, la tarjeta fue rechazada). El comprador puede intentar con otro cobro.'
+owner: payments
+relations: [payment-charge, payment-charge-failed]
+source: payments.merkaly.io src/contract

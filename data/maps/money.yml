@@ -15,7 +15,7 @@ columns:
 nodes:
   - id: buyer
     label: Comprador
-    caption: paga con Pix
+    caption: paga con tarjeta o boleto
     kind: actor
     x: 20
     y: 80
@@ -65,15 +65,24 @@ nodes:
     y: 40
     w: 180
     h: 330
-  - id: asaas
-    label: Asaas
+  - id: stripe
+    label: Stripe
     caption: proveedor de pagos
     kind: provider
-    term: asaas
+    term: stripe
     x: 960
     y: 70
     w: 160
     h: 64
+  - id: aliexpress
+    label: AliExpress
+    caption: avisa la entrega
+    kind: provider
+    term: aliexpress
+    x: 960
+    y: 390
+    w: 160
+    h: 56
   - id: auth0
     label: Auth0
     caption: datos personales
@@ -85,7 +94,7 @@ nodes:
     h: 56
   - id: webhooks
     label: webhooks
-    caption: avisos y preguntas del proveedor
+    caption: avisos de los proveedores
     kind: gate
     term: webhooks
     x: 960

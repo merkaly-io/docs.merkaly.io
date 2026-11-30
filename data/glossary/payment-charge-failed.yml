@@ -1,0 +1,7 @@
+name: payment.charge.failed
+type: event
+domain: pagos
+summary: 'El pago del cobro no pasó.'
+owner: payments
+relations: [merkaly-api-payments, payment-charge, charge-status-failed]
+source: payments.merkaly.io src/contract

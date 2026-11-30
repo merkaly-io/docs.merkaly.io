@@ -1,8 +1,7 @@
 name: EXPIRED
 type: status
 domain: pagos
-summary: El Pix venció sin pagarse. Todavía se puede pagar y se puede borrar.
-owner: api
-relations:
-  - payment-charge
-source: api.merkaly.io src/domain/settings/enums/gateway.charge.enum.ts
+summary: 'El boleto venció sin pagarse.'
+owner: payments
+relations: [payment-charge, charge-method-boleto, payment-charge-expired]
+source: payments.merkaly.io src/contract

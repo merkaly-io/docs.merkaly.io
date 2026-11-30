@@ -5,7 +5,6 @@ summary: 'Una pregunta con respuesta (RPC) por RabbitMQ. Quien pregunta publica 
 relations:
   - merkaly-payments-invokes
   - merkaly-api-invokes
-  - payment-movement-check
   - payment-charge-create
-details: 'Espera 5 s por defecto; cada llamada puede pasar su propio timeout (25 s o 40 s del api a payments, 3 s de webhooks a payments). No tiene .retry ni .dlq: si no hay respuesta a tiempo, falla y quien preguntó decide qué hacer. La cola descarta lo que nadie atendió en 30 s y el consumidor descarta lo que ya venció.'
+details: 'Espera 5 s por defecto; cada llamada puede pasar su propio timeout (por ejemplo, del api a payments). No tiene .retry ni .dlq: si no hay respuesta a tiempo, falla y quien preguntó decide qué hacer. La cola descarta lo que nadie atendió en 30 s y el consumidor descarta lo que ya venció.'
 source: '@merkaly/nest src/rabbit/events.publisher.ts'

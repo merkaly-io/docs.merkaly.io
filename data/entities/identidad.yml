@@ -80,7 +80,7 @@ entities:
     outside: true
     col: 0
     row: 2
-    summary: La subcuenta de la tienda en el proveedor de pagos. Usa y bloquea los datos personales del titular.
+    summary: La cuenta de la tienda en el proveedor de pagos. Se registra con los datos personales del titular.
 relations:
   - { from: user, to: login, label: entra con, many: true }
   - { from: user, to: identity, label: tiene }

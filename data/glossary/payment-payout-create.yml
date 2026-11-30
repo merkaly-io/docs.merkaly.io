@@ -1,0 +1,7 @@
+name: payment.payout.create
+type: invoke
+domain: pagos
+summary: 'Pide un retiro: de la cuenta de la tienda a su cuenta bancaria registrada.'
+owner: payments
+relations: [merkaly-payments-invokes, withdrawal, payment-account]
+source: payments.merkaly.io src/contract

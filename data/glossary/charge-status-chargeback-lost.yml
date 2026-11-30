@@ -1,8 +1,0 @@
-name: CHARGEBACK_LOST
-type: status
-domain: pagos
-summary: 'El contracargo se perdió: el dinero volvió al titular de la tarjeta.'
-owner: api
-relations:
-  - payment-charge
-source: api.merkaly.io src/domain/settings/enums/gateway.charge.enum.ts

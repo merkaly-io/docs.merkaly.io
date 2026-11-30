@@ -1,0 +1,56 @@
+title: Liberar la ganancia de un paquete
+domain: pagos
+summary: Cuando el proveedor de productos avisa que un paquete se entregó, la ganancia de la tienda de ese paquete pasa del saldo de la plataforma a su cuenta de pago, en el momento. Un cobro puede tener varias liberaciones, una por paquete.
+order: 5
+map: money
+steps:
+  - from: aliexpress
+    to: webhooks
+    kind: http
+    label: paquete entregado
+    title: El proveedor de productos avisa la entrega
+  - from: webhooks
+    to: api
+    kind: event
+    label: provider.order.status_changed
+    title: El aviso llega al api
+    description: El api relee el pedido y el seguimiento. Lo detalla el flujo "Envío y entrega" de Pedidos.
+    term: provider-order-status-changed
+  - node: api
+    kind: command
+    label: ganancia del paquete
+    title: El api calcula cuánto libera
+    description: Suma la ganancia de la tienda de las líneas que viajan en ese paquete. La ganancia por línea se guardó en el pago al hacer el checkout.
+    term: split
+  - node: api
+    kind: command
+    label: comisión (por definir)
+    title: Descuenta la comisión de Merkaly
+    description: La comisión se descuenta al liberar. Todavía no hay fórmula, así que hoy es 0.
+    term: commission
+  - from: api
+    to: payments
+    kind: invoke
+    label: payment.release.create
+    title: El api pide la liberación
+    description: 'Con la referencia organización, venta y paquete: repetir el pedido no libera dos veces.'
+    term: payment-release-create
+  - from: payments
+    to: stripe
+    kind: http
+    label: plataforma → cuenta de la tienda
+    title: payments mueve el dinero
+    description: Sin espera de 7 días. Se puede liberar aunque el dinero del cobro todavía no esté disponible en la plataforma.
+  - from: payments
+    to: api
+    kind: reply
+    label: PaymentRelease
+    title: Vuelve la liberación
+    description: El api la guarda. El dinero ya está en el saldo de la cuenta de la tienda y se puede retirar.
+    term: release
+  - node: api
+    kind: event
+    label: un paquete, una liberación
+    title: Se repite por cada paquete
+    description: Una venta con tres paquetes libera tres veces, cada una cuando su paquete llega. El resto del dinero de la venta queda en la plataforma.
+    term: release

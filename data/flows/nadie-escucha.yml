@@ -3,10 +3,10 @@ domain: plataforma
 summary: Si ninguna cola está enlazada al tipo, el broker devuelve el mensaje, webhooks responde 5xx y el proveedor reintenta. Nada se pierde en silencio.
 order: 7
 steps:
-  - from: asaas
+  - from: stripe
     to: webhooks
     kind: http
-    label: POST /asaas
+    label: POST /stripe
     title: Llega un aviso
     description: Supongamos que payments todavía no enlazó su cola.
   - from: webhooks
@@ -15,7 +15,7 @@ steps:
     label: deliver (mandatory)
     title: webhooks entrega
     description: 'Publica con mandatory: exige que exista al menos una cola destino.'
-    term: payment-asaas-webhook-received
+    term: payment-stripe-webhook-received
   - node: x-payments
     kind: error
     label: sin cola enlazada
@@ -28,9 +28,9 @@ steps:
     title: Rabbit lo devuelve
     description: El publish falla con UnroutableMessageException.
   - from: webhooks
-    to: asaas
+    to: stripe
     kind: error
     label: HTTP 503
     title: webhooks responde 5xx
-    description: Asaas guarda el aviso y reintenta más tarde. Nada se pierde.
+    description: El proveedor guarda el aviso y reintenta más tarde. Nada se pierde.
 map: messaging

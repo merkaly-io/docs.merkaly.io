@@ -1,8 +1,8 @@
 name: retiro
 type: entity
 domain: pagos
-summary: 'Una transferencia de la cuenta de la tienda (finance.withdrawals): el Pix a la llave del comerciante, o el cobro de deudas a Merkaly.'
+summary: 'El paso del saldo de la cuenta de la tienda a su cuenta bancaria registrada (finance.withdrawals; en el contrato, un payout). Lo pide la tienda.'
 owner: api
-relations: [withdrawable-balance, debt, payment-withdrawal-authorize, payment-account]
-details: 'Siempre manual, desde el admin. Se registra antes de pedirlo, con quién lo pidió y la llave Pix enmascarada. Un resultado incierto nunca se reintenta (la transferencia podría existir). Un retiro hecho fuera de Merkaly también se registra.'
+relations: [withdrawable-balance, debt, payment-account, payment-payout-create, payment-payout-paid, payment-payout-failed]
+details: 'Siempre lo pide la tienda desde el admin; no hay retiro automático. No se puede pedir mientras el saldo de la tienda sea negativo.'
 source: api.merkaly.io src/domain/finance/entities/withdrawal.entity.ts

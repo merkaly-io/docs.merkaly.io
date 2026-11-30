@@ -1,7 +1,7 @@
 name: routing key
 type: concept
 domain: plataforma
-summary: 'La etiqueta con la que viaja un mensaje. En Merkaly es siempre el nombre del mensaje (payment.received, order.sale.paid): el exchange la usa para saber a qué colas copiarlo.'
+summary: 'La etiqueta con la que viaja un mensaje. En Merkaly es siempre el nombre del mensaje (payment.charge.paid, order.sale.paid): el exchange la usa para saber a qué colas copiarlo.'
 relations:
   - exchange
   - queue

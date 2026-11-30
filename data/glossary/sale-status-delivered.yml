@@ -1,7 +1,7 @@
 name: DELIVERED
 type: status
 domain: pedidos
-summary: 'Todos los envíos entregados. Desde la entrega corren 7 días para el reembolso del comprador y para liberar el dinero.'
+summary: 'Todos los envíos entregados. La ganancia de la tienda de cada paquete se libera cuando ese paquete se entrega. Desde la entrega corren 7 días para que el comprador pida el reembolso.'
 owner: api
 relations: [sale]
 source: api.merkaly.io src/domain/order/enums/sale.enum.ts

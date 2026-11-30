@@ -1,0 +1,7 @@
+name: payment.payout.paid
+type: event
+domain: pagos
+summary: 'El retiro llegó a la cuenta bancaria de la tienda.'
+owner: payments
+relations: [merkaly-api-payments, withdrawal]
+source: payments.merkaly.io src/contract

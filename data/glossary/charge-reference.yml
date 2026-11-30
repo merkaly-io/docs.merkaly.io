@@ -1,8 +1,8 @@
 name: referencia
 type: concept
 domain: pagos
-summary: 'Identificador que el api arma y lee: <orgId>:<saleId> para cobros y <orgId>:<withdrawalId> para retiros. payments solo la pasa al proveedor y de vuelta.'
+summary: 'Identificador que arma el api y que sirve para no duplicar y para conciliar. Empieza siempre con la organización: <org>:<sale>:<attempt> para un cobro, <org>:<sale>:<package> para una liberación, <org> para la cuenta de pago.'
 owner: api
-relations:
-  - payment-charge
-source: payments.merkaly.io docs/contract.md
+relations: [payment-charge, release, payment-account]
+details: 'Repetir un pedido con la misma referencia y los mismos datos responde lo mismo, sin duplicar. payments solo la pasa al proveedor y de vuelta.'
+source: payments.merkaly.io src/contract

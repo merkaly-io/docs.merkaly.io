@@ -1,8 +1,7 @@
 name: PENDING
 type: status
 domain: pagos
-summary: Cobro sin pagar. Todavía se puede borrar.
-owner: api
-relations:
-  - payment-charge
-source: api.merkaly.io src/domain/settings/enums/gateway.charge.enum.ts
+summary: 'Cobro sin pagar. Una tarjeta espera la confirmación en el navegador; un boleto espera el pago.'
+owner: payments
+relations: [payment-charge, charge-method-card, charge-method-boleto]
+source: payments.merkaly.io src/contract

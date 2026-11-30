@@ -13,14 +13,14 @@ steps:
   - from: admin
     to: api
     kind: http
-    label: POST /admin/settings/gateways/subaccount
+    label: registrar la cuenta de pago
     title: Paso 1, la cuenta de pago
     description: Lo detalla el flujo "Abrir la cuenta de pago de la tienda".
   - from: api
     to: payments
     kind: invoke
     label: payment.account.create
-    title: payments crea la subcuenta
+    title: payments registra la cuenta de pago
   - from: admin
     to: api
     kind: http

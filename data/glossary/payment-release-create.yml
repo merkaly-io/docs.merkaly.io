@@ -1,0 +1,7 @@
+name: payment.release.create
+type: invoke
+domain: pagos
+summary: 'Libera la ganancia de la tienda de un paquete a su cuenta de pago, menos la comisión de Merkaly.'
+owner: payments
+relations: [merkaly-payments-invokes, release, payment-account, commission]
+source: payments.merkaly.io src/contract

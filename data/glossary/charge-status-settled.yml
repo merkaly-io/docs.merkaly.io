@@ -1,9 +1,0 @@
-name: SETTLED
-type: status
-domain: pagos
-summary: Pagado y acreditado. Cuenta como pagado.
-owner: api
-relations:
-  - payment-charge
-  - payment-received
-source: api.merkaly.io src/domain/settings/enums/gateway.charge.enum.ts

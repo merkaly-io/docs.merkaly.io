@@ -63,6 +63,7 @@ steps:
     description: AliExpress no tiene esa llamada; el pedido se cierra allá solo. Un fallo nunca deshace la confirmación.
   - node: api
     kind: reply
-    label: + 7 días
-    title: El dinero se libera
-    description: El dinero de la venta se puede retirar 7 días después de la entrega. Ese mismo plazo cierra la ventana para confirmar la recepción.
+    label: liberación
+    title: La ganancia del paquete se libera
+    description: Cuando el proveedor avisa que un paquete se entregó, la ganancia de la tienda de ese paquete pasa a su cuenta de pago en el momento. Lo detalla el flujo "Liberar la ganancia de un paquete" de Pagos. Desde la entrega corren 7 días para que el comprador pida el reembolso.
+    term: release

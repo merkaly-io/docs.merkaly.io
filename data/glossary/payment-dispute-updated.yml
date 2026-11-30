@@ -1,0 +1,7 @@
+name: payment.dispute.updated
+type: event
+domain: pagos
+summary: 'La disputa cambió (por ejemplo, pasó a revisión).'
+owner: payments
+relations: [merkaly-api-payments, chargeback]
+source: payments.merkaly.io src/contract

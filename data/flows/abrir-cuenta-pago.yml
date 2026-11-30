@@ -1,80 +1,79 @@
 title: Abrir la cuenta de pago de la tienda
 domain: pagos
-summary: El comerciante pide su cuenta de pago desde el admin. payments crea la subcuenta en el proveedor, el api guarda el acceso y la tienda puede vender cuando el proveedor la aprueba.
+summary: El comerciante registra su cuenta de pago desde el admin, sin salir de Merkaly ni ver al proveedor. Carga los datos del titular, acepta los términos, registra su cuenta bancaria y sube sus documentos. La cuenta queda activa cuando el proveedor aprueba todo.
 order: 1
 map: money
 steps:
   - from: merchant
     to: admin
     kind: http
-    label: persona física o empresa
-    title: El comerciante completa el formulario
-    description: Integraciones > Pagos. Contacto, ingreso mensual y dirección; empresa también razón social y CNPJ.
+    label: persona o empresa
+    title: El comerciante completa sus datos
+    description: 'Datos del titular: tipo (persona o empresa), nombre, email, teléfono, CPF o CNPJ, fecha de nacimiento si es persona, y dirección. También acepta los términos.'
   - from: admin
     to: api
     kind: http
-    label: POST /admin/settings/gateways/subaccount
+    label: registrar la cuenta
     title: El admin pide la cuenta
-    description: 409 si la organización ya tiene una.
+    description: Una sola cuenta de pago por organización.
   - node: api
     kind: command
-    label: titular y sitio
-    title: El api arma el titular
-    description: 'Persona física: nombre, CPF y fecha de nacimiento salen de sus datos personales (422 si faltan). El sitio es siempre https://<tienda>.merkaly.store.'
+    label: titular + aceptación
+    title: El api arma el pedido
+    description: Guarda cuándo y desde qué IP el titular aceptó los términos. La referencia de la cuenta es la organización.
     term: personal-identity
   - from: api
     to: payments
     kind: invoke
     label: payment.account.create
-    title: El api le pide la subcuenta a payments
+    title: El api le pide la cuenta a payments
+    term: payment-account-create
   - from: payments
-    to: asaas
+    to: stripe
     kind: http
-    label: crear subcuenta
-    title: payments crea la subcuenta
+    label: crear cuenta
+    title: payments registra la cuenta en el proveedor
+    description: En marca blanca. El comerciante nunca ve el nombre del proveedor.
   - from: payments
     to: api
     kind: reply
-    label: credenciales (una sola vez)
-    title: Vuelven las credenciales
-    description: Solo llegan en esta respuesta. Si el api no las puede guardar, la cuenta no sirve; se cierra en el proveedor y se crea de nuevo.
+    label: PaymentAccount (PENDING)
+    title: Vuelve la cuenta con sus requisitos
+    description: El api guarda el id de la cuenta. No hay credenciales por cuenta. La respuesta trae la lista de requisitos pendientes.
     term: payment-account
-  - from: api
-    to: auth0
+  - from: admin
+    to: api
     kind: http
-    label: lockedAt
-    title: Bloquea los datos personales
-    description: Persona física. El proveedor ya recibió esos datos, así que ya no se cambian.
+    label: cuenta bancaria y documentos
+    title: El comerciante completa lo que falta
+    description: Registra la cuenta bancaria a la que irán sus retiros y sube los documentos que pide la lista de requisitos (identidad, comprobante de dirección, registro de la empresa).
+    term: payment-account-readiness
   - from: api
     to: payments
     kind: invoke
-    label: payment.account.pix_key.ensure
-    title: Pide la llave Pix de la subcuenta
-    description: Sin su propia llave Pix, el proveedor rechaza el reparto del cobro.
-  - node: api
-    kind: event
-    label: PENDING_DOCUMENTS / IN_REVIEW
-    title: Espera la aprobación
-    description: El proveedor aprueba datos comerciales, documentos, datos bancarios y la cuenta en general. Si pide documentos, el admin los muestra.
-    term: payment-account-readiness
-  - from: asaas
+    label: payment.account.bank.update, payment.account.document.upload
+    title: El api los manda a payments
+  - from: stripe
     to: webhooks
     kind: http
     label: cambio de la cuenta
-    title: El proveedor avisa
+    title: El proveedor avisa cada cambio
   - from: webhooks
     to: payments
     kind: event
-    label: payment.asaas.webhook.received
+    label: payment.stripe.webhook.received
     title: payments lo traduce
+    term: payment-stripe-webhook-received
   - from: payments
     to: api
     kind: event
-    label: payment.account.*
-    title: El api relee la aprobación
+    label: payment.account.updated
+    title: El api relee la cuenta
+    description: Guarda el estado, si puede recibir, si puede retirar y los requisitos que quedan.
+    term: payment-account-updated
   - node: api
     kind: reply
-    label: READY
-    title: La tienda puede vender
-    description: Aprobada, con credenciales y llave Pix. El store ofrece Pix; antes, el checkout responde 503.
+    label: ACTIVE
+    title: La cuenta queda activa
+    description: Recibe liberaciones y puede retirar. Si falta algo queda PENDING o RESTRICTED y el admin muestra qué falta; si el proveedor la rechaza, REJECTED.
     term: payment-account-readiness

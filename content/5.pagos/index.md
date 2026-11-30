@@ -1,65 +1,99 @@
 ---
 title: Pagos
-description: 'Cómo cobra la tienda, cómo se reembolsa y cómo retira su dinero.'
+description: 'Cómo cobra la plataforma, cuándo recibe la tienda su ganancia, cómo se reembolsa y cómo retira su dinero.'
 navigation:
   title: Resumen
   icon: i-lucide-layers
 ---
 
+> **Estado (2026-11-30):** este modelo está decidido. El código de payments y de webhooks ya está mergeado; el api y los frontends están en curso. Nada está desplegado: producción todavía corre con el proveedor anterior (Asaas, con Pix). Ver [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera).
+
 ## Qué es
 
-Cómo la tienda recibe el dinero de sus ventas, lo devuelve y lo retira.
+Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuelve el dinero y cómo la tienda lo retira.
 
-- Merkaly tiene la [cuenta principal](/glosario/merkaly-main-account) en el [gateway](/glosario/gateway) ([Asaas](/glosario/asaas) hoy). Cada tienda tiene una [cuenta de pago](/glosario/payment-account) en su gateway, que solo sirve para recibir.
-- Qué gateway cobra y con qué métodos lo dice el documento de gateway de la tienda, una parte de su [configuración](/glosario/settings). Una tienda cobra con un solo gateway, sin respaldo (hoy Asaas, Pix); el equipo de Merkaly solo edita los métodos habilitados desde el dashboard.
-- Cada [cobro](/glosario/payment-charge) se crea en la cuenta de Merkaly con un [split](/glosario/split) del 100 % a la tienda. Merkaly no cobra comisión.
-- El comprador paga con Pix (hoy el único método) y paga la [tarifa Pix](/glosario/pix-fee) encima del pedido.
-- El comerciante pasa su saldo a su llave Pix con un [retiro](/glosario/withdrawal), siempre manual.
+- La plataforma (Merkaly) cobra al comprador. El dinero queda en la [cuenta de la plataforma](/glosario/merkaly-main-account) en el [proveedor de pagos](/glosario/gateway).
+- Cada tienda tiene una [cuenta de pago](/glosario/payment-account) en el proveedor, registrada en marca blanca desde las pantallas de Merkaly.
+- La ganancia de la tienda se [libera](/glosario/release) por paquete: cuando un paquete se entrega, la ganancia de ese paquete pasa a la cuenta de la tienda. No hay espera de 7 días.
+- La [comisión de Merkaly](/glosario/commission) se descuenta al liberar y se devuelve si hay reembolso. La fórmula está por definir.
+- El comprador paga con [tarjeta](/glosario/charge-method-card) (una sola cuota) o con [boleto](/glosario/charge-method-boleto). Por ahora no hay Pix.
+- Los [reembolsos](/glosario/refund) los emite la plataforma en el momento. Los [contracargos](/glosario/chargeback) golpean a la plataforma.
+- Lo que la tienda queda debiendo es una [deuda](/glosario/debt): sigue vendiendo, pero no puede retirar mientras su saldo sea negativo.
+- La tienda pide sus [retiros](/glosario/withdrawal): de su cuenta de pago a su cuenta bancaria registrada.
 - El [api](/glosario/api) guarda todos los registros y las reglas. Solo [payments](/glosario/payments) habla con el proveedor, y no guarda estado.
+- El comerciante y el comprador nunca ven el nombre del proveedor de pagos. Donde hay que nombrarlo, es [Stripe](/glosario/stripe).
 - El estado del pago es consecuencia del estado de la venta: lo mueven los flujos de la venta, nunca una persona.
+- El dinero siempre va en centavos enteros, en BRL.
 
 ## El camino del dinero
 
 ```mermaid
 flowchart LR
-  B["Comprador"] -- "Pix: pedido + tarifa" --> M["Cuenta de Merkaly"]
-  M -- "split 100 %" --> T["Cuenta de la tienda"]
-  T -- "retiro (manual)" --> K["Llave Pix del comerciante"]
-  T -- "deudas, antes del Pix" --> M
-  T -- "reembolso: lo que puede" --> B
-  M -- "reembolso: presta el resto" --> B
+  B["Comprador"] -- "tarjeta o boleto" --> M["Cuenta de la plataforma"]
+  M -- "liberación: ganancia de cada paquete entregado" --> T["Cuenta de la tienda"]
+  T -- "retiro (lo pide la tienda)" --> K["Cuenta bancaria de la tienda"]
+  M -- "reembolso, en el momento" --> B
+  T -- "reversa de la liberación" --> M
+  M -- "costo de la compra" --> P["Proveedor de productos"]
 ```
 
 ## Quién paga qué
 
 | Qué | Quién lo paga |
 | --- | --- |
-| El pedido (ítems, flete, impuestos) | el comprador, a la tienda |
-| La tarifa Pix | el comprador, encima del pedido |
-| Comisión de Merkaly | nadie: no hay |
-| Tarifa por retiro del proveedor | la tienda, si el proveedor la cobra |
-| La tarifa de un reembolso y lo que falte en la cuenta de la tienda | Merkaly lo presta; la tienda lo devuelve en su próximo retiro |
+| El pedido (ítems, flete, impuestos) | el comprador, a la plataforma |
+| El costo de la compra al proveedor de productos | Merkaly, de su parte del cobro |
+| La [comisión de Merkaly](/glosario/commission) | la tienda, al liberar cada paquete. Fórmula por definir (hoy 0). Se devuelve si hay reembolso |
+| La [tarifa del proveedor de pagos](/glosario/provider-fee) | el proveedor la descuenta de cada cobro. Si el cobro se reembolsa, la paga la tienda (deuda). Si en una venta normal se le suma al comprador: por definir |
+| Un reembolso | la plataforma lo adelanta. Recupera lo ya liberado revirtiendo la liberación; lo que no recupera es deuda de la tienda |
+| Un contracargo | la plataforma. Es deuda de la tienda solo si la disputa se pierde |
 
-## Cuánto puede retirar la tienda
+## Cuándo recibe la tienda su dinero
 
-| Pieza | Qué es |
+| Momento | Qué pasa |
 | --- | --- |
-| liberado | La parte de la tienda de cada venta pagada en línea (su lucro, lo que el [split](/glosario/split) mandó a su cuenta), 7 días después de su entrega. Antes, nada. El resto del pedido queda en la cuenta de Merkaly y no cuenta. |
-| retenido | La parte de la tienda que no se liberó: ventas sin entregar, en los 7 días, o en disputa. |
-| retirado | Los retiros hechos o en curso, más las deudas ya cobradas. |
-| deudas | Las deudas abiertas con Merkaly. |
-| **retirable** | `min(liberado - retirado, saldo de la cuenta) - deudas`, nunca menos de 0. |
+| El comprador paga | Todo el dinero queda en la cuenta de la plataforma. La tienda todavía no recibe nada. |
+| Un paquete se entrega | La ganancia de la tienda de ese paquete se libera a su cuenta de pago, menos la comisión. Un cobro puede tener varias liberaciones. |
+| La tienda pide un retiro | El saldo de su cuenta de pago va a su cuenta bancaria registrada. |
 
-## Aprobación de la cuenta
+La ganancia de cada línea se calcula en el checkout (precio de venta menos costo del proveedor) y se guarda en el pago ([split](/glosario/split)). Mira el recorrido en [Liberar la ganancia de un paquete](/flujos/liberar-ganancia).
 
-El proveedor aprueba cada cuenta de pago: datos comerciales, documentos, datos bancarios y la cuenta en general. Ver [Cuenta de pago de la tienda](/ciclos/payment-account).
+## Reembolsos y deudas
 
-| Modelo | Cómo manda los documentos el comerciante |
+La plataforma devuelve el dinero al comprador en el momento, sin esperar al proveedor de productos.
+
+| Caso | Qué pasa con la tienda |
 | --- | --- |
-| BaaS (marca blanca) | Nunca ve al proveedor: el admin muestra los documentos y un link del proveedor para identidad y selfie. Lo habilita el gerente de cuenta de Asaas y pide sus textos de marca en cada punto de contacto. |
-| Sin BaaS (hoy, por defecto) | El proveedor le manda un email de activación; pone una contraseña y manda los documentos en la interfaz del proveedor. |
+| La ganancia todavía no se liberó | Nada: el dinero estaba en la plataforma. |
+| La ganancia ya se liberó y sigue en su cuenta | Se recupera revirtiendo la liberación. |
+| La ganancia ya se liberó y la tienda la retiró | Lo que no se recupera queda como deuda. |
+| La tarifa del proveedor de pagos del cobro reembolsado | Deuda de la tienda. |
+| El proveedor de productos devuelve después el costo de la compra | Se cancela la parte del costo de la deuda. |
+| Arrepentimiento dentro de los 7 días de la entrega | Deuda de la tienda (la ganancia ya estaba liberada). |
+| Contracargo perdido | Deuda de la tienda. Un contracargo abierto o ganado no le cuesta nada. |
+| Reembolso de un boleto | El proveedor no puede reembolsarlo. El proceso está por definir. |
 
-En producción, la primera subcuenta abre un período de evaluación regulatoria: hasta 10 subcuentas, R$ 2.000,00 en cobros por subcuenta, 60 días, hasta que Asaas aprueba la operación.
+Una tienda con deuda sigue vendiendo. No puede retirar mientras su saldo sea negativo. Cómo se cobra la deuda está por definir.
+
+## Métodos de pago
+
+| Método | Cómo se confirma | Reembolso |
+| --- | --- | --- |
+| [Tarjeta](/glosario/charge-method-card) | En el navegador del comprador, en una sola cuota | Por el proveedor, en el momento |
+| [Boleto](/glosario/charge-method-boleto) | En hasta 3 días hábiles | No se puede por el proveedor. Por definir, cuando llegue el primer pedido |
+
+## La cuenta de pago de la tienda
+
+El comerciante la registra sin salir de Merkaly: datos del titular, aceptación de los términos, cuenta bancaria y documentos. Ver [Cuenta de pago de la tienda](/ciclos/payment-account) y el flujo [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago).
+
+| Estado | Qué significa |
+| --- | --- |
+| `PENDING` | Registrada, con requisitos pendientes |
+| `ACTIVE` | Recibe liberaciones y puede retirar |
+| `RESTRICTED` | Puede solo una de las dos cosas, o el proveedor la tiene retenida |
+| `REJECTED` | El proveedor la rechazó |
+
+Junto al estado viaja la lista de requisitos pendientes: qué falta (un dato del titular, un documento, la cuenta bancaria, la aceptación) y con qué urgencia.
 
 ## Entidades
 
@@ -85,31 +119,38 @@ El reembolso de una venta pagada:
 
 ## Decisiones
 
+- [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera) (el modelo vigente)
 - [El proveedor no es una integración](/proveedores/decisiones/proveedor-no-es-integracion) (proveedor, gateway, integración y configuración)
 - [payments no guarda estado](/pagos/decisiones/payments-sin-estado)
 - [Un solo estado del cobro](/pagos/decisiones/un-solo-estado-del-cobro)
 - [Un mensaje por proveedor de pagos](/pagos/decisiones/un-mensaje-por-proveedor)
-- [Cobrar en la cuenta de Merkaly con split del 100 %](/pagos/decisiones/cobro-en-cuenta-merkaly)
-- [Retiros solo manuales](/pagos/decisiones/retiros-manuales)
-- [Merkaly presta lo que falta de un reembolso](/pagos/decisiones/merkaly-presta-reembolsos) (reemplazada)
-- [El split manda a la tienda solo su lucro](/pagos/decisiones/split-solo-el-lucro)
-- [Quién absorbe la tarifa del Pix en un reembolso](/pagos/decisiones/tarifa-en-reembolsos)
 - [Un reembolso negado tiene su propio estado](/pagos/decisiones/reembolso-negado)
 
-## Por confirmar
+Reemplazadas, se conservan como historia:
 
-- El tratamiento fiscal de que Merkaly reciba y pase el 100 %.
-- Qué pasa con un contracargo o un reembolso cuando la cuenta de la tienda ya no tiene el dinero.
+- [Cobrar en la cuenta de Merkaly con split del 100 %](/pagos/decisiones/cobro-en-cuenta-merkaly)
+- [Retiros solo manuales](/pagos/decisiones/retiros-manuales)
+- [Merkaly presta lo que falta de un reembolso](/pagos/decisiones/merkaly-presta-reembolsos)
+- [El split manda a la tienda solo su lucro](/pagos/decisiones/split-solo-el-lucro)
+- [Quién absorbe la tarifa del Pix en un reembolso](/pagos/decisiones/tarifa-en-reembolsos)
+
+## Por definir
+
+- La fórmula de la comisión de Merkaly.
+- Cómo se cobra la deuda de una tienda.
+- El proceso para reembolsar un boleto.
+- Si la tarifa del proveedor de pagos se le suma al comprador en el checkout.
+- La validación del modelo con el abogado y con el contador.
+- Tres preguntas abiertas con Stripe: usar el saldo antes de los 30 días, emisión de tarjetas en Brasil y el plazo máximo de retención.
 
 ## En el código
 
 | Dónde | Qué hay |
 | --- | --- |
-| [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `gateway.*`: el documento de gateway de la tienda (con su subcuenta), cobros, retiros y el puente con payments |
-| [api.merkaly.io `src/domain/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/finance) | Registros: pagos, reembolsos, retiros, contracargos y deudas; saldo retirable |
-| [api.merkaly.io `src/domain/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/finance) | Reportes del dashboard: pagos de todas las tiendas y caja de Merkaly |
-| [payments.merkaly.io `docs/contract.md`](https://github.com/merkaly-io/payments.merkaly.io/blob/master/docs/contract.md) | Contrato entre api, webhooks y payments |
-| [api.merkaly.io `docs/runbooks/asaas-account-setup.md`](https://github.com/merkaly-io/api.merkaly.io/blob/master/docs/runbooks/asaas-account-setup.md) | Cómo armar la cuenta principal en Asaas |
+| [Contrato de payments](/tecnico/payments/contract) | El contrato entre el api y payments: invokes, eventos y errores |
+| [Eventos de Stripe](/tecnico/webhooks/stripe) | Cómo entran los avisos del proveedor por webhooks |
+| [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `gateway.*`: la cuenta de pago de la tienda y el puente con payments (en migración) |
+| [api.merkaly.io `src/domain/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/finance) | Registros: pagos, reembolsos, retiros, contracargos y deudas (en migración) |
 
 ## Glosario
 

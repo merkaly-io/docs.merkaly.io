@@ -1,0 +1,7 @@
+name: payment.account.create
+type: invoke
+domain: pagos
+summary: 'Registra la cuenta de pago de una tienda con los datos del titular y la aceptación de los términos.'
+owner: payments
+relations: [merkaly-payments-invokes, payment-account, payment-account-readiness]
+source: payments.merkaly.io src/contract

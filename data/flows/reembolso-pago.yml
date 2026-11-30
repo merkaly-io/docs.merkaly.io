@@ -1,73 +1,71 @@
 title: Reembolsar un pago
 domain: pagos
-summary: Al cancelar una venta pagada, el comprador recibe todo lo que pagó. La tienda devuelve lo que puede y Merkaly presta el resto, que cobra en el próximo retiro.
-order: 3
+summary: La plataforma le devuelve el dinero al comprador en el momento, sin esperar al proveedor de productos. Si la ganancia de la tienda ya se había liberado, se recupera revirtiendo la liberación. Lo que no se puede recuperar y la tarifa del proveedor de pagos quedan como deuda de la tienda.
+order: 6
 map: money
 steps:
   - node: api
     kind: event
     label: REFUND_PENDING
     title: La venta se cancela
-    description: En la misma transacción, el pago pagado pasa a REFUND_PENDING. El reembolso se pide después del commit.
+    description: En la misma transacción, el pago pagado queda con un reembolso debido. El reembolso se pide después del commit.
     term: finance-payment
   - from: api
     to: payments
     kind: invoke
     label: payment.charge.read
     title: Relee el cobro
-    description: Solo se reembolsa en línea un cobro APPROVED o SETTLED.
-    term: payment-charge-read
-  - node: api
-    kind: command
-    label: tienda + préstamo
-    title: Decide de dónde sale el dinero
-    description: La cuenta de la tienda devuelve todo lo que puede; la cuenta de Merkaly presta el resto (la tarifa y lo que falte). Si entre las dos no alcanza, no pide nada (nunca un reembolso parcial) y queda PENDING.
-    term: refund
-  - node: api
-    kind: command
-    label: REQUESTED
-    title: Registra el reembolso antes de pedirlo
-    description: Nunca más de lo que el comprador pagó, tarifa incluida.
+    description: Solo se reembolsa un cobro pagado, y nunca más de lo que el comprador pagó.
     term: refund-cap
   - from: api
     to: payments
     kind: invoke
-    label: payment.charge.refund
+    label: payment.refund.create
     title: Pide el reembolso
-    term: payment-charge-refund
+    description: En el momento. No espera a que el proveedor de productos devuelva nada.
+    term: payment-refund-create
   - from: payments
-    to: asaas
+    to: stripe
     kind: http
-    label: reembolso Pix
-    title: payments lo pide al proveedor
-  - from: asaas
-    to: webhooks
-    kind: http
-    label: ¿autorizas?
-    title: El proveedor pregunta antes de mover
-  - from: payments
-    to: api
+    label: reembolso
+    title: payments lo pide al proveedor de pagos
+    description: Sale del saldo de la plataforma. Un boleto no se puede reembolsar así; ese proceso está por definir.
+    term: merkaly-main-account
+  - from: api
+    to: payments
     kind: invoke
-    label: payment.refund.authorize
-    title: payments le pregunta al api
-    description: Aprueba solo si Merkaly registró un reembolso de ese cobro por el mismo monto.
-    term: payment-refund-authorize
+    label: payment.release.reverse
+    title: Recupera lo ya liberado
+    description: Si la ganancia de esos paquetes ya se había liberado a la tienda, el api revierte la liberación. La comisión de Merkaly de esa liberación se devuelve.
+    term: payment-release-reverse
   - node: api
     kind: error
-    label: REFUND_DENIED
-    title: ¿Y si el proveedor niega el reembolso?
-    description: Si el proveedor niega un reembolso que ya había aceptado, o alguien lo descarta en su panel, el cobro lo muestra cancelado y no se mueve dinero. El pago pasa a REFUND_DENIED y el reembolso a DENIED. La deuda con el comprador sigue; el admin marca la venta y el comerciante lo reintenta. El proveedor no informa el motivo.
-    term: sale-attention
+    label: deuda
+    title: ¿Y si la tienda ya lo retiró?
+    description: La reversa falla por falta de saldo. Lo que no se pudo recuperar queda como deuda de la tienda.
+    term: debt
+  - node: api
+    kind: command
+    label: deuda por la tarifa
+    title: Anota la tarifa del proveedor de pagos
+    description: El proveedor no devuelve su tarifa. La del cobro reembolsado es deuda de la tienda.
+    term: provider-fee
   - from: payments
     to: api
     kind: event
-    label: payment.refunded
-    title: El reembolso termina
-    description: El pago pasa a REFUNDED.
-    term: payment-refunded
+    label: payment.refund.succeeded
+    title: El reembolso llega al comprador
+    description: El pago pasa a reembolsado. Si el proveedor no lo puede completar llega payment.refund.failed y el reembolso sigue debido.
+    term: payment-refund-succeeded
   - node: api
-    kind: command
-    label: deuda REFUND_FEE
-    title: Registra lo que prestó Merkaly
-    description: Lo prestado queda como deuda abierta de la tienda, una por pago. Se cobra en su próximo retiro.
+    kind: reply
+    label: baja la deuda
+    title: Si el proveedor de productos devuelve el costo
+    description: Un reembolso posterior del proveedor de productos por el costo de la compra cancela la parte del costo de esa deuda.
+    term: debt
+  - node: api
+    kind: error
+    label: arrepentimiento
+    title: Arrepentimiento después de la entrega
+    description: Si el comprador pide el reembolso dentro de los 7 días de la entrega, la ganancia ya estaba liberada. Lo que se le devuelve queda como deuda de la tienda.
     term: debt

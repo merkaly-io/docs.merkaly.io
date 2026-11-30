@@ -1,8 +1,7 @@
 name: DISPUTED
 type: status
 domain: pagos
-summary: Contracargo abierto, o ganado y esperando que vuelva el dinero.
-owner: api
-relations:
-  - payment-charge
-source: api.merkaly.io src/domain/settings/enums/gateway.charge.enum.ts
+summary: 'El comprador abrió un contracargo sobre el cobro.'
+owner: payments
+relations: [payment-charge, chargeback, payment-dispute-opened]
+source: payments.merkaly.io src/contract

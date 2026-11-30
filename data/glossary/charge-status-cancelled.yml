@@ -1,9 +1,7 @@
 name: CANCELLED
 type: status
 domain: pagos
-summary: Borrado antes de pagarse.
-owner: api
-relations:
-  - payment-charge
-  - payment-charge-delete
-source: api.merkaly.io src/domain/settings/enums/gateway.charge.enum.ts
+summary: 'Cancelado antes de pagarse.'
+owner: payments
+relations: [payment-charge, payment-charge-cancel, payment-charge-cancelled]
+source: payments.merkaly.io src/contract

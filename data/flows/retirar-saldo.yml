@@ -1,77 +1,60 @@
 title: Retirar el saldo
 domain: pagos
-summary: El comerciante pasa su saldo a su llave Pix. Primero se cobran sus deudas con Merkaly; el proveedor pregunta antes de mover cada transferencia y el api solo aprueba lo que registró.
-order: 2
+summary: El comerciante pide pasar el saldo de su cuenta de pago a su cuenta bancaria registrada. Con el saldo negativo por deudas no puede retirar.
+order: 8
 map: money
 steps:
   - from: merchant
     to: admin
     kind: http
-    label: Sacar agora
+    label: retirar
     title: El comerciante pide el retiro
-    description: Siempre manual, nunca automático. Todo el saldo retirable o un monto.
+    description: Siempre lo pide la tienda, nunca es automático.
   - from: admin
     to: api
     kind: http
-    label: POST /admin/finance/withdrawals
+    label: pedir retiro
     title: El admin pide el retiro
-  - node: api
-    kind: command
-    label: saldo retirable
-    title: El api calcula cuánto se puede
-    description: 'Lo liberado (ventas entregadas hace más de 7 días) menos lo ya retirado, tope el saldo de la cuenta, menos las deudas abiertas. 422 si se pide más.'
-    term: withdrawable-balance
-  - node: api
-    kind: command
-    label: deudas primero
-    title: Registra y cobra las deudas
-    description: Con deudas abiertas, registra un retiro DEBT por su suma exacta y las marca cobradas, en una transacción.
-    term: debt
   - from: api
     to: payments
     kind: invoke
-    label: payment.transfer.create (PLATFORM)
-    title: Transfiere las deudas a Merkaly
-    description: Débitos com a Merkaly. Si el proveedor la rechaza, las deudas se reabren y no hay Pix.
+    label: payment.balance.read
+    title: El api lee el saldo de la cuenta
+    description: El saldo son las ganancias liberadas, menos lo revertido y lo ya retirado.
+    term: withdrawable-balance
+  - node: api
+    kind: error
+    label: saldo negativo
+    title: ¿Tiene deudas?
+    description: Una tienda con deuda sigue vendiendo, pero no puede retirar mientras su saldo sea negativo. Cómo se cobra la deuda está por definir.
+    term: debt
   - node: api
     kind: command
-    label: REQUESTED
+    label: registra el retiro
     title: Registra el retiro antes de pedirlo
-    description: 'Con referencia <orgId>:<withdrawalId>, quién lo pidió y la llave Pix enmascarada.'
+    description: Con su referencia, para no duplicarlo si el pedido se repite.
     term: withdrawal
   - from: api
     to: payments
     kind: invoke
-    label: payment.transfer.create (PIX_KEY)
-    title: Pide el Pix a la llave del comerciante
-    description: Saque Merkaly. El proveedor puede cobrar una tarifa por retiro.
+    label: payment.payout.create
+    title: Pide el retiro
+    term: payment-payout-create
   - from: payments
-    to: asaas
+    to: stripe
     kind: http
-    label: transferencia
-    title: payments pide la transferencia
-  - from: asaas
+    label: cuenta de la tienda → su banco
+    title: payments pide el retiro al proveedor
+    description: A la cuenta bancaria registrada en la cuenta de pago. La respuesta trae la fecha estimada de llegada.
+  - from: stripe
     to: webhooks
     kind: http
-    label: ¿autorizas?
-    title: El proveedor pregunta antes de mover
-    description: Lo detalla el flujo "Asaas pide autorizar un retiro".
-  - from: payments
-    to: api
-    kind: invoke
-    label: payment.withdrawal.authorize
-    title: payments le pregunta al api
-    term: payment-withdrawal-authorize
-  - from: api
-    to: payments
-    kind: reply
-    label: APPROVED
-    title: El api aprueba solo lo suyo
-    description: Un retiro abierto con esa referencia, el mismo monto y dentro del saldo retirable. Cualquier otra cosa es REFUSED.
+    label: retiro pagado o fallido
+    title: El proveedor avisa el resultado
   - from: payments
     to: api
     kind: event
-    label: payment.transfer.*
-    title: El retiro termina
-    description: El api relee la transferencia. DONE, FAILED o CANCELLED nunca vuelven a abrirse.
-    term: withdrawal
+    label: payment.payout.paid
+    title: El retiro llega al banco
+    description: El api relee el retiro y lo cierra. Si falla llega payment.payout.failed.
+    term: payment-payout-paid

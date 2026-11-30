@@ -1,9 +1,8 @@
 name: merkaly.api-invokes
 type: queue
 domain: plataforma
-summary: 'Cola de invokes del api: autorizar retiros y reembolsos.'
+summary: 'Cola de invokes del api. Con el modelo de pagos decidido el 2026-11-30 payments ya no le pregunta nada al api, así que hoy no tiene mensajes.'
 owner: api
 relations:
   - merkaly-api
-  - payment-withdrawal-authorize
-  - payment-refund-authorize
+  - invoke

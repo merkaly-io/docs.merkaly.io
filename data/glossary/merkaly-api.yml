@@ -8,4 +8,5 @@ relations:
   - merkaly-api-invokes
   - merkaly-api-identity
   - merkaly-api-procurement
+  - merkaly-api-catalog
 source: '@merkaly/nest docs/events.md'

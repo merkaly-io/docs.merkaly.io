@@ -1,0 +1,11 @@
+name: settings.provider.product.sync
+type: command
+domain: catalogo
+summary: Pide sincronizar con el proveedor un producto importado. El api manda uno cuando un comprador agrega el producto al carrito y uno cuando el comerciante usa "Sincronizar" en el listado.
+owner: api
+relations:
+  - merkaly-api-catalog
+  - product-supplier-state
+  - variant-price
+details: 'Quien lo pide recibe la respuesta al instante; la lectura del proveedor ocurre después. Desde la tienda no se publica si el producto ya se leyó en los últimos 10 minutos; desde el admin se publica siempre. Repetir el mensaje no hace daño: la sincronización vuelve a dejar el producto igual al proveedor.'
+source: api.merkaly.io src/domain/settings/types/provider.events.ts

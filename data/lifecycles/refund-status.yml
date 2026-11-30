@@ -1,21 +1,12 @@
 title: Estado del reembolso
 domain: pagos
-summary: 'Cada reembolso (finance.refunds) es un registro que apunta al pago: de una cancelación, automático, del panel del proveedor o parcial. Ninguno pasa de lo que el comprador pagó.'
+summary: 'Cada reembolso apunta a un cobro y sale del saldo de la plataforma, en el momento, sin esperar al proveedor de productos. Ninguno pasa de lo que el comprador pagó. Un boleto no se reembolsa por el proveedor de pagos: ese proceso está por definir.'
 term: refund
 order: 3
 states:
-  - { id: REQUESTED, col: 0, row: 1, initial: true, summary: 'Registrado antes de pedirlo, así el proveedor lo puede autorizar.' }
-  - { id: PROCESSING, col: 1, row: 0, summary: 'El proveedor lo aceptó; el dinero va en camino.' }
-  - { id: DONE, col: 2, row: 1, summary: 'El dinero volvió al comprador. Lo que prestó Merkaly queda como deuda de la tienda.' }
-  - { id: PENDING, col: 1, row: 2, summary: 'Debido: no se pudo pedir (proveedor caído, sin saldo suficiente) o fue rechazado al pedirlo. error dice por qué.' }
-  - { id: DENIED, col: 2, row: 2, summary: 'Debido: el proveedor lo había aceptado y después lo negó, o alguien lo descartó en su panel. No se movió dinero. El proveedor no informa el motivo.' }
-  - { id: MANUAL, col: 3, row: 1, summary: 'Sin cobro en línea que reembolsar: el comerciante devuelve el dinero a mano.' }
+  - { id: PENDING, col: 0, row: 1, initial: true, summary: 'Pedido al proveedor de pagos; el dinero todavía no volvió al comprador.' }
+  - { id: SUCCEEDED, col: 1, row: 0, summary: 'El dinero volvió al comprador. Lo liberado que no se recuperó y la tarifa del proveedor de pagos quedan como deuda de la tienda.' }
+  - { id: FAILED, col: 1, row: 2, summary: 'El proveedor de pagos no lo pudo completar. Sigue debido al comprador.' }
 transitions:
-  - { from: REQUESTED, to: PROCESSING, by: payments, trigger: 'El proveedor acepta' }
-  - { from: REQUESTED, to: DONE, by: payments, trigger: 'Se hace en el momento' }
-  - { from: REQUESTED, to: PENDING, by: payments, trigger: 'Rechazado, proveedor caído o no alcanza el dinero' }
-  - { from: PROCESSING, to: DONE, by: payments, trigger: 'El proveedor confirma' }
-  - { from: PROCESSING, to: DENIED, by: payments, trigger: 'El proveedor lo niega, o alguien lo descarta en su panel' }
-  - { from: REQUESTED, to: DENIED, by: payments, trigger: 'El cobro ya lo muestra negado (respuesta perdida, o negado en la misma respuesta)' }
-  - { from: DENIED, to: REQUESTED, trigger: 'El admin reintenta, o la próxima sincronización lo vuelve a pedir' }
-  - { from: PENDING, to: REQUESTED, trigger: 'El admin reintenta, o la próxima sincronización lo vuelve a pedir' }
+  - { from: PENDING, to: SUCCEEDED, by: stripe, trigger: 'El reembolso llega (payment.refund.succeeded)' }
+  - { from: PENDING, to: FAILED, by: stripe, trigger: 'El reembolso falla (payment.refund.failed)' }

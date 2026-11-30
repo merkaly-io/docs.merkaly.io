@@ -10,5 +10,5 @@ La única puerta de entrada de los proveedores externos (AliExpress, Asaas y Aut
 
 - [Gateway: flow, routing, logs and adding a provider](/tecnico/webhooks/gateway)
 - [AliExpress message push (`POST /aliexpress`)](/tecnico/webhooks/aliexpress)
-- [Auth0 Event Streams and signup (`POST /auth0`)](/tecnico/webhooks/auth0)
+- [Auth0 Event Streams (`POST /auth0`)](/tecnico/webhooks/auth0)
 - [Asaas webhooks and withdrawal validation (`POST /asaas`)](/tecnico/webhooks/asaas)

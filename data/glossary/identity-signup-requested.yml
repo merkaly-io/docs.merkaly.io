@@ -1,8 +1,8 @@
 name: identity.signup.requested
 type: event
 domain: identidad
-summary: 'Legado, pendiente de borrar: lo publicaba la Action de registro, hoy desligada. El registro actual es www /create (POST /www/onboarding).'
-details: 'El api todavía lo escucha y crea la organización con el mismo paso que el registro actual, pero sin datos personales. Se borra junto con la Action, su Form y la rama de webhooks.'
+summary: 'Legado, sin uso: lo publicaba la Action de registro, hoy desligada. El registro actual es www /create (POST /www/onboarding).'
+details: 'Ni webhooks lo publica ni el api lo escucha. Solo queda el tipo exportado en @merkaly/nest, que se borra junto con la Action y su Form.'
 relations:
   - auth0
   - merkaly-auth

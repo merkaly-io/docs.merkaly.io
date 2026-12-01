@@ -105,7 +105,7 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
     term: merkaly-payments-accounts
     bindings:
       - exchange: merkaly.payments
-        keys: [payment.account.updated]
+        keys: [payment.account.updated, payment.account.removed]
         publishers: [payments]
         origin: avisos ya traducidos
   - name: merkaly.payments-payouts

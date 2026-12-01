@@ -35,7 +35,7 @@ states:
     term: charge-status-expired
     col: 1
     row: 2
-    summary: El boleto venció sin pagarse.
+    summary: 'Venció sin pagarse: el boleto en su fecha (3 días), la tarjeta a las 24 horas (y el pedido se cierra).'
   - id: CANCELLED
     term: charge-status-cancelled
     col: 1

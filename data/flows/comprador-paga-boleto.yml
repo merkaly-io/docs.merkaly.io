@@ -55,6 +55,12 @@ steps:
     term: payment-charge-paid
   - node: api
     kind: error
+    label: PAYER_TAX_ID_INVALID
+    title: ¿Y si el proveedor rechaza el CPF?
+    description: payments responde PAYER_TAX_ID_INVALID y no se crea nada. Si el comprador venía de otro método, ese cobro sigue como estaba (el api crea el nuevo antes de cancelar el viejo) y el pedido sigue esperando el pago. El store muestra "Não foi possível gerar o boleto com este CPF. Revise o CPF ou pague com cartão."
+    term: charge-status-pending
+  - node: api
+    kind: error
     label: EXPIRED
     title: ¿Y si no lo paga?
     description: El boleto vence, llega payment.charge.expired y el cobro queda EXPIRED. El comprador puede generar otro cobro.

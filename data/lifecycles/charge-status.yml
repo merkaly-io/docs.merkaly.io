@@ -67,7 +67,7 @@ transitions:
   - from: PENDING
     to: CANCELLED
     by: api
-    trigger: 'payment.charge.cancel: el api lo cancela (no vale para un boleto que espera su pago)'
+    trigger: 'payment.charge.cancel: el api lo cancela (no vale para un boleto que espera su pago). Al cambiar de método, solo después de crear el cobro nuevo; cancelar un cobro nunca cancela la venta'
   - from: PAID
     to: REFUNDED
     by: api

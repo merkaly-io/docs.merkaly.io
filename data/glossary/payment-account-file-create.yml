@@ -1,0 +1,8 @@
+name: 'POST /accounts/:account/files'
+type: route
+domain: pagos
+summary: 'Envía un documento del titular de la cuenta de pago (frente o dorso del documento de identidad, comprobante de domicilio o documento de la empresa) y lo deja en su verificación. Responde la cuenta con los requisitos que quedan.'
+owner: payments
+relations: [payments, payment-account, payment-account-update]
+details: 'JPG, PNG o PDF de hasta 10 MB. En una empresa, el documento de identidad es del representante. Solo se pide cuando el proveedor lo exige (por ejemplo, si un dato no pasó la verificación). Merkaly no guarda el archivo. En el admin: POST /admin/settings/gateways/subaccount/files.'
+source: payments.merkaly.io src/controllers/account.controller.ts

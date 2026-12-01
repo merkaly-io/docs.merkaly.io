@@ -1,6 +1,6 @@
 title: Cuenta de pago de la tienda
 domain: pagos
-summary: 'El estado de la cuenta de la tienda en el proveedor de pagos, registrada por el comerciante dentro del componente de registro del proveedor. Junto al estado viaja la lista de requisitos pendientes y dos respuestas: si puede recibir liberaciones y si sus transferencias al banco pueden salir.'
+summary: 'El estado de la cuenta de la tienda en el proveedor de pagos, registrada por el comerciante en el formulario propio del admin (con la prueba de vida en una ventana del proveedor). Junto al estado viaja la lista de requisitos pendientes y dos respuestas: si puede recibir liberaciones y si sus transferencias al banco pueden salir.'
 term: payment-account-readiness
 order: 7
 flags:
@@ -17,7 +17,7 @@ states:
   - { id: REJECTED, col: 2, row: 1, summary: 'El proveedor rechazó la cuenta.' }
   - { id: REMOVED, col: 3, row: 1, summary: 'La cuenta se borró o se desconectó en el proveedor. El api borra su registro y la tienda vuelve a no tener cuenta: el próximo registro abre una nueva.' }
 transitions:
-  - { from: PENDING, to: ACTIVE, by: stripe, trigger: 'El titular completa el registro en el componente del proveedor y este lo aprueba (payment.account.updated)' }
+  - { from: PENDING, to: ACTIVE, by: stripe, trigger: 'El titular completa el formulario de registro y la prueba de vida, y el proveedor lo aprueba (payment.account.updated)' }
   - { from: PENDING, to: RESTRICTED, by: stripe, trigger: 'Se habilita solo recibir o solo transferir al banco (payment.account.updated)' }
   - { from: PENDING, to: REJECTED, by: stripe, trigger: 'El proveedor rechaza la cuenta (payment.account.updated)' }
   - { from: ACTIVE, to: RESTRICTED, by: stripe, trigger: 'Aparece un requisito nuevo o vence uno, o el proveedor retiene la cuenta' }

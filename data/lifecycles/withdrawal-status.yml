@@ -1,21 +1,23 @@
-title: Estado del retiro
+title: Estado de la transferencia al banco
 domain: pagos
-summary: 'Cada retiro lleva saldo de la cuenta de la tienda a su cuenta bancaria registrada (en el contrato, un payout). Lo pide la tienda. No se puede pedir mientras su saldo sea negativo.'
+summary: 'Cada transferencia lleva saldo de la cuenta de la tienda a su cuenta bancaria registrada (en el contrato, un payout). Es automática: la crea el proveedor de pagos y la tienda nunca la pide. El api la anota y la actualiza solo con los eventos de payments.'
 term: withdrawal
 order: 4
 flags:
   - id: closed
     label: cerrado
-    description: 'PAID, FAILED o CANCELLED: el retiro terminó.'
+    description: 'PAID, FAILED o CANCELLED: la transferencia terminó. Una PAID todavía puede pasar a FAILED si el banco la devuelve.'
 states:
-  - { id: PENDING, col: 0, row: 1, initial: true, summary: 'Pedido al proveedor de pagos.' }
+  - { id: PENDING, col: 0, row: 1, initial: true, summary: 'Anunciada por el proveedor de pagos (payment.payout.created).' }
   - { id: IN_TRANSIT, col: 1, row: 1, summary: 'En camino al banco, con fecha estimada de llegada.' }
   - { id: PAID, col: 2, row: 0, flags: [closed], summary: 'Llegó a la cuenta bancaria de la tienda.' }
-  - { id: FAILED, col: 2, row: 1, flags: [closed], summary: 'Falló (por ejemplo, el banco lo rechazó).' }
-  - { id: CANCELLED, col: 2, row: 2, flags: [closed], summary: 'Cancelado antes de salir.' }
+  - { id: FAILED, col: 2, row: 1, flags: [closed], summary: 'Falló (por ejemplo, el banco la rechazó o la devolvió).' }
+  - { id: CANCELLED, col: 2, row: 2, flags: [closed], summary: 'Cancelada antes de salir.' }
 transitions:
-  - { from: PENDING, to: IN_TRANSIT, by: stripe, trigger: 'El proveedor lo manda al banco' }
-  - { from: PENDING, to: CANCELLED, by: stripe, trigger: 'Se cancela antes de salir' }
+  - { from: PENDING, to: IN_TRANSIT, by: stripe, trigger: 'El proveedor la manda al banco (payment.payout.created otra vez)' }
+  - { from: PENDING, to: PAID, by: stripe, trigger: 'Llega al banco (payment.payout.paid)' }
+  - { from: PENDING, to: CANCELLED, by: stripe, trigger: 'Se cancela antes de salir (payment.payout.failed)' }
   - { from: PENDING, to: FAILED, by: stripe, trigger: 'Falla (payment.payout.failed)' }
   - { from: IN_TRANSIT, to: PAID, by: stripe, trigger: 'Llega al banco (payment.payout.paid)' }
-  - { from: IN_TRANSIT, to: FAILED, by: stripe, trigger: 'El banco lo rechaza (payment.payout.failed)' }
+  - { from: IN_TRANSIT, to: FAILED, by: stripe, trigger: 'El banco la rechaza (payment.payout.failed)' }
+  - { from: PAID, to: FAILED, by: stripe, trigger: 'El banco la devuelve después de pagada (payment.payout.failed)' }

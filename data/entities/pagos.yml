@@ -12,30 +12,30 @@ entities:
     col: 1
     row: 0
     term: payment-account
-    summary: La cuenta de la tienda en el proveedor de pagos, registrada por el comerciante en el admin, dentro del componente de registro del proveedor. Recibe las liberaciones y de ahí salen los retiros.
+    summary: La cuenta de la tienda en el proveedor de pagos, registrada por el comerciante en el admin, dentro del componente de registro del proveedor. Recibe las liberaciones y de ahí salen, solas, las transferencias a su banco.
     fields:
       - name: holder
         note: el email de quien abrió la cuenta; los datos del titular viven solo en el proveedor
       - name: bank
-        note: nombre del banco y últimos 4 dígitos de la cuenta a la que van los retiros
+        note: nombre del banco y últimos 4 dígitos de la cuenta a la que van las transferencias
       - name: status
         note: PENDING, ACTIVE, RESTRICTED o REJECTED
       - name: requirements
         note: lo que falta completar, con su urgencia
   - id: withdrawal
-    label: Retiro
+    label: Transferencia al banco
     caption: finance.withdrawals
     term: withdrawal
     col: 2
     row: 0
-    summary: La tienda pasa el saldo de su cuenta de pago a su cuenta bancaria registrada. Lo pide ella; no puede con el saldo negativo.
+    summary: El proveedor de pagos pasa solo el saldo de la cuenta de la tienda a su cuenta bancaria registrada. La tienda nunca lo pide; el api la anota cuando el proveedor la avisa.
   - id: debt
     label: Deuda
     caption: finance.debts
     term: debt
     col: 3
     row: 0
-    summary: Lo que la tienda le debe a Merkaly. Sigue vendiendo, pero no retira mientras su saldo sea negativo. Cómo se cobra está por definir.
+    summary: 'Lo que la tienda le debe a Merkaly. Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.'
   - id: sale
     label: Venta
     caption: pedidos
@@ -99,7 +99,7 @@ relations:
   - { from: payment, to: refund, label: devuelve, many: true }
   - { from: payment, to: chargeback, label: recibe, many: true }
   - { from: payment, to: debt, label: genera, many: true }
-  - { from: account, to: withdrawal, label: retira, many: true }
+  - { from: account, to: withdrawal, label: transfiere al banco, many: true }
   - { from: charge, to: merkaly, label: se crea en }
   - { from: charge, to: release, label: libera por paquete, many: true }
   - { from: release, to: account, label: llega a }

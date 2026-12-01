@@ -76,7 +76,7 @@ steps:
     kind: event
     label: payment.account.updated
     title: El api relee la cuenta
-    description: Guarda el estado, si puede recibir, si puede retirar, el banco y los requisitos que quedan.
+    description: Guarda el estado, si puede recibir, si sus transferencias al banco pueden salir, el banco y los requisitos que quedan.
     term: payment-account-updated
   - from: admin
     to: api
@@ -89,5 +89,5 @@ steps:
     kind: reply
     label: ACTIVE
     title: La cuenta queda activa
-    description: Recibe liberaciones y puede retirar. Si falta algo queda PENDING o RESTRICTED; si el proveedor la rechaza, REJECTED.
+    description: Recibe liberaciones y sus transferencias al banco pueden salir. Si falta algo queda PENDING o RESTRICTED; si el proveedor la rechaza, REJECTED.
     term: payment-account-readiness

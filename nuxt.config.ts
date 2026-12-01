@@ -40,6 +40,9 @@ export default defineNuxtConfig({
     '/arquitectura/reintentos': { redirect: { statusCode: 301, to: '/plataforma/reintentos' } },
     '/arquitectura/servicios': { redirect: { statusCode: 301, to: '/plataforma/servicios' } },
     '/flujos/registro-auth0': { redirect: { statusCode: 301, to: '/flujos/auth0-avisa-cambio' } }, // signup moved to www /create
+    '/flujos/retirar-saldo': { redirect: { statusCode: 301, to: '/flujos/transferencia-al-banco' } }, // no on-demand withdrawal: transfers to the bank are automatic
+    '/glosario/withdrawable-balance': { redirect: { statusCode: 301, to: '/glosario/store-balance' } },
+    '/glosario/payment-payout-create': { redirect: { statusCode: 301, to: '/glosario/payment-payout-created' } },
     '/decisiones/payments-sin-estado': { redirect: { statusCode: 301, to: '/pagos/decisiones/payments-sin-estado' } },
     '/decisiones/un-mensaje-por-proveedor': { redirect: { statusCode: 301, to: '/pagos/decisiones/un-mensaje-por-proveedor' } },
     '/decisiones/un-solo-estado-del-cobro': { redirect: { statusCode: 301, to: '/pagos/decisiones/un-solo-estado-del-cobro' } },

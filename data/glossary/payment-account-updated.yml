@@ -1,7 +1,7 @@
 name: payment.account.updated
 type: event
 domain: pagos
-summary: 'Cambió la cuenta de pago de una tienda: su estado, si puede recibir o si puede retirar.'
+summary: 'Cambió la cuenta de pago de una tienda: su estado, si puede recibir o si sus transferencias al banco pueden salir.'
 owner: payments
 relations: [merkaly-api-payments, payment-account, payment-account-readiness]
 source: payments.merkaly.io src/contract

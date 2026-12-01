@@ -74,7 +74,7 @@ description: Cada dominio es una capa con la misma forma. Qué es, sus entidades
     ::::u-page-card
     ---
     title: Pagos
-    description: Cobros, reembolsos, retiros y la cuenta de pago de la tienda.
+    description: Cobros, reembolsos, transferencias al banco y la cuenta de pago de la tienda.
     icon: i-lucide-wallet
     to: /pagos
     ---

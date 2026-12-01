@@ -95,7 +95,7 @@ relations:
 
 ```yaml
 name: payment.confirmed          # as written in code
-type: event                      # entity, status, event, command, invoke, exchange, queue, service, provider, concept
+type: event                      # entity, status, event, command, route, exchange, queue, service, provider, concept
 domain: pagos                    # one of DOMAINS
 summary: One or two lines.
 owner: payments                  # optional, stem of the owning service
@@ -119,7 +119,7 @@ map: messaging
 steps:
   - from: asaas                  # a message travels between two nodes
     to: webhooks
-    kind: http                   # event, invoke, reply, http, error, command (sets the color)
+    kind: http                   # event, reply, http, error, command (sets the color)
     label: POST /asaas           # text on the moving packet
     title: Asaas avisa por HTTP  # step list and panel
     description: What happens and why.
@@ -143,7 +143,7 @@ of the topology section of `/llms-full.txt`: never write those tables by hand.
 
 ```yaml
 services:                        # file order = column order (who publishes, who consumes) and color (--mk-series-N)
-  - { id: api, label: api, caption: eventos, comandos e invokes, term: api }
+  - { id: api, label: api, caption: eventos y comandos, term: api }
 exchanges:
   - { name: merkaly.api, owner: api, term: merkaly-api }   # note: optional
 queues:                          # file order = top to bottom

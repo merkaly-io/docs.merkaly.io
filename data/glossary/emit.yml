@@ -5,6 +5,5 @@ summary: 'Cómo un servicio publica un hecho propio: en su propio exchange, sin 
 relations:
   - deliver
   - command
-  - invoke
   - exchange
 source: '@merkaly/nest src/rabbit/events.publisher.ts'

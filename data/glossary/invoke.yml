@@ -1,9 +1,10 @@
 name: invoke
 type: concept
 domain: plataforma
-summary: 'Una pregunta con respuesta (RPC) por RabbitMQ. Quien pregunta publica en la cola -invokes del otro servicio y espera la respuesta por amq.rabbitmq.reply-to, con un tiempo límite.'
+summary: 'Una pregunta con respuesta (RPC) por RabbitMQ. Desde el 2026-12-01 ningún servicio la usa: RabbitMQ solo lleva eventos y comandos, y las preguntas entre servicios van por HTTP.'
 relations:
-  - merkaly-payments-invokes
-  - payment-charge-create
-details: 'Espera 5 s por defecto; cada llamada puede pasar su propio timeout (por ejemplo, del api a payments). No tiene .retry ni .dlq: si no hay respuesta a tiempo, falla y quien preguntó decide qué hacer. La cola descarta lo que nadie atendió en 30 s y el consumidor descarta lo que ya venció.'
+  - command
+  - emit
+  - payments
+details: 'Quien preguntaba publicaba en la cola -invokes del otro servicio y esperaba la respuesta por amq.rabbitmq.reply-to, con un tiempo límite. El api le preguntaba así a payments; hoy lo llama por HTTP en la red privada de Railway (ver el contrato de payments). @merkaly/nest todavía trae invoke() y @HandleInvoke, sin uso.'
 source: '@merkaly/nest src/rabbit/events.publisher.ts'

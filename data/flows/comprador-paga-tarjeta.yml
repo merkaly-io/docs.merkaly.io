@@ -25,8 +25,8 @@ steps:
     term: charge-reference
   - from: api
     to: payments
-    kind: invoke
-    label: payment.charge.create (CARD)
+    kind: http
+    label: POST /charges (CARD)
     title: El api le pide el cobro a payments
     term: payment-charge-create
   - from: payments

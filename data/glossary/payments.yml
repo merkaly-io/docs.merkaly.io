@@ -1,7 +1,7 @@
 name: payments
 type: service
 domain: pagos
-summary: 'Único servicio que habla con el proveedor de pagos. Sin estado ni base de datos: traduce los avisos del proveedor y responde invokes en términos de Merkaly.'
+summary: 'Único servicio que habla con el proveedor de pagos. Sin estado ni base de datos: traduce los avisos del proveedor y responde por HTTP, en términos de Merkaly, lo que el api le pide.'
 relations: [stripe, merkaly-payments, api, payment-charge]
-details: 'El contrato es de Merkaly y describe el negocio; el proveedor se adapta a él. El api guarda los ids que payments responde (cobro, reembolso, liberación, cuenta, transferencia al banco) y los manda en cada invoke. payments no le pregunta nada a nadie.'
+details: 'El contrato es de Merkaly y describe el negocio; el proveedor se adapta a él. El api guarda los ids que payments responde (cobro, reembolso, liberación, cuenta, transferencia al banco) y los manda en cada llamada. payments no tiene dominio público: el api lo llama por la red privada de Railway (PAYMENTS_URL). payments no le pregunta nada a nadie.'
 source: payments.merkaly.io src/contract

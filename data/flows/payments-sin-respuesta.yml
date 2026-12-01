@@ -1,0 +1,35 @@
+title: 'payments no responde'
+domain: plataforma
+summary: 'El api le pide algo a payments por HTTP y espera con un tiempo límite. Si payments no está o no contesta a tiempo, el api responde un error y nunca reintenta solo.'
+order: 8
+steps:
+  - from: client
+    to: api
+    kind: http
+    label: checkout
+    title: El store pide cobrar
+  - from: api
+    to: payments
+    kind: http
+    label: POST /charges
+    title: El api llama a payments
+    description: 'Por HTTP en la red privada de Railway, no por RabbitMQ. Espera 25 s como máximo (40 s para crear un cobro o una cuenta).'
+    term: payment-charge-create
+  - node: payments
+    kind: error
+    label: tarda o no está
+    title: payments no contesta a tiempo
+    description: 'Puede estar caído, reiniciando o esperando al proveedor.'
+  - node: api
+    kind: error
+    label: 503, 504 o 502
+    title: El api traduce la falla
+    description: 'No llegó a enviar (conexión rechazada, DNS): 503, seguro que no se procesó. Se venció la espera: 504. La respuesta se perdió o no se pudo leer: 502. Con 502 o 504 no se sabe si la escritura se hizo.'
+  - from: api
+    to: client
+    kind: error
+    label: error
+    title: El api decide qué hacer
+    description: 'El store muestra el error y el comprador puede intentar de nuevo. Repetir es seguro: el pedido lleva la misma referencia, así que nunca se crean dos cobros.'
+    term: charge-reference
+map: messaging

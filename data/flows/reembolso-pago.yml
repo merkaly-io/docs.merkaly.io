@@ -12,15 +12,15 @@ steps:
     term: finance-payment
   - from: api
     to: payments
-    kind: invoke
-    label: payment.charge.read
+    kind: http
+    label: GET /charges/:charge
     title: Relee el cobro
     description: Solo se reembolsa un cobro pagado, y nunca más de lo que el comprador pagó.
     term: refund-cap
   - from: api
     to: payments
-    kind: invoke
-    label: payment.refund.create
+    kind: http
+    label: POST /refunds
     title: Pide el reembolso
     description: En el momento. No espera a que el proveedor de productos devuelva nada.
     term: payment-refund-create
@@ -33,8 +33,8 @@ steps:
     term: merkaly-main-account
   - from: api
     to: payments
-    kind: invoke
-    label: payment.release.reverse
+    kind: http
+    label: POST /releases/:release/reversals
     title: Recupera lo ya liberado
     description: Si la ganancia de esos paquetes ya se había liberado a la tienda, el api revierte la liberación. La comisión de Merkaly de esa liberación se devuelve.
     term: payment-release-reverse

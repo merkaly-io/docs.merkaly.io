@@ -1,7 +1,8 @@
-name: payment.release.reverse
-type: invoke
+name: 'POST /releases/:release/reversals'
+type: route
 domain: pagos
 summary: 'Revierte una liberación, entera o en parte, para recuperar lo liberado en un reembolso. Si ese dinero ya se transfirió al banco de la tienda, falla y el api lo anota como deuda.'
 owner: payments
-relations: [merkaly-payments-invokes, release, debt, refund]
-source: payments.merkaly.io src/contract
+relations: [payments, release, debt, refund]
+details: 'Ruta HTTP de payments: el api la llama por la red privada de Railway. Hasta el 2026-12-01 era el invoke payment.release.reverse por RabbitMQ. El cuerpo lleva reference y amount.'
+source: payments.merkaly.io src/controllers/release.controller.ts

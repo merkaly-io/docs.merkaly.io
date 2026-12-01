@@ -1,7 +1,7 @@
 name: Asaas
 type: provider
 domain: pagos
-summary: 'Proveedor de pagos anterior. El 2026-11-30 se decidió reemplazarlo por Stripe; producción todavía corre con él hasta que se despliegue el modelo nuevo.'
+summary: 'Proveedor de pagos anterior. El 2026-11-30 se decidió reemplazarlo por Stripe, que está en producción desde el 2026-12-01.'
 owner: payments
 relations: [stripe, gateway, payments]
 details: 'Cobraba con Pix en la cuenta de Merkaly, con split a la subcuenta de la tienda. Queda solo como historia en las decisiones reemplazadas.'

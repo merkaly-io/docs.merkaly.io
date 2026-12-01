@@ -6,7 +6,7 @@ services: # column order: who publishes (left) and who consumes (right)
     term: webhooks
   - id: api
     label: api
-    caption: eventos, comandos e invokes
+    caption: eventos y comandos
     term: api
   - id: payments
     label: payments
@@ -117,24 +117,15 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
         keys: [payment.payout.created, payment.payout.paid, payment.payout.failed]
         publishers: [payments]
         origin: avisos ya traducidos
-  - name: merkaly.payments-stripe
+  - name: merkaly.payments-notifications
     consumer: payments
     retry: true
-    term: merkaly-payments-stripe
+    term: merkaly-payments-notifications
     bindings:
       - exchange: merkaly.payments
-        keys: [payment.stripe.webhook.received]
+        keys: [payment.notification.received]
         publishers: [webhooks]
         origin: ruta /stripe
-  - name: merkaly.payments-invokes
-    consumer: payments
-    retry: false
-    term: merkaly-payments-invokes
-    bindings:
-      - exchange: merkaly.payments
-        keys: [payment.charge.*, payment.refund.*, payment.release.*, payment.dispute.*, payment.account.*, payment.payout.read, payment.balance.read]
-        publishers: [api]
-        origin: invokes
   - name: merkaly.signals-emails
     consumer: signals
     retry: true
@@ -147,10 +138,9 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
 journeys: # each hop is one message: who publishes it, in which exchange and the queue that receives it
   - id: cobro
     title: Un comprador paga
-    summary: El api le pregunta a payments (crear el cobro). Stripe avisa por webhooks, payments lo traduce y el api recibe el cobro pagado.
+    summary: 'El api crea el cobro en payments por HTTP (POST /charges, fuera del broker). Stripe avisa por webhooks, payments traduce el aviso y el api recibe el cobro pagado.'
     hops:
-      - { publisher: api, exchange: merkaly.payments, queue: merkaly.payments-invokes, message: payment.charge.create }
-      - { publisher: webhooks, exchange: merkaly.payments, queue: merkaly.payments-stripe, message: payment.stripe.webhook.received }
+      - { publisher: webhooks, exchange: merkaly.payments, queue: merkaly.payments-notifications, message: payment.notification.received }
       - { publisher: payments, exchange: merkaly.payments, queue: merkaly.payments-charges, message: payment.charge.paid }
   - id: compra
     title: Compra automática al proveedor
@@ -160,10 +150,9 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
       - { publisher: api, exchange: merkaly.api, queue: merkaly.api-procurement, message: order.purchase.place }
   - id: entrega
     title: AliExpress avisa un cambio
-    summary: El aviso entra por webhooks al exchange del api. Con la entrega, el api libera la ganancia de ese paquete preguntándole a payments.
+    summary: 'El aviso entra por webhooks al exchange del api. Con la entrega, el api libera la ganancia de ese paquete en payments por HTTP (POST /releases, fuera del broker).'
     hops:
       - { publisher: webhooks, exchange: merkaly.api, queue: merkaly.api-provider, message: provider.order.status_changed }
-      - { publisher: api, exchange: merkaly.payments, queue: merkaly.payments-invokes, message: payment.release.create }
   - id: producto
     title: Sincronizar un producto
     summary: Cuando un producto entra a un carrito o el comerciante lo pide, el api se manda una orden y la procesa en segundo plano.

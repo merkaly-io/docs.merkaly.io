@@ -57,8 +57,8 @@ steps:
     term: email-send
   - from: api
     to: payments
-    kind: invoke
-    label: payment.charge.create
+    kind: http
+    label: POST /charges
     title: El api pide el cobro
     description: Lo detallan los flujos "El comprador paga con tarjeta" y "El comprador paga con boleto" de Pagos.
   - from: payments

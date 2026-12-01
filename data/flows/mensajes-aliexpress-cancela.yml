@@ -1,6 +1,6 @@
 title: 'Mensajes de un pedido cancelado en AliExpress'
 domain: plataforma
-summary: 'AliExpress manda el mensaje 53. webhooks lo entrega en merkaly.api, el api relee el pedido y, si quedó cancelado, le pide el reembolso a payments con un invoke. La plataforma lo emite en el momento.'
+summary: 'AliExpress manda el mensaje 53. webhooks lo entrega en merkaly.api, el api relee el pedido y, si quedó cancelado, le pide el reembolso a payments por HTTP. La plataforma lo emite en el momento.'
 order: 3
 steps:
   - from: aliexpress
@@ -52,23 +52,12 @@ steps:
     description: 'Si cancelaron algunos pedidos, reembolsa esos ítems; si cayó la única compra viva, cancela la venta y reembolsa lo que queda.'
     term: supplier-order
   - from: api
-    to: x-payments
-    kind: invoke
-    label: invoke payment.refund.create
-    title: Pide el reembolso a payments
-    description: 'Es un invoke: el api espera la respuesta. Los invokes no tienen .retry; si no hay respuesta, el api decide (la venta queda marcada para el comerciante).'
-    term: payment-refund-create
-  - from: x-payments
-    to: q-payments-invokes
-    kind: invoke
-    label: payment.refund.create
-    title: Cola de invokes de payments
-    term: merkaly-payments-invokes
-  - from: q-payments-invokes
     to: payments
-    kind: invoke
-    label: '@HandleInvoke'
-    title: payments recibe el pedido
+    kind: http
+    label: POST /refunds
+    title: Pide el reembolso a payments por HTTP
+    description: 'No pasa por RabbitMQ: el api llama a payments por la red privada de Railway y espera la respuesta. No se reintenta solo; si no hay respuesta, el api decide (la venta queda marcada para el comerciante).'
+    term: payment-refund-create
   - from: payments
     to: stripe
     kind: http

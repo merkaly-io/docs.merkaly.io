@@ -138,11 +138,11 @@ El reembolso de una venta pagada:
 - [El proveedor no es una integración](/proveedores/decisiones/proveedor-no-es-integracion) (proveedor, gateway, integración y configuración)
 - [payments no guarda estado](/pagos/decisiones/payments-sin-estado)
 - [Un solo estado del cobro](/pagos/decisiones/un-solo-estado-del-cobro)
-- [Un mensaje por proveedor de pagos](/pagos/decisiones/un-mensaje-por-proveedor)
 - [Un reembolso negado tiene su propio estado](/pagos/decisiones/reembolso-negado)
 
 Reemplazadas, se conservan como historia:
 
+- [Un mensaje por proveedor de pagos](/pagos/decisiones/un-mensaje-por-proveedor)
 - [Cobrar en la cuenta de Merkaly con split del 100 %](/pagos/decisiones/cobro-en-cuenta-merkaly)
 - [Retiros solo manuales](/pagos/decisiones/retiros-manuales)
 - [Merkaly presta lo que falta de un reembolso](/pagos/decisiones/merkaly-presta-reembolsos)
@@ -162,9 +162,9 @@ Reemplazadas, se conservan como historia:
 
 | Dónde | Qué hay |
 | --- | --- |
-| [Contrato de payments](/tecnico/payments/contract) | El contrato entre el api y payments: invokes, eventos y errores |
+| [Contrato de payments](/tecnico/payments/contract) | El contrato entre el api y payments: rutas HTTP, eventos y errores |
 | [Eventos de Stripe](/tecnico/webhooks/stripe) | Cómo entran los avisos del proveedor por webhooks |
-| [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `gateway.*`: la cuenta de pago de la tienda y el puente con payments (en migración) |
+| [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `gateway.*`: la cuenta de pago de la tienda y el cliente HTTP de payments |
 | [api.merkaly.io `src/domain/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/finance) | Registros: pagos, reembolsos, transferencias al banco, contracargos y deudas (en migración) |
 
 ## Glosario

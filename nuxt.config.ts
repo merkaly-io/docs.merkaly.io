@@ -53,6 +53,10 @@ export default defineNuxtConfig({
     '/flujos/retirar-saldo': { redirect: { statusCode: 301, to: '/flujos/transferencia-al-banco' } }, // no on-demand withdrawal: transfers to the bank are automatic
     '/glosario/withdrawable-balance': { redirect: { statusCode: 301, to: '/glosario/store-balance' } },
     '/glosario/payment-payout-create': { redirect: { statusCode: 301, to: '/glosario/payment-payout-created' } },
+    '/glosario/merkaly-payments-stripe': { redirect: { statusCode: 301, to: '/glosario/merkaly-payments-notifications' } }, // no queue or message names a provider
+    '/glosario/payment-stripe-webhook-received': { redirect: { statusCode: 301, to: '/glosario/payment-notification-received' } },
+    '/glosario/merkaly-payments-invokes': { redirect: { statusCode: 301, to: '/tecnico/payments/contract' } }, // the api calls payments over HTTP
+    '/flujos/invoke-sin-respuesta': { redirect: { statusCode: 301, to: '/flujos/payments-sin-respuesta' } },
     '/decisiones/payments-sin-estado': { redirect: { statusCode: 301, to: '/pagos/decisiones/payments-sin-estado' } },
     '/decisiones/un-mensaje-por-proveedor': { redirect: { statusCode: 301, to: '/pagos/decisiones/un-mensaje-por-proveedor' } },
     '/decisiones/un-solo-estado-del-cobro': { redirect: { statusCode: 301, to: '/pagos/decisiones/un-solo-estado-del-cobro' } },

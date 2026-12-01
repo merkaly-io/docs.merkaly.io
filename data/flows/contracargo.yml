@@ -12,9 +12,9 @@ steps:
   - from: webhooks
     to: payments
     kind: event
-    label: payment.stripe.webhook.received
+    label: payment.notification.received
     title: payments lo traduce
-    term: payment-stripe-webhook-received
+    term: payment-notification-received
   - from: payments
     to: api
     kind: event
@@ -37,8 +37,8 @@ steps:
     term: sale-attention
   - from: api
     to: payments
-    kind: invoke
-    label: payment.dispute.evidence.submit
+    kind: http
+    label: POST /disputes/:dispute/evidence
     title: Se mandan las pruebas
     description: Un texto y hasta 3 archivos. El envío es definitivo, una sola vez por disputa.
   - from: payments

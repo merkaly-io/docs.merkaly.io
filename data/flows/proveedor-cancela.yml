@@ -29,8 +29,8 @@ steps:
     term: supplier-order
   - from: api
     to: payments
-    kind: invoke
-    label: payment.refund.create
+    kind: http
+    label: POST /refunds
     title: Pide esos reembolsos
   - node: api
     kind: event

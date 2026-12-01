@@ -17,10 +17,10 @@ steps:
   - from: webhooks
     to: x-payments
     kind: event
-    label: payment.stripe.webhook.received
+    label: payment.notification.received
     title: Entrega en el exchange del dueño
-    description: 'deliver({ service: "payments", type: "payment.stripe.webhook.received" }). El dueño de pagos es payments.'
-    term: payment-stripe-webhook-received
+    description: 'deliver({ service: "payments", type: "payment.notification.received" }), con source: "stripe" en el sobre. El dueño de pagos es payments.'
+    term: payment-notification-received
   - from: x-payments
     to: webhooks
     kind: reply
@@ -34,12 +34,12 @@ steps:
     title: webhooks responde 200
     description: El proveedor ya no reintenta. Desde aquí webhooks se desentiende.
   - from: x-payments
-    to: q-payments-stripe
+    to: q-payments-notifications
     kind: event
     label: routing key
     title: El exchange enruta
-    description: Solo merkaly.payments-stripe está suscrita a payment.stripe.webhook.received.
-  - from: q-payments-stripe
+    description: Solo merkaly.payments-notifications está suscrita a payment.notification.received.
+  - from: q-payments-notifications
     to: payments
     kind: event
     label: '@HandleEvent'

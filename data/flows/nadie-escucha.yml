@@ -15,7 +15,7 @@ steps:
     label: deliver (mandatory)
     title: webhooks entrega
     description: 'Publica con mandatory: exige que exista al menos una cola destino.'
-    term: payment-stripe-webhook-received
+    term: payment-notification-received
   - node: x-payments
     kind: error
     label: sin cola enlazada

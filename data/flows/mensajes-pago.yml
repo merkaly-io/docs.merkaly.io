@@ -12,10 +12,10 @@ steps:
   - from: webhooks
     to: x-payments
     kind: event
-    label: deliver payment.stripe.webhook.received
+    label: deliver payment.notification.received
     title: webhooks entrega en el exchange del dueño
     description: 'El dueño de los pagos es payments, así que el aviso va a merkaly.payments. La routing key es el nombre del mensaje.'
-    term: payment-stripe-webhook-received
+    term: payment-notification-received
   - from: x-payments
     to: webhooks
     kind: reply
@@ -24,13 +24,13 @@ steps:
     description: 'Publish con confirm y mandatory: el broker dice "quedó en al menos una cola". Recién ahí webhooks responde 200. Si algo falla, responde 5xx y el proveedor reintenta.'
     term: mandatory
   - from: x-payments
-    to: q-payments-stripe
+    to: q-payments-notifications
     kind: event
-    label: payment.stripe.webhook.received
+    label: payment.notification.received
     title: El exchange copia a la cola suscrita
-    description: Solo merkaly.payments-stripe está ligada a esa routing key.
+    description: Solo merkaly.payments-notifications está ligada a esa routing key.
     term: routing-key
-  - from: q-payments-stripe
+  - from: q-payments-notifications
     to: payments
     kind: event
     label: '@HandleEvent'
@@ -57,29 +57,18 @@ steps:
     title: El api toma el aviso
     description: 'El evento solo dispara: el api no confía en el contenido, relee el cobro.'
   - from: api
-    to: x-payments
-    kind: invoke
-    label: invoke payment.charge.read
-    title: El api pregunta el estado real
-    description: 'Un invoke es una pregunta con respuesta. Va a merkaly.payments-invokes y el api espera la respuesta con un tiempo límite.'
-    term: payment-charge-read
-  - from: x-payments
-    to: q-payments-invokes
-    kind: invoke
-    label: payment.charge.read
-    title: Cola de invokes de payments
-    term: merkaly-payments-invokes
-  - from: q-payments-invokes
     to: payments
-    kind: invoke
-    label: '@HandleInvoke'
-    title: payments lee el cobro en el proveedor
+    kind: http
+    label: GET /charges/:charge
+    title: El api pregunta el estado real por HTTP
+    description: 'Esta pregunta no pasa por RabbitMQ: el api llama a payments por HTTP en la red privada de Railway y espera la respuesta (25 s como máximo). El broker solo lleva eventos y comandos.'
+    term: payment-charge-read
   - from: payments
     to: api
     kind: reply
     label: PaymentCharge
-    title: La respuesta vuelve directo
-    description: 'Por amq.rabbitmq.reply-to, sin pasar por ningún exchange.'
+    title: payments responde el cobro
+    description: 'payments lee el cobro en el proveedor y lo responde en términos de Merkaly, sin pasar por ningún exchange.'
   - node: api
     kind: event
     label: pago confirmado

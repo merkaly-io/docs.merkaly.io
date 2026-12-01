@@ -23,8 +23,8 @@ steps:
     term: live-purchase
   - from: api
     to: payments
-    kind: invoke
-    label: payment.charge.cancel
+    kind: http
+    label: DELETE /charges/:charge
     title: Cancela los cobros sin pagar
     description: Antes de la transacción, así el cobro ya no se puede pagar. 409 si justo se pagó. Un boleto que espera su pago no se puede cancelar.
     term: payment-charge-cancel
@@ -36,8 +36,8 @@ steps:
     term: sale-status-cancelled
   - from: api
     to: payments
-    kind: invoke
-    label: payment.refund.create
+    kind: http
+    label: POST /refunds
     title: Pide el reembolso
     description: Después del commit. La plataforma lo emite en el momento; lo detalla el flujo "Reembolsar un pago" de Pagos.
     term: payment-refund-create

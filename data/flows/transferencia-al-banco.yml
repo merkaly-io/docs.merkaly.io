@@ -19,9 +19,9 @@ steps:
   - from: webhooks
     to: payments
     kind: event
-    label: payment.stripe.webhook.received
+    label: payment.notification.received
     title: El aviso llega a payments
-    term: payment-stripe-webhook-received
+    term: payment-notification-received
   - from: payments
     to: stripe
     kind: http

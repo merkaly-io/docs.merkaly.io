@@ -18,8 +18,8 @@ steps:
     description: Lo detalla el flujo "Abrir la cuenta de pago de la tienda".
   - from: api
     to: payments
-    kind: invoke
-    label: payment.account.create
+    kind: http
+    label: POST /accounts
     title: payments registra la cuenta de pago
   - from: admin
     to: api

@@ -17,8 +17,8 @@ steps:
     title: El store pide cobrar
   - from: api
     to: payments
-    kind: invoke
-    label: payment.charge.create (BOLETO)
+    kind: http
+    label: POST /charges (BOLETO)
     title: El api le pide el cobro a payments
     description: Un boleto necesita el CPF o CNPJ y la dirección de quien paga.
     term: payment-charge-create

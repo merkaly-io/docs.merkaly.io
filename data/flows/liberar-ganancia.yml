@@ -30,8 +30,8 @@ steps:
     term: commission
   - from: api
     to: payments
-    kind: invoke
-    label: payment.release.create
+    kind: http
+    label: POST /releases
     title: El api pide la liberación
     description: 'Con la referencia organización, venta y paquete: repetir el pedido no libera dos veces.'
     term: payment-release-create

@@ -1,7 +1,7 @@
 name: CANCELLED
 type: status
 domain: pagos
-summary: 'Cancelado antes de pagarse.'
+summary: 'Cancelado antes de pagarse: lo reemplazó otro cobro o se canceló la venta. Por sí solo no cancela la venta.'
 owner: payments
 relations: [payment-charge, payment-charge-cancel, payment-charge-cancelled]
 source: payments.merkaly.io src/contract

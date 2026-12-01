@@ -84,7 +84,7 @@ La plataforma devuelve el dinero al comprador en el momento, sin esperar al prov
 | La ganancia ya se liberó y ya se transfirió a su banco | Lo que no se recupera queda como deuda. |
 | La tarifa del proveedor de pagos del cobro reembolsado | Deuda de la tienda. |
 | El proveedor de productos devuelve después el costo de la compra | Se cancela la parte del costo de la deuda. |
-| Arrepentimiento dentro de los 7 días de la entrega | Deuda de la tienda (la ganancia ya estaba liberada). |
+| Arrepentimiento dentro de los 7 días de la entrega | Deuda de la tienda: la ganancia ya estaba liberada y además asume todo lo que cobró el proveedor (productos, flete e impuestos). Merkaly no responde ([decisión](/pedidos/decisiones/lucro-fijo-en-el-checkout)). |
 | Contracargo perdido | Deuda de la tienda. Un contracargo abierto o ganado no le cuesta nada. |
 | Reembolso de un boleto | El proveedor no puede reembolsarlo. El proceso está por definir. |
 

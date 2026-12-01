@@ -46,7 +46,7 @@ steps:
     kind: reply
     label: PaymentRelease
     title: Vuelve la liberación
-    description: El api la guarda. El dinero ya está en el saldo de la cuenta de la tienda y se puede retirar.
+    description: El api la guarda. El dinero ya está en la cuenta de la tienda. De ahí se transfiere solo a su banco; la tienda no lo pide.
     term: release
   - node: api
     kind: event

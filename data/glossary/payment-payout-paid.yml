@@ -1,7 +1,8 @@
 name: payment.payout.paid
 type: event
 domain: pagos
-summary: 'El retiro llegó a la cuenta bancaria de la tienda.'
+summary: 'La transferencia llegó a la cuenta bancaria de la tienda.'
 owner: payments
-relations: [merkaly-api-payments, withdrawal]
+relations: [merkaly-api-payments, withdrawal, payment-payout-created, payment-payout-failed]
+details: 'Datos: { payout, account, reference, amount, status, arrivesAt }, con status PAID. reference es la organización, leída de la cuenta de la tienda.'
 source: payments.merkaly.io src/contract

@@ -1,16 +1,16 @@
 ---
 title: Pagos
-description: 'Cómo cobra la plataforma, cuándo recibe la tienda su ganancia, cómo se reembolsa y cómo retira su dinero.'
+description: 'Cómo cobra la plataforma, cuándo recibe la tienda su ganancia, cómo se reembolsa y cómo llega el dinero a su banco.'
 navigation:
   title: Resumen
   icon: i-lucide-layers
 ---
 
-> **Estado (2026-11-30):** este modelo está decidido. El código de payments y de webhooks ya está mergeado; el api y los frontends están en curso. Nada está desplegado: producción todavía corre con el proveedor anterior (Asaas, con Pix). Ver [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera).
+> **Estado (2026-12-01):** este modelo está decidido. Desde el 2026-12-01 las transferencias al banco son automáticas y las deudas solo se anotan. El código de payments y de webhooks ya está mergeado; el api y los frontends están en curso. Nada está desplegado: producción todavía corre con el proveedor anterior (Asaas, con Pix). Ver [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera).
 
 ## Qué es
 
-Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuelve el dinero y cómo la tienda lo retira.
+Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuelve el dinero y cómo llega a la cuenta bancaria de la tienda.
 
 - La plataforma (Merkaly) cobra al comprador. El dinero queda en la [cuenta de la plataforma](/glosario/merkaly-main-account) en el [proveedor de pagos](/glosario/gateway).
 - Cada tienda tiene una [cuenta de pago](/glosario/payment-account) en el proveedor, que el comerciante registra en el admin, dentro del componente de registro del proveedor.
@@ -18,8 +18,8 @@ Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuel
 - La [comisión de Merkaly](/glosario/commission) se descuenta al liberar y se devuelve si hay reembolso. La fórmula está por definir.
 - El comprador paga con [tarjeta](/glosario/charge-method-card) (una sola cuota) o con [boleto](/glosario/charge-method-boleto). Por ahora no hay Pix.
 - Los [reembolsos](/glosario/refund) los emite la plataforma en el momento. Los [contracargos](/glosario/chargeback) golpean a la plataforma.
-- Lo que la tienda queda debiendo es una [deuda](/glosario/debt): sigue vendiendo, pero no puede retirar mientras su saldo sea negativo.
-- La tienda pide sus [retiros](/glosario/withdrawal): de su cuenta de pago a su cuenta bancaria registrada.
+- Lo que la tienda queda debiendo es una [deuda](/glosario/debt). Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.
+- El dinero de la cuenta de pago se [transfiere solo](/glosario/withdrawal) a la cuenta bancaria registrada de la tienda. La tienda nunca lo pide: en Brasil el proveedor no permite transferencias a pedido.
 - El [api](/glosario/api) guarda todos los registros y las reglas. Solo [payments](/glosario/payments) habla con el proveedor, y no guarda estado.
 - El comprador nunca ve el nombre del proveedor de pagos. El comerciante lo ve solo dentro del componente de registro de su cuenta de pago; los textos propios de Merkaly no lo nombran. Donde hay que nombrarlo, es [Stripe](/glosario/stripe).
 - El estado del pago es consecuencia del estado de la venta: lo mueven los flujos de la venta, nunca una persona.
@@ -31,7 +31,7 @@ Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuel
 flowchart LR
   B["Comprador"] -- "tarjeta o boleto" --> M["Cuenta de la plataforma"]
   M -- "liberación: ganancia de cada paquete entregado" --> T["Cuenta de la tienda"]
-  T -- "retiro (lo pide la tienda)" --> K["Cuenta bancaria de la tienda"]
+  T -- "transferencia automática" --> K["Cuenta bancaria de la tienda"]
   M -- "reembolso, en el momento" --> B
   T -- "reversa de la liberación" --> M
   M -- "costo de la compra" --> P["Proveedor de productos"]
@@ -54,9 +54,24 @@ flowchart LR
 | --- | --- |
 | El comprador paga | Todo el dinero queda en la cuenta de la plataforma. La tienda todavía no recibe nada. |
 | Un paquete se entrega | La ganancia de la tienda de ese paquete se libera a su cuenta de pago, menos la comisión. Un cobro puede tener varias liberaciones. |
-| La tienda pide un retiro | El saldo de su cuenta de pago va a su cuenta bancaria registrada. |
+| Unos 30 días después de un pago con tarjeta brasileña | El proveedor transfiere solo el saldo de la cuenta de pago a la cuenta bancaria registrada, en una transferencia automática diaria. La tienda no la pide. |
 
-La ganancia de cada línea se calcula en el checkout (precio de venta menos costo del proveedor) y se guarda en el pago ([split](/glosario/split)). Mira el recorrido en [Liberar la ganancia de un paquete](/flujos/liberar-ganancia).
+La ganancia de cada línea se calcula en el checkout (precio de venta menos costo del proveedor) y se guarda en el pago ([split](/glosario/split)). Mira los recorridos en [Liberar la ganancia de un paquete](/flujos/liberar-ganancia) y [Transferencia automática al banco](/flujos/transferencia-al-banco).
+
+## El saldo de la tienda
+
+El admin no muestra un monto "retirable". Muestra estas cifras del [saldo de la tienda](/glosario/store-balance), que el api calcula con sus propios registros, sin preguntarle al proveedor:
+
+| Cifra | Qué es |
+| --- | --- |
+| Liberado (`released`) | La ganancia liberada hasta ahora a la cuenta de la tienda, menos lo revertido |
+| Transferido (`transferred`) | La suma de las transferencias al banco pagadas |
+| En tránsito (`inTransit`) | Las transferencias anunciadas que todavía no llegaron al banco |
+| En la cuenta (`inAccount`) | Liberado menos transferido menos en tránsito, nunca menos de 0: lo que el proveedor todavía tiene antes de mandarlo |
+| Retenido (`retained`) | La ganancia de ventas pagadas que todavía no se entregaron |
+| Deudas (`debts`) | La suma de las deudas abiertas, solo informativa |
+
+Cada transferencia tiene su [estado](/ciclos/withdrawal-status) y aparece en los movimientos cuando el api la anota.
 
 ## Reembolsos y deudas
 
@@ -66,14 +81,14 @@ La plataforma devuelve el dinero al comprador en el momento, sin esperar al prov
 | --- | --- |
 | La ganancia todavía no se liberó | Nada: el dinero estaba en la plataforma. |
 | La ganancia ya se liberó y sigue en su cuenta | Se recupera revirtiendo la liberación. |
-| La ganancia ya se liberó y la tienda la retiró | Lo que no se recupera queda como deuda. |
+| La ganancia ya se liberó y ya se transfirió a su banco | Lo que no se recupera queda como deuda. |
 | La tarifa del proveedor de pagos del cobro reembolsado | Deuda de la tienda. |
 | El proveedor de productos devuelve después el costo de la compra | Se cancela la parte del costo de la deuda. |
 | Arrepentimiento dentro de los 7 días de la entrega | Deuda de la tienda (la ganancia ya estaba liberada). |
 | Contracargo perdido | Deuda de la tienda. Un contracargo abierto o ganado no le cuesta nada. |
 | Reembolso de un boleto | El proveedor no puede reembolsarlo. El proceso está por definir. |
 
-Una tienda con deuda sigue vendiendo. No puede retirar mientras su saldo sea negativo. Cómo se cobra la deuda está por definir.
+La deuda por ahora solo se anota y se muestra. No se cobra, no bloquea nada y no se resta de ningún saldo: la tienda sigue vendiendo y sus transferencias al banco siguen saliendo. Cómo se cobra es una decisión posterior.
 
 ## Métodos de pago
 
@@ -89,7 +104,7 @@ El comerciante la registra en el admin, dentro del componente de registro del pr
 | Estado | Qué significa |
 | --- | --- |
 | `PENDING` | Abierta, con requisitos pendientes |
-| `ACTIVE` | Recibe liberaciones y puede retirar |
+| `ACTIVE` | Recibe liberaciones y sus transferencias al banco salen |
 | `RESTRICTED` | Puede solo una de las dos cosas, o el proveedor la tiene retenida |
 | `REJECTED` | El proveedor la rechazó |
 
@@ -119,7 +134,7 @@ El reembolso de una venta pagada:
 
 ## Decisiones
 
-- [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera) (el modelo vigente)
+- [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera) (el modelo vigente, con las transferencias al banco automáticas)
 - [El proveedor no es una integración](/proveedores/decisiones/proveedor-no-es-integracion) (proveedor, gateway, integración y configuración)
 - [payments no guarda estado](/pagos/decisiones/payments-sin-estado)
 - [Un solo estado del cobro](/pagos/decisiones/un-solo-estado-del-cobro)
@@ -137,7 +152,7 @@ Reemplazadas, se conservan como historia:
 ## Por definir
 
 - La fórmula de la comisión de Merkaly.
-- Cómo se cobra la deuda de una tienda.
+- Cómo se cobra la deuda de una tienda. Hoy nada la cobra.
 - El proceso para reembolsar un boleto.
 - Si la tarifa del proveedor de pagos se le suma al comprador en el checkout.
 - La validación del modelo con el abogado y con el contador.
@@ -150,7 +165,7 @@ Reemplazadas, se conservan como historia:
 | [Contrato de payments](/tecnico/payments/contract) | El contrato entre el api y payments: invokes, eventos y errores |
 | [Eventos de Stripe](/tecnico/webhooks/stripe) | Cómo entran los avisos del proveedor por webhooks |
 | [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `gateway.*`: la cuenta de pago de la tienda y el puente con payments (en migración) |
-| [api.merkaly.io `src/domain/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/finance) | Registros: pagos, reembolsos, retiros, contracargos y deudas (en migración) |
+| [api.merkaly.io `src/domain/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/finance) | Registros: pagos, reembolsos, transferencias al banco, contracargos y deudas (en migración) |
 
 ## Glosario
 

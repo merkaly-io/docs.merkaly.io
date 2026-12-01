@@ -1,10 +1,10 @@
 title: Estado de la deuda
 domain: pagos
-summary: 'Lo que la tienda le debe a Merkaly (finance.debts): lo liberado que no se recuperó en un reembolso, la tarifa del proveedor de pagos de un cobro reembolsado, un arrepentimiento dentro de los 7 días de la entrega o un contracargo perdido. Con deuda la tienda sigue vendiendo, pero no retira mientras su saldo sea negativo.'
+summary: 'Lo que la tienda le debe a Merkaly (finance.debts): lo liberado que no se recuperó en un reembolso, la tarifa del proveedor de pagos de un cobro reembolsado, un arrepentimiento dentro de los 7 días de la entrega o un contracargo perdido. Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.'
 term: debt
 order: 5
 states:
-  - { id: OPEN, col: 0, row: 0, initial: true, summary: 'Abierta: cuenta en contra del saldo de la tienda. Si el proveedor de productos devuelve el costo de la compra, esa parte se cancela.' }
+  - { id: OPEN, col: 0, row: 0, initial: true, summary: 'Abierta: anotada y visible para la tienda, solo como información. Si el proveedor de productos devuelve el costo de la compra, esa parte se cancela.' }
   - { id: SETTLED, col: 1, row: 0, summary: 'Saldada: la tienda ya no la debe.' }
 transitions:
-  - { from: OPEN, to: SETTLED, trigger: 'La deuda se cobra (cómo: por definir), o el reembolso del proveedor de productos la cancela entera' }
+  - { from: OPEN, to: SETTLED, trigger: 'La deuda se cobra (cómo: por definir; hoy nada la cobra), o el reembolso del proveedor de productos la cancela entera' }

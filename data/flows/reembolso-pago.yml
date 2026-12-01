@@ -41,7 +41,7 @@ steps:
   - node: api
     kind: error
     label: deuda
-    title: ¿Y si la tienda ya lo retiró?
+    title: ¿Y si ya se transfirió al banco de la tienda?
     description: La reversa falla por falta de saldo. Lo que no se pudo recuperar queda como deuda de la tienda.
     term: debt
   - node: api

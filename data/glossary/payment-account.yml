@@ -1,7 +1,7 @@
 name: cuenta de pago
 type: entity
 domain: pagos
-summary: 'La cuenta de la tienda en el proveedor de pagos. Una por organización, registrada por el comerciante en el admin, dentro del componente de registro del proveedor. Recibe las liberaciones y de ahí salen los retiros.'
+summary: 'La cuenta de la tienda en el proveedor de pagos. Una por organización, registrada por el comerciante en el admin, dentro del componente de registro del proveedor. Recibe las liberaciones y de ahí salen, solas, las transferencias a su banco.'
 owner: api
 relations: [gateway, payment-account-readiness, merkaly-main-account, release, withdrawal, personal-identity, payment-account-create, payment-account-session-create, payment-account-updated]
 details: 'Merkaly no tiene formulario propio: los datos del titular (persona o empresa), la cuenta bancaria, los documentos, la prueba de vida (selfie y documento) y la aceptación de los términos se cargan en el componente del proveedor, donde sí se ve su nombre. Merkaly no ve ni guarda esos datos: solo el id de la cuenta, el email de quien la abrió, el estado, los requisitos pendientes y el banco (nombre y últimos 4 dígitos). No hay credenciales por cuenta.'

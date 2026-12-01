@@ -1,0 +1,58 @@
+title: Transferencia automática al banco
+domain: pagos
+summary: El proveedor de pagos transfiere por sí solo el saldo de la cuenta de la tienda a su cuenta bancaria registrada. La tienda nunca lo pide. Merkaly anota cada transferencia cuando el proveedor la avisa.
+order: 8
+map: money
+steps:
+  - node: stripe
+    kind: command
+    label: transferencia diaria
+    title: El proveedor arma la transferencia
+    description: En Brasil el proveedor no permite transferencias a pedido. Lo liberado a la cuenta de la tienda sale solo, en una transferencia automática diaria, unos 30 días después de que el comprador pagó con una tarjeta brasileña.
+    term: withdrawal
+  - from: stripe
+    to: webhooks
+    kind: http
+    label: transferencia anunciada
+    title: El proveedor avisa la transferencia
+    description: Avisa cuando la crea, cuando sale al banco, cuando llega y si falla.
+  - from: webhooks
+    to: payments
+    kind: event
+    label: payment.stripe.webhook.received
+    title: El aviso llega a payments
+    term: payment-stripe-webhook-received
+  - from: payments
+    to: stripe
+    kind: http
+    label: leer la cuenta
+    title: payments lee la cuenta de la tienda
+    description: Una transferencia automática no trae referencia propia. payments lee la cuenta y toma su referencia (la organización). Si la cuenta no tiene referencia, el aviso se descarta con una advertencia.
+    term: payment-account
+  - from: payments
+    to: api
+    kind: event
+    label: payment.payout.created
+    title: Se anuncia la transferencia
+    description: Trae el monto, el estado y la fecha estimada de llegada al banco.
+    term: payment-payout-created
+  - node: api
+    kind: command
+    label: anota la transferencia
+    title: El api la anota
+    description: Una por transferencia del proveedor. Repetir el aviso no la duplica, y un aviso viejo nunca pisa un estado más nuevo. Aparece en los movimientos de la tienda.
+    term: withdrawal
+  - from: payments
+    to: api
+    kind: event
+    label: payment.payout.paid
+    title: La transferencia llega al banco
+    description: El api la marca pagada. Si falla o se cancela llega payment.payout.failed, también después de pagada si el banco la devuelve.
+    term: payment-payout-paid
+  - from: admin
+    to: api
+    kind: http
+    label: saldo y transferencias
+    title: El comerciante las ve en el admin
+    description: El admin muestra el saldo de la tienda y la lista de transferencias con monto, estado y fecha de llegada. No hay botón para retirar.
+    term: store-balance

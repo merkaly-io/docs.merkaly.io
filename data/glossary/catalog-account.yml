@@ -1,0 +1,8 @@
+name: cuenta de catálogo
+type: entity
+domain: proveedores
+summary: 'Una cuenta de AliExpress de Merkaly que se usa solo para leer el catálogo (vista previa, importación, sincronización, flete) de las tiendas que todavía no tienen su propia cuenta del proveedor conectada. Nunca compra.'
+owner: api
+relations: [supplier-account, supplier-connection, aliexpress, store-readiness]
+details: 'Es la conexión propia de una organización de Merkaly que no vende, indicada al api por configuración (ALIEXPRESS_CATALOG_ORGANIZATION) y conectada desde el dashboard como cualquier cliente; el dashboard muestra cuál es y su estado. Una tienda que lee con ella no acepta compras hasta tener su propia cuenta. Ver la decisión "Cuenta de catálogo de Merkaly".'
+source: api.merkaly.io src/domain/settings/providers/aliexpress/aliexpress.service.ts

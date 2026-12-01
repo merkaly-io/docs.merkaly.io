@@ -36,7 +36,7 @@ steps:
     kind: http
     label: crear venta (quotedTotal)
     title: El comprador confirma
-    description: 'El pedido lleva el total que vio. Si la tienda no puede vender, 503 antes de escribir nada.'
+    description: 'El pedido lleva el total que vio. Si la tienda no puede vender (sin cuenta de pagos lista o sin cuenta propia del proveedor), 503 STORE_NOT_SELLING antes de escribir nada.'
   - node: api
     kind: error
     label: '409 si cambió el total'

@@ -105,6 +105,46 @@ const entityMapSchema = z.object({ // one per domain, the file stem is the domai
   })),
 });
 
+const topologySchema = z.object({ // exchanges and queues of the broker: the single source of the messaging diagram and its tables
+  exchanges: z.array(z.object({
+    name: z.string(), // as in the broker: merkaly.api
+    note: z.string().optional(),
+    owner: z.string(), // who owns the domain, plain text
+    term: z.string().optional(), // glossary stem
+  })),
+  journeys: z.array(z.object({
+    hops: z.array(z.object({ // one message: publisher -> exchange -> queue -> its consumer
+      exchange: z.string(),
+      message: z.string().optional(), // routing key that travels
+      publisher: z.string(), // service id
+      queue: z.string(),
+    })),
+    id: z.string(),
+    summary: z.string(),
+    title: z.string(),
+  })),
+  queues: z.array(z.object({
+    bindings: z.array(z.object({
+      exchange: z.string(), // exchange name
+      keys: z.array(z.string()).optional(), // routing keys bound
+      origin: z.string().optional(), // where the publisher gets them from: Auth0, ruta /stripe
+      publishers: z.array(z.string()).optional(), // service ids that publish those keys
+    })),
+    consumer: z.string(), // service id
+    name: z.string(), // as in the broker: merkaly.api-payments
+    note: z.string().optional(),
+    retry: z.boolean(), // has .retry and .dlq
+    term: z.string().optional(), // glossary stem
+  })),
+  services: z.array(z.object({
+    caption: z.string().optional(), // what it publishes, shown under the publisher
+    id: z.string(),
+    label: z.string(),
+    term: z.string().optional(), // glossary stem
+  })),
+  title: z.string(),
+});
+
 export default defineContentConfig({
   collections: {
     entities: defineCollection({ schema: entityMapSchema, source: { cwd: getDataDir('entities'), include: '*.yml' }, type: 'data' }),
@@ -112,5 +152,6 @@ export default defineContentConfig({
     glossary: defineCollection({ schema: glossarySchema, source: { cwd: getDataDir('glossary'), include: '*.yml' }, type: 'data' }),
     lifecycles: defineCollection({ schema: lifecycleSchema, source: { cwd: getDataDir('lifecycles'), include: '*.yml' }, type: 'data' }),
     maps: defineCollection({ schema: mapSchema, source: { cwd: getDataDir('maps'), include: '*.yml' }, type: 'data' }),
+    topologies: defineCollection({ schema: topologySchema, source: { cwd: getDataDir('topologies'), include: '*.yml' }, type: 'data' }),
   },
 });

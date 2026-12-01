@@ -1,4 +1,4 @@
-import type { EntitiesCollectionItem, FlowsCollectionItem, GlossaryCollectionItem, LifecyclesCollectionItem, MapsCollectionItem } from '@nuxt/content';
+import type { EntitiesCollectionItem, FlowsCollectionItem, GlossaryCollectionItem, LifecyclesCollectionItem, MapsCollectionItem, TopologiesCollectionItem } from '@nuxt/content';
 
 export interface DocsIndex {
   entities: EntitiesCollectionItem[];
@@ -6,18 +6,20 @@ export interface DocsIndex {
   lifecycles: LifecyclesCollectionItem[];
   maps: MapsCollectionItem[];
   terms: GlossaryCollectionItem[];
+  topologies: TopologiesCollectionItem[];
 }
 
 export const loadDocsIndex = async (): Promise<DocsIndex> => {
-  const [entities, flows, lifecycles, maps, terms] = await Promise.all([
+  const [entities, flows, lifecycles, maps, terms, topologies] = await Promise.all([
     queryCollection('entities').all(),
     queryCollection('flows').order('order', 'ASC').all(),
     queryCollection('lifecycles').order('order', 'ASC').all(),
     queryCollection('maps').all(),
     queryCollection('glossary').order('name', 'ASC').all(),
+    queryCollection('topologies').all(),
   ]);
 
-  return { entities, flows, lifecycles, maps, terms };
+  return { entities, flows, lifecycles, maps, terms, topologies };
 };
 
 export const getFlowTermStems = (flow: FlowsCollectionItem, index: DocsIndex) => { // the messages and the nodes the flow touches

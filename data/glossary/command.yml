@@ -4,7 +4,6 @@ domain: plataforma
 summary: 'Una orden para otro servicio, sin respuesta: se publica en el exchange del destino. Ejemplos: email.send para signals y order.purchase.place, que el api se manda a sí mismo.'
 relations:
   - emit
-  - invoke
   - email-send
   - order-purchase-place
   - settings-provider-product-sync

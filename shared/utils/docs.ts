@@ -1,8 +1,8 @@
-export const TERM_TYPES = ['entity', 'status', 'event', 'command', 'invoke', 'exchange', 'queue', 'service', 'provider', 'concept'] as const;
+export const TERM_TYPES = ['entity', 'status', 'event', 'command', 'route', 'exchange', 'queue', 'service', 'provider', 'concept'] as const;
 
 export const NODE_KINDS = ['actor', 'app', 'provider', 'gate', 'exchange', 'queue', 'service'] as const;
 
-export const STEP_KINDS = ['event', 'invoke', 'reply', 'http', 'error', 'command'] as const;
+export const STEP_KINDS = ['event', 'reply', 'http', 'error', 'command'] as const;
 
 export const DOMAINS = ['identidad', 'tienda', 'catalogo', 'pedidos', 'pagos', 'proveedores', 'plataforma'] as const; // order of the sidebar
 

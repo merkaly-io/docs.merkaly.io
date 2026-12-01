@@ -1,8 +1,8 @@
-name: payment.stripe.webhook.received
+name: payment.notification.received
 type: event
 domain: pagos
-summary: Aviso crudo de Stripe que webhooks entrega a payments, ya con la firma verificada. payments lo traduce a payment.*.
+summary: 'Aviso crudo del proveedor de pagos que webhooks entrega a payments, ya con la firma verificada. payments lo traduce a payment.*.'
 owner: payments
-relations: [stripe, webhooks, merkaly-payments-stripe, payment-charge-paid]
-details: 'Entra por la ruta /stripe de webhooks. Un tipo y una cola por proveedor.'
+relations: [stripe, webhooks, merkaly-payments-notifications, payment-charge-paid]
+details: 'El proveedor viaja en el campo source del sobre (hoy stripe), no en el nombre: ninguna cola ni mensaje lleva el nombre de un proveedor. Los avisos de Stripe entran por la ruta /stripe de webhooks. Hasta el 2026-12-01 se llamaba payment.stripe.webhook.received.'
 source: webhooks.merkaly.io src/app.routes.ts

@@ -1,7 +1,8 @@
-name: payment.account.create
-type: invoke
+name: 'POST /accounts'
+type: route
 domain: pagos
 summary: 'Abre la cuenta de pago de una tienda en el proveedor, solo con la organización como referencia, el email de quien la abre y la dirección de la tienda. El resto lo carga el comerciante en el componente de registro del proveedor.'
 owner: payments
-relations: [merkaly-payments-invokes, payment-account, payment-account-readiness, payment-account-session-create]
-source: payments.merkaly.io src/contract
+relations: [payments, payment-account, payment-account-readiness, payment-account-session-create]
+details: 'Ruta HTTP de payments: el api la llama por la red privada de Railway. Hasta el 2026-12-01 era el invoke payment.account.create por RabbitMQ. La cuenta nueva se crea con el id de la organización como nombre comercial (business_profile.name), así el panel de la plataforma la lista por organización.'
+source: payments.merkaly.io src/controllers/account.controller.ts

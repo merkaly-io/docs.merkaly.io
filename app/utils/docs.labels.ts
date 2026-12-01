@@ -8,9 +8,9 @@ export const TERM_TYPE_LABELS: Record<TermType, string> = {
   entity: 'entidad',
   event: 'evento',
   exchange: 'exchange',
-  invoke: 'invoke',
   provider: 'proveedor externo',
   queue: 'cola',
+  route: 'ruta HTTP',
   service: 'servicio',
   status: 'estado',
 };
@@ -21,9 +21,9 @@ export const TERM_TYPE_COLORS: Record<TermType, 'primary' | 'secondary' | 'succe
   entity: 'primary',
   event: 'warning',
   exchange: 'secondary',
-  invoke: 'info',
   provider: 'neutral',
   queue: 'success',
+  route: 'info',
   service: 'info',
   status: 'primary',
 };
@@ -33,7 +33,6 @@ export const STEP_KIND_LABELS: Record<StepKind, string> = {
   error: 'error',
   event: 'evento',
   http: 'HTTP',
-  invoke: 'invoke (pregunta)',
   reply: 'respuesta',
 };
 

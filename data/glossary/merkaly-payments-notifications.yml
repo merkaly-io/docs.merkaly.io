@@ -1,6 +1,7 @@
-name: merkaly.payments-stripe
+name: merkaly.payments-notifications
 type: queue
 domain: pagos
-summary: Cola de payments con los avisos crudos de Stripe (payment.stripe.webhook.received).
+summary: 'Cola de payments con los avisos crudos del proveedor de pagos (payment.notification.received). Sirve a cualquier proveedor: el nombre de la cola no lo nombra.'
 owner: payments
-relations: [merkaly-payments, payment-stripe-webhook-received, stripe]
+relations: [merkaly-payments, payment-notification-received, stripe]
+details: 'La publica webhooks desde su ruta /stripe y la consume payments, con su .retry y su .dlq. Hasta el 2026-12-01 se llamaba merkaly.payments-stripe.'

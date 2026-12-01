@@ -20,13 +20,13 @@ steps:
     kind: command
     label: ¿ya tiene cuenta?
     title: El api reutiliza la cuenta o la abre
-    description: Si la organización ya tiene cuenta, la reutiliza. Si no, arma el pedido con la organización como referencia, el email de quien la abre y la dirección de la tienda.
+    description: 'Si la organización ya tiene cuenta, la reutiliza. Si no, arma el pedido con la organización como referencia, el email de quien la abre y la dirección de la tienda. Si la cuenta guardada ya no existe en el proveedor (cuenta no encontrada), borra el registro y abre una nueva en la misma llamada.'
   - from: api
     to: payments
     kind: http
     label: POST /accounts
     title: El api le pide la cuenta a payments
-    description: Solo la primera vez.
+    description: 'Solo cuando no hay cuenta, con un intento (attempt) nuevo. Tras un corte (502 o 504) repite el mismo intento, para no duplicar la cuenta.'
     term: payment-account-create
   - from: payments
     to: stripe

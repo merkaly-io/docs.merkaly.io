@@ -29,6 +29,7 @@ data/
   entities/<domain>.yml  # entity map of a domain: entities on a grid and their relations
   glossary/<stem>.yml    # one file per term
   maps/<stem>.yml        # node layouts shared by flows (messaging.yml: providers, gate, exchanges, queues, services)
+  topologies/<stem>.yml  # exchanges, queues and journeys of the broker (messaging.yml), source of the messaging map and tables
   flows/<stem>.yml       # one file per flow, steps over a map
   lifecycles/<stem>.yml  # one file per state machine
 content.config.ts        # zod schemas of the data collections
@@ -36,6 +37,7 @@ app/
   components/entity/     # EntityMap (interactive entity map with animated relations)
   components/flow/       # FlowPlayer (animated SVG player), FlowLegend
   components/state/      # StateMachine (interactive state machine)
+  components/topology/   # TopologyMap (animated exchanges and queues map), TopologyName
   components/glossary/   # GlossaryTermList (search and filter), GlossaryTermBadge
   components/content/    # MDC components usable from markdown, plus the ProsePre override for mermaid
   components/app|docs/   # Docus overrides: header links (AppHeaderCTA), grouped sidebar (DocsAsideLeftBody, AppHeaderBody)
@@ -131,6 +133,42 @@ steps:
 A new node goes in the map (`data/maps/<stem>.yml`) with its position (`x`, `y`, `w`, `h` in a `width` x
 `height` viewBox), `kind` (actor, app, provider, gate, exchange, queue, service) and its glossary `term`. Embed a flow in any
 markdown page with `::content-flow{flow="pago-confirmado-asaas"}` (`autoplay` optional).
+
+## Change an exchange or a queue
+
+Any change to the exchanges or the queues of the broker (add, rename, rebind, remove, new routing key) updates
+`data/topologies/messaging.yml` in the same piece of work. It is the single source of the map and of the two tables
+in `/plataforma/mensajeria` (`::content-topology`, `::content-topology-exchanges`, `::content-topology-queues`) and
+of the topology section of `/llms-full.txt`: never write those tables by hand.
+
+```yaml
+services:                        # file order = column order (who publishes, who consumes) and color (--mk-series-N)
+  - { id: api, label: api, caption: eventos, comandos e invokes, term: api }
+exchanges:
+  - { name: merkaly.api, owner: api, term: merkaly-api }   # note: optional
+queues:                          # file order = top to bottom
+  - name: merkaly.api-procurement
+    consumer: api                # service id
+    retry: true                  # has .retry and .dlq
+    term: merkaly-api-procurement
+    bindings:
+      - exchange: merkaly.api
+        keys: [order.sale.paid, order.purchase.place]  # linked to the glossary term with that exact name
+        publishers: [api]        # service ids; the publisher to exchange lines come from here
+        origin: AliExpress       # optional, where the publisher gets them from
+journeys:                        # the buttons above the map
+  - id: compra
+    title: Compra automática al proveedor
+    summary: One or two lines.
+    hops:                        # in order, one message each; the consumer comes from the queue
+      - { publisher: api, exchange: merkaly.api, queue: merkaly.api-procurement, message: order.sale.paid }
+```
+
+Nothing has coordinates: queues are stacked in file order and every other column is placed at the average height of
+what it connects to (`app/utils/topology.view.ts`). A new queue also needs its glossary term (`type: queue`). Broken
+references (unknown exchange, service, queue or term, a journey hop that no binding allows) fail `pnpm build` (the page
+answers 500 while prerendering and the `prerender:done` hook in `nuxt.config.ts` stops the build) and show as a warning
+above the map in `pnpm dev`. No live figures (message counts, consumers): the docs describe the design.
 
 ## Add a state machine
 

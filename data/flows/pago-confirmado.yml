@@ -58,13 +58,13 @@ steps:
     description: 'emit() publica en su propio exchange. No sabe quién lo escucha: pub/sub.'
     term: payment-charge-paid
   - from: x-payments
-    to: q-api-payments
+    to: q-payments-charges
     kind: event
     label: payment.charge.paid
     title: Rabbit copia a los suscritos
-    description: 'merkaly.api-payments está enlazada a merkaly.payments (from: "payments"). Si mañana signals también quiere enterarse, enlaza su cola y nadie más cambia.'
+    description: 'merkaly.payments-charges está enlazada a merkaly.payments y la consume el api (from: "payments"). Si mañana signals también quiere enterarse, no puede colgarse de esta cola (RabbitMQ le daría cada mensaje a uno solo): necesita otra cola, con otro tema.'
     term: payment-charge-paid
-  - from: q-api-payments
+  - from: q-payments-charges
     to: api
     kind: event
     label: '@HandleEvent'

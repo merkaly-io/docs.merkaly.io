@@ -44,13 +44,13 @@ steps:
     description: 'emit publica en su propio exchange. payments no sabe quién escucha: pub/sub.'
     term: payment-charge-paid
   - from: x-payments
-    to: q-api-payments
+    to: q-payments-charges
     kind: event
     label: payment.charge.paid
-    title: Llega a la cola del api
-    description: 'merkaly.api-payments vive en el api pero está ligada al exchange de payments (from: "payments").'
-    term: merkaly-api-payments
-  - from: q-api-payments
+    title: Llega a la cola de cobros
+    description: 'merkaly.payments-charges lleva el nombre del dueño de los mensajes (payments) y su tema. La consume el api, que la declara con from: "payments".'
+    term: merkaly-payments-charges
+  - from: q-payments-charges
     to: api
     kind: event
     label: '@HandleEvent'

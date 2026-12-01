@@ -3,5 +3,5 @@ type: event
 domain: pagos
 summary: 'El reembolso llegó al comprador. Puede repetirse para el mismo reembolso.'
 owner: payments
-relations: [merkaly-api-payments, refund, charge-status-refunded]
+relations: [merkaly-payments-refunds, refund, charge-status-refunded]
 source: payments.merkaly.io src/contract

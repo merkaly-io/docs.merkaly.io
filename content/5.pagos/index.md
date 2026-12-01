@@ -6,7 +6,7 @@ navigation:
   icon: i-lucide-layers
 ---
 
-> **Estado (2026-12-01):** este modelo está decidido. Desde el 2026-12-01 las transferencias al banco son automáticas y las deudas solo se anotan. El código de payments y de webhooks ya está mergeado; el api y los frontends están en curso. Nada está desplegado: producción todavía corre con el proveedor anterior (Asaas, con Pix). Ver [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera).
+> **Estado (2026-12-01):** este modelo está decidido. Desde el 2026-12-01 las transferencias al banco son automáticas y las deudas solo se anotan. Está desplegado en producción (payments, webhooks, api y frontends) con el proveedor en modo de prueba; el proveedor anterior (Asaas, con Pix) ya no se usa. Ver [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera).
 
 ## Qué es
 

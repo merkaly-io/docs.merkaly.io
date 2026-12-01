@@ -1,0 +1,181 @@
+title: Exchanges y colas de RabbitMQ
+services: # column order: who publishes (left) and who consumes (right)
+  - id: webhooks
+    label: webhooks
+    caption: Stripe · AliExpress · Auth0
+    term: webhooks
+  - id: api
+    label: api
+    caption: eventos, comandos e invokes
+    term: api
+  - id: payments
+    label: payments
+    caption: eventos payment.*
+    term: payments
+  - id: signals
+    label: signals
+    term: signals
+exchanges:
+  - name: merkaly.auth
+    owner: Auth0, vía webhooks
+    note: No hay un servicio auth que consuma, lo escucha el api.
+    term: merkaly-auth
+  - name: merkaly.api
+    owner: api
+    term: merkaly-api
+  - name: merkaly.payments
+    owner: payments
+    term: merkaly-payments
+  - name: merkaly.signals
+    owner: signals
+    term: merkaly-signals
+queues: # drawn top to bottom in this order; named by the owner (its exchange) and the topic, one exchange per queue
+  - name: merkaly.auth-identity
+    consumer: api
+    retry: true
+    term: merkaly-auth-identity
+    bindings:
+      - exchange: merkaly.auth
+        keys: [identity.organization.*]
+        publishers: [webhooks]
+        origin: Auth0
+  - name: merkaly.api-account
+    consumer: api
+    retry: true
+    term: merkaly-api-account
+    bindings:
+      - exchange: merkaly.api
+        keys: [account.user.linked]
+        publishers: [api]
+  - name: merkaly.api-provider
+    consumer: api
+    retry: true
+    term: merkaly-api-provider
+    bindings:
+      - exchange: merkaly.api
+        keys: [provider.order.status_changed, provider.product.updated]
+        publishers: [webhooks]
+        origin: AliExpress
+  - name: merkaly.api-procurement
+    consumer: api
+    retry: true
+    term: merkaly-api-procurement
+    bindings:
+      - exchange: merkaly.api
+        keys: [order.sale.paid, order.purchase.place]
+        publishers: [api]
+  - name: merkaly.api-catalog
+    consumer: api
+    retry: true
+    term: merkaly-api-catalog
+    bindings:
+      - exchange: merkaly.api
+        keys: [settings.provider.product.sync]
+        publishers: [api]
+  - name: merkaly.payments-charges
+    consumer: api
+    retry: true
+    term: merkaly-payments-charges
+    bindings:
+      - exchange: merkaly.payments
+        keys: [payment.charge.paid, payment.charge.failed, payment.charge.expired, payment.charge.cancelled]
+        publishers: [payments]
+        origin: avisos ya traducidos
+  - name: merkaly.payments-refunds
+    consumer: api
+    retry: true
+    term: merkaly-payments-refunds
+    bindings:
+      - exchange: merkaly.payments
+        keys: [payment.refund.succeeded, payment.refund.failed]
+        publishers: [payments]
+        origin: avisos ya traducidos
+  - name: merkaly.payments-disputes
+    consumer: api
+    retry: true
+    term: merkaly-payments-disputes
+    bindings:
+      - exchange: merkaly.payments
+        keys: [payment.dispute.opened, payment.dispute.updated, payment.dispute.closed]
+        publishers: [payments]
+        origin: avisos ya traducidos
+  - name: merkaly.payments-accounts
+    consumer: api
+    retry: true
+    term: merkaly-payments-accounts
+    bindings:
+      - exchange: merkaly.payments
+        keys: [payment.account.updated]
+        publishers: [payments]
+        origin: avisos ya traducidos
+  - name: merkaly.payments-payouts
+    consumer: api
+    retry: true
+    term: merkaly-payments-payouts
+    bindings:
+      - exchange: merkaly.payments
+        keys: [payment.payout.created, payment.payout.paid, payment.payout.failed]
+        publishers: [payments]
+        origin: avisos ya traducidos
+  - name: merkaly.payments-stripe
+    consumer: payments
+    retry: true
+    term: merkaly-payments-stripe
+    bindings:
+      - exchange: merkaly.payments
+        keys: [payment.stripe.webhook.received]
+        publishers: [webhooks]
+        origin: ruta /stripe
+  - name: merkaly.payments-invokes
+    consumer: payments
+    retry: false
+    term: merkaly-payments-invokes
+    bindings:
+      - exchange: merkaly.payments
+        keys: [payment.charge.*, payment.refund.*, payment.release.*, payment.dispute.*, payment.account.*, payment.payout.read, payment.balance.read]
+        publishers: [api]
+        origin: invokes
+  - name: merkaly.signals-emails
+    consumer: signals
+    retry: true
+    term: merkaly-signals-emails
+    bindings:
+      - exchange: merkaly.signals
+        keys: [email.send]
+        publishers: [api]
+        origin: pedido creado al comprador
+journeys: # each hop is one message: who publishes it, in which exchange and the queue that receives it
+  - id: cobro
+    title: Un comprador paga
+    summary: El api le pregunta a payments (crear el cobro). Stripe avisa por webhooks, payments lo traduce y el api recibe el cobro pagado.
+    hops:
+      - { publisher: api, exchange: merkaly.payments, queue: merkaly.payments-invokes, message: payment.charge.create }
+      - { publisher: webhooks, exchange: merkaly.payments, queue: merkaly.payments-stripe, message: payment.stripe.webhook.received }
+      - { publisher: payments, exchange: merkaly.payments, queue: merkaly.payments-charges, message: payment.charge.paid }
+  - id: compra
+    title: Compra automática al proveedor
+    summary: Tras un pago, el api se avisa a sí mismo que la venta está pagada y se manda una orden por cada compra a AliExpress.
+    hops:
+      - { publisher: api, exchange: merkaly.api, queue: merkaly.api-procurement, message: order.sale.paid }
+      - { publisher: api, exchange: merkaly.api, queue: merkaly.api-procurement, message: order.purchase.place }
+  - id: entrega
+    title: AliExpress avisa un cambio
+    summary: El aviso entra por webhooks al exchange del api. Con la entrega, el api libera la ganancia de ese paquete preguntándole a payments.
+    hops:
+      - { publisher: webhooks, exchange: merkaly.api, queue: merkaly.api-provider, message: provider.order.status_changed }
+      - { publisher: api, exchange: merkaly.payments, queue: merkaly.payments-invokes, message: payment.release.create }
+  - id: producto
+    title: Sincronizar un producto
+    summary: Cuando un producto entra a un carrito o el comerciante lo pide, el api se manda una orden y la procesa en segundo plano.
+    hops:
+      - { publisher: api, exchange: merkaly.api, queue: merkaly.api-catalog, message: settings.provider.product.sync }
+  - id: identidad
+    title: Cambios de equipo en Auth0
+    summary: Auth0 avisa por webhooks y el api actualiza los miembros y las organizaciones.
+    hops:
+      - { publisher: webhooks, exchange: merkaly.auth, queue: merkaly.auth-identity, message: identity.organization.* }
+  - id: email
+    title: Email al comprador
+    summary: El api le ordena a signals enviar el email.
+    hops:
+      - { publisher: api, exchange: merkaly.signals, queue: merkaly.signals-emails, message: email.send }

@@ -1,0 +1,13 @@
+name: merkaly.api-account
+type: queue
+domain: identidad
+summary: 'Cola del api con account.user.linked, que el propio api publica y consume para mover los datos de un usuario vinculado.'
+owner: api
+relations:
+  - merkaly-api
+  - account-user-linked
+  - account-linking
+  - retry-queue
+  - dead-letter-queue
+details: 'Antes compartía cola con los avisos de Auth0. Como una cola se liga a un solo exchange, lo que el api publica en merkaly.api tiene su propia cola.'
+source: '@merkaly/nest src/rabbit/rabbit.names.ts'

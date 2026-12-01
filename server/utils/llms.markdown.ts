@@ -1,4 +1,4 @@
-import type { EntitiesCollectionItem, FlowsCollectionItem, GlossaryCollectionItem, LifecyclesCollectionItem, MapsCollectionItem } from '@nuxt/content';
+import type { EntitiesCollectionItem, FlowsCollectionItem, GlossaryCollectionItem, LifecyclesCollectionItem, MapsCollectionItem, TopologiesCollectionItem } from '@nuxt/content';
 
 export const renderTermMarkdown = (term: GlossaryCollectionItem) => [
   `## ${term.name} (${term.type})`,
@@ -51,5 +51,33 @@ export const renderEntityMapMarkdown = (map: EntitiesCollectionItem) => {
     '',
     '### Relaciones',
     ...map.relations.map(relation => `- ${labels[relation.from] ?? relation.from} ${relation.label} ${labels[relation.to] ?? relation.to} (${relation.many ? 'uno a muchos' : 'uno a uno'})`),
+  ].join('\n');
+};
+
+export const renderTopologyMarkdown = (topology: TopologiesCollectionItem) => {
+  const labels = Object.fromEntries(topology.services.map(service => [service.id, service.label]));
+  const consumers = Object.fromEntries(topology.queues.map(queue => [queue.name, labels[queue.consumer] ?? queue.consumer]));
+
+  return [
+    `## ${topology.title}`,
+    '',
+    '### Exchanges',
+    ...topology.exchanges.map(exchange => `- ${exchange.name} (dueño: ${exchange.owner})${exchange.note ? `: ${exchange.note}` : ''}`),
+    '',
+    '### Colas',
+    ...topology.queues.map(queue => [
+      `- ${queue.name}: la consume ${consumers[queue.name]}, ${queue.retry ? 'con .retry y .dlq' : 'sin .retry ni .dlq'}.${queue.note ? ` ${queue.note}` : ''}`,
+      ...queue.bindings.map((binding) => {
+        const publishers = (binding.publishers ?? []).map(id => labels[id] ?? id).join(', ') || 'nadie';
+
+        return `  - ligada a ${binding.exchange}: ${(binding.keys ?? []).join(', ') || 'sin mensajes hoy'} (publica: ${publishers}${binding.origin ? `, ${binding.origin}` : ''})`;
+      }),
+    ].join('\n')),
+    '',
+    '### Recorridos',
+    ...topology.journeys.map(journey => [
+      `- ${journey.title}: ${journey.summary}`,
+      ...journey.hops.map((hop, index) => `  ${index + 1}. ${labels[hop.publisher] ?? hop.publisher} -> ${hop.exchange} -> ${hop.queue} -> ${consumers[hop.queue] ?? '?'}${hop.message ? ` (${hop.message})` : ''}`),
+    ].join('\n')),
   ].join('\n');
 };

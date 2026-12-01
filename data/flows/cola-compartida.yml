@@ -4,19 +4,19 @@ summary: 'Limitación actual: un api local conectado al mismo broker consume de 
 order: 9
 steps:
   - from: x-payments
-    to: q-api-payments
+    to: q-payments-charges
     kind: event
     label: payment.charge.paid
-    title: Llega un evento a la cola del api
-    description: 'Hay una sola cola merkaly.api-payments por broker, no una por entorno.'
-    term: merkaly-api-payments
-  - from: q-api-payments
+    title: Llega un evento a la cola de cobros
+    description: 'Hay una sola cola merkaly.payments-charges por broker, no una por entorno.'
+    term: merkaly-payments-charges
+  - from: q-payments-charges
     to: api
     kind: event
     label: mensaje 1
     title: Producción toma uno
     description: 'Con dos consumidores en la misma cola, RabbitMQ reparte los mensajes por turnos.'
-  - from: q-api-payments
+  - from: q-payments-charges
     to: api-local
     kind: error
     label: mensaje 2
@@ -32,7 +32,7 @@ steps:
     kind: event
     label: order.sale.paid
     title: Lo mismo con cualquier cola
-    description: 'Pasa en todas: payments, provider, identity, procurement y las de invokes.'
+    description: 'Pasa en todas las colas que consume el api: las cinco de avisos de pagos, identity, account, provider, procurement y catalog.'
     term: merkaly-api-procurement
   - from: q-api-procurement
     to: api-local

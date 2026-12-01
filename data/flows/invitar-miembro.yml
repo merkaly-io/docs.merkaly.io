@@ -57,11 +57,11 @@ steps:
     title: webhooks entrega en merkaly.auth
     term: identity-organization-member
   - from: x-auth
-    to: q-api-identity
+    to: q-auth-identity
     kind: event
     label: identity.organization.member.added
-    title: Enrutado a la cola del api
-  - from: q-api-identity
+    title: Enrutado a la cola de identidad
+  - from: q-auth-identity
     to: api
     kind: event
     label: '@HandleEvent'

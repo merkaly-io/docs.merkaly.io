@@ -3,6 +3,6 @@ type: event
 domain: pagos
 summary: 'El proveedor de pagos anunció una transferencia automática de la cuenta de la tienda a su banco, o esa transferencia salió hacia el banco.'
 owner: payments
-relations: [merkaly-api-payments, withdrawal, payment-payout-paid, payment-payout-failed]
+relations: [merkaly-payments-payouts, withdrawal, payment-payout-paid, payment-payout-failed]
 details: 'Datos: { payout, account, reference, amount, status, arrivesAt }. reference es la organización, leída de la cuenta de la tienda. status es PENDING o IN_TRANSIT. El api anota la transferencia con este evento.'
 source: payments.merkaly.io src/contract

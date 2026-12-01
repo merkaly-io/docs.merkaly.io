@@ -3,5 +3,5 @@ type: event
 domain: pagos
 summary: 'El cobro fue pagado. El api relee el cobro y sincroniza la venta.'
 owner: payments
-relations: [merkaly-api-payments, payment-charge, charge-status-paid]
+relations: [merkaly-payments-charges, payment-charge, charge-status-paid]
 source: payments.merkaly.io src/contract

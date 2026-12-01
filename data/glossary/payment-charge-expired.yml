@@ -3,5 +3,5 @@ type: event
 domain: pagos
 summary: 'El cobro venció sin pagarse (un boleto).'
 owner: payments
-relations: [merkaly-api-payments, payment-charge, charge-status-expired]
+relations: [merkaly-payments-charges, payment-charge, charge-status-expired]
 source: payments.merkaly.io src/contract

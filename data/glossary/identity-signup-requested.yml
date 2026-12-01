@@ -6,6 +6,5 @@ details: 'Ni webhooks lo publica ni el api lo escucha. Solo queda el tipo export
 relations:
   - auth0
   - merkaly-auth
-  - merkaly-api-identity
   - www-onboarding
 source: '@merkaly/nest docs/events.md'

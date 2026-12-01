@@ -3,5 +3,5 @@ type: event
 domain: pagos
 summary: 'El cobro fue cancelado antes de pagarse.'
 owner: payments
-relations: [merkaly-api-payments, payment-charge, charge-status-cancelled]
+relations: [merkaly-payments-charges, payment-charge, charge-status-cancelled]
 source: payments.merkaly.io src/contract

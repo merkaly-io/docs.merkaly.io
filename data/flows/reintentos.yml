@@ -3,7 +3,7 @@ domain: plataforma
 summary: 'Un error pasajero no pierde el mensaje: espera 30 s en la cola .retry, vuelve hasta 5 veces y, si sigue fallando, queda 14 días en la .dlq. Un rechazo definitivo se confirma y queda en el log.'
 order: 6
 steps:
-  - from: q-api-payments
+  - from: q-payments-charges
     to: api
     kind: event
     label: payment.charge.paid
@@ -28,12 +28,12 @@ steps:
     title: TTL de 30 s
     description: 'La cola .retry no tiene consumidores: su x-message-ttl hace esperar el mensaje.'
   - from: q-retry
-    to: q-api-payments
+    to: q-payments-charges
     kind: event
     label: TTL vence
     title: Vuelve a la cola
-    description: Al vencer, el broker lo devuelve a merkaly.api-payments (dead letter por el exchange por defecto) con el header x-merkaly-retries.
-  - from: q-api-payments
+    description: Al vencer, el broker lo devuelve a merkaly.payments-charges (dead letter por el exchange por defecto) con el header x-merkaly-retries.
+  - from: q-payments-charges
     to: api
     kind: event
     label: intentos 2 a 5

@@ -79,6 +79,6 @@ steps:
     kind: reply
     label: PaymentRefund
     title: La respuesta vuelve al api
-    description: 'El reembolso sale del saldo de la plataforma. Cuando termine, el proveedor avisará por webhooks y llegará payment.refund.succeeded a merkaly.api-payments, como en el flujo del pago.'
+    description: 'El reembolso sale del saldo de la plataforma. Cuando termine, el proveedor avisará por webhooks y llegará payment.refund.succeeded a merkaly.payments-refunds, la cola de reembolsos.'
     term: payment-refund-succeeded
 map: messaging

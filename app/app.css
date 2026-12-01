@@ -39,6 +39,12 @@
   --mk-kind-command: #db2777;
   --mk-edge: #c9c8bf;
   --mk-state-flag: #0f766e;
+  --mk-series-1: #b3541e; /* one per publishing service, in file order */
+  --mk-series-2: #2563eb;
+  --mk-series-3: #7c3aed;
+  --mk-series-4: #0f8a6a;
+  --mk-series-5: #be185d;
+  --mk-series-6: #8a6d00;
 }
 
 .dark {
@@ -66,6 +72,12 @@
   --mk-kind-command: #f58bbd;
   --mk-edge: #3a3c47;
   --mk-state-flag: #5fd3c4;
+  --mk-series-1: #f0a36b;
+  --mk-series-2: #7fb0ff;
+  --mk-series-3: #b3a2ff;
+  --mk-series-4: #5fd3b3;
+  --mk-series-5: #f58bbd;
+  --mk-series-6: #e6c65a;
 }
 
 h1, h2, h3, h4 {

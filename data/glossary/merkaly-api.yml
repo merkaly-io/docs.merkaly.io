@@ -1,12 +1,11 @@
 name: merkaly.api
 type: exchange
 domain: plataforma
-summary: Exchange del api. Recibe los avisos de AliExpress, los eventos propios del api y los invokes que el api responde.
+summary: Exchange del api. Recibe los avisos de AliExpress y los eventos y comandos propios del api. El api no responde invokes.
 owner: api
 relations:
   - merkaly-api-provider
-  - merkaly-api-invokes
-  - merkaly-api-identity
+  - merkaly-api-account
   - merkaly-api-procurement
   - merkaly-api-catalog
 source: '@merkaly/nest docs/events.md'

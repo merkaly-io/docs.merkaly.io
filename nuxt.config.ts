@@ -20,6 +20,16 @@ export default defineNuxtConfig({
 
   devtools: { enabled: false },
 
+  hooks: {
+    'nitro:init': (nitro) => {
+      nitro.hooks.hook('prerender:done', ({ failedRoutes }) => { // a page that answers 500 (broken data references) fails the build
+        const broken = failedRoutes.filter(route => route.error?.statusCode === 500).map(route => route.route);
+
+        if (broken.length) throw new Error(`Prerender failed with 500: ${broken.join(', ')}`);
+      });
+    },
+  },
+
   fonts: {
     families: [{ global: true, name: 'Manrope', provider: 'google', weights: [600, 700, 800] }], // headings (brand sheet), self-hosted at build
   },

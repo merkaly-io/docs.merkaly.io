@@ -3,6 +3,6 @@ type: event
 domain: pagos
 summary: 'La transferencia al banco falló o se canceló. También puede llegar después de pagada, si el banco la devuelve.'
 owner: payments
-relations: [merkaly-api-payments, withdrawal, payment-payout-created, payment-payout-paid]
+relations: [merkaly-payments-payouts, withdrawal, payment-payout-created, payment-payout-paid]
 details: 'Datos: { payout, account, reference, amount, status, arrivesAt }, con status FAILED o CANCELLED. reference es la organización, leída de la cuenta de la tienda.'
 source: payments.merkaly.io src/contract

@@ -4,7 +4,6 @@ domain: plataforma
 summary: 'Una pregunta con respuesta (RPC) por RabbitMQ. Quien pregunta publica en la cola -invokes del otro servicio y espera la respuesta por amq.rabbitmq.reply-to, con un tiempo límite.'
 relations:
   - merkaly-payments-invokes
-  - merkaly-api-invokes
   - payment-charge-create
 details: 'Espera 5 s por defecto; cada llamada puede pasar su propio timeout (por ejemplo, del api a payments). No tiene .retry ni .dlq: si no hay respuesta a tiempo, falla y quien preguntó decide qué hacer. La cola descarta lo que nadie atendió en 30 s y el consumidor descarta lo que ya venció.'
 source: '@merkaly/nest src/rabbit/events.publisher.ts'

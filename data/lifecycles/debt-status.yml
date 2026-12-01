@@ -1,6 +1,6 @@
 title: Estado de la deuda
 domain: pagos
-summary: 'Lo que la tienda le debe a Merkaly (finance.debts): lo liberado que no se recuperó en un reembolso, la tarifa del proveedor de pagos de un cobro reembolsado, un arrepentimiento dentro de los 7 días de la entrega o un contracargo perdido. Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.'
+summary: 'Lo que la tienda le debe a Merkaly (finance.debts): lo liberado que no se recuperó en un reembolso, la tarifa del proveedor de pagos de un cobro reembolsado, un arrepentimiento dentro de los 7 días de la entrega (todo lo que cobró el proveedor: productos, flete e impuestos) o un contracargo perdido. Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.'
 term: debt
 order: 5
 states:

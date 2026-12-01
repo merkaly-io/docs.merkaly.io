@@ -83,6 +83,7 @@ La compra automática, paso a paso:
 - [El estado de la venta se deriva](/pedidos/decisiones/estado-derivado)
 - [No hay "marcar como entregado"](/pedidos/decisiones/sin-entregado-manual)
 - [Los descuentos del proveedor son de Merkaly](/pedidos/decisiones/descuentos-del-proveedor)
+- [El lucro de la tienda se fija en el checkout](/pedidos/decisiones/lucro-fijo-en-el-checkout)
 
 ## En el código
 

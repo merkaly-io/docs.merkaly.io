@@ -67,5 +67,5 @@ steps:
     kind: error
     label: arrepentimiento
     title: Arrepentimiento después de la entrega
-    description: Si el comprador pide el reembolso dentro de los 7 días de la entrega, la ganancia ya estaba liberada. Lo que se le devuelve queda como deuda de la tienda.
+    description: 'Si el comprador pide el reembolso dentro de los 7 días de la entrega, la ganancia ya estaba liberada y se revierte. Además, todo lo que cobró el proveedor (productos, flete e impuestos) queda como deuda de la tienda: Merkaly no responde en ese caso.'
     term: debt

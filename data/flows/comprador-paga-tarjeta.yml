@@ -49,6 +49,12 @@ steps:
     label: confirmación
     title: El store recibe el dato de confirmación
   - from: store
+    to: api
+    kind: http
+    label: POST /account/orders/:id/quotes
+    title: Al tocar Pagar, el api cotiza el pedido de nuevo
+    description: 'Igual que el checkout, en el proveedor y sin confiar en montos del cliente. Mismo total: sigue la confirmación. Otro total: el api actualiza el monto del cobro en payments (PATCH /charges/:charge) antes de la confirmación, guarda los precios nuevos y el comprador ve "O valor do pedido foi atualizado para R$ X" y confirma de nuevo. Un producto que ya no se vende: 422 ORDER_ITEMS_UNAVAILABLE, no se cobra nada y el comprador ve un mensaje neutro.'
+  - from: store
     to: stripe
     kind: http
     label: confirma la tarjeta

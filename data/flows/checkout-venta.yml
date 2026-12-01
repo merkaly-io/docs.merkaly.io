@@ -1,6 +1,6 @@
 title: Del carrito a la venta pagada
 domain: pedidos
-summary: El comprador cotiza, confirma el total y paga con tarjeta o boleto. La venta nace esperando el pago y pasa a "por pedir" cuando el pago se confirma.
+summary: El comprador cotiza, elige cómo le llega, confirma el total y paga con tarjeta o boleto. La venta nace esperando el pago y pasa a "por pedir" cuando el pago se confirma.
 order: 1
 map: orders
 steps:
@@ -19,7 +19,7 @@ steps:
     kind: http
     label: costo, flete, impuestos
     title: El api recotiza con el proveedor
-    description: Relee el costo, el stock y el flete de cada línea. Si faltan unidades, el comprador lee cuántas quedan y no puede seguir. Después reparte un flete por grupo de envío y calcula el impuesto de importación de cada pedido de AliExpress (uno por tienda y servicio de envío).
+    description: Relee el costo, el stock y todas las opciones de flete de cada línea. Si faltan unidades, el comprador lee cuántas quedan y no puede seguir. Después arma las opciones de envío (una elección por tienda y origen, la más barata marcada), reparte un flete por grupo de envío y calcula el impuesto de importación de cada pedido de AliExpress (uno por tienda y servicio de envío).
   - node: api
     kind: command
     label: precio al día
@@ -30,13 +30,28 @@ steps:
     to: store
     kind: reply
     label: total = ítems + flete + impuestos
-    title: El comprador ve el total
+    title: El comprador ve el total y las opciones de envío
+    description: 'Cada opción muestra su velocidad (Econômico, Padrão, Expresso), su plazo y su precio. Nunca el nombre del transportista ni del proveedor.'
+    term: shipping-option
   - from: store
     to: api
     kind: http
-    label: crear venta (quotedTotal)
+    label: POST /store/checkout/quotes (shippingOptions)
+    title: El comprador elige otra opción
+    description: 'El store recotiza con la opción elegida; flete, impuestos y total cambian con ella. Si esa opción ya no existe, la cotización vuelve a la más barata.'
+    term: shipping-option
+  - from: store
+    to: api
+    kind: http
+    label: crear venta (quotedTotal, shippingOptions)
     title: El comprador confirma
-    description: 'El pedido lleva el total que vio. Si la tienda no puede vender (sin cuenta de pagos lista o sin cuenta propia del proveedor), 503 STORE_NOT_SELLING antes de escribir nada.'
+    description: 'El pedido lleva el total que vio y las opciones de envío elegidas. El api recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin cuenta de pagos lista o sin cuenta propia del proveedor), 503 STORE_NOT_SELLING antes de escribir nada.'
+  - node: api
+    kind: error
+    label: '409 si la opción ya no existe'
+    title: ¿Sigue la opción de envío?
+    description: Si el proveedor ya no ofrece una opción elegida, no crea nada y responde CHECKOUT_SHIPPING_OPTION_UNAVAILABLE. El store vuelve al paso de entrega y el comprador elige de nuevo.
+    term: shipping-option
   - node: api
     kind: error
     label: '409 si cambió el total'
@@ -47,7 +62,7 @@ steps:
     kind: event
     label: AWAITING_PAYMENT
     title: Nace la venta
-    description: Venta CHECKOUT esperando pago, con lo acordado (destinatario, dirección, flete e impuestos por línea). El pago queda PENDING.
+    description: Venta CHECKOUT esperando pago, con lo acordado (destinatario, dirección, opción de envío, flete e impuestos por línea). El pago queda PENDING. La compra al proveedor usa el mismo servicio de envío.
     term: sale-status-awaiting-payment
   - node: api
     kind: command

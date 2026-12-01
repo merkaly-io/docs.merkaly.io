@@ -13,7 +13,7 @@ navigation:
 Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuelve el dinero y cómo la tienda lo retira.
 
 - La plataforma (Merkaly) cobra al comprador. El dinero queda en la [cuenta de la plataforma](/glosario/merkaly-main-account) en el [proveedor de pagos](/glosario/gateway).
-- Cada tienda tiene una [cuenta de pago](/glosario/payment-account) en el proveedor, registrada en marca blanca desde las pantallas de Merkaly.
+- Cada tienda tiene una [cuenta de pago](/glosario/payment-account) en el proveedor, que el comerciante registra en el admin, dentro del componente de registro del proveedor.
 - La ganancia de la tienda se [libera](/glosario/release) por paquete: cuando un paquete se entrega, la ganancia de ese paquete pasa a la cuenta de la tienda. No hay espera de 7 días.
 - La [comisión de Merkaly](/glosario/commission) se descuenta al liberar y se devuelve si hay reembolso. La fórmula está por definir.
 - El comprador paga con [tarjeta](/glosario/charge-method-card) (una sola cuota) o con [boleto](/glosario/charge-method-boleto). Por ahora no hay Pix.
@@ -21,7 +21,7 @@ Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuel
 - Lo que la tienda queda debiendo es una [deuda](/glosario/debt): sigue vendiendo, pero no puede retirar mientras su saldo sea negativo.
 - La tienda pide sus [retiros](/glosario/withdrawal): de su cuenta de pago a su cuenta bancaria registrada.
 - El [api](/glosario/api) guarda todos los registros y las reglas. Solo [payments](/glosario/payments) habla con el proveedor, y no guarda estado.
-- El comerciante y el comprador nunca ven el nombre del proveedor de pagos. Donde hay que nombrarlo, es [Stripe](/glosario/stripe).
+- El comprador nunca ve el nombre del proveedor de pagos. El comerciante lo ve solo dentro del componente de registro de su cuenta de pago; los textos propios de Merkaly no lo nombran. Donde hay que nombrarlo, es [Stripe](/glosario/stripe).
 - El estado del pago es consecuencia del estado de la venta: lo mueven los flujos de la venta, nunca una persona.
 - El dinero siempre va en centavos enteros, en BRL.
 
@@ -84,16 +84,16 @@ Una tienda con deuda sigue vendiendo. No puede retirar mientras su saldo sea neg
 
 ## La cuenta de pago de la tienda
 
-El comerciante la registra sin salir de Merkaly: datos del titular, aceptación de los términos, cuenta bancaria y documentos. Ver [Cuenta de pago de la tienda](/ciclos/payment-account) y el flujo [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago).
+El comerciante la registra en el admin, dentro del componente de registro del proveedor de pagos: datos del titular, cuenta bancaria, documentos, prueba de vida (selfie y documento) y aceptación de los términos. Merkaly no tiene formulario propio y no ve ni guarda esos datos; dentro del componente sí aparece el nombre del proveedor. Ver [Cuenta de pago de la tienda](/ciclos/payment-account) y el flujo [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago).
 
 | Estado | Qué significa |
 | --- | --- |
-| `PENDING` | Registrada, con requisitos pendientes |
+| `PENDING` | Abierta, con requisitos pendientes |
 | `ACTIVE` | Recibe liberaciones y puede retirar |
 | `RESTRICTED` | Puede solo una de las dos cosas, o el proveedor la tiene retenida |
 | `REJECTED` | El proveedor la rechazó |
 
-Junto al estado viaja la lista de requisitos pendientes: qué falta (un dato del titular, un documento, la cuenta bancaria, la aceptación) y con qué urgencia.
+Junto al estado viaja la lista de requisitos pendientes: qué falta (un dato del titular, la prueba de vida, un documento, la cuenta bancaria, la aceptación) y con qué urgencia. El admin la muestra como información y ofrece continuar el registro, que vuelve a abrir el componente.
 
 ## Entidades
 

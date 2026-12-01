@@ -32,7 +32,7 @@ steps:
     kind: http
     label: GET /auth/me/identity
     title: ¿Ya tiene datos personales?
-    description: 'Si responde 404, www pide CPF, nombre completo y fecha de nacimiento. Si ya existen, no los vuelve a pedir.'
+    description: 'Si responde 404, www pide CPF y fecha de nacimiento (el nombre es el del usuario). Si ya existen, no los vuelve a pedir.'
   - from: www
     to: api
     kind: http

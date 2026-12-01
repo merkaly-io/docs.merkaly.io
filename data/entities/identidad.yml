@@ -14,8 +14,10 @@ entities:
     term: user
     summary: Una persona. Puede ser dueña o miembro de varias tiendas, staff o comprador.
     fields:
+      - name: name
+        note: el único nombre de la persona; lo edita en su perfil y con login social lo trae el proveedor
       - name: app_metadata.merkaly.identity
-        note: nombre completo, CPF y fecha de nacimiento; solo lo escribe el api
+        note: CPF y fecha de nacimiento; solo lo escribe el api
       - name: user_metadata
         note: teléfono, idioma y foto propia; los edita la persona
   - id: membership
@@ -66,7 +68,7 @@ entities:
     col: 0
     row: 1
     term: personal-identity
-    summary: CPF, nombre y fecha de nacimiento. Se editan siempre desde el perfil y pre-llenan el checkout.
+    summary: CPF y fecha de nacimiento, sin nombre (el nombre es el del usuario). Se editan siempre desde el perfil y pre-llenan el checkout.
   - id: cache
     label: Miembro en caché
     caption: Mongo, base de la tienda

@@ -1,6 +1,6 @@
 title: Conectar la cuenta de AliExpress
 domain: proveedores
-summary: El equipo de Merkaly conecta desde el dashboard la cuenta de AliExpress que creó para la organización. Sin esa conexión, ninguna llamada al proveedor funciona; el comerciante no puede conectarla ni desconectarla.
+summary: El equipo de Merkaly conecta desde el dashboard la cuenta de AliExpress que creó para la organización. Sin esa conexión la tienda no vende ni pide al proveedor (el catálogo se lee con la cuenta de catálogo de Merkaly); el comerciante no puede conectarla ni desconectarla.
 order: 1
 map: catalog
 steps:
@@ -46,8 +46,14 @@ steps:
     title: Asocia el vendedor a la tienda
     description: Así los avisos de AliExpress, que solo traen el vendedor, encuentran la tienda. Si falla, solo se registra en el log.
   - node: api
+    kind: command
+    label: settings.provider.product.sync
+    title: Vuelve a sincronizar el catálogo
+    description: Si la tienda no tenía cuenta propia (o estaba vencida), cada producto importado se pone en cola para sincronizarse con la cuenta nueva, en segundo plano. Los precios no se migran.
+    term: settings-provider-product-sync
+  - node: api
     kind: reply
     label: READY
-    title: Lista para importar y pedir
+    title: Lista para vender y pedir
     description: El token se renueva solo cuando le quedan menos de 5 minutos. Si vence y no se puede renovar, EXPIRED y hay que reconectar.
     term: supplier-connection

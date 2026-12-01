@@ -19,7 +19,7 @@ steps:
     kind: http
     label: ds.product.get + flete
     title: El api lee el producto y comprueba la entrega
-    description: Con la cuenta del comerciante y para el país del mercado de la tienda. Consulta el flete una vez por país de origen (no por variante) para saber cuáles entregan en ese país, y solo los orígenes que hacen falta. Si AliExpress no responde por su límite de consultas, reintenta y, si sigue igual, pide intentar de nuevo en un momento. El flete más barato de una unidad de la variante principal es solo informativo.
+    description: Con la cuenta propia de la tienda o, si todavía no tiene, con la cuenta de catálogo de Merkaly (solo lectura), y para el país del mercado de la tienda. Consulta el flete una vez por país de origen (no por variante) para saber cuáles entregan en ese país, y solo los orígenes que hacen falta. Si AliExpress no responde por su límite de consultas, reintenta y, si sigue igual, pide intentar de nuevo en un momento. El flete más barato de una unidad de la variante principal es solo informativo.
     term: supplier-connection
   - from: api
     to: admin

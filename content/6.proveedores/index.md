@@ -11,7 +11,7 @@ navigation:
 De dónde salen los productos y a quién se le compra cada venta.
 
 - Un [proveedor](/glosario/provider) es una fuente de dropshipping: su catálogo aparece en la tienda y los pedidos se hacen ahí automáticamente. No es una [integración](/glosario/integration): es una parte de la [configuración](/glosario/settings) de la tienda, con su propia colección porque guarda secretos, tokens y estado operativo ([la decisión](/proveedores/decisiones/proveedor-no-es-integracion)).
-- Hoy el único proveedor es [AliExpress](/glosario/aliexpress), con **una cuenta por organización**, creada y operada por Merkaly ([cuenta del proveedor](/glosario/supplier-account)), que se conecta desde el dashboard. No hay una cuenta compartida de respaldo.
+- Hoy el único proveedor es [AliExpress](/glosario/aliexpress), con **una cuenta por organización**, creada y operada por Merkaly ([cuenta del proveedor](/glosario/supplier-account)), que se conecta desde el dashboard. Comprar exige esa cuenta: sin ella la tienda arma su catálogo con la [cuenta de catálogo](/glosario/catalog-account) de Merkaly, pero no vende ([la decisión](/proveedores/decisiones/cuenta-de-catalogo)).
 - El proveedor alimenta el [catálogo](/catalogo) (importar y sincronizar) y los [pedidos](/pedidos) (cotizar, comprar, seguir y cancelar).
 - Cada tienda vende en un solo [mercado](/glosario/market) (hoy Brasil). Las lecturas usan ese país; el costo real se recotiza con el destino del pedido.
 - El comprador nunca ve al proveedor. Los documentos internos sí lo nombran.
@@ -71,6 +71,7 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 
 - [El proveedor no es una integración](/proveedores/decisiones/proveedor-no-es-integracion)
 - [Una cuenta de AliExpress por organización](/proveedores/decisiones/cuenta-por-organizacion)
+- [Cuenta de catálogo de Merkaly](/proveedores/decisiones/cuenta-de-catalogo)
 - [Solo la cuenta propia del comerciante](/proveedores/decisiones/solo-cuenta-propia) (reemplazada)
 - [Un solo mercado por tienda](/proveedores/decisiones/mercado-unico)
 - [Solo se importan orígenes con entrega](/proveedores/decisiones/solo-origenes-con-entrega)

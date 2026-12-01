@@ -1,6 +1,6 @@
 title: El comprador paga con tarjeta
 domain: pagos
-summary: El store pide cobrar. El api le pide el cobro a payments, que lo crea en la cuenta de la plataforma. El comprador confirma la tarjeta en su navegador, en una sola cuota, y el dinero queda en la plataforma.
+summary: El store pide cobrar. El api le pide el cobro a payments, que lo crea en la cuenta de la plataforma. El comprador confirma la tarjeta en su navegador, en una sola cuota, y el dinero queda en la plataforma. El cobro con tarjeta dura 24 horas y el comprador no ve ningún plazo; si no se paga, el pedido se cierra solo.
 order: 2
 map: money
 steps:
@@ -49,6 +49,12 @@ steps:
     label: confirmación
     title: El store recibe el dato de confirmación
   - from: store
+    to: api
+    kind: http
+    label: POST /account/orders/:id/quotes
+    title: Al tocar Pagar, el api cotiza el pedido de nuevo
+    description: 'Igual que el checkout, en el proveedor y sin confiar en montos del cliente. Mismo total: sigue la confirmación. Otro total: el api actualiza el monto del cobro en payments (PATCH /charges/:charge) antes de la confirmación, guarda los precios nuevos y el comprador ve "O valor do pedido foi atualizado para R$ X" y confirma de nuevo. Un producto que ya no se vende: 422 ORDER_ITEMS_UNAVAILABLE, no se cobra nada y el comprador ve un mensaje neutro.'
+  - from: store
     to: stripe
     kind: http
     label: confirma la tarjeta
@@ -67,3 +73,9 @@ steps:
     title: El pago se confirma
     description: El api relee el cobro. El pago pasa a pagado y la venta avanza. El dinero queda en el saldo de la plataforma hasta que se libera.
     term: payment-charge-paid
+  - node: api
+    kind: error
+    label: 24 horas sin pagar
+    title: ¿Y si no confirma la tarjeta?
+    description: El cobro con tarjeta tiene una ventana de 24 horas que el comprador no ve (sin cuenta regresiva). Al vencer, la próxima lectura del cobro lo cancela en el proveedor y cancela la venta (cancelledBy EXPIRY), igual que una cancelación. El boleto mantiene su propio vencimiento de 3 días y, si vence, el pedido sigue esperando el pago.
+    term: charge-status-expired

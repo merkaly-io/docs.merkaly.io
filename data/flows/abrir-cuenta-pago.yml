@@ -1,6 +1,6 @@
 title: Abrir la cuenta de pago de la tienda
 domain: pagos
-summary: El comerciante registra su cuenta de pago desde el admin, dentro del componente de registro del proveedor de pagos. Ahí carga sus datos, su cuenta bancaria, sus documentos y la prueba de vida, y acepta los términos. Merkaly no tiene formulario propio. La cuenta queda activa cuando el proveedor aprueba todo.
+summary: El comerciante registra su cuenta de pago desde el admin, en un formulario propio de Merkaly que pide paso a paso solo lo que falta. La prueba de vida (selfie y documento) se hace en una ventana chica del proveedor. El componente de registro del proveedor queda como respaldo. La cuenta queda activa cuando el proveedor aprueba todo.
 order: 1
 map: money
 steps:
@@ -13,14 +13,14 @@ steps:
   - from: admin
     to: api
     kind: http
-    label: pedir una sesión de registro
-    title: El admin pide una sesión de registro
-    description: Una sola cuenta de pago por organización. La sesión es de un solo uso y vence pronto; se pide una cada vez que se abre el componente.
+    label: POST /settings/gateways/subaccount
+    title: El admin asegura la cuenta
+    description: Una sola cuenta de pago por organización. Si ya existe se reutiliza; si no, el api la abre antes del primer paso.
   - node: api
     kind: command
     label: ¿ya tiene cuenta?
     title: El api reutiliza la cuenta o la abre
-    description: 'Si la organización ya tiene cuenta, la reutiliza. Si no, arma el pedido con la organización como referencia, el email de quien la abre y la dirección de la tienda. Si la cuenta guardada ya no existe en el proveedor (cuenta no encontrada), borra el registro y abre una nueva en la misma llamada.'
+    description: 'Si no hay cuenta, arma el pedido con la organización como referencia, el email de quien la abre y la dirección de la tienda.'
   - from: api
     to: payments
     kind: http
@@ -39,26 +39,48 @@ steps:
     kind: reply
     label: PaymentAccount (PENDING)
     title: Vuelve la cuenta con sus requisitos
-    description: El api guarda el id de la cuenta y el email de quien la abrió. No hay credenciales por cuenta.
+    description: El api guarda el id, el email de quien la abrió y el estado. El admin arma los pasos con los requisitos pendientes y saltea los que ya están completos.
     term: payment-account
+  - from: merchant
+    to: admin
+    kind: http
+    label: un paso del formulario
+    title: El comerciante completa cada paso
+    description: 'Tipo de titular (persona física o jurídica), datos del titular (prellenados con su perfil) o de la empresa y su representante, facturación mensual estimada, cuenta bancaria y, si el proveedor los pide, documentos. Cada paso se guarda al avanzar y muestra los errores en el campo.'
+  - from: admin
+    to: api
+    kind: http
+    label: PATCH /settings/gateways/subaccount
+    title: El admin guarda el paso
+    description: 'El api lo pasa a payments y guarda la respuesta: estado, tipo de titular y requisitos que quedan. No guarda ni registra en el log los datos del titular.'
+    term: payment-account-update
   - from: api
     to: payments
     kind: http
-    label: POST /accounts/:account/sessions
-    title: El api pide la sesión de registro
-    term: payment-account-session-create
-  - from: api
-    to: admin
-    kind: reply
-    label: token de la sesión
-    title: El admin monta el componente del proveedor
-    description: El componente se muestra dentro del admin, con los colores de Merkaly. Ahí sí se ve el nombre del proveedor.
+    label: PATCH /accounts/:account
+    title: payments escribe el paso en el proveedor
+    description: 'Si el proveedor rechaza un dato responde 422 con el nombre neutro del campo, y el admin lo marca.'
+    term: payment-account-update
+  - from: admin
+    to: api
+    kind: http
+    label: POST /settings/gateways/subaccount/acceptances
+    title: El titular acepta los términos
+    description: 'El admin muestra los enlaces que exige el proveedor y pide un consentimiento explícito. El api agrega la fecha, la IP y el navegador.'
+    term: payment-account-acceptance-create
+  - from: admin
+    to: api
+    kind: http
+    label: POST /settings/gateways/subaccount/verifications
+    title: El admin abre la prueba de vida
+    description: 'Obligatoria en Brasil y la única parte que no va por API: payments responde un token de un solo uso y el admin abre la ventana chica del proveedor (selfie y documento).'
+    term: payment-account-verification-create
   - from: merchant
     to: stripe
     kind: http
-    label: datos, banco, documentos y prueba de vida
-    title: El comerciante completa el registro
-    description: 'Dentro del componente: tipo de titular (persona o empresa), datos personales, facturación mensual estimada, declaración de exposición política, cuenta bancaria, documentos, prueba de vida (selfie y documento) y aceptación de los términos. Esos datos van directo al proveedor: Merkaly no los ve ni los guarda.'
+    label: selfie y documento
+    title: El comerciante hace la prueba de vida
+    description: 'Al terminar, el admin relee la cuenta: si algún dato no coincide con lo verificado, el paso vuelve marcado para corregirlo.'
     term: payment-account-readiness
   - from: stripe
     to: webhooks
@@ -82,9 +104,9 @@ steps:
     to: api
     kind: http
     label: leer el estado
-    title: El admin relee el estado al salir del componente
-    description: Si quedan requisitos, el admin muestra cuáles y ofrece continuar el registro, que vuelve a abrir el componente.
-    term: payment-account-readiness
+    title: El admin muestra el resumen
+    description: 'Lo que falta o está en verificación. Si queda un requisito que el formulario no cubre (por ejemplo, una revisión del proveedor), ofrece el registro alternativo: el componente del proveedor, con una sesión de un solo uso.'
+    term: payment-account-session-create
   - node: api
     kind: reply
     label: ACTIVE

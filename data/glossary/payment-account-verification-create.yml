@@ -1,0 +1,8 @@
+name: 'POST /accounts/:account/verifications'
+type: route
+domain: pagos
+summary: 'Abre la prueba de vida del titular (selfie con el documento): responde un token de un solo uso con el que el admin abre la ventana chica del proveedor.'
+owner: payments
+relations: [payments, payment-account, payment-account-update, payment-account-readiness]
+details: 'Es lo único del registro que no se puede enviar por API, y en Brasil es obligatorio: sin ella la cuenta queda restringida. El token no se guarda. En una empresa la hace el representante. En el admin: POST /admin/settings/gateways/subaccount/verifications.'
+source: payments.merkaly.io src/controllers/account.controller.ts

@@ -20,7 +20,7 @@
     "@vueuse/core": "^15.1.0",
     "@vueuse/nuxt": "^15.1.0",
     "docus": "^5.15.1",
-    "mermaid": "^12.3.0",
+    "mermaid": "^12.4.0",
     "nuxt": "^4.7.0"
   },
   "devDependencies": {

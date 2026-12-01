@@ -24,6 +24,12 @@ steps:
     term: purchase
   - node: api
     kind: error
+    label: SHIPPING_OPTION_UNAVAILABLE
+    title: ¿Y si ya no está el envío que eligió el comprador?
+    description: La compra usa exactamente el servicio de envío que eligió el comprador. Si AliExpress ya no lo ofrece, no compra con otro, la venta queda en espera con esa atención y la compra automática no sigue. En el admin, el comerciante encomienda con otro frete (confirmándolo) o cancela y reembolsa.
+    term: shipping-option
+  - node: api
+    kind: error
     label: .retry → .dlq
     title: ¿Y si AliExpress limita al cotizar?
     description: Un límite de AliExpress o una falla pasajera (proveedor caído, red) vuelve a la cola cada 30 segundos, hasta 5 veces, y empieza de cero. Después el mensaje termina en la .dlq. Un rechazo definitivo (sin cuenta conectada, cotización que no cierra) no se reintenta.
@@ -56,7 +62,7 @@ steps:
     kind: error
     label: DELIVERY_METHOD_NOT_EXIST
     title: ¿Y si AliExpress rechaza el método de envío?
-    description: El método de envío de cada ítem se elige al armar la compra. Si AliExpress rechaza el de una solicitud, el api recotiza el envío una vez (prefiere otro método para los ítems de esa solicitud), guarda en la compra el método y el costo nuevos y vuelve a mandar esa solicitud en el mismo intento, también con el botón del admin. Cada paso queda en el log (ítems, método rechazado, método nuevo o que no hay alternativa). El costo recotizado queda visible en la compra como estimación; los cargos reales lo reemplazan al sincronizar. Si no hay otro método o AliExpress lo rechaza otra vez, el error queda en la compra.
+    description: El método de envío de cada ítem se elige al armar la compra. Si AliExpress rechaza el de una solicitud, el api recotiza el envío una vez (prefiere otro método para los ítems de esa solicitud), guarda en la compra el método y el costo nuevos y vuelve a mandar esa solicitud en el mismo intento, también con el botón del admin. Cada paso queda en el log (ítems, método rechazado, método nuevo o que no hay alternativa). El costo recotizado queda visible en la compra como estimación; los cargos reales lo reemplazan al sincronizar. Si no hay otro método o AliExpress lo rechaza otra vez, el error queda en la compra. Si el rechazado es el que eligió el comprador, la compra automática no prueba otro: la compra queda FAILED y la venta en espera (SHIPPING_OPTION_UNAVAILABLE); volver a pedirla desde el admin acepta otro método.
     term: purchase
   - node: api
     kind: error

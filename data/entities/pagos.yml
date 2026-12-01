@@ -12,14 +12,12 @@ entities:
     col: 1
     row: 0
     term: payment-account
-    summary: La cuenta de la tienda en el proveedor de pagos, registrada en marca blanca desde el admin. Recibe las liberaciones y de ahí salen los retiros.
+    summary: La cuenta de la tienda en el proveedor de pagos, registrada por el comerciante en el admin, dentro del componente de registro del proveedor. Recibe las liberaciones y de ahí salen los retiros.
     fields:
       - name: holder
-        note: titular, persona o empresa
-      - name: acceptance
-        note: cuándo y desde qué IP aceptó los términos
+        note: el email de quien abrió la cuenta; los datos del titular viven solo en el proveedor
       - name: bank
-        note: la cuenta bancaria a la que van los retiros
+        note: nombre del banco y últimos 4 dígitos de la cuenta a la que van los retiros
       - name: status
         note: PENDING, ACTIVE, RESTRICTED o REJECTED
       - name: requirements

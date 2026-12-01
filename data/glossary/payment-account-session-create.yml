@@ -1,0 +1,8 @@
+name: payment.account.session.create
+type: invoke
+domain: pagos
+summary: 'Pide una sesión de registro para la cuenta de pago de una tienda. Responde el token con el que el admin monta el componente de registro del proveedor, y cuándo vence.'
+owner: payments
+relations: [merkaly-payments-invokes, payment-account, payment-account-create, payment-account-readiness]
+details: 'La sesión es de un solo uso y vence pronto: el admin pide una cada vez que abre el componente. No se guarda.'
+source: payments.merkaly.io src/contract

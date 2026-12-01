@@ -1,58 +1,65 @@
 title: Abrir la cuenta de pago de la tienda
 domain: pagos
-summary: El comerciante registra su cuenta de pago desde el admin, sin salir de Merkaly ni ver al proveedor. Carga los datos del titular, acepta los términos, registra su cuenta bancaria y sube sus documentos. La cuenta queda activa cuando el proveedor aprueba todo.
+summary: El comerciante registra su cuenta de pago desde el admin, dentro del componente de registro del proveedor de pagos. Ahí carga sus datos, su cuenta bancaria, sus documentos y la prueba de vida, y acepta los términos. Merkaly no tiene formulario propio. La cuenta queda activa cuando el proveedor aprueba todo.
 order: 1
 map: money
 steps:
   - from: merchant
     to: admin
     kind: http
-    label: persona o empresa
-    title: El comerciante completa sus datos
-    description: 'Datos del titular: tipo (persona o empresa), nombre, email, teléfono, CPF o CNPJ, fecha de nacimiento si es persona, y dirección. También acepta los términos.'
+    label: abrir el registro
+    title: El comerciante entra a Pagos
+    description: Desde Integraciones > Pagos o desde el paso de pagos del asistente del inicio.
   - from: admin
     to: api
     kind: http
-    label: registrar la cuenta
-    title: El admin pide la cuenta
-    description: Una sola cuenta de pago por organización.
+    label: pedir una sesión de registro
+    title: El admin pide una sesión de registro
+    description: Una sola cuenta de pago por organización. La sesión es de un solo uso y vence pronto; se pide una cada vez que se abre el componente.
   - node: api
     kind: command
-    label: titular + aceptación
-    title: El api arma el pedido
-    description: Guarda cuándo y desde qué IP el titular aceptó los términos. La referencia de la cuenta es la organización.
-    term: personal-identity
+    label: ¿ya tiene cuenta?
+    title: El api reutiliza la cuenta o la abre
+    description: Si la organización ya tiene cuenta, la reutiliza. Si no, arma el pedido con la organización como referencia, el email de quien la abre y la dirección de la tienda.
   - from: api
     to: payments
     kind: invoke
     label: payment.account.create
     title: El api le pide la cuenta a payments
+    description: Solo la primera vez.
     term: payment-account-create
   - from: payments
     to: stripe
     kind: http
     label: crear cuenta
-    title: payments registra la cuenta en el proveedor
-    description: En marca blanca. El comerciante nunca ve el nombre del proveedor.
+    title: payments abre la cuenta en el proveedor
+    description: Con el rubro y la descripción del negocio ya cargados, porque todas las tiendas de Merkaly hacen lo mismo.
   - from: payments
     to: api
     kind: reply
     label: PaymentAccount (PENDING)
     title: Vuelve la cuenta con sus requisitos
-    description: El api guarda el id de la cuenta. No hay credenciales por cuenta. La respuesta trae la lista de requisitos pendientes.
+    description: El api guarda el id de la cuenta y el email de quien la abrió. No hay credenciales por cuenta.
     term: payment-account
-  - from: admin
-    to: api
-    kind: http
-    label: cuenta bancaria y documentos
-    title: El comerciante completa lo que falta
-    description: Registra la cuenta bancaria a la que irán sus retiros y sube los documentos que pide la lista de requisitos (identidad, comprobante de dirección, registro de la empresa).
-    term: payment-account-readiness
   - from: api
     to: payments
     kind: invoke
-    label: payment.account.bank.update, payment.account.document.upload
-    title: El api los manda a payments
+    label: payment.account.session.create
+    title: El api pide la sesión de registro
+    term: payment-account-session-create
+  - from: api
+    to: admin
+    kind: reply
+    label: token de la sesión
+    title: El admin monta el componente del proveedor
+    description: El componente se muestra dentro del admin, con los colores de Merkaly. Ahí sí se ve el nombre del proveedor.
+  - from: merchant
+    to: stripe
+    kind: http
+    label: datos, banco, documentos y prueba de vida
+    title: El comerciante completa el registro
+    description: 'Dentro del componente: tipo de titular (persona o empresa), datos personales, facturación mensual estimada, declaración de exposición política, cuenta bancaria, documentos, prueba de vida (selfie y documento) y aceptación de los términos. Esos datos van directo al proveedor: Merkaly no los ve ni los guarda.'
+    term: payment-account-readiness
   - from: stripe
     to: webhooks
     kind: http
@@ -69,11 +76,18 @@ steps:
     kind: event
     label: payment.account.updated
     title: El api relee la cuenta
-    description: Guarda el estado, si puede recibir, si puede retirar y los requisitos que quedan.
+    description: Guarda el estado, si puede recibir, si puede retirar, el banco y los requisitos que quedan.
     term: payment-account-updated
+  - from: admin
+    to: api
+    kind: http
+    label: leer el estado
+    title: El admin relee el estado al salir del componente
+    description: Si quedan requisitos, el admin muestra cuáles y ofrece continuar el registro, que vuelve a abrir el componente.
+    term: payment-account-readiness
   - node: api
     kind: reply
     label: ACTIVE
     title: La cuenta queda activa
-    description: Recibe liberaciones y puede retirar. Si falta algo queda PENDING o RESTRICTED y el admin muestra qué falta; si el proveedor la rechaza, REJECTED.
+    description: Recibe liberaciones y puede retirar. Si falta algo queda PENDING o RESTRICTED; si el proveedor la rechaza, REJECTED.
     term: payment-account-readiness

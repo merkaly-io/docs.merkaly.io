@@ -4,5 +4,5 @@ domain: pagos
 summary: 'PENDING, ACTIVE, RESTRICTED o REJECTED, más una lista de requisitos pendientes. Dice si la cuenta puede recibir liberaciones y si puede retirar.'
 owner: api
 relations: [payment-account, store-readiness, payment-account-updated]
-details: 'ACTIVE recibe y retira. RESTRICTED puede solo una de las dos cosas, o el proveedor la tiene retenida. REJECTED fue rechazada por el proveedor. PENDING es el resto. Cada requisito pendiente tiene un nombre neutro (un dato del titular, un documento, la cuenta bancaria, la aceptación) y una urgencia: ahora, más adelante o vencido.'
+details: 'ACTIVE recibe y retira. RESTRICTED puede solo una de las dos cosas, o el proveedor la tiene retenida. REJECTED fue rechazada por el proveedor. PENDING es el resto. Cada requisito pendiente tiene un nombre neutro (un dato del titular, la prueba de vida, la facturación estimada, la exposición política, un documento, la cuenta bancaria, la aceptación) y una urgencia: ahora, más adelante o vencido. El comerciante los completa continuando el registro en el componente del proveedor.'
 source: payments.merkaly.io src/contract

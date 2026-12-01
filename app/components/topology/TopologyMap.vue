@@ -192,7 +192,7 @@ watch(() => view.value.nodes, clearSelection);
 
 .topology-map__canvas { min-width: 0; overflow-x: auto; background: var(--ui-bg); border: 1px solid var(--ui-border); border-radius: 14px; }
 
-.topology-map__svg { display: block; width: 100%; min-width: 960px; height: auto; }
+.topology-map__svg { display: block; width: 100%; min-width: 720px; height: auto; }
 
 .topology-map__column { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; fill: var(--ui-text-muted); }
 

@@ -3,5 +3,5 @@ type: event
 domain: pagos
 summary: 'El comprador abrió un contracargo sobre un cobro.'
 owner: payments
-relations: [merkaly-api-payments, chargeback, charge-status-disputed]
+relations: [merkaly-payments-disputes, chargeback, charge-status-disputed]
 source: payments.merkaly.io src/contract

@@ -1,0 +1,12 @@
+name: merkaly.auth-identity
+type: queue
+domain: identidad
+summary: 'Cola con los avisos de identidad de Auth0 (identity.organization.*), que entran por webhooks a merkaly.auth. La consume el api.'
+relations:
+  - merkaly-auth
+  - identity-organization
+  - identity-organization-member
+  - retry-queue
+  - dead-letter-queue
+details: 'Lleva el nombre del dueño de los mensajes (auth) y su tema, no el de quien consume. No hay un servicio auth corriendo: el api la declara con from: "auth".'
+source: '@merkaly/nest src/rabbit/rabbit.names.ts'

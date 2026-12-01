@@ -3,5 +3,5 @@ type: event
 domain: pagos
 summary: 'El proveedor no pudo completar el reembolso. Sigue debido al comprador.'
 owner: payments
-relations: [merkaly-api-payments, refund]
+relations: [merkaly-payments-refunds, refund]
 source: payments.merkaly.io src/contract

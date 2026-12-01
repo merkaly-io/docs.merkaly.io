@@ -1,0 +1,8 @@
+name: merkaly.payments-charges
+type: queue
+domain: pagos
+summary: 'Cola con los avisos de cobros que emite payments (payment.charge.paid, failed, expired y cancelled). La consume el api.'
+owner: payments
+relations: [merkaly-payments, payment-charge-paid, payment-charge-failed, payment-charge-expired, payment-charge-cancelled, retry-queue, dead-letter-queue]
+details: 'Lleva el nombre del dueño de los mensajes (payments) y su tema, no el de quien consume. El api la declara con from: "payments". Es una de las cinco colas que reemplazan a la cola única de avisos de pagos: un aviso que se queda reintentando en un tema no frena a los demás, y el log y la .dlq dicen qué tema tiene el problema. El orden entre temas no está garantizado y no cambia nada: el api relee el estado real en cada aviso.'
+source: '@merkaly/nest src/rabbit/rabbit.names.ts'

@@ -1,6 +1,6 @@
 title: Datos personales
 domain: identidad
-summary: Nombre completo, CPF y fecha de nacimiento de la persona. Se piden una vez, se pueden corregir hasta que se usan para la cuenta de pago, y ahí quedan bloqueados.
+summary: Nombre completo, CPF y fecha de nacimiento de la persona. Se piden una vez y se pueden cambiar siempre desde el perfil (admin y tienda). Desde el 2026-12-01 no se bloquean, porque el proveedor de pagos pide y verifica su propia copia.
 term: personal-identity
 order: 3
 states:
@@ -12,11 +12,6 @@ states:
   - id: EDITABLE
     col: 1
     row: 0
-    summary: Guardados en Auth0. La persona los puede reemplazar; el CPF se muestra completo.
-  - id: BLOQUEADA
-    col: 2
-    row: 0
-    summary: 'Tienen lockedAt. Ya no se cambian (409) y el CPF se muestra enmascarado: ***.***.***-12.'
+    summary: Guardados en Auth0. La persona los cambia cuando quiere desde su perfil y el api devuelve el CPF completo solo a su dueño. En la tienda pre-llenan el destinatario del checkout.
 transitions:
   - { from: SIN_DATOS, to: EDITABLE, by: api, trigger: 'Registro en www (POST /www/onboarding) o PUT /auth/me/identity. 409 si otra cuenta ya tiene el CPF' }
-  - { from: EDITABLE, to: BLOQUEADA, by: api, trigger: 'Se crea la cuenta de pago de la tienda como persona física' }

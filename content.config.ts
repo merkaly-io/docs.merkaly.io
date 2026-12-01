@@ -10,7 +10,7 @@ const getDataDir = (folder: string) => fileURLToPath(new URL(`./data/${folder}`,
 const glossarySchema = z.object({
   details: z.string().optional(), // longer explanation, plain text
   domain: z.enum(DOMAINS), // layer it belongs to
-  name: z.string(), // as written in code: payment.confirmed, merkaly.api-payments
+  name: z.string(), // as written in code: payment.confirmed, merkaly.payments-charges
   owner: z.string().optional(), // stem of the service term that owns it
   relations: z.array(z.string()).optional(), // stems of related terms
   source: z.string().optional(), // where it lives in code: repo and path
@@ -124,14 +124,14 @@ const topologySchema = z.object({ // exchanges and queues of the broker: the sin
     title: z.string(),
   })),
   queues: z.array(z.object({
-    bindings: z.array(z.object({
+    bindings: z.array(z.object({ // all to the same exchange: the owner of the queue
       exchange: z.string(), // exchange name
       keys: z.array(z.string()).optional(), // routing keys bound
       origin: z.string().optional(), // where the publisher gets them from: Auth0, ruta /stripe
       publishers: z.array(z.string()).optional(), // service ids that publish those keys
     })),
     consumer: z.string(), // service id
-    name: z.string(), // as in the broker: merkaly.api-payments
+    name: z.string(), // as in the broker: merkaly.<owner>-<topic>, merkaly.payments-charges
     note: z.string().optional(),
     retry: z.boolean(), // has .retry and .dlq
     term: z.string().optional(), // glossary stem

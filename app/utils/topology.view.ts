@@ -108,6 +108,7 @@ export const getTopologyIssues = (topology: Topology, terms: GlossaryCollectionI
 
     if (!serviceIds.has(queue.consumer)) issues.push(`${queue.name}: el servicio "${queue.consumer}" (consumer) no existe`);
     if (!queue.bindings.length) issues.push(`${queue.name}: no está ligada a ningún exchange`);
+    if (getUnique(queue.bindings.map(binding => binding.exchange)).length > 1) issues.push(`${queue.name}: está ligada a más de un exchange`); // one owner per queue
 
     queue.bindings.forEach((binding) => {
       if (!exchangeNames.has(binding.exchange)) issues.push(`${queue.name}: el exchange "${binding.exchange}" no existe`);

@@ -29,13 +29,13 @@ steps:
     label: '200'
     title: webhooks responde
   - from: x-auth
-    to: q-api-identity
+    to: q-auth-identity
     kind: event
     label: identity.organization.updated
-    title: Enrutado a la cola del api
-    description: 'merkaly.api-identity escucha merkaly.auth (from: "auth").'
+    title: Enrutado a la cola de identidad
+    description: 'merkaly.auth-identity lleva el nombre del dueño de los mensajes (auth). La consume el api, que la declara con from: "auth".'
     term: identity-organization
-  - from: q-api-identity
+  - from: q-auth-identity
     to: api
     kind: event
     label: '@HandleEvent'

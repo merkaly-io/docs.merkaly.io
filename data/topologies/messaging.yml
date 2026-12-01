@@ -29,16 +29,21 @@ exchanges:
   - name: merkaly.signals
     owner: signals
     term: merkaly-signals
-queues: # drawn top to bottom in this order
-  - name: merkaly.api-identity
+queues: # drawn top to bottom in this order; named by the owner (its exchange) and the topic, one exchange per queue
+  - name: merkaly.auth-identity
     consumer: api
     retry: true
-    term: merkaly-api-identity
+    term: merkaly-auth-identity
     bindings:
       - exchange: merkaly.auth
         keys: [identity.organization.*]
         publishers: [webhooks]
         origin: Auth0
+  - name: merkaly.api-account
+    consumer: api
+    retry: true
+    term: merkaly-api-account
+    bindings:
       - exchange: merkaly.api
         keys: [account.user.linked]
         publishers: [api]
@@ -67,33 +72,49 @@ queues: # drawn top to bottom in this order
       - exchange: merkaly.api
         keys: [settings.provider.product.sync]
         publishers: [api]
-  - name: merkaly.api-invokes
-    consumer: api
-    retry: false
-    term: merkaly-api-invokes
-    note: 'Ninguno hoy: payments ya no le pregunta nada al api.'
-    bindings:
-      - exchange: merkaly.api
-  - name: merkaly.api-payments
+  - name: merkaly.payments-charges
     consumer: api
     retry: true
-    term: merkaly-api-payments
+    term: merkaly-payments-charges
     bindings:
       - exchange: merkaly.payments
-        keys:
-          - payment.charge.paid
-          - payment.charge.failed
-          - payment.charge.expired
-          - payment.charge.cancelled
-          - payment.refund.succeeded
-          - payment.refund.failed
-          - payment.dispute.opened
-          - payment.dispute.updated
-          - payment.dispute.closed
-          - payment.account.updated
-          - payment.payout.created
-          - payment.payout.paid
-          - payment.payout.failed
+        keys: [payment.charge.paid, payment.charge.failed, payment.charge.expired, payment.charge.cancelled]
+        publishers: [payments]
+        origin: avisos ya traducidos
+  - name: merkaly.payments-refunds
+    consumer: api
+    retry: true
+    term: merkaly-payments-refunds
+    bindings:
+      - exchange: merkaly.payments
+        keys: [payment.refund.succeeded, payment.refund.failed]
+        publishers: [payments]
+        origin: avisos ya traducidos
+  - name: merkaly.payments-disputes
+    consumer: api
+    retry: true
+    term: merkaly-payments-disputes
+    bindings:
+      - exchange: merkaly.payments
+        keys: [payment.dispute.opened, payment.dispute.updated, payment.dispute.closed]
+        publishers: [payments]
+        origin: avisos ya traducidos
+  - name: merkaly.payments-accounts
+    consumer: api
+    retry: true
+    term: merkaly-payments-accounts
+    bindings:
+      - exchange: merkaly.payments
+        keys: [payment.account.updated]
+        publishers: [payments]
+        origin: avisos ya traducidos
+  - name: merkaly.payments-payouts
+    consumer: api
+    retry: true
+    term: merkaly-payments-payouts
+    bindings:
+      - exchange: merkaly.payments
+        keys: [payment.payout.created, payment.payout.paid, payment.payout.failed]
         publishers: [payments]
         origin: avisos ya traducidos
   - name: merkaly.payments-stripe
@@ -130,7 +151,7 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
     hops:
       - { publisher: api, exchange: merkaly.payments, queue: merkaly.payments-invokes, message: payment.charge.create }
       - { publisher: webhooks, exchange: merkaly.payments, queue: merkaly.payments-stripe, message: payment.stripe.webhook.received }
-      - { publisher: payments, exchange: merkaly.payments, queue: merkaly.api-payments, message: payment.charge.paid }
+      - { publisher: payments, exchange: merkaly.payments, queue: merkaly.payments-charges, message: payment.charge.paid }
   - id: compra
     title: Compra automática al proveedor
     summary: Tras un pago, el api se avisa a sí mismo que la venta está pagada y se manda una orden por cada compra a AliExpress.
@@ -152,7 +173,7 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
     title: Cambios de equipo en Auth0
     summary: Auth0 avisa por webhooks y el api actualiza los miembros y las organizaciones.
     hops:
-      - { publisher: webhooks, exchange: merkaly.auth, queue: merkaly.api-identity, message: identity.organization.* }
+      - { publisher: webhooks, exchange: merkaly.auth, queue: merkaly.auth-identity, message: identity.organization.* }
   - id: email
     title: Email al comprador
     summary: El api le ordena a signals enviar el email.

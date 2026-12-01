@@ -9,7 +9,7 @@ columns:
   - label: exchanges
     x: 485
   - label: colas
-    x: 735
+    x: 740
   - label: servicios
     x: 1060
 nodes:
@@ -90,81 +90,72 @@ nodes:
     caption: cola
     kind: queue
     term: merkaly-payments-stripe
-    x: 630
+    x: 625
     y: 30
-    w: 210
+    w: 230
     h: 44
   - id: q-payments-invokes
     label: merkaly.payments-invokes
     caption: cola
     kind: queue
     term: merkaly-payments-invokes
-    x: 630
+    x: 625
     y: 96
-    w: 210
+    w: 230
     h: 44
-  - id: q-api-payments
-    label: merkaly.api-payments
+  - id: q-payments-charges
+    label: merkaly.payments-charges
     caption: cola
     kind: queue
-    term: merkaly-api-payments
-    x: 630
+    term: merkaly-payments-charges
+    x: 625
     y: 186
-    w: 210
+    w: 230
     h: 44
-  - id: q-api-identity
-    label: merkaly.api-identity
+  - id: q-auth-identity
+    label: merkaly.auth-identity
     caption: cola
     kind: queue
-    term: merkaly-api-identity
-    x: 630
+    term: merkaly-auth-identity
+    x: 625
     y: 310
-    w: 210
+    w: 230
     h: 44
   - id: q-api-procurement
     label: merkaly.api-procurement
     caption: cola
     kind: queue
     term: merkaly-api-procurement
-    x: 630
+    x: 625
     y: 375
-    w: 210
+    w: 230
     h: 44
   - id: q-api-provider
     label: merkaly.api-provider
     caption: cola
     kind: queue
     term: merkaly-api-provider
-    x: 630
+    x: 625
     y: 440
-    w: 210
-    h: 44
-  - id: q-api-invokes
-    label: merkaly.api-invokes
-    caption: cola
-    kind: queue
-    term: merkaly-api-invokes
-    x: 630
-    y: 506
-    w: 210
+    w: 230
     h: 44
   - id: q-retry
-    label: merkaly.api-payments.retry
+    label: merkaly.payments-charges.retry
     caption: espera 30 s
     kind: queue
     term: retry-queue
-    x: 630
+    x: 625
     y: 592
-    w: 210
+    w: 230
     h: 38
   - id: q-dlq
-    label: merkaly.api-payments.dlq
+    label: merkaly.payments-charges.dlq
     caption: guarda 14 días
     kind: queue
     term: dead-letter-queue
-    x: 630
+    x: 625
     y: 644
-    w: 210
+    w: 230
     h: 38
   - id: payments
     label: payments

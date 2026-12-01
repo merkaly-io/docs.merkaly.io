@@ -82,11 +82,11 @@ nodes:
     y: 460
     w: 170
     h: 64
-  - id: q-api-identity
-    label: merkaly.api-identity
+  - id: q-auth-identity
+    label: merkaly.auth-identity
     caption: cola
     kind: queue
-    term: merkaly-api-identity
+    term: merkaly-auth-identity
     x: 650
     y: 570
     w: 190

@@ -99,7 +99,7 @@ type: event                      # entity, status, event, command, invoke, excha
 domain: pagos                    # one of DOMAINS
 summary: One or two lines.
 owner: payments                  # optional, stem of the owning service
-relations: [merkaly-api-payments] # optional, stems; the term page also shows the reverse links
+relations: [merkaly-payments-charges] # optional, stems; the term page also shows the reverse links
 details: Optional longer text.
 source: repo path/to/file.ts     # optional
 ```
@@ -165,8 +165,9 @@ journeys:                        # the buttons above the map
 ```
 
 Nothing has coordinates: queues are stacked in file order and every other column is placed at the average height of
-what it connects to (`app/utils/topology.view.ts`). A new queue also needs its glossary term (`type: queue`). Broken
-references (unknown exchange, service, queue or term, a journey hop that no binding allows) fail `pnpm build` (the page
+what it connects to (`app/utils/topology.view.ts`). A queue is named `merkaly.<owner>-<topic>` after the exchange it is
+bound to (never after its consumer) and binds to that single exchange. A new queue also needs its glossary term
+(`type: queue`). Broken references (unknown exchange, service, queue or term, a queue bound to two exchanges, a journey hop that no binding allows) fail `pnpm build` (the page
 answers 500 while prerendering and the `prerender:done` hook in `nuxt.config.ts` stops the build) and show as a warning
 above the map in `pnpm dev`. No live figures (message counts, consumers): the docs describe the design.
 

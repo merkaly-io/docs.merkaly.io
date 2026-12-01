@@ -35,7 +35,7 @@ states:
     term: charge-status-expired
     col: 1
     row: 2
-    summary: El boleto venció sin pagarse.
+    summary: 'Venció sin pagarse: el boleto en su fecha (3 días), la tarjeta a las 24 horas (y el pedido se cierra).'
   - id: CANCELLED
     term: charge-status-cancelled
     col: 1
@@ -67,7 +67,7 @@ transitions:
   - from: PENDING
     to: CANCELLED
     by: api
-    trigger: 'payment.charge.cancel: el api lo cancela (no vale para un boleto que espera su pago)'
+    trigger: 'payment.charge.cancel: el api lo cancela (no vale para un boleto que espera su pago). Al cambiar de método, solo después de crear el cobro nuevo; cancelar un cobro nunca cancela la venta'
   - from: PAID
     to: REFUNDED
     by: api

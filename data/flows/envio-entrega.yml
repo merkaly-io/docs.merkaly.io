@@ -30,7 +30,7 @@ steps:
     kind: event
     label: SHIPPED
     title: La venta queda enviada
-    description: Todas las compras vivas despachadas y cada envío en tránsito o entregado.
+    description: Todas las compras vivas salieron del proveedor y cada envío está en tránsito o entregado.
     term: sale-status-shipped
   - from: api
     to: store
@@ -53,7 +53,7 @@ steps:
     kind: event
     label: DELIVERED
     title: La venta queda entregada
-    description: Cada envío abierto pasa a DELIVERED, recibido por el comprador. El tracking del proveedor también puede marcarla sola.
+    description: Cada envío abierto pasa a DELIVERED, recibido por el comprador. El tracking del proveedor también puede marcarla sola, o el proveedor al informar recibidas todas las compras (DELIVERED).
     term: sale-status-delivered
   - from: api
     to: aliexpress

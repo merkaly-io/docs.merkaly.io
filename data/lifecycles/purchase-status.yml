@@ -1,6 +1,6 @@
 title: Estado de la compra al proveedor
 domain: pedidos
-summary: 'La compra es el pedido de la tienda al proveedor para cumplir una venta. Una compra se pide a AliExpress con una solicitud por grupo de envío, y vuelve como un pedido por ítem; la compra toma el estado del menos avanzado de los vivos.'
+summary: 'La compra es el pedido de la tienda al proveedor para cumplir una venta. El api la manda entera a providers, que la pide a AliExpress con una solicitud por grupo de envío; vuelve como un pedido por ítem y la compra toma el estado del menos avanzado de los vivos.'
 term: purchase
 order: 2
 flags:
@@ -12,7 +12,8 @@ states:
   - { id: PLACED, col: 1, row: 0, flags: [live], summary: 'Creada en el proveedor; no se sabe si está pagada.' }
   - { id: AWAITING_PAYMENT, col: 1, row: 1, flags: [live], summary: 'Creada sin pagar: el comerciante la paga en su cuenta del proveedor.' }
   - { id: PAID, col: 2, row: 1, flags: [live], summary: 'Pagada en el proveedor, sin despachar.' }
-  - { id: SHIPPED, col: 3, row: 1, flags: [live], summary: 'El proveedor la entregó a la logística; desde acá cuentan los envíos.' }
+  - { id: SHIPPED, col: 3, row: 1, flags: [live], summary: 'Salió del depósito del proveedor rumbo al destino (también en parte); desde acá cuentan los envíos.' }
+  - { id: DELIVERED, col: 4, row: 1, flags: [live], summary: 'El proveedor informa que el comprador la recibió. Es final: la sincronización de la venta la saltea, pero un aviso del proveedor la sigue sincronizando (un reembolso tardío).' }
   - { id: FAILED, col: 1, row: 2, flags: [live], summary: 'El proveedor la rechazó, entera o en parte; se puede volver a pedir. Si alguna solicitud ya creó pedidos, se conservan y al pedir de nuevo solo se manda lo que falta.' }
   - { id: CANCELLED, col: 2, row: 3, summary: 'Cancelada con la venta (sin pagar todavía) o por el proveedor (todos sus pedidos). Una sincronización nunca la revive.' }
 transitions:
@@ -23,11 +24,12 @@ transitions:
   - { from: AWAITING_PAYMENT, to: PAID, by: aliexpress, trigger: 'El comerciante paga en su cuenta del proveedor' }
   - { from: PLACED, to: PAID, by: aliexpress, trigger: 'La sincronización lo lee pagado' }
   - { from: PAID, to: SHIPPED, by: aliexpress, trigger: 'Despacho parcial o completo' }
+  - { from: SHIPPED, to: DELIVERED, by: aliexpress, trigger: 'El proveedor informa que el comprador la recibió' }
   - { from: AWAITING_PAYMENT, to: CANCELLED, trigger: 'Se cancela la venta, o el proveedor cancela o cierra sin pagar' }
   - { from: TO_PLACE, to: CANCELLED, trigger: 'Se cancela la venta' }
   - { from: PAID, to: CANCELLED, by: aliexpress, trigger: 'El proveedor cancela todos sus pedidos' }
 mappings:
-  - title: Estado de AliExpress (ds.order.get) a estado de la compra
+  - title: Estado de AliExpress (ds.order.get, traducido por providers) a estado de la compra
     columns: [AliExpress, Merkaly]
     rows:
       - { from: PLACE_ORDER_SUCCESS, to: AWAITING_PAYMENT }
@@ -36,6 +38,11 @@ mappings:
       - { from: WAIT_SELLER_SEND_GOODS, to: PAID }
       - { from: SELLER_PART_SEND_GOODS, to: SHIPPED }
       - { from: WAIT_BUYER_ACCEPT_GOODS, to: SHIPPED }
-      - { from: FINISH + BUYER_ACCEPT_GOODS, to: SHIPPED, note: 'y sus envíos DELIVERED' }
+      - { from: FUND_PROCESSING / IN_ISSUE / IN_FROZEN + BUYER_ACCEPT_GOODS, to: DELIVERED }
+      - { from: FUND_PROCESSING / IN_ISSUE / IN_FROZEN + SELLER_SEND_GOODS, to: SHIPPED, note: 'si no, PAID' }
+      - { from: FINISH + BUYER_ACCEPT_GOODS, to: DELIVERED, note: 'aunque el motivo de cierre sea CANCELED' }
+      - { from: FINISH con motivo de cancelación, to: CANCELLED, note: 'cancelado, vencido, cerrado, rechazado o reembolsado' }
+      - { from: FINISH + SELLER_SEND_GOODS, to: DELIVERED }
       - { from: FINISH sin despachar, to: CANCELLED }
       - { from: IN_CANCEL, to: CANCELLED }
+      - { from: otro valor, to: sin cambio, note: 'UNKNOWN en providers: la compra conserva su estado anterior' }

@@ -75,10 +75,15 @@ steps:
     description: 'Cuenta bloqueada, CPF que no coincide, SKU que ya no existe: reintentar no lo arregla. El error queda en la compra, el mensaje se confirma y el admin lo marca.'
     term: sale-attention
   - from: aliexpress
-    to: api
+    to: providers
     kind: reply
     label: un pedido por ítem
     title: AliExpress responde
+  - from: providers
+    to: api
+    kind: reply
+    label: requests + orders
+    title: providers devuelve los pedidos creados
     description: 'La compra queda AWAITING_PAYMENT. El comerciante paga en su cuenta y el aviso vuelve por el mensaje 53.'
     term: supplier-order
 map: messaging

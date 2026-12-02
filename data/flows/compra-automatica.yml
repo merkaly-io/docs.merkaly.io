@@ -1,6 +1,6 @@
 title: Compra automática al proveedor
 domain: pedidos
-summary: Con el pago online confirmado, el api compra al proveedor solo, en dos pasos en cola (armar las compras y pedir cada una), en la cuenta de AliExpress que Merkaly opera para la tienda. El api le pide cada compra a providers, que arma los pedidos y los crea en AliExpress. Los pedidos se crean sin pagar: AliExpress todavía no permite pagarlos por api.
+summary: Con el pago online confirmado, el api compra al proveedor solo, en dos pasos en cola (armar las compras y pedir cada una), en la cuenta de AliExpress que Merkaly opera para la tienda. El api le pide cada compra a providers, que arma los pedidos y los crea en AliExpress. Los pedidos se crean sin pagar, porque AliExpress todavía no permite pagarlos por api.
 order: 2
 map: orders
 steps:

@@ -1,5 +1,5 @@
 title: Catálogo y proveedor
-width: 960
+width: 1200
 height: 560
 columns:
   - label: personas
@@ -8,8 +8,10 @@ columns:
     x: 275
   - label: api
     x: 520
-  - label: proveedor
-    x: 800
+  - label: servicios
+    x: 780
+  - label: afuera
+    x: 1060
 nodes:
   - id: merchant
     label: Comerciante
@@ -71,12 +73,21 @@ nodes:
     y: 40
     w: 200
     h: 490
+  - id: providers
+    label: providers
+    caption: habla con el proveedor, sin estado
+    kind: service
+    term: providers
+    x: 680
+    y: 60
+    w: 200
+    h: 190
   - id: aliexpress
     label: AliExpress
     caption: cuenta operada por Merkaly
     kind: provider
     term: aliexpress
-    x: 710
+    x: 970
     y: 110
     w: 180
     h: 64
@@ -85,7 +96,7 @@ nodes:
     caption: metadata de la organización
     kind: provider
     term: auth0
-    x: 710
+    x: 970
     y: 330
     w: 180
     h: 56

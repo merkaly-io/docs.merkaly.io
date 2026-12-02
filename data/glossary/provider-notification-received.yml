@@ -1,0 +1,8 @@
+name: provider.notification.received
+type: event
+domain: proveedores
+summary: 'Aviso crudo del proveedor de productos que webhooks entrega a providers, ya con la firma verificada y sin traducir. providers lo traduce a provider.*.'
+owner: providers
+relations: [aliexpress, webhooks, merkaly-providers-notifications, provider-order-status-changed, provider-product-updated]
+details: 'El proveedor viaja en el campo source del sobre (hoy aliexpress), no en el nombre. De AliExpress, providers traduce el mensaje 53 (pedido) a provider.order.status_changed y los mensajes 61 (producto cambiado) y 15 (producto borrado) a provider.product.updated; descarta el resto.'
+source: webhooks.merkaly.io src/app.routes.ts

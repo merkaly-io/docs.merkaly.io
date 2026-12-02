@@ -1,0 +1,8 @@
+name: merkaly.providers-notifications
+type: queue
+domain: proveedores
+summary: 'Cola de providers con los avisos crudos del proveedor de productos (provider.notification.received). Sirve a cualquier proveedor: el nombre de la cola no lo nombra.'
+owner: providers
+relations: [merkaly-providers, provider-notification-received, aliexpress, providers]
+details: 'La publica webhooks desde su ruta /aliexpress y la consume providers, con su .retry y su .dlq.'
+source: providers.merkaly.io src/contract/providers.events.ts

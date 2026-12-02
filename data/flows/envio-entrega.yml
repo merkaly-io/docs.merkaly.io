@@ -10,16 +10,34 @@ steps:
     label: despachado
     title: El proveedor despacha
   - from: webhooks
+    to: providers
+    kind: event
+    label: provider.notification.received
+    title: webhooks entrega el aviso crudo
+    term: provider-notification-received
+  - from: providers
     to: api
     kind: event
     label: provider.order.status_changed
-    title: El aviso llega al api
+    title: providers lo traduce y avisa al api
+    description: Con el estado normalizado como pista (SHIPPED); la sincronización decide.
     term: provider-order-status-changed
   - from: api
+    to: providers
+    kind: http
+    label: POST .../purchases/syncs (tracking)
+    title: El api relee pedido y seguimiento
+  - from: providers
     to: aliexpress
     kind: http
     label: pedido + tracking
-    title: El api relee pedido y seguimiento
+    title: providers lee cada pedido y su seguimiento
+  - from: providers
+    to: api
+    kind: reply
+    label: estado + paquetes
+    title: providers devuelve la compra
+    description: El estado de la compra en términos de Merkaly y los paquetes unidos por número de seguimiento, con sus eventos.
   - node: api
     kind: command
     label: un envío por tracking
@@ -30,7 +48,7 @@ steps:
     kind: event
     label: SHIPPED
     title: La venta queda enviada
-    description: Todas las compras vivas despachadas y cada envío en tránsito o entregado.
+    description: Todas las compras vivas salieron del proveedor y cada envío está en tránsito o entregado.
     term: sale-status-shipped
   - from: api
     to: store
@@ -53,14 +71,14 @@ steps:
     kind: event
     label: DELIVERED
     title: La venta queda entregada
-    description: Cada envío abierto pasa a DELIVERED, recibido por el comprador. El tracking del proveedor también puede marcarla sola.
+    description: Cada envío abierto pasa a DELIVERED, recibido por el comprador. El tracking del proveedor también puede marcarla sola, o el proveedor al informar recibidas todas las compras (DELIVERED).
     term: sale-status-delivered
   - from: api
-    to: aliexpress
+    to: providers
     kind: http
-    label: avisar entrega
+    label: POST .../orders/:order/receipts
     title: Le avisa al proveedor
-    description: AliExpress no tiene esa llamada; el pedido se cierra allá solo. Un fallo nunca deshace la confirmación.
+    description: Solo si el proveedor puede confirmar la recepción (sus capacidades, GET /providers/aliexpress). AliExpress no puede (la llamada responde UNSUPPORTED); el pedido se cierra allá solo. Un fallo nunca deshace la confirmación.
   - node: api
     kind: reply
     label: liberación

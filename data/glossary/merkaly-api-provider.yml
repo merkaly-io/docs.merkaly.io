@@ -1,9 +1,0 @@
-name: merkaly.api-provider
-type: queue
-domain: proveedores
-summary: Cola del api con los avisos del proveedor de productos (provider.*).
-owner: api
-relations:
-  - merkaly-api
-  - provider-order-status-changed
-  - provider-product-updated

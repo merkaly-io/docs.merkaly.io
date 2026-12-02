@@ -52,4 +52,4 @@ steps:
     kind: error
     label: no lo pagues
     title: ¿Y el pedido en AliExpress?
-    description: AliExpress no permite cancelar por api. El pedido queda sin pagar (se cierra solo) y la compra avisa que no se pague. Si igual se paga, el admin lo marca.
+    description: AliExpress no permite cancelar por api (en las capacidades de providers, cancelar está en false y DELETE .../orders/:order responde UNSUPPORTED). El pedido queda sin pagar (se cierra solo) y la compra avisa que no se pague. Si igual se paga, el admin lo marca.

@@ -57,7 +57,7 @@ nodes:
     x: 205
     y: 180
     w: 140
-    h: 260
+    h: 320
   - id: x-payments
     label: merkaly.payments
     caption: exchange
@@ -73,7 +73,7 @@ nodes:
     kind: exchange
     term: merkaly-auth
     x: 400
-    y: 300
+    y: 250
     w: 170
     h: 64
   - id: x-api
@@ -82,7 +82,16 @@ nodes:
     kind: exchange
     term: merkaly-api
     x: 400
-    y: 470
+    y: 370
+    w: 170
+    h: 64
+  - id: x-providers
+    label: merkaly.providers
+    caption: exchange
+    kind: exchange
+    term: merkaly-providers
+    x: 400
+    y: 490
     w: 170
     h: 64
   - id: q-payments-notifications
@@ -100,7 +109,7 @@ nodes:
     kind: queue
     term: merkaly-payments-charges
     x: 625
-    y: 186
+    y: 150
     w: 230
     h: 44
   - id: q-auth-identity
@@ -109,7 +118,7 @@ nodes:
     kind: queue
     term: merkaly-auth-identity
     x: 625
-    y: 310
+    y: 240
     w: 230
     h: 44
   - id: q-api-procurement
@@ -118,16 +127,25 @@ nodes:
     kind: queue
     term: merkaly-api-procurement
     x: 625
-    y: 375
+    y: 305
     w: 230
     h: 44
-  - id: q-api-provider
-    label: merkaly.api-provider
+  - id: q-providers-orders
+    label: merkaly.providers-orders
     caption: cola
     kind: queue
-    term: merkaly-api-provider
+    term: merkaly-providers-orders
     x: 625
-    y: 440
+    y: 370
+    w: 230
+    h: 44
+  - id: q-providers-notifications
+    label: merkaly.providers-notifications
+    caption: cola
+    kind: queue
+    term: merkaly-providers-notifications
+    x: 625
+    y: 480
     w: 230
     h: 44
   - id: q-retry
@@ -163,9 +181,18 @@ nodes:
     kind: service
     term: api
     x: 960
-    y: 260
+    y: 200
     w: 200
-    h: 300
+    h: 250
+  - id: providers
+    label: providers
+    caption: habla con el proveedor, sin estado
+    kind: service
+    term: providers
+    x: 960
+    y: 470
+    w: 200
+    h: 100
   - id: api-local
     label: api local
     caption: misma cola, otra máquina

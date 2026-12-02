@@ -15,11 +15,22 @@ steps:
     label: GET .../imports/:externalOrderId
     title: El admin pide la vista previa
   - from: api
+    to: providers
+    kind: http
+    label: GET /providers/aliexpress/orders/:order
+    title: El api pide el pedido a providers
+    description: Con los tokens de la cuenta de AliExpress de la tienda y el mercado.
+  - from: providers
     to: aliexpress
     kind: http
-    label: trade.ds.order.get
-    title: El api lee el pedido
-    description: AliExpress no devuelve el destinatario, así que la venta importada no tiene cliente ni envío al comprador.
+    label: trade.ds.order.get + tracking
+    title: providers lee el pedido
+  - from: providers
+    to: api
+    kind: reply
+    label: pedido normalizado
+    title: providers responde el pedido
+    description: Sus líneas, nombres, total, fecha, vendedor, estado normalizado y seguimiento. AliExpress no devuelve el destinatario, así que la venta importada no tiene cliente ni envío al comprador. ORDER_NOT_FOUND si la cuenta no tiene ese pedido.
   - from: api
     to: admin
     kind: reply
@@ -35,5 +46,5 @@ steps:
     kind: command
     label: IMPORT, pago PAID
     title: Crea venta y compra
-    description: Venta y compra al mismo precio por unidad (ganancia 0), pago PAID sin método, compra con el estado de AliExpress y envíos con su seguimiento. El estado de la venta se deriva como siempre.
+    description: Venta y compra al mismo precio por unidad (ganancia 0), pago PAID sin método, compra con el estado normalizado que devolvió providers y envíos con su seguimiento. El estado de la venta se deriva como siempre.
     term: sale-source

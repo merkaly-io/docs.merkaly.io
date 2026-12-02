@@ -11,16 +11,33 @@ steps:
     title: AliExpress cancela
     description: También lo descubre una sincronización, o un pedido cerrado sin pagar.
   - from: webhooks
+    to: providers
+    kind: event
+    label: provider.notification.received
+    title: webhooks entrega el aviso crudo
+    term: provider-notification-received
+  - from: providers
     to: api
     kind: event
     label: provider.order.status_changed
-    title: El aviso llega al api
+    title: providers lo traduce y avisa al api
     term: provider-order-status-changed
   - from: api
+    to: providers
+    kind: http
+    label: POST .../purchases/syncs
+    title: El api relee la compra
+  - from: providers
     to: aliexpress
     kind: http
-    label: ds.order.get
-    title: El api relee el pedido
+    label: trade.ds.order.get
+    title: providers lee cada pedido
+  - from: providers
+    to: api
+    kind: reply
+    label: CANCELLED
+    title: providers devuelve los pedidos cancelados
+    description: Cada pedido con su estado normalizado; la compra es CANCELLED solo si todos sus pedidos lo están.
   - node: api
     kind: command
     label: reembolso por ítem

@@ -52,7 +52,7 @@ entities:
     summary: Lo que la tienda le compra al proveedor. Una por cuenta del proveedor.
     fields:
       - name: status
-        note: TO_PLACE, PLACED, AWAITING_PAYMENT, PAID, SHIPPED, FAILED o CANCELLED
+        note: TO_PLACE, PLACED, AWAITING_PAYMENT, PAID, SHIPPED, DELIVERED, FAILED o CANCELLED
       - name: shippingCost / taxCost
         note: estimados en el checkout, reales cuando el proveedor cobra
       - name: providerOrder.error

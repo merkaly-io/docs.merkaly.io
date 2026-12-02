@@ -12,7 +12,7 @@ Cómo una venta pasa del carrito a la puerta del comprador.
 
 - La [venta](/glosario/sale) es lo que el comprador compró. Nace en el checkout del store o en una importación; el admin no crea ventas.
 - Para cumplirla, la tienda hace una [compra](/glosario/purchase) al proveedor por cada cuenta del proveedor. Con el pago online confirmado, esa compra es [automática](/glosario/procurement).
-- El proveedor despacha en uno o varios [envíos](/glosario/shipment), cada uno con su seguimiento.
+- El proveedor despacha en uno o varios [envíos](/glosario/shipment), cada uno con su seguimiento. Una compra está `SHIPPED` cuando salió del depósito del proveedor rumbo al destino y `DELIVERED` cuando el proveedor informa que el comprador la recibió.
 - El estado de la venta **se deriva** del pago, las compras y los envíos. Nadie lo escribe.
 - El comprador nunca ve al proveedor: ni su nombre, ni sus links, ni sus códigos.
 - Cómo se arma lo que paga el comprador (productos, flete, impuestos y tarifa) y qué cobra el proveedor: [Cómo se arma el cobro](/pedidos/cobro).
@@ -37,8 +37,8 @@ La primera regla que se cumple gana.
 | `DELIVERED` | Sin compras vivas y todos los envíos del comerciante entregados. |
 | `PROVIDER_CANCELLED` | Sin compras vivas y una compra ya pedida fue cancelada por el proveedor. |
 | `TO_ORDER` | Pagada, sin compra viva pedida todavía (ninguna, o todas `TO_PLACE` o `FAILED`). |
-| `DELIVERED` | Todas las compras vivas despachadas y todos los envíos entregados. |
-| `SHIPPED` | Todas las compras vivas despachadas y cada envío en tránsito o entregado. |
+| `DELIVERED` | El proveedor informa recibidas todas las compras vivas (`DELIVERED`), o todas salieron del proveedor (`SHIPPED` o `DELIVERED`) y cada envío con seguimiento está entregado. |
+| `SHIPPED` | Todas las compras vivas salieron del proveedor (`SHIPPED` o `DELIVERED`) y cada envío está en tránsito o entregado. |
 | `TO_PAY` | Una compra viva está pedida pero sin pagar en el proveedor. La paga Merkaly, en la cuenta del proveedor que opera para la tienda; el comerciante no tiene nada que hacer. |
 | `ORDERED` | En cualquier otro caso: pedida y pagada, esperando el despacho. |
 

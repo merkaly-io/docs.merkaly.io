@@ -1,6 +1,6 @@
 title: Cambio de pedido (AliExpress)
 domain: proveedores
-summary: AliExpress avisa que cambió el estado de un pedido al proveedor. webhooks lo entrega al api, que es el dueño del dominio proveedor.
+summary: AliExpress avisa que cambió el estado de un pedido al proveedor. webhooks entrega el aviso crudo a providers, que lo traduce y le avisa al api, el dueño de los registros.
 order: 3
 steps:
   - from: aliexpress
@@ -10,13 +10,13 @@ steps:
     title: AliExpress avisa
     description: Cambió el estado de un pedido al proveedor (mensaje 53).
   - from: webhooks
-    to: x-api
+    to: x-providers
     kind: event
-    label: provider.order.status_changed
-    title: Entrega en merkaly.api
-    description: Por ahora el dueño del dominio proveedor es el api.
-    term: provider-order-status-changed
-  - from: x-api
+    label: provider.notification.received
+    title: Entrega en merkaly.providers
+    description: 'Sin traducir: webhooks solo verifica la firma. El proveedor va en el campo source del sobre.'
+    term: provider-notification-received
+  - from: x-providers
     to: webhooks
     kind: reply
     label: confirm
@@ -26,17 +26,35 @@ steps:
     kind: http
     label: '200'
     title: webhooks responde
-  - from: x-api
-    to: q-api-provider
+  - from: x-providers
+    to: q-providers-notifications
+    kind: event
+    label: provider.notification.received
+    title: Cola de providers
+    term: merkaly-providers-notifications
+  - from: q-providers-notifications
+    to: providers
+    kind: event
+    label: '@HandleEvent'
+    title: providers traduce
+    description: El adaptador de AliExpress convierte el mensaje 53 en un evento de Merkaly.
+  - from: providers
+    to: x-providers
     kind: event
     label: provider.order.status_changed
-    title: Cola del api
-    description: 'merkaly.api-provider escucha el exchange propio: sin from.'
+    title: providers emite el cambio
     term: provider-order-status-changed
-  - from: q-api-provider
+  - from: x-providers
+    to: q-providers-orders
+    kind: event
+    label: provider.order.status_changed
+    title: Cola que consume el api
+    description: 'El api la declara con from: "providers".'
+    term: merkaly-providers-orders
+  - from: q-providers-orders
     to: api
     kind: event
     label: '@HandleEvent'
-    title: El api actualiza el envío
-    description: Resuelve la organización por el vendedor y relee el pedido. El comprador nunca ve el nombre del proveedor.
+    title: El api actualiza la compra
+    description: Resuelve la organización por el vendedor y relee el pedido en providers por HTTP. El comprador nunca ve el nombre del proveedor.
 map: messaging

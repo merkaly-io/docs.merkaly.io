@@ -1,6 +1,6 @@
 title: Compra automática al proveedor
 domain: pedidos
-summary: Con el pago online confirmado, el api compra al proveedor solo, en dos pasos en cola (armar las compras y pedir cada una), en la cuenta de AliExpress que Merkaly opera para la tienda. Merkaly paga el pedido con el pago automático de AliExpress (try_to_pay); mientras ese pago no está habilitado, el pedido queda creado sin pagar.
+summary: Con el pago online confirmado, el api compra al proveedor solo, en dos pasos en cola (armar las compras y pedir cada una), en la cuenta de AliExpress que Merkaly opera para la tienda. El api le pide cada compra a providers, que arma los pedidos y los crea en AliExpress. Los pedidos se crean sin pagar, porque AliExpress todavía no permite pagarlos por api.
 order: 2
 map: orders
 steps:
@@ -20,7 +20,7 @@ steps:
     kind: command
     label: una compra por cuenta
     title: Arma las compras
-    description: Agrupa los ítems por cuenta del proveedor (una compra por cuenta) y recotiza el costo real. La compra nace TO_PLACE.
+    description: Agrupa los ítems por cuenta del proveedor (una compra por cuenta) y recotiza el costo real con providers (POST /providers/aliexpress/quotes). La compra nace TO_PLACE.
     term: purchase
   - node: api
     kind: error
@@ -32,7 +32,7 @@ steps:
     kind: error
     label: .retry → .dlq
     title: ¿Y si AliExpress limita al cotizar?
-    description: Un límite de AliExpress o una falla pasajera (proveedor caído, red) vuelve a la cola cada 30 segundos, hasta 5 veces, y empieza de cero. Después el mensaje termina en la .dlq. Un rechazo definitivo (sin cuenta conectada, cotización que no cierra) no se reintenta.
+    description: Un límite de AliExpress (RATE_LIMITED de providers) o una falla pasajera (proveedor o providers caídos, red) vuelve a la cola cada 30 segundos, hasta 5 veces, y empieza de cero. Después el mensaje termina en la .dlq. Un rechazo definitivo (sin cuenta conectada, cotización que no cierra) no se reintenta.
     term: retry-queue
   - node: api
     kind: command
@@ -41,41 +41,60 @@ steps:
     description: Con las compras ya guardadas, el api manda un mensaje por compra a la misma cola. Cada compra se pide y se reintenta sola; si el mensaje se pierde, la compra queda TO_PLACE para pedirla a mano.
     term: order-purchase-place
   - from: api
+    to: providers
+    kind: http
+    label: POST /providers/aliexpress/purchases
+    title: El api pide la compra a providers
+    description: Una sola llamada con todas las líneas de la compra, la referencia de la compra, el destinatario y la dirección. Una compra ya pedida o cancelada se salta.
+    term: purchase
+  - node: providers
+    kind: command
+    label: un pedido por grupo de envío
+    title: providers arma los pedidos
+    description: El agrupamiento ya no lo hace el api. Un pedido por grupo de envío, el mismo que reparte el flete (cada tienda, servicio de envío y país de origen aparte; las líneas Choice de un mismo origen juntas, para conservar su flete combinado). Una sola solicitud que mezclaba líneas que salen de China con líneas que salen de un depósito en Brasil fue rechazada por AliExpress, aunque cada ítem solo sí se podía pedir. Cada solicitud lleva su propio id externo, sacado de la referencia y de sus líneas, siempre el mismo para las mismas líneas, así que repetir nunca duplica un pedido.
+    term: shipping-group
+  - from: providers
     to: aliexpress
     kind: http
     label: ds.order.create
-    title: Pide al proveedor
-    description: Una solicitud por grupo de envío de la compra, sin pagar y una después de la otra. El grupo es el mismo que reparte el flete (cada tienda, servicio de envío y país de origen aparte; las líneas Choice de un mismo origen juntas, para conservar su flete combinado). Una sola solicitud que mezclaba líneas que salen de China con líneas que salen de un depósito en Brasil fue rechazada por AliExpress, aunque cada ítem solo sí se podía pedir. Una compra ya pedida o cancelada se salta, y cada solicitud lleva su propio id externo, siempre el mismo para las mismas líneas, así que repetir nunca duplica un pedido.
+    title: providers pide a AliExpress
+    description: Una solicitud por grupo, sin pagar (try_to_pay false) y una después de la otra.
   - node: api
     kind: error
     label: FAILED con pedidos creados
     title: ¿Y si una solicitud falla y otra ya se creó?
-    description: Cada respuesta se guarda en la compra apenas llega. La primera solicitud que falla frena el resto. La compra queda FAILED con el error y con los pedidos que ya se crearon, y la venta sigue por pedir. Al pedir de nuevo (reintento de la cola o botón del admin) solo se mandan las líneas que faltan, así que los pedidos ya creados no se pierden ni se repiten. Mientras falte una parte, esa compra no se sincroniza.
+    description: La primera solicitud que falla frena el resto, y el error de providers trae los pedidos que ya se crearon (placed); el api los guarda en la compra. La compra queda FAILED con el error y con los pedidos que ya se crearon, y la venta sigue por pedir. Al pedir de nuevo (reintento de la cola o botón del admin) solo se mandan las líneas que faltan, así que los pedidos ya creados no se pierden ni se repiten. Mientras falte una parte, esa compra no se sincroniza.
     term: purchase
   - node: api
     kind: error
     label: .retry → .dlq
     title: ¿Y si falla al pedir?
-    description: Una falla pasajera (límite de AliExpress, proveedor caído, red) queda anotada en la compra y vuelve a la cola cada 30 segundos, hasta 5 veces; después, a la .dlq.
+    description: Una falla pasajera (límite de AliExpress, proveedor o providers caídos, red) queda anotada en la compra y vuelve a la cola cada 30 segundos, hasta 5 veces; después, a la .dlq.
     term: retry-queue
   - node: api
     kind: error
-    label: DELIVERY_METHOD_NOT_EXIST
+    label: SHIPPING_METHOD_UNAVAILABLE
     title: ¿Y si AliExpress rechaza el método de envío?
-    description: 'El método de envío de cada ítem se elige al armar la compra. Si AliExpress rechaza el de una solicitud, el api recotiza el envío una vez (prefiere otro método para los ítems de esa solicitud), guarda en la compra el método y el costo nuevos y vuelve a mandar esa solicitud en el mismo intento, también con el botón del admin. Cada paso queda en el log (ítems, método rechazado, método nuevo o que no hay alternativa). El costo recotizado queda visible en la compra como estimación; los cargos reales lo reemplazan al sincronizar. Si no hay otro método o AliExpress lo rechaza otra vez, el error queda en la compra. Si el rechazado es el que eligió el comprador, la compra automática no prueba otro: la compra queda FAILED y la venta en espera (SHIPPING_OPTION_UNAVAILABLE); volver a pedirla desde el admin acepta otro método.'
+    description: 'El método de envío de cada ítem se elige al armar la compra. Si AliExpress rechaza el de una solicitud (DELIVERY_METHOD_NOT_EXIST), providers responde SHIPPING_METHOD_UNAVAILABLE con esos ítems y el api recotiza el envío una vez con providers, excluyendo ese método, guarda en la compra el método y el costo nuevos y vuelve a mandar esa solicitud en el mismo intento, también con el botón del admin. Cada paso queda en el log (ítems, método rechazado, método nuevo o que no hay alternativa). El costo recotizado queda visible en la compra como estimación; los cargos reales lo reemplazan al sincronizar. Si no hay otro método o AliExpress lo rechaza otra vez, el error queda en la compra. Si el rechazado es el que eligió el comprador, la compra automática no prueba otro: la compra queda FAILED y la venta en espera (SHIPPING_OPTION_UNAVAILABLE); volver a pedirla desde el admin acepta otro método.'
     term: purchase
   - node: api
     kind: error
     label: PROVIDER_ORDER_FAILED
     title: ¿Y si AliExpress rechaza la cuenta o al comprador?
-    description: No se arreglan reintentando. Si es de la cuenta (incompleta, bloqueada o con la sesión vencida), la resuelve Merkaly desde el dashboard; el comerciante solo ve que Merkaly ya fue avisada. Si es del comprador (CPF que no coincide con el nombre, dirección inválida), el error queda en la compra, el admin lo marca y el comerciante lo corrige y pide de nuevo con el botón.
+    description: No se arreglan reintentando. providers los responde con códigos propios (ACCOUNT_REFUSED, ACCESS_DENIED, RECIPIENT_DOCUMENT_INVALID, ADDRESS_INVALID). Si es de la cuenta (incompleta, bloqueada o con la sesión vencida), la resuelve Merkaly desde el dashboard; el comerciante solo ve que Merkaly ya fue avisada. Si es del comprador (CPF que no coincide con el nombre, dirección inválida), el error queda en la compra, el admin lo marca y el comerciante lo corrige y pide de nuevo con el botón.
     term: sale-attention
   - from: aliexpress
-    to: api
+    to: providers
     kind: reply
     label: un pedido por ítem
     title: AliExpress responde
-    description: Cada solicitud vuelve como uno o más pedidos (uno por tienda y servicio de envío), y cada ítem queda en su propio pedido, con su estado y sus cargos.
+    description: Cada solicitud vuelve como uno o más pedidos (uno por tienda y servicio de envío).
+  - from: providers
+    to: api
+    kind: reply
+    label: requests + orders
+    title: providers devuelve los pedidos creados
+    description: Una entrada por solicitud, con sus líneas y sus pedidos, en el orden en que se mandaron. Cada ítem queda en su propio pedido, con su estado (AWAITING_PAYMENT) y sus cargos. Si providers renovó el token en la llamada, la conexión nueva vuelve en x-provider-connection y el api la guarda antes que nada.
     term: supplier-order
   - node: api
     kind: event
@@ -84,28 +103,46 @@ steps:
     description: La compra queda AWAITING_PAYMENT.
     term: sale-status-to-pay
   - from: api
-    to: aliexpress
+    to: providers
     kind: http
-    label: try_to_pay
+    label: POST .../orders/:order/payments
     title: Merkaly paga el pedido
-    description: Con el pago automático de AliExpress, en la cuenta que Merkaly opera para la tienda. Mientras no está habilitado, el pedido se crea con try_to_pay false y queda esperando el pago.
+    description: En la cuenta que Merkaly opera para la tienda. Hoy AliExpress no permite pagar por api (las capacidades de providers lo dicen y la llamada responde UNSUPPORTED), así que el pedido queda creado esperando el pago.
   - from: aliexpress
     to: webhooks
     kind: http
     label: aviso de pedido
     title: AliExpress avisa el cambio
   - from: webhooks
+    to: providers
+    kind: event
+    label: provider.notification.received
+    title: webhooks entrega el aviso crudo
+    description: Solo verifica la firma; no lo traduce.
+    term: provider-notification-received
+  - from: providers
     to: api
     kind: event
     label: provider.order.status_changed
-    title: El aviso llega al api
+    title: providers lo traduce y avisa al api
     term: provider-order-status-changed
   - from: api
+    to: providers
+    kind: http
+    label: POST .../purchases/syncs
+    title: El api relee la compra
+    description: El mismo camino que el botón Sincronizar del admin.
+  - from: providers
     to: aliexpress
     kind: http
-    label: ds.order.get
-    title: El api relee el pedido
-    description: El mismo camino que el botón Sincronizar del admin. Guarda los cargos reales, que reemplazan a la estimación.
+    label: trade.ds.order.get
+    title: providers lee cada pedido
+  - from: providers
+    to: api
+    kind: reply
+    label: estado normalizado
+    title: providers devuelve la compra
+    description: El estado de la compra en términos de Merkaly y los cargos reales de cada pedido, que el api guarda en lugar de la estimación.
   - node: api
     kind: event
     label: ORDERED

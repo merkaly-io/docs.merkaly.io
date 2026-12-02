@@ -15,34 +15,57 @@ steps:
     label: POST .../products/preview
     title: El admin pide la vista previa
   - from: api
+    to: providers
+    kind: http
+    label: GET /providers/aliexpress/products?url=
+    title: El api pide el producto a providers
+    description: Con los tokens de la cuenta propia de la tienda o, si todavía no tiene, de la cuenta de catálogo de Merkaly (solo lectura), y con el mercado de la tienda. Elegir la cuenta es regla del api; providers solo usa la que recibe.
+    term: supplier-connection
+  - from: providers
     to: aliexpress
     kind: http
     label: ds.product.get + flete
-    title: El api lee el producto y comprueba la entrega
-    description: Con la cuenta propia de la tienda o, si todavía no tiene, con la cuenta de catálogo de Merkaly (solo lectura), y para el país del mercado de la tienda. Consulta el flete una vez por país de origen (no por variante) para saber cuáles entregan en ese país, y solo los orígenes que hacen falta. Si AliExpress no responde por su límite de consultas, reintenta y, si sigue igual, pide intentar de nuevo en un momento. El flete más barato de una unidad de la variante principal es solo informativo.
-    term: supplier-connection
+    title: providers lee el producto y comprueba la entrega
+    description: Consulta el flete una vez por país de origen (no por variante) para saber cuáles entregan en el país del mercado, y solo los orígenes que hacen falta. Si AliExpress no responde por su límite de consultas, reintenta y, si sigue igual, responde RATE_LIMITED y el admin pide intentar de nuevo en un momento.
+  - from: providers
+    to: api
+    kind: reply
+    label: producto normalizado
+    title: providers responde el producto
+    description: Cada combinación de opciones con su primer origen que entrega en el país del mercado (el del mercado si tiene stock, si no el de mayor stock), su costo en la moneda del mercado y el flete más barato de una unidad de la variante principal, solo informativo. Si ningún origen entrega, NO_DELIVERY.
   - from: api
     to: admin
     kind: reply
     label: vista previa
     title: El comerciante ve qué va a importar
-    description: Solo las variantes con un origen que entrega en el país del mercado, con sus opciones, costo, flete, días de preparación y el margen por defecto (10 %). Avisa si ya está importado o si alguna opción no tiene un valor claro. Si ningún origen entrega, responde que el producto no se puede importar (PROVIDER_NO_DELIVERY). No guarda nada.
+    description: Solo las variantes con un origen que entrega en el país del mercado, con sus opciones, costo, flete, días de preparación y el margen por defecto (10 %). Avisa si ya está importado o si alguna opción no tiene un valor claro. Si providers respondió NO_DELIVERY, el api responde que el producto no se puede importar (PROVIDER_NO_DELIVERY). No guarda nada.
   - from: admin
     to: api
     kind: http
     label: POST .../imports (margen)
     title: El comerciante importa
   - from: api
+    to: providers
+    kind: http
+    label: GET /providers/aliexpress/products/:product
+    title: El api lo vuelve a leer
+    description: Nunca confía en los datos que manda el cliente. 409 si ya está importado.
+  - from: providers
     to: aliexpress
     kind: http
     label: ds.product.get + flete
-    title: El api lo vuelve a leer
-    description: Nunca confía en los datos que manda el cliente. Comprueba la entrega igual que la vista previa; la respuesta de cada origen se recuerda unos minutos, así que normalmente no vuelve a consultar el flete. 409 si ya está importado.
+    title: providers comprueba la entrega de nuevo
+    description: Igual que la vista previa; providers recuerda unos minutos la respuesta de cada origen, así que normalmente no vuelve a consultar el flete.
+  - from: providers
+    to: api
+    kind: reply
+    label: producto normalizado
+    title: providers responde el producto
   - node: api
     kind: command
     label: una transacción
     title: Crea el producto y sus variantes
-    description: 'Una variante por cada combinación de opciones con entrega; la primera es la principal. Activo, precio = costo más el margen, sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El nombre de la tienda de AliExpress se quita del título (al principio o al final, tras un separador) y del inicio de la descripción. Cada combinación de opciones queda con un solo origen, el primero que entrega en el país del mercado: el del mercado si tiene stock, si no el de mayor stock. Una combinación sin ningún origen con entrega no se importa. El vendedor de AliExpress queda guardado aparte.'
+    description: 'Una variante por cada combinación de opciones con entrega; la primera es la principal. Activo, precio = costo más el margen, sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El título y la descripción ya llegan limpios: providers quita el nombre de la tienda de AliExpress (al principio o al final del título, tras un separador, y del inicio de la descripción). Cada combinación de opciones queda con el único origen que eligió providers. Una combinación sin ningún origen con entrega no viene en la respuesta y no se importa. El vendedor de AliExpress queda guardado aparte.'
     term: product
   - from: api
     to: store

@@ -1,6 +1,6 @@
 title: 'Mensajes de la compra automática'
 domain: plataforma
-summary: 'order.sale.paid arma las compras en la cola merkaly.api-procurement y deja un comando order.purchase.place por compra en la misma cola. Cada compra se pide a AliExpress y se reintenta por su cuenta.'
+summary: 'order.sale.paid arma las compras en la cola merkaly.api-procurement y deja un comando order.purchase.place por compra en la misma cola. Cada compra se pide a AliExpress a través de providers y se reintenta por su cuenta.'
 order: 2
 steps:
   - from: api
@@ -25,11 +25,11 @@ steps:
     description: 'Agrupa los ítems por cuenta del proveedor y recotiza el costo real. Si la venta ya tiene compras (mensaje repetido o compra a mano), no hace nada.'
     term: procurement
   - from: api
-    to: aliexpress
+    to: providers
     kind: http
-    label: ds.freight.query
-    title: Cotiza en AliExpress
-    description: 'Un límite de AliExpress o una caída es pasajero: el mensaje va a la .retry y el paso 1 empieza de cero en 30 s.'
+    label: POST /quotes
+    title: Cotiza en providers
+    description: 'providers cotiza en AliExpress (ds.freight.query). Un límite de AliExpress, una caída o providers sin responder es pasajero: el mensaje va a la .retry y el paso 1 empieza de cero en 30 s.'
   - from: api
     to: x-api
     kind: command
@@ -52,11 +52,16 @@ steps:
     description: 'Una compra por mensaje. Si ya está pedida o cancelada, se salta.'
     term: purchase
   - from: api
+    to: providers
+    kind: http
+    label: POST /purchases
+    title: Manda la compra a providers
+    description: 'Una llamada con todas las líneas y la referencia de la compra. providers arma una solicitud por grupo de envío con un id externo derivado de la referencia, así que AliExpress nunca crea un segundo pedido; las solicitudes ya creadas no se mandan de nuevo.'
+  - from: providers
     to: aliexpress
     kind: http
     label: ds.order.create
-    title: Crea el pedido sin pagar
-    description: 'Una solicitud por grupo de envío de la compra. Cada intento manda el mismo id externo para cada solicitud, así que AliExpress nunca crea un segundo pedido, y las solicitudes ya respondidas no se mandan de nuevo.'
+    title: Crea los pedidos sin pagar
   - node: api
     kind: error
     label: .retry 30 s × 5
@@ -70,10 +75,15 @@ steps:
     description: 'Cuenta bloqueada, CPF que no coincide, SKU que ya no existe: reintentar no lo arregla. El error queda en la compra, el mensaje se confirma y el admin lo marca.'
     term: sale-attention
   - from: aliexpress
-    to: api
+    to: providers
     kind: reply
     label: un pedido por ítem
     title: AliExpress responde
+  - from: providers
+    to: api
+    kind: reply
+    label: requests + orders
+    title: providers devuelve los pedidos creados
     description: 'La compra queda AWAITING_PAYMENT. El comerciante paga en su cuenta y el aviso vuelve por el mensaje 53.'
     term: supplier-order
 map: messaging

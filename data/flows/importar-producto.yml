@@ -42,7 +42,7 @@ steps:
     kind: command
     label: una transacción
     title: Crea el producto y sus variantes
-    description: Una variante por cada combinación de opciones con entrega; la primera es la principal. Activo, precio = costo más el margen, sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El nombre de la tienda de AliExpress se quita del título (al principio o al final, tras un separador) y del inicio de la descripción. Cada combinación de opciones queda con un solo origen, el primero que entrega en el país del mercado: el del mercado si tiene stock, si no el de mayor stock. Una combinación sin ningún origen con entrega no se importa. El vendedor de AliExpress queda guardado aparte.
+    description: 'Una variante por cada combinación de opciones con entrega; la primera es la principal. Activo, precio = costo más el margen, sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El nombre de la tienda de AliExpress se quita del título (al principio o al final, tras un separador) y del inicio de la descripción. Cada combinación de opciones queda con un solo origen, el primero que entrega en el país del mercado: el del mercado si tiene stock, si no el de mayor stock. Una combinación sin ningún origen con entrega no se importa. El vendedor de AliExpress queda guardado aparte.'
     term: product
   - from: api
     to: store

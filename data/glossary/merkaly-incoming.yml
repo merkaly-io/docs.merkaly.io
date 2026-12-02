@@ -1,0 +1,7 @@
+name: por entrar
+type: concept
+domain: pagos
+summary: 'Tarjeta del Overview del dashboard: el dinero que todavía tiene que entrar a la cuenta de la plataforma. El saldo pendiente de la plataforma en el proveedor de pagos más las deudas abiertas de las tiendas.'
+relations: [merkaly-main-account, debt, merkaly-billed]
+details: 'El saldo pendiente lo responde payments (cobros que todavía no están disponibles, por ejemplo una tarjeta brasileña antes de sus 30 días). Las deudas son las mismas de la caja del dashboard: solo se anotan, nada las cobra todavía. Si payments no responde, el saldo pendiente vale 0 y la respuesta lo avisa en sus fallas (no se esconde), para que el dashboard diga que no se conoce; el resto del reporte sigue.'
+source: api.merkaly.io GET /dashboard/finance/overview

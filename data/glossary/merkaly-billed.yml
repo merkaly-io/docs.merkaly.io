@@ -1,0 +1,7 @@
+name: facturado
+type: concept
+domain: pagos
+summary: 'Tarjeta del Overview del dashboard: la suma de los pagos online pagados en el período, de todas las tiendas, comparada con la ventana anterior del mismo largo.'
+relations: [finance-payment, merkaly-result, merkaly-incoming]
+details: 'Usa la misma regla que el resumen de pagos del dashboard: pagos online creados en el período y en estado pagado, por su último monto cobrado. La comparación es la misma suma para la ventana de igual largo justo antes; si ahí no hubo ningún pago, no hay base y no se compara. Es lo que pagaron los compradores, no lo que gana Merkaly. El período es de 90 días como máximo.'
+source: api.merkaly.io GET /dashboard/finance/overview

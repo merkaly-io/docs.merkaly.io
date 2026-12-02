@@ -1,0 +1,7 @@
+name: a pagar a proveedores
+type: concept
+domain: proveedores
+summary: 'Tarjeta del Overview del dashboard: los pedidos ya creados en el proveedor que todavía no se pagaron. Lo que cobra el proveedor (productos, flete e impuestos), cuántos son y cuándo vence el primero.'
+relations: [purchase, supplier-pay-window, sale-status-to-pay, merkaly-main-account]
+details: 'Son las compras en espera de pago en el proveedor, de todas las tiendas. El monto sale de lo guardado en la compra: costo de cada producto por cantidad, más su flete y sus impuestos (el cargo real cuando ya se conoce, si no la cotización). El vencimiento es el más cercano de sus ventanas de pago: un pedido sin pagar a tiempo se cierra solo.'
+source: api.merkaly.io GET /dashboard/finance/overview

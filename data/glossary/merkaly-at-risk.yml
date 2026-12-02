@@ -1,0 +1,7 @@
+name: en riesgo
+type: concept
+domain: pagos
+summary: 'Tarjeta del Overview del dashboard: el dinero que todavía puede salir de la cuenta de la plataforma. Los contracargos abiertos más los reembolsos que no terminaron.'
+relations: [chargeback, refund, merkaly-main-account]
+details: 'Contracargos abiertos: los que siguen abiertos o en revisión del banco, por el monto disputado. Reembolsos sin terminar: los pendientes, los negados por el proveedor (se reintentan) y los que están en proceso. Un contracargo ganado o perdido, o un reembolso hecho o devuelto a mano, ya no cuenta.'
+source: api.merkaly.io GET /dashboard/finance/overview

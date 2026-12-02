@@ -20,18 +20,11 @@ entities:
         note: la variante principal
       - name: provider
         note: id en el proveedor, días de preparación, rating, vendidos y salud (state)
-  - id: brand
-    label: Marca
-    caption: póster opcional
-    col: 2
-    row: 0
-    term: brand
-    summary: Marca del producto.
   - id: vendor
     label: Vendedor
     caption: proveedores
     outside: true
-    col: 3
+    col: 2
     row: 0
     term: supplier-vendor
     summary: La tienda dentro de AliExpress que vende el producto.
@@ -73,7 +66,6 @@ entities:
     summary: La home del store, con bloques fijos que el comerciante edita.
 relations:
   - { from: category, to: product, label: agrupa, many: true }
-  - { from: brand, to: product, label: marca, many: true }
   - { from: vendor, to: product, label: vende, many: true }
   - { from: product, to: variant, label: tiene, many: true }
   - { from: variant, to: asset, label: muestra, many: true }

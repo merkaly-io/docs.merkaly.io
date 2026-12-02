@@ -56,7 +56,7 @@ description: Cada dominio es una capa con la misma forma. Qué es, sus entidades
     ::::u-page-card
     ---
     title: Catálogo
-    description: Productos, variantes, categorías y marcas.
+    description: Productos, variantes y categorías.
     icon: i-lucide-package
     to: /catalogo
     ---

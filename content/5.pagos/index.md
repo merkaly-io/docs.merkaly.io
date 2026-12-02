@@ -6,7 +6,7 @@ navigation:
   icon: i-lucide-layers
 ---
 
-> **Estado (2026-12-01):** este modelo está decidido. Desde el 2026-12-01 las transferencias al banco son automáticas y las deudas solo se anotan. Está desplegado en producción (payments, webhooks, api y frontends) con el proveedor en modo de prueba; el proveedor anterior (Asaas, con Pix) ya no se usa. Ver [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera).
+> **Estado (2026-12-01):** este modelo está decidido. Desde el 2026-12-01 las transferencias al banco son automáticas y las deudas solo se anotan. Está desplegado en producción (payments, webhooks, api y frontends) con el proveedor en modo de prueba; el proveedor anterior (Asaas) ya no se usa. Ver [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera).
 
 ## Qué es
 
@@ -16,7 +16,8 @@ Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuel
 - Cada tienda tiene una [cuenta de pago](/glosario/payment-account) en el proveedor, que el comerciante registra en el admin, dentro del componente de registro del proveedor.
 - La ganancia de la tienda se [libera](/glosario/release) por paquete: cuando un paquete se entrega, la ganancia de ese paquete pasa a la cuenta de la tienda. No hay espera de 7 días.
 - La [comisión de Merkaly](/glosario/commission) se descuenta al liberar y se devuelve si hay reembolso. La fórmula está por definir.
-- El comprador paga con [tarjeta](/glosario/charge-method-card) (una sola cuota) o con [boleto](/glosario/charge-method-boleto). Por ahora no hay Pix.
+- El comprador paga con [tarjeta](/glosario/charge-method-card) (una sola cuota), con [boleto](/glosario/charge-method-boleto) o con [Pix](/glosario/charge-method-pix). La tienda ofrece solo los métodos que tiene habilitados y que además están activos en su cuenta de pago.
+- En el extracto del comprador la vendedora es la tienda: aparece su nombre, no el de Merkaly. El dinero igual queda en la cuenta de la plataforma hasta cada liberación.
 - Los [reembolsos](/glosario/refund) los emite la plataforma en el momento. Los [contracargos](/glosario/chargeback) golpean a la plataforma.
 - Lo que la tienda queda debiendo es una [deuda](/glosario/debt). Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.
 - El dinero de la cuenta de pago se [transfiere solo](/glosario/withdrawal) a la cuenta bancaria registrada de la tienda. La tienda nunca lo pide: en Brasil el proveedor no permite transferencias a pedido.
@@ -29,7 +30,7 @@ Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuel
 
 ```mermaid
 flowchart LR
-  B["Comprador"] -- "tarjeta o boleto" --> M["Cuenta de la plataforma"]
+  B["Comprador"] -- "tarjeta, boleto o Pix" --> M["Cuenta de la plataforma"]
   M -- "liberación: ganancia de cada paquete entregado" --> T["Cuenta de la tienda"]
   T -- "transferencia automática" --> K["Cuenta bancaria de la tienda"]
   M -- "reembolso, en el momento" --> B
@@ -96,6 +97,7 @@ La deuda por ahora solo se anota y se muestra. No se cobra, no bloquea nada y no
 | --- | --- | --- |
 | [Tarjeta](/glosario/charge-method-card) | En el navegador del comprador, en una sola cuota | Por el proveedor, en el momento |
 | [Boleto](/glosario/charge-method-boleto) | En hasta 3 días hábiles | No se puede por el proveedor. Por definir, cuando llegue el primer pedido |
+| [Pix](/glosario/charge-method-pix) | En el momento, con el QR o el código copia y pega. Vence a las 4 horas | Por definir: todavía no se probó un reembolso de Pix |
 
 ## La cuenta de pago de la tienda
 
@@ -153,7 +155,7 @@ Reemplazadas, se conservan como historia:
 
 - La fórmula de la comisión de Merkaly.
 - Cómo se cobra la deuda de una tienda. Hoy nada la cobra.
-- El proceso para reembolsar un boleto.
+- El proceso para reembolsar un boleto, y confirmar que un Pix se reembolsa por el proveedor.
 - Si la tarifa del proveedor de pagos se le suma al comprador en el checkout.
 - La validación del modelo con el abogado y con el contador.
 - Tres preguntas abiertas con Stripe: usar el saldo antes de los 30 días, emisión de tarjetas en Brasil y el plazo máximo de retención.

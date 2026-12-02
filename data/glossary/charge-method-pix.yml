@@ -1,0 +1,7 @@
+name: Pix (PIX)
+type: concept
+domain: pagos
+summary: 'Método de cobro con Pix. El comprador paga con el QR o con el código copia y pega, y el pago se confirma en el momento. Vence a las 4 horas.'
+relations: [payment-charge, charge-method-card, charge-method-boleto, charge-status-expired, payment-account]
+details: 'El cobro nace PENDING con la imagen del QR y el código copia y pega. Si vence sin pagarse queda EXPIRED y la venta sigue esperando el pago: el comprador puede generar otro cobro. Mientras espera se puede cancelar. Solo se ofrece cuando el Pix está activo en la cuenta de pago de la tienda en el proveedor.'
+source: payments.merkaly.io src/contract

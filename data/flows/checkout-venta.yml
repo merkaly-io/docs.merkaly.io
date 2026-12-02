@@ -1,6 +1,6 @@
 title: Del carrito a la venta pagada
 domain: pedidos
-summary: El comprador cotiza, elige cómo le llega, confirma el total y paga con tarjeta o boleto. La venta nace esperando el pago y pasa a "por pedir" cuando el pago se confirma.
+summary: El comprador cotiza, elige cómo le llega, confirma el total y paga con tarjeta, boleto o Pix. La venta nace esperando el pago y pasa a "por pedir" cuando el pago se confirma.
 order: 1
 map: orders
 steps:
@@ -75,13 +75,13 @@ steps:
     kind: http
     label: POST /charges
     title: El api pide el cobro
-    description: Lo detallan los flujos "El comprador paga con tarjeta" y "El comprador paga con boleto" de Pagos.
+    description: Lo detallan los flujos "El comprador paga con tarjeta" y "El comprador paga con boleto" de Pagos. El Pix sigue el camino del boleto: el comprador recibe el QR y el código copia y pega, y el pago se confirma en el momento.
   - from: payments
     to: api
     kind: event
     label: payment.charge.paid
     title: El pago se confirma
-    description: La tarjeta se confirma en el navegador; el boleto, en hasta 3 días hábiles. El api relee el cobro y confirma el pago.
+    description: La tarjeta se confirma en el navegador; el Pix, en el momento; el boleto, en hasta 3 días hábiles. El api relee el cobro y confirma el pago.
   - node: api
     kind: event
     label: TO_ORDER

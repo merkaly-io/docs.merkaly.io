@@ -1,7 +1,7 @@
 name: payment.charge.expired
 type: event
 domain: pagos
-summary: 'El cobro venció sin pagarse (un boleto).'
+summary: 'El cobro venció sin pagarse (un boleto o un Pix).'
 owner: payments
 relations: [merkaly-payments-charges, payment-charge, charge-status-expired]
 source: payments.merkaly.io src/contract

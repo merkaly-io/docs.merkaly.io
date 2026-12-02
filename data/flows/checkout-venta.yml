@@ -15,11 +15,34 @@ steps:
     label: POST /store/checkout/quotes
     title: El store pide la cotización
   - from: api
+    to: providers
+    kind: http
+    label: POST /providers/aliexpress/quotes
+    title: El api recotiza con el proveedor
+    description: Le pide a providers el costo, el stock y todas las opciones de flete de cada línea, en la moneda del mercado de la tienda.
+  - from: providers
     to: aliexpress
     kind: http
-    label: costo, flete, impuestos
-    title: El api recotiza con el proveedor
-    description: Relee el costo, el stock y todas las opciones de flete de cada línea. Si faltan unidades, el comprador lee cuántas quedan y no puede seguir. Después arma las opciones de envío (una elección por tienda y origen, la más barata marcada), reparte un flete por grupo de envío y calcula el impuesto de importación de cada pedido de AliExpress (uno por tienda y servicio de envío).
+    label: costo, stock, flete
+    title: providers consulta a AliExpress
+  - from: providers
+    to: api
+    kind: reply
+    label: cotización
+    title: providers responde la cotización
+    description: Si faltan unidades, el comprador lee cuántas quedan y no puede seguir. Después el api arma las opciones de envío (una elección por tienda y origen, la más barata marcada) y reparte un flete por grupo de envío.
+  - from: api
+    to: providers
+    kind: http
+    label: POST /providers/aliexpress/tax-estimates
+    title: El api pide los impuestos
+    description: providers calcula el impuesto de importación de cada pedido de AliExpress (uno por tienda y servicio de envío) y lo reparte entre sus líneas. Lo detalla el flujo "Calcular los impuestos de importación".
+    term: import-tax
+  - from: providers
+    to: api
+    kind: reply
+    label: impuesto por línea
+    title: providers devuelve los impuestos
   - node: api
     kind: command
     label: precio al día

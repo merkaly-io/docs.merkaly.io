@@ -29,10 +29,22 @@ steps:
     description: Publica el comando en su cola merkaly.api-catalog. Si el broker no responde, sincroniza en el mismo proceso para no perder el pedido.
     term: settings-provider-product-sync
   - from: api
+    to: providers
+    kind: http
+    label: GET /providers/aliexpress/products/:product
+    title: El api pide el producto a providers
+    description: Con las variantes ya importadas, que conservan su origen sin volver a comprobarlo.
+  - from: providers
     to: aliexpress
     kind: http
-    label: ds.product.get
-    title: El api relee el producto
+    label: ds.product.get + flete
+    title: providers relee el producto
+  - from: providers
+    to: api
+    kind: reply
+    label: producto normalizado
+    title: providers responde el producto
+    description: Con todas las ofertas de cada origen, para encontrar cada variante importada por su id. Si el producto ya no existe, PRODUCT_NOT_FOUND.
   - node: api
     kind: command
     label: solo lo del proveedor
@@ -50,3 +62,10 @@ steps:
     title: Marca la salud del producto
     description: 'La más urgente: OUT_OF_STOCK, SYNC_NEEDED u OK. Un costo nuevo se aplica y queda OK. Si el proveedor dice que no existe: UNAVAILABLE.'
     term: product-supplier-state
+  - from: providers
+    to: api
+    kind: event
+    label: provider.product.updated
+    title: El aviso de AliExpress pasa por providers
+    description: 'AliExpress avisa a webhooks, que entrega el aviso crudo a providers; providers lo traduce y avisa al api. Si el producto se borró (DELETED), el api lo marca UNAVAILABLE sin sincronizar. Por otros cambios todavía no se dispara la sincronización.'
+    term: provider-product-updated

@@ -15,13 +15,25 @@ steps:
     kind: http
     label: GET /dashboard/clients/:client/providers/:provider/connection
     title: El api firma un state
-    description: 'Junto con el estado de la conexión, el api entrega un state firmado (organización, proveedor, un valor al azar y vencimiento de 10 minutos). No se guarda nada.'
+    description: 'Junto con el estado de la conexión, el api arma un state firmado (organización, proveedor, un valor al azar y vencimiento de 10 minutos). No se guarda nada.'
+  - from: api
+    to: providers
+    kind: http
+    label: GET /providers/aliexpress/authorization
+    title: El api pide la URL de autorización
+    description: Con la dirección de vuelta al dashboard y el state. La clave de la app de AliExpress vive solo en providers; el dashboard ya no arma la URL.
+  - from: providers
+    to: api
+    kind: reply
+    label: '{ url }'
+    title: providers devuelve la URL
+    description: El api se la entrega al dashboard junto con el estado de la conexión.
   - from: dashboard
     to: aliexpress
     kind: http
     label: oauth/authorize
     title: AliExpress pide permiso
-    description: 'Se entra con la cuenta de la organización y se autoriza a Merkaly; vuelve al dashboard con un código y el mismo state. Antes, la cuenta tiene que haber aceptado los términos del Dropshipping Center. Si el navegador muestra un error propio (no de AliExpress), son cookies viejas de aliexpress.com: incógnito o borrarlas.'
+    description: 'El dashboard abre la URL de providers. Se entra con la cuenta de la organización y se autoriza a Merkaly; vuelve al dashboard con un código y el mismo state. Antes, la cuenta tiene que haber aceptado los términos del Dropshipping Center. Si el navegador muestra un error propio (no de AliExpress), son cookies viejas de aliexpress.com: incógnito o borrarlas.'
   - from: dashboard
     to: api
     kind: http
@@ -29,15 +41,26 @@ steps:
     title: El dashboard manda el código
     description: 'El api lo hace en la base de esa organización. Primero verifica el state: firma, organización, proveedor y vencimiento; si algo no coincide responde 400 y el código no se usa.'
   - from: api
+    to: providers
+    kind: http
+    label: "POST /providers/aliexpress/tokens { grant: 'code', code }"
+    title: El api pide cambiar el código por tokens
+  - from: providers
     to: aliexpress
     kind: http
     label: token/create
-    title: El api cambia el código por tokens
+    title: providers cambia el código por tokens
+  - from: providers
+    to: api
+    kind: reply
+    label: conexión
+    title: providers devuelve la conexión
+    description: Tokens con sus vencimientos, el email y el id de la cuenta (el id de vendedor de AliExpress). providers no guarda nada.
   - node: api
     kind: command
     label: guarda la conexión
     title: Guarda la conexión
-    description: Tokens (nunca salen en una respuesta), vencimiento y el id de vendedor de la cuenta.
+    description: Tokens (nunca salen en una respuesta a los frontends), vencimiento y el id de vendedor de la cuenta.
     term: supplier-connection
   - from: api
     to: auth0
@@ -55,5 +78,5 @@ steps:
     kind: reply
     label: READY
     title: Lista para vender y pedir
-    description: El token se renueva solo cuando le quedan menos de 5 minutos. Si vence y no se puede renovar, EXPIRED y hay que reconectar.
+    description: El api manda los tokens en cada llamada a providers, que los renueva cuando al de acceso le quedan menos de 5 minutos (o AliExpress dice que venció) y devuelve la conexión renovada en el encabezado x-provider-connection. El api la guarda antes de usar la respuesta, también en una respuesta de error, porque AliExpress invalida el token de renovación anterior. Si no se puede renovar, providers responde ACCESS_DENIED, la conexión queda EXPIRED y hay que reconectar.
     term: supplier-connection

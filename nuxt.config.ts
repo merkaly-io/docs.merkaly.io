@@ -20,6 +20,10 @@ export default defineNuxtConfig({
 
   devtools: { enabled: false },
 
+  docus: {
+    assistant: { enabled: false }, // no AI assistant: explicit, so it does not depend on missing AI Gateway env vars
+  },
+
   hooks: {
     'nitro:init': (nitro) => {
       nitro.hooks.hook('prerender:done', ({ failedRoutes }) => { // a page that answers 500 (broken data references) fails the build

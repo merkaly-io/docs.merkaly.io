@@ -1,5 +1,5 @@
 title: Pedidos
-width: 960
+width: 1200
 height: 600
 columns:
   - label: personas
@@ -8,8 +8,10 @@ columns:
     x: 275
   - label: api
     x: 520
+  - label: servicios
+    x: 780
   - label: afuera
-    x: 800
+    x: 1060
 nodes:
   - id: buyer
     label: Comprador
@@ -59,16 +61,25 @@ nodes:
     caption: cobros y reembolsos
     kind: service
     term: payments
-    x: 700
+    x: 680
     y: 50
     w: 200
     h: 110
+  - id: providers
+    label: providers
+    caption: habla con el proveedor, sin estado
+    kind: service
+    term: providers
+    x: 680
+    y: 230
+    w: 200
+    h: 290
   - id: aliexpress
     label: AliExpress
     caption: proveedor de productos
     kind: provider
     term: aliexpress
-    x: 710
+    x: 970
     y: 260
     w: 180
     h: 64
@@ -77,7 +88,7 @@ nodes:
     caption: avisos del proveedor
     kind: gate
     term: webhooks
-    x: 710
+    x: 970
     y: 420
     w: 180
     h: 100

@@ -9,3 +9,4 @@ navigation:
 payments es el único servicio que habla con el proveedor de pagos. El contrato es de Merkaly y describe el negocio (cobros, reembolsos, liberaciones, disputas, cuentas de tienda, transferencias al banco y saldo); el proveedor se adapta a él dentro del servicio. Código: [merkaly-io/payments.merkaly.io](https://github.com/merkaly-io/payments.merkaly.io).
 
 - [Contrato: api y payments sobre RabbitMQ](/tecnico/payments/contract)
+- [Runbook: backfill de las cuentas de tienda (boleto, Pix y descriptor)](/tecnico/payments/backfill-runbook)

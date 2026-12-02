@@ -75,7 +75,7 @@ steps:
     kind: http
     label: POST /charges
     title: El api pide el cobro
-    description: Lo detallan los flujos "El comprador paga con tarjeta" y "El comprador paga con boleto" de Pagos. El Pix sigue el camino del boleto: el comprador recibe el QR y el código copia y pega, y el pago se confirma en el momento.
+    description: 'Lo detallan los flujos "El comprador paga con tarjeta" y "El comprador paga con boleto" de Pagos. El Pix sigue el camino del boleto, con el QR y el código copia y pega en lugar del boleto, y el pago se confirma en el momento.'
   - from: payments
     to: api
     kind: event

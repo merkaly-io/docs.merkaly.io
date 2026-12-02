@@ -1,8 +1,8 @@
 name: 'POST /charges'
 type: route
 domain: pagos
-summary: 'El api le pide a payments crear un cobro con tarjeta o boleto en la cuenta de la plataforma. Responde el cobro en términos de Merkaly.'
+summary: 'El api le pide a payments crear un cobro con tarjeta, boleto o Pix en la cuenta de la plataforma. Responde el cobro en términos de Merkaly.'
 owner: payments
-relations: [payments, payment-charge, charge-method-card, charge-method-boleto]
+relations: [payments, payment-charge, charge-method-card, charge-method-boleto, charge-method-pix]
 details: 'Ruta HTTP de payments: el api la llama por la red privada de Railway. Hasta el 2026-12-01 era el invoke payment.charge.create por RabbitMQ.'
 source: payments.merkaly.io src/controllers/charge.controller.ts

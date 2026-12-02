@@ -1,8 +1,8 @@
 name: cobro
 type: entity
 domain: pagos
-summary: 'Lo que el comprador paga por una venta, con tarjeta o boleto. Lo crea payments en la cuenta de la plataforma; el api guarda su registro con un solo estado.'
+summary: 'Lo que el comprador paga por una venta, con tarjeta, boleto o Pix. Lo crea payments en la cuenta de la plataforma; el api guarda su registro con un solo estado.'
 owner: api
-relations: [payment-charge-create, payment-charge-read, payment-charge-cancel, charge-reference, finance-payment, charge-method-card, charge-method-boleto, provider-fee, release]
+relations: [payment-charge-create, payment-charge-read, payment-charge-cancel, charge-reference, finance-payment, charge-method-card, charge-method-boleto, charge-method-pix, provider-fee, release]
 details: 'Cada intento de pago de una venta es un cobro con su propia referencia. Guarda cuánto se reembolsó, la tarifa del proveedor (cuando ya se pagó) y desde cuándo el dinero puede salir de la plataforma. Ver el ciclo de vida "Estado del cobro".'
 source: payments.merkaly.io src/contract

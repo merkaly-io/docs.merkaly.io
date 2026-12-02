@@ -25,3 +25,10 @@ Cada repositorio conserva solo sus README de carpeta, junto al código que expli
 | [www](/tecnico/www) | Convenciones de la landing (tema, locales, componentes) y el flujo técnico de la creación de tienda. |
 | [signals](/tecnico/signals) | El comando `email.send`, sus colas y fallos, y el setup del servicio de correos. |
 | [webhooks](/tecnico/webhooks) | El gateway de proveedores: flujo, ruteo, logs y el contrato de AliExpress, Auth0 y Stripe. |
+
+## Releases
+
+- **Apps** (api, payments, webhooks, signals, admin, dashboard, store, www y docs): salen por tag. Empujar un tag `v*` corre `.github/workflows/release.yml`, que despliega el servicio en Railway (`merkaly-io/actions/deploy`) y después crea el GitHub Release. No hay commit de versión: la versión sale del tag.
+- **Paquetes** (`@merkaly/api`, `@merkaly/nuxt` y `@merkaly/nest`): también salen por tag `v*`. El mismo workflow compila, verifica que la versión coincida con el tag, publica en npm (`merkaly-io/actions/publish`) y crea el GitHub Release.
+- **auth.merkaly.io** no sale por tag: se despliega a mano, con el workflow `deploy.yml` o con `pnpm run deploy` (ver [Auth0 tenant setup](/tecnico/auth/tenant-setup)).
+- Nadie empuja a master: todo entra por PR, y cada PR corre `.github/workflows/pull_request.yml`.

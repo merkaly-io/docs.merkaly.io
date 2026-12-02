@@ -1,7 +1,7 @@
 name: Stripe
 type: provider
 domain: pagos
-summary: 'Proveedor de pagos del modelo decidido el 2026-11-30. Cobra con tarjeta, boleto y Pix en la cuenta de la plataforma, con la tienda como vendedora en el extracto del comprador, y avisa cada cambio por webhook. El comprador nunca ve su nombre; el comerciante lo ve solo dentro del componente de registro de su cuenta de pago.'
+summary: 'Proveedor de pagos del modelo decidido el 2026-11-30. Cobra con tarjeta, boleto y Pix en la cuenta de la plataforma, con la tienda como vendedora en el extracto del comprador, y avisa cada cambio por webhook. El comprador nunca ve su nombre; el comerciante lo ve solo en la ventana de prueba de vida y en los enlaces a sus términos que muestra el formulario de la cuenta de pago.'
 owner: payments
 relations: [gateway, payments, webhooks, payment-notification-received, asaas]
 details: 'Solo payments habla con él. Está en producción desde el 2026-12-01. Las cuentas nuevas de las tiendas se crean con el id de la organización como nombre comercial, así el panel de la plataforma las lista por organización. Hay tres preguntas abiertas con Stripe: usar el saldo antes de los 30 días, emisión de tarjetas en Brasil y el plazo máximo de retención.'

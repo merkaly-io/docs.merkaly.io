@@ -12,7 +12,7 @@ entities:
     col: 1
     row: 0
     term: payment-account
-    summary: La cuenta de la tienda en el proveedor de pagos, registrada por el comerciante en el admin, dentro del componente de registro del proveedor. Recibe las liberaciones y de ahí salen, solas, las transferencias a su banco.
+    summary: La cuenta de la tienda en el proveedor de pagos, registrada por el comerciante en el formulario propio del admin. Recibe las liberaciones y de ahí salen, solas, las transferencias a su banco.
     fields:
       - name: holder
         note: el email de quien abrió la cuenta; los datos del titular viven solo en el proveedor

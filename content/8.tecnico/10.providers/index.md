@@ -22,6 +22,7 @@ contract in api.merkaly.io PR 1730; until it is deployed the api still calls Ali
 [Servicio de proveedores separado y sin estado](/proveedores/decisiones/servicio-de-proveedores).
 
 - [Contract: api and providers (HTTP routes, statuses, events and errors)](/tecnico/providers/contract)
+- [Setup: deployment, environment and structure](/tecnico/providers/setup)
 
 ## Deploy order
 

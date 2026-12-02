@@ -18,7 +18,7 @@ Cada repositorio conserva solo sus README de carpeta, junto al código que expli
 | --- | --- |
 | [api](/tecnico/api) | Arquitectura (aplicaciones, dominios, tenants, ciclo del pedido), convenciones, runbooks y datos de prueba. |
 | [auth](/tecnico/auth) | Configuración del tenant de Auth0 y checklists de tenant y app nuevos. |
-| [payments](/tecnico/payments) | Contrato entre api, webhooks y payments sobre RabbitMQ. |
+| [payments](/tecnico/payments) | Contrato entre api, webhooks y payments: rutas HTTP del api a payments y eventos por RabbitMQ. |
 | [admin](/tecnico/admin) | El layout del admin y cómo se relacionan las páginas con él. |
 | [dashboard](/tecnico/dashboard) | La convención de páginas del dashboard (la misma del admin). |
 | [nest](/tecnico/nest) | Mensajería entre servicios con `@merkaly/nest` y la propuesta del paquete. |

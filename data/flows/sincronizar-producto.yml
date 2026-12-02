@@ -37,7 +37,7 @@ steps:
     kind: command
     label: solo lo del proveedor
     title: Actualiza lo que es del proveedor
-    description: Costo (y el precio de venta con el mismo margen), stock, opciones, origen, imagen, atributos y datos del proveedor. Nunca toca nombre, descripción, activo, categoría, marca, póster ni margen.
+    description: Costo (y el precio de venta con el mismo margen), stock, opciones, origen, imagen, atributos y datos del proveedor. Nunca toca nombre, descripción, activo, categoría, póster ni margen.
     term: variant-price
   - node: api
     kind: event

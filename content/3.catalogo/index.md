@@ -1,6 +1,6 @@
 ---
 title: Catálogo
-description: 'Productos, variantes, categorías, marcas y las páginas de la tienda.'
+description: 'Productos, variantes, categorías y las páginas de la tienda.'
 navigation:
   title: Resumen
   icon: i-lucide-layers
@@ -20,7 +20,7 @@ Lo que la tienda vende y cómo lo muestra.
 
 | Dato | Lo escribe |
 | --- | --- |
-| Nombre, descripción, categoría, marca, póster, activo | el comerciante (admin) |
+| Nombre, descripción, categoría, póster, activo | el comerciante (admin) |
 | Precio de venta | el comerciante; se guarda el margen que implica |
 | Costo, imágenes, opciones, origen, atributos, rating y vendidos | el proveedor (importación y sincronización) |
 | Stock de la variante | el proveedor (importación, sincronización, cotización y checkout) |
@@ -49,7 +49,6 @@ La home tiene bloques fijos en un orden fijo. El comerciante cambia textos, imá
 | Tendencias | título; 8 productos |
 | Liquidación | banner y código de cupón |
 | Ofertas | título y fecha de fin; 4 productos |
-| Marcas | las marcas a mostrar |
 | Newsletter | título y texto |
 | Pie | los sellos, en el orden elegido |
 
@@ -79,12 +78,13 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 
 - [El catálogo solo nace de una importación](/catalogo/decisiones/catalogo-solo-por-importacion)
 - [La variante guarda el último stock visto en el proveedor](/catalogo/decisiones/ultimo-stock-visto)
+- [Se eliminan las marcas](/catalogo/decisiones/sin-marcas)
 
 ## En el código
 
 | Dónde | Qué hay |
 | --- | --- |
-| [api.merkaly.io `src/domain/catalog`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/catalog) | Productos, variantes, categorías, marcas y la regla de precio |
+| [api.merkaly.io `src/domain/catalog`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/catalog) | Productos, variantes, categorías y la regla de precio |
 | [api.merkaly.io `src/domain/content`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/content) | Páginas de la tienda |
 | [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Importación y sincronización desde el proveedor |
 

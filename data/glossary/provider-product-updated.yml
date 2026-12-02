@@ -1,9 +1,12 @@
 name: provider.product.updated
 type: event
 domain: proveedores
-summary: Cambió un producto en el proveedor (por ejemplo, sin stock). Hoy solo se registra como pendiente.
-owner: api
+summary: Cambió un producto en el proveedor. Lo publica providers al traducir el aviso del proveedor. Si el producto se borró (DELETED), el api marca el producto importado como no disponible; otros cambios hoy solo se registran.
+owner: providers
 relations:
   - aliexpress
-  - merkaly-api-provider
+  - providers
+  - provider-notification-received
+  - merkaly-providers-products
+details: 'De AliExpress salen el mensaje 61 (producto cambiado) y el 15 (producto borrado, con DELETED). Con DELETED el api marca no disponible (nunca borra) el producto importado en la organización del aviso o, si no la nombra, en todas las que lo importaron. La resincronización por otros cambios está pendiente (ENG-16).'
 source: '@merkaly/nest docs/events.md'

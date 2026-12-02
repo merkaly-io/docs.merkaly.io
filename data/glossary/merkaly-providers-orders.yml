@@ -1,0 +1,8 @@
+name: merkaly.providers-orders
+type: queue
+domain: proveedores
+summary: 'Cola con los cambios de pedido que emite providers (provider.order.status_changed). La consume el api.'
+owner: providers
+relations: [merkaly-providers, provider-order-status-changed, retry-queue, dead-letter-queue]
+details: 'Lleva el nombre del dueño de los mensajes (providers) y su tema. El api la declara con from: "providers". Junto con merkaly.providers-products reemplaza a merkaly.api-provider, la cola del api donde webhooks entregaba los avisos ya traducidos.'
+source: api.merkaly.io src/app.config.ts

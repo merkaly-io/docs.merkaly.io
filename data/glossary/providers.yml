@@ -1,0 +1,7 @@
+name: providers
+type: service
+domain: proveedores
+summary: 'Único servicio que habla con los proveedores de productos (AliExpress hoy). Sin estado ni base de datos: responde por HTTP, en términos de Merkaly, lo que el api le pide y traduce los avisos del proveedor a eventos.'
+relations: [aliexpress, merkaly-providers, api, provider-notification-received]
+details: 'El contrato es de Merkaly y cada proveedor se adapta a él. El api lo llama por la red privada de Railway (PROVIDERS_URL) y le manda en cada llamada los tokens de la cuenta que eligió; providers los renueva cuando vencen y devuelve la conexión renovada en la respuesta, que el api guarda. No tiene dominio público.'
+source: providers.merkaly.io src/contract

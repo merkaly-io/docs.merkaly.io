@@ -1,0 +1,8 @@
+name: merkaly.providers-products
+type: queue
+domain: proveedores
+summary: 'Cola con los cambios de producto que emite providers (provider.product.updated). La consume el api.'
+owner: providers
+relations: [merkaly-providers, provider-product-updated, retry-queue, dead-letter-queue]
+details: 'El api la declara con from: "providers". Junto con merkaly.providers-orders reemplaza a merkaly.api-provider.'
+source: api.merkaly.io src/app.config.ts

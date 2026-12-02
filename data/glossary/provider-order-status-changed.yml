@@ -1,9 +1,12 @@
 name: provider.order.status_changed
 type: event
 domain: proveedores
-summary: Cambió el estado de un pedido al proveedor de productos. El api resuelve la organización por el vendedor y relee el pedido.
-owner: api
+summary: Cambió el estado de un pedido al proveedor de productos. Lo publica providers al traducir el aviso del proveedor; el api resuelve la organización por el vendedor y relee el pedido.
+owner: providers
 relations:
   - aliexpress
-  - merkaly-api-provider
+  - providers
+  - provider-notification-received
+  - merkaly-providers-orders
+details: 'webhooks solo reenvía el aviso crudo (provider.notification.received); providers lo traduce (AliExpress, mensaje 53) y lo publica en merkaly.providers. Hasta la migración a providers lo publicaba webhooks en merkaly.api.'
 source: '@merkaly/nest docs/events.md'

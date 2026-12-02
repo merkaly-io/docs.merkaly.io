@@ -12,6 +12,10 @@ services: # column order: who publishes (left) and who consumes (right)
     label: payments
     caption: eventos payment.*
     term: payments
+  - id: providers
+    label: providers
+    caption: eventos provider.*
+    term: providers
   - id: signals
     label: signals
     term: signals
@@ -26,6 +30,9 @@ exchanges:
   - name: merkaly.payments
     owner: payments
     term: merkaly-payments
+  - name: merkaly.providers
+    owner: providers
+    term: merkaly-providers
   - name: merkaly.signals
     owner: signals
     term: merkaly-signals
@@ -47,15 +54,6 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
       - exchange: merkaly.api
         keys: [account.user.linked]
         publishers: [api]
-  - name: merkaly.api-provider
-    consumer: api
-    retry: true
-    term: merkaly-api-provider
-    bindings:
-      - exchange: merkaly.api
-        keys: [provider.order.status_changed, provider.product.updated]
-        publishers: [webhooks]
-        origin: AliExpress
   - name: merkaly.api-procurement
     consumer: api
     retry: true
@@ -126,6 +124,33 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
         keys: [payment.notification.received]
         publishers: [webhooks]
         origin: ruta /stripe
+  - name: merkaly.providers-notifications
+    consumer: providers
+    retry: true
+    term: merkaly-providers-notifications
+    bindings:
+      - exchange: merkaly.providers
+        keys: [provider.notification.received]
+        publishers: [webhooks]
+        origin: ruta /aliexpress
+  - name: merkaly.providers-orders
+    consumer: api
+    retry: true
+    term: merkaly-providers-orders
+    bindings:
+      - exchange: merkaly.providers
+        keys: [provider.order.status_changed]
+        publishers: [providers]
+        origin: avisos ya traducidos
+  - name: merkaly.providers-products
+    consumer: api
+    retry: true
+    term: merkaly-providers-products
+    bindings:
+      - exchange: merkaly.providers
+        keys: [provider.product.updated]
+        publishers: [providers]
+        origin: avisos ya traducidos
   - name: merkaly.signals-emails
     consumer: signals
     retry: true
@@ -150,9 +175,10 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
       - { publisher: api, exchange: merkaly.api, queue: merkaly.api-procurement, message: order.purchase.place }
   - id: entrega
     title: AliExpress avisa un cambio
-    summary: 'El aviso entra por webhooks al exchange del api. Con la entrega, el api libera la ganancia de ese paquete en payments por HTTP (POST /releases, fuera del broker).'
+    summary: 'El aviso entra crudo por webhooks al exchange de providers, que lo traduce y le avisa al api. El api relee el pedido en providers por HTTP y, con la entrega, libera la ganancia de ese paquete en payments por HTTP (POST /releases, fuera del broker).'
     hops:
-      - { publisher: webhooks, exchange: merkaly.api, queue: merkaly.api-provider, message: provider.order.status_changed }
+      - { publisher: webhooks, exchange: merkaly.providers, queue: merkaly.providers-notifications, message: provider.notification.received }
+      - { publisher: providers, exchange: merkaly.providers, queue: merkaly.providers-orders, message: provider.order.status_changed }
   - id: producto
     title: Sincronizar un producto
     summary: Cuando un producto entra a un carrito o el comerciante lo pide, el api se manda una orden y la procesa en segundo plano.

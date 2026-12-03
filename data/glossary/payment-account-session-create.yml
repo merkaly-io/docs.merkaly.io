@@ -1,8 +1,0 @@
-name: 'POST /accounts/:account/sessions'
-type: route
-domain: pagos
-summary: 'Pide una sesión de registro para la cuenta de pago de una tienda. Responde el token con el que el admin monta el componente de registro del proveedor, y cuándo vence. Es el respaldo del formulario propio de Merkaly.'
-owner: payments
-relations: [payments, payment-account, payment-account-create, payment-account-readiness]
-details: 'La sesión es de un solo uso y vence pronto: el admin pide una cada vez que abre el componente. No se guarda. Ruta HTTP de payments: el api la llama por la red privada de Railway. Hasta el 2026-12-01 era el invoke payment.account.session.create por RabbitMQ.'
-source: payments.merkaly.io src/controllers/account.controller.ts

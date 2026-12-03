@@ -1,8 +1,8 @@
 name: 'PATCH /accounts/:account'
 type: route
 domain: pagos
-summary: 'Guarda un paso del formulario de registro de la cuenta de pago: tipo de titular, datos del titular, empresa y representante, facturación mensual estimada o cuenta bancaria. Responde la cuenta con los requisitos que quedan.'
+summary: 'Guarda un paso del formulario de registro de la cuenta de pago: tipo de titular, datos del titular, empresa y representante, facturación mensual estimada o cuenta bancaria; o el nombre de la tienda al renombrarla. Responde la cuenta con los requisitos que quedan.'
 owner: payments
 relations: [payments, payment-account, payment-account-readiness, payment-account-file-create, payment-account-acceptance-create, payment-account-verification-create]
-details: 'Cada parte es opcional: el admin manda un paso por vez. El representante de una empresa se registra como su único socio. Si el proveedor rechaza un dato, responde 422 con el nombre neutro del campo (field) para marcarlo en el formulario. Merkaly no guarda ni registra en el log ninguno de esos datos. En el admin: PATCH /admin/settings/gateways/subaccount.'
+details: 'Cada parte es opcional: el admin manda un paso por vez. El representante de una empresa se registra como su único socio. Si el proveedor rechaza un dato, responde 422 con el nombre neutro del campo (field) para marcarlo en el formulario. Merkaly no guarda ni registra en el log ninguno de esos datos. En el admin: PATCH /admin/settings/gateways/subaccount. El nombre (name) cambia el nombre comercial (business_profile.name) y el del extracto; nunca el nombre visible en el panel (el id de la organización) ni los metadatos. El api lo manda al renombrar la tienda en el admin y cuando el display name de la organización cambia en Auth0 (identity.organization.updated); si payments falla, queda un error en el log y el renombre sigue.'
 source: payments.merkaly.io src/controllers/account.controller.ts

@@ -101,7 +101,7 @@ La deuda por ahora solo se anota y se muestra. No se cobra, no bloquea nada y no
 
 ## La cuenta de pago de la tienda
 
-El comerciante la registra en el admin, en un formulario propio de Merkaly que pide paso a paso solo lo que falta: tipo de titular (persona o empresa), sus datos (o los de la empresa y su representante), facturación mensual estimada, cuenta bancaria, documentos si el proveedor los pide y aceptación de los términos. La prueba de vida (selfie y documento) la toma una ventana chica del proveedor, que no se puede reemplazar. Merkaly pasa esos datos al proveedor sin guardarlos. El componente de registro del proveedor queda como respaldo para lo que el formulario no cubre. Ver [Cuenta de pago de la tienda](/ciclos/payment-account) y el flujo [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago).
+El comerciante la registra en el admin, en un formulario propio de Merkaly que pide paso a paso solo lo que falta: tipo de titular (persona o empresa), sus datos (o los de la empresa y su representante), facturación mensual estimada, cuenta bancaria, documentos si el proveedor los pide y aceptación de los términos. La prueba de vida (selfie y documento) la toma una ventana chica del proveedor, que no se puede reemplazar. Merkaly pasa esos datos al proveedor sin guardarlos. No hay registro alternativo del proveedor: el formulario es el único camino. Ver [Cuenta de pago de la tienda](/ciclos/payment-account) y el flujo [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago).
 
 | Estado | Qué significa |
 | --- | --- |

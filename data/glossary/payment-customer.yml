@@ -1,0 +1,8 @@
+name: cliente de pago
+type: entity
+domain: pagos
+summary: 'El comprador como cliente de Merkaly en el proveedor de pagos: uno por comprador, en la cuenta de la plataforma, nunca en la cuenta de pago de una tienda.'
+owner: api
+relations: [payment-charge, user, merkaly-main-account, payment-metadata]
+details: 'Los compradores son de Merkaly; una tienda solo los ve cuando le compran. Se crea en el primer cobro del comprador con su email, nombre y teléfono, y el metadato user_id (nunca la organización: un comprador compra en varias tiendas). Cada cobro lo nombra y actualiza sus datos. Su id se guarda en el usuario (Auth0 app_metadata.merkaly.gatewayCustomerId), global y no por tienda. No se guarda ninguna tarjeta para usar después. Si falla, el cobro sale igual, sin cliente.'
+source: api.merkaly.io src/domain/settings/services/gateway.customer.service.ts

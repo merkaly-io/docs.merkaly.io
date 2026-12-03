@@ -2,5 +2,5 @@ name: cuenta de la plataforma
 type: concept
 domain: pagos
 summary: 'La cuenta de Merkaly en el proveedor de pagos. Ahí se cobra al comprador y ahí queda el dinero hasta que se libera, se reembolsa o se usa para pagar al proveedor de productos.'
-relations: [payment-charge, release, refund, chargeback, payment-account]
+relations: [payment-charge, release, refund, chargeback, payment-account, payment-customer]
 details: 'Los reembolsos y los contracargos salen de este saldo. Merkaly le paga a AliExpress de su parte. El dinero de una tarjeta brasileña queda disponible a los 30 días del cobro. El tratamiento legal y fiscal de que la plataforma retenga el dinero está por validar con el abogado y el contador.'

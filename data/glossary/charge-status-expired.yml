@@ -1,7 +1,7 @@
 name: EXPIRED
 type: status
 domain: pagos
-summary: 'El boleto o el Pix venció sin pagarse.'
+summary: 'El boleto o el Pix venció sin pagarse; la venta que lo esperaba se cancela.'
 owner: payments
 relations: [payment-charge, charge-method-boleto, charge-method-pix, payment-charge-expired]
 source: payments.merkaly.io src/contract

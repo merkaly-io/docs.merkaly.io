@@ -21,7 +21,7 @@ states:
   - { id: CANCELLED, col: 1, row: 3, term: sale-status-cancelled, summary: 'Cancelada por el comerciante, el comprador o el proveedor; o reembolsada o contracargada sin compra pagada en el proveedor.' }
 transitions:
   - { from: AWAITING_PAYMENT, to: TO_ORDER, by: payments, trigger: 'Se confirma el pago online (o el de una venta importada)' }
-  - { from: AWAITING_PAYMENT, to: CANCELLED, trigger: 'El comerciante o el comprador cancela, el pago se cancela, o un pedido con tarjeta pasa 24 horas sin pagarse (limpieza silenciosa, cancelledBy EXPIRY)' }
+  - { from: AWAITING_PAYMENT, to: CANCELLED, trigger: 'El comerciante o el comprador cancela, el pago se cancela, o vence su cobro sin pagarse: la tarjeta a las 24 horas, el Pix o el boleto en su fecha (limpieza silenciosa, cancelledBy EXPIRY)' }
   - { from: TO_ORDER, to: TO_PAY, by: aliexpress, trigger: 'El pedido se crea sin pagar en el proveedor' }
   - { from: TO_ORDER, to: ORDERED, by: aliexpress, trigger: 'El pedido queda creado y pagado (o con el pago sin confirmar)' }
   - { from: TO_PAY, to: ORDERED, by: aliexpress, trigger: 'El comerciante paga en su cuenta del proveedor' }

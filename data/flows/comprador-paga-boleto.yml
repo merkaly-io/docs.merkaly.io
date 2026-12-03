@@ -1,26 +1,26 @@
 title: El comprador paga con boleto
 domain: pagos
-summary: El api pide un cobro con boleto y el comprador recibe el link y el código para pagarlo. El pago se confirma en hasta 3 días hábiles. Si el boleto vence sin pagarse, el cobro expira.
+summary: El comprador elige boleto en el checkout; al confirmar, el api crea la venta y el cobro con boleto y el store muestra el link y el código en un modal. El pago se confirma en hasta 3 días hábiles. Si el boleto vence sin pagarse, la venta se cancela.
 order: 3
 map: money
 steps:
   - from: buyer
     to: store
     kind: http
-    label: pagar con boleto
+    label: elige boleto en el checkout
     title: El comprador elige boleto
     term: charge-method-boleto
   - from: store
     to: api
     kind: http
-    label: checkout
-    title: El store pide cobrar
+    label: POST /store/account/orders
+    title: Al confirmar el checkout, el store pide la venta y su cobro
   - from: api
     to: payments
     kind: http
     label: POST /charges (BOLETO)
     title: El api le pide el cobro a payments
-    description: Un boleto necesita el CPF o CNPJ y la dirección de quien paga.
+    description: Un boleto necesita el CPF o CNPJ y la dirección de quien paga, los del destinatario y la dirección de entrega del checkout. Sin la dirección completa, el checkout responde 422 PAYER_ADDRESS_INCOMPLETE y no crea nada.
     term: payment-charge-create
   - from: payments
     to: stripe
@@ -39,7 +39,7 @@ steps:
     kind: reply
     label: link y código
     title: El comprador ve su boleto
-    description: Lo paga en su banco. Mientras espera el pago, el cobro no se puede cancelar.
+    description: 'En un modal "Visualizar boleto", y después en la página del pedido mientras siga vigente. Lo paga en su banco. Mientras espera el pago, el cobro no se puede cancelar.'
   - from: stripe
     to: webhooks
     kind: http
@@ -57,13 +57,13 @@ steps:
     kind: error
     label: PAYER_TAX_ID_INVALID
     title: ¿Y si el proveedor rechaza el CPF?
-    description: payments responde PAYER_TAX_ID_INVALID y no se crea nada. Si el comprador venía de otro método, ese cobro sigue como estaba (el api crea el nuevo antes de cancelar el viejo) y el pedido sigue esperando el pago. Ese número de intento queda usado en el proveedor por 24 horas, así que el próximo cobro con otros datos recibe IDEMPOTENCY_CONFLICT y el api pasa al intento siguiente. El store muestra "Não foi possível gerar o boleto com este CPF. Revise o CPF ou pague com cartão."
+    description: payments responde PAYER_TAX_ID_INVALID y no se crea el cobro. La venta ya existe y sigue esperando el pago; la página del pedido puede volver a pedir el cobro. Ese número de intento queda usado en el proveedor por 24 horas, así que el próximo cobro con otros datos recibe IDEMPOTENCY_CONFLICT y el api pasa al intento siguiente. El store muestra "Não foi possível gerar o boleto com este CPF. Revise o CPF ou pague com cartão."
     term: charge-status-pending
   - node: api
     kind: error
     label: EXPIRED
     title: ¿Y si no lo paga?
-    description: El boleto vence, llega payment.charge.expired y el cobro queda EXPIRED. El comprador puede generar otro cobro.
+    description: El boleto vence, llega payment.charge.expired, el cobro queda EXPIRED y la venta se cancela sola (cancelledBy EXPIRY).
     term: charge-status-expired
   - node: api
     kind: error

@@ -35,7 +35,7 @@ states:
     term: charge-status-expired
     col: 1
     row: 2
-    summary: 'Venció sin pagarse: el boleto en su fecha (3 días), la tarjeta a las 24 horas (y el pedido se cierra).'
+    summary: 'Venció sin pagarse: el boleto en su fecha (3 días), el Pix a las 4 horas, la tarjeta a las 24 horas. En todos los casos la venta que lo esperaba se cancela.'
   - id: CANCELLED
     term: charge-status-cancelled
     col: 1
@@ -63,11 +63,11 @@ transitions:
   - from: PENDING
     to: EXPIRED
     by: stripe
-    trigger: 'El boleto vence sin pagarse (payment.charge.expired)'
+    trigger: 'El boleto o el Pix vencen sin pagarse (payment.charge.expired): la venta se cancela'
   - from: PENDING
     to: CANCELLED
     by: api
-    trigger: 'payment.charge.cancel: el api lo cancela (no vale para un boleto que espera su pago). Al cambiar de método, solo después de crear el cobro nuevo; cancelar un cobro nunca cancela la venta'
+    trigger: 'payment.charge.cancel: el api lo cancela (no vale para un boleto que espera su pago). Al reemplazar un intento fallido o vencido, solo después de crear el cobro nuevo; cancelar un cobro nunca cancela la venta'
   - from: PAID
     to: REFUNDED
     by: api

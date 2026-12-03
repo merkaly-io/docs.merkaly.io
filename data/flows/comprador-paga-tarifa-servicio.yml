@@ -14,14 +14,14 @@ steps:
     kind: http
     label: POST /store/checkout/quotes
     title: El store pide la cotización
-    description: 'El api cotiza productos, flete e impuestos y mira el plan de la tienda: en FREE agrega serviceFee de R$ 1 (configuración del api), dentro del total. En VARIABLE es 0.'
+    description: 'El api cotiza productos, flete e impuestos y mira el plan de la tienda: en FREE agrega la tarifa de servicio de R$ 1 (configuración del api) dentro de la Fee y del total. En VARIABLE es 0.'
     term: service-fee
   - from: api
     to: store
     kind: reply
-    label: CheckoutQuote con serviceFee
+    label: CheckoutQuote con fee
     title: El comprador ve la tarifa antes de pagar
-    description: 'El store la muestra como una línea aparte ("Taxa de serviço") desde el primer paso y en el resumen. El comprador confirma el total que vio (quotedTotal), con la tarifa incluida.'
+    description: 'Va dentro de la línea Fee, sumada a la tarifa de procesamiento del método, desde el primer paso y en el resumen (el store recibe solo fee). El comprador confirma el total que vio (quotedTotal), con la tarifa incluida.'
     term: quoted-total
   - node: api
     kind: command

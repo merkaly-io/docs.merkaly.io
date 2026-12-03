@@ -52,22 +52,22 @@ steps:
   - from: api
     to: store
     kind: reply
-    label: total = ítems + flete + impuestos
+    label: total = ítems + flete + impuestos + Fee
     title: El comprador ve el total y las opciones de envío
-    description: 'Cada opción muestra su velocidad (Econômico, Padrão, Expresso), su plazo y su precio. Nunca el nombre del transportista ni del proveedor.'
+    description: 'Cada opción muestra su velocidad (Econômico, Padrão, Expresso), su plazo y su precio. Nunca el nombre del transportista ni del proveedor. La Fee (tarifa de procesamiento más tarifa de servicio) es una sola línea y viene por cada método de pago ofrecido, con su total: lo detalla el flujo "El comprador paga la Fee".'
     term: shipping-option
   - node: store
     kind: command
     label: sin recotizar
     title: El comprador elige otra opción
-    description: 'El cambio es instantáneo: cada opción ya trae su flete, sus impuestos y el plazo de cada línea, así que el store cambia flete, impuestos y total sin pedir otra cotización. Solo recotiza si cambian el CEP o los productos, y entonces manda las opciones elegidas (si una ya no existe, vuelve a la más barata).'
+    description: 'El cambio es instantáneo: cada opción ya trae su flete, sus impuestos y el plazo de cada línea, así que el store cambia flete, impuestos y total sin pedir otra cotización (la Fee la recalcula con la tasa de cada método que trae la cotización). Solo recotiza si cambian el CEP o los productos, y entonces manda las opciones elegidas (si una ya no existe, vuelve a la más barata).'
     term: shipping-option
   - from: store
     to: api
     kind: http
-    label: crear venta (quotedTotal, shippingOptions)
+    label: crear venta (quotedTotal, method, shippingOptions)
     title: El comprador confirma
-    description: 'El pedido lleva el total que vio y las opciones de envío elegidas. El api recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin cuenta de pagos lista o sin cuenta propia del proveedor), 503 STORE_NOT_SELLING antes de escribir nada.'
+    description: 'El pedido lleva el total que vio, el método de pago y las opciones de envío elegidas. El api recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin cuenta de pagos lista o sin cuenta propia del proveedor), 503 STORE_NOT_SELLING antes de escribir nada.'
   - node: api
     kind: error
     label: '409 si la opción ya no existe'
@@ -78,7 +78,7 @@ steps:
     kind: error
     label: '409 si cambió el total'
     title: ¿Sigue siendo el mismo total?
-    description: Si el precio, el flete o el impuesto cambió, no crea nada y responde CHECKOUT_TOTAL_CHANGED. El store recotiza y el comprador confirma de nuevo.
+    description: Si el precio, el flete, el impuesto o la Fee del método cambió, no crea nada y responde CHECKOUT_TOTAL_CHANGED. El store recotiza y el comprador confirma de nuevo.
     term: quoted-total
   - node: api
     kind: event

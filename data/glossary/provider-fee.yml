@@ -1,6 +1,6 @@
 name: tarifa del proveedor de pagos
 type: concept
 domain: pagos
-summary: 'Lo que el proveedor de pagos se queda de cada cobro. Se conoce recién cuando el cobro está pagado. Si el cobro se reembolsa, la paga la tienda como deuda.'
-relations: [payment-charge, debt, refund]
-details: 'El proveedor la descuenta del saldo de la plataforma y no la devuelve en un reembolso. Si en una venta normal se le suma al comprador en el checkout está por definir.'
+summary: 'Lo que el proveedor de pagos se queda de cada cobro. Se conoce recién cuando el cobro está pagado. En una venta normal la paga el comprador como tarifa de procesamiento; si el cobro se reembolsa, la tarifa del reembolso la paga la tienda como deuda.'
+relations: [payment-charge, processing-fee, debt, refund]
+details: 'El proveedor la descuenta del saldo de la plataforma y no la devuelve en un reembolso. Desde el 2026-12-03 el comprador la paga en el checkout: el api calcula de antemano la tarifa de procesamiento con la tasa del método elegido, para que el neto del cobro sea el total base. La que cobra el proveedor de verdad se conoce al pagar y puede diferir en centavos.'

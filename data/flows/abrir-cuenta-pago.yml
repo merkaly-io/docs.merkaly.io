@@ -1,6 +1,6 @@
 title: Abrir la cuenta de pago de la tienda
 domain: pagos
-summary: El comerciante registra su cuenta de pago desde el admin, en un formulario propio de Merkaly que pide paso a paso solo lo que falta. La prueba de vida (selfie y documento) se hace en una ventana chica del proveedor. No hay registro alternativo del proveedor, el formulario es el único camino. La cuenta queda activa cuando el proveedor aprueba todo.
+summary: El comerciante registra su cuenta de pago desde el admin, en un formulario propio de Merkaly con pocos pasos (tipo de titular, sus datos de una vez, términos y prueba de vida) que pide solo lo que falta. La prueba de vida (selfie y documento) se hace en una ventana chica del proveedor. No hay registro alternativo del proveedor, el formulario es el único camino. La cuenta queda activa cuando el proveedor aprueba todo.
 order: 1
 map: money
 steps:
@@ -10,12 +10,18 @@ steps:
     label: abrir el registro
     title: El comerciante entra a Pagos
     description: Desde Integraciones > Pagos o desde el paso de pagos del asistente del inicio.
+  - from: merchant
+    to: admin
+    kind: http
+    label: tipo de titular
+    title: El comerciante elige persona física o jurídica
+    description: Es el primer paso y el que abre la cuenta. Quien entra y sale sin guardarlo no deja ninguna cuenta abierta.
   - from: admin
     to: api
     kind: http
     label: POST /settings/gateways/subaccount
     title: El admin asegura la cuenta
-    description: Una sola cuenta de pago por organización. Si ya existe se reutiliza; si no, el api la abre antes del primer paso.
+    description: Una sola cuenta de pago por organización. Si ya existe se reutiliza; si no, el api la abre al guardar el tipo de titular.
   - node: api
     kind: command
     label: ¿ya tiene cuenta?
@@ -28,6 +34,12 @@ steps:
     title: El api le pide la cuenta a payments
     description: 'Solo cuando no hay cuenta, con un intento nuevo en la llave de idempotencia. Tras un corte (502 o 504) repite el mismo intento, para no duplicar la cuenta.'
     term: payment-account-create
+  - node: payments
+    kind: command
+    label: ¿la organización ya tiene una abierta?
+    title: payments busca una cuenta abierta de la organización
+    description: 'Por los metadatos (organization_id). Si la encuentra (una creación cuya respuesta se perdió, o una cuenta que el api soltó) la devuelve en vez de abrir otra: nunca quedan dos cuentas para la misma organización.'
+    term: payment-account-create
   - from: payments
     to: stripe
     kind: http
@@ -39,34 +51,34 @@ steps:
     kind: reply
     label: PaymentAccount (PENDING)
     title: Vuelve la cuenta con sus requisitos
-    description: El api guarda el id, el email de quien la abrió y el estado. El admin arma los pasos con los requisitos pendientes y saltea los que ya están completos.
+    description: El api guarda el id, el email de quien la abrió y el estado. Enseguida el admin guarda el tipo de titular (PATCH /settings/gateways/subaccount con holderType).
     term: payment-account
   - from: merchant
     to: admin
     kind: http
-    label: un paso del formulario
-    title: El comerciante completa cada paso
-    description: 'Tipo de titular (persona física o jurídica), datos del titular (prellenados con su perfil) o de la empresa y su representante, facturación mensual estimada, cuenta bancaria y, si el proveedor los pide, documentos. Cada paso se guarda al avanzar y muestra los errores en el campo.'
+    label: sus datos, de una vez
+    title: El comerciante completa sus datos
+    description: 'Un solo formulario: datos del titular (prellenados con su perfil) o de la empresa y su representante, con la dirección, la facturación mensual estimada y la cuenta bancaria. Se guarda todo junto y los errores se marcan en su campo. Si vuelve más tarde con el tipo ya elegido, ve solo las partes que faltan.'
   - from: admin
     to: api
     kind: http
     label: PATCH /settings/gateways/subaccount
-    title: El admin guarda el paso
-    description: 'El api lo pasa a payments y guarda la respuesta: estado, tipo de titular y requisitos que quedan. No guarda ni registra en el log los datos del titular.'
+    title: El admin guarda los datos en un pedido
+    description: 'Un único pedido con el titular (o la empresa y su representante), la facturación y el banco. El api lo pasa a payments y guarda la respuesta: estado, tipo de titular y requisitos que quedan. No guarda ni registra en el log los datos del titular.'
     term: payment-account-update
   - from: api
     to: payments
     kind: http
     label: PATCH /accounts/:account
-    title: payments escribe el paso en el proveedor
-    description: 'Si el proveedor rechaza un dato responde 422 con el nombre neutro del campo, y el admin lo marca.'
+    title: payments escribe todo en el proveedor
+    description: 'Los datos de la cuenta, el representante y la cuenta bancaria en una sola llamada. Si el proveedor rechaza un dato responde 422 con el nombre neutro del campo, y el admin lo marca. El proveedor recalcula los requisitos un momento después, así que la respuesta puede listar todavía lo recién enviado: el admin pasa al paso siguiente del orden fijo (documentos si los pide, términos, prueba de vida, resumen) cuando la escritura no tuvo errores, sin volver al mismo paso.'
     term: payment-account-update
   - from: admin
     to: api
     kind: http
     label: POST /settings/gateways/subaccount/acceptances
     title: El titular acepta los términos
-    description: 'El admin muestra los enlaces que exige el proveedor y pide un consentimiento explícito. El api agrega la fecha, la IP y el navegador.'
+    description: 'El admin muestra los enlaces que exige el proveedor y pide un consentimiento explícito. El api agrega la fecha, la IP y el navegador. El proveedor sigue listando los términos un rato después de aceptarlos: el admin no los vuelve a pedir en la misma visita y payments no reenvía una aceptación de los últimos 10 minutos.'
     term: payment-account-acceptance-create
   - from: admin
     to: api
@@ -105,7 +117,7 @@ steps:
     kind: http
     label: leer el estado
     title: El admin muestra el resumen
-    description: 'Lo que falta o está en verificación. Si queda un requisito que el formulario no cubre (por ejemplo, una revisión del proveedor), lo avisa y pide hablar con el soporte de Merkaly.'
+    description: 'Lo que falta o está en verificación; lo recién enviado puede tardar unos minutos en aparecer como hecho. Si queda un requisito que el formulario no cubre (por ejemplo, una revisión del proveedor), lo avisa y pide hablar con el soporte de Merkaly.'
     term: payment-account-readiness
   - node: api
     kind: reply

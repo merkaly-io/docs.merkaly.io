@@ -34,7 +34,7 @@ De dónde salen los productos y a quién se le compra cada venta.
 - **Impuesto de importación**: ninguna llamada lo cotiza. Cada proveedor trae sus reglas por país: AliExpress cobra por pedido (uno por tienda y servicio de envío) con las reglas de la Receita y el ICMS del estado del comprador. Un envío desde el mismo país no paga. Ver [la decisión](/proveedores/decisiones/impuestos-de-importacion) y [el flujo](/flujos/calcular-impuestos).
 - **Ciudades**: solo acepta las de su propia lista. El checkout y la edición de la entrega la validan; si la lista no responde, aceptan la ciudad con un aviso.
 - **Plazo de pago**: cada pedido sin pagar tiene el suyo, de 2 horas a 20 días.
-- **Sandbox**: no hay. En desarrollo y pruebas los pedidos se arman pero nunca se crean.
+- **Sandbox**: no hay. providers tiene un modo sandbox (`SANDBOX_MODE=true`): todo es AliExpress real (conexión, productos, cotizaciones, impuestos, direcciones, avisos) menos crear el pedido, que se simula con pedidos `sbx_` que se pagan y avanzan solos. Ver [la decisión](/proveedores/decisiones/servicio-de-proveedores).
 
 ## Valores de las opciones
 

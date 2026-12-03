@@ -2,5 +2,5 @@ name: split
 type: concept
 domain: pagos
 summary: 'La ganancia de la tienda en cada línea de la venta, guardada en el pago. Es lo que se libera a la tienda cuando se entrega el paquete de esa línea.'
-relations: [finance-payment, release, merkaly-main-account]
-details: 'Se calcula en el checkout: precio de venta menos costo del proveedor de los productos, sin flete ni impuestos. Es el lucro de la tienda que muestra el admin en todas partes: si el flete, los impuestos o el precio reales del proveedor cambian, la diferencia es de Merkaly y el split no se mueve. En el modelo anterior era un reparto que el proveedor de pagos hacía en el momento del cobro; ahora nada sale de la plataforma hasta la entrega.'
+relations: [finance-payment, release, merkaly-main-account, processing-fee, service-fee]
+details: 'Se calcula en el checkout: precio de venta menos costo del proveedor de los productos, sin flete, impuestos ni la Fee (tarifa de procesamiento y tarifa de servicio). Es el lucro de la tienda que muestra el admin en todas partes: si el flete, los impuestos o el precio reales del proveedor cambian, la diferencia es de Merkaly y el split no se mueve. En el modelo anterior era un reparto que el proveedor de pagos hacía en el momento del cobro; ahora nada sale de la plataforma hasta la entrega.'

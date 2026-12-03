@@ -4,5 +4,5 @@ domain: pagos
 summary: 'La transferencia llegó a la cuenta bancaria de la tienda.'
 owner: payments
 relations: [merkaly-payments-payouts, withdrawal, payment-payout-created, payment-payout-failed]
-details: 'Datos: { payout, account, reference, amount, status, arrivesAt }, con status PAID. reference es la organización, leída de la cuenta de la tienda.'
+details: 'Datos: { payout, account, metadata, amount, status, arrivesAt }, con status PAID. metadata es la de la cuenta de la tienda (organization_id), leída de la cuenta.'
 source: payments.merkaly.io src/contract

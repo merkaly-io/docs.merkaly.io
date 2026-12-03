@@ -1,0 +1,8 @@
+name: metadatos del pago
+type: concept
+domain: pagos
+summary: 'Claves del api que viajan en cada objeto de pago (cobro, reembolso, liberación, cuenta, cliente): organization_id, sale_id, sale_number y attempt en un cobro; refund_id en un reembolso; release_id en una liberación; user_id en un cliente.'
+owner: api
+relations: [payment-charge, refund, release, payment-account, payment-customer]
+details: 'payments las copia tal cual al objeto del proveedor y las devuelve tal cual en sus respuestas y eventos; nunca las interpreta, salvo organization_id, que nombra la organización del sobre de los eventos. Con ellas el api encuentra la organización y el registro de cada aviso; metadatos desconocidos o incompletos no son de Merkaly. No duplicar es otra cosa: cada creación lleva su llave de idempotencia (idempotencyKey), que arma el api (por ejemplo organización, venta e intento en un cobro). Reemplazan a la referencia concatenada <org>:<sale>:<attempt> desde el 2026-12-03.'
+source: payments.merkaly.io src/contract

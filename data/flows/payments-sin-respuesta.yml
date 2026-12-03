@@ -30,6 +30,6 @@ steps:
     kind: error
     label: error
     title: El api decide qué hacer
-    description: 'El store muestra el error y el comprador puede intentar de nuevo. Repetir es seguro: el pedido lleva la misma referencia, así que nunca se crean dos cobros.'
-    term: charge-reference
+    description: 'El store muestra el error y el comprador puede intentar de nuevo. Repetir es seguro: el pedido lleva la misma llave de idempotencia, así que nunca se crean dos cobros.'
+    term: payment-metadata
 map: messaging

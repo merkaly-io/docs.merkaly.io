@@ -21,8 +21,8 @@ steps:
     kind: event
     label: registra el intento
     title: El api registra
-    description: 'Guarda el pago pendiente y arma la referencia del cobro: organización, venta e intento.'
-    term: charge-reference
+    description: 'Guarda el pago pendiente y arma los metadatos del cobro (organización, venta, número de venta e intento) y su llave de idempotencia. Crea o actualiza al comprador como cliente de la plataforma.'
+    term: payment-metadata
   - from: api
     to: payments
     kind: http

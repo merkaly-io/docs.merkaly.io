@@ -1,0 +1,52 @@
+title: La cuenta de pago de la tienda se desconecta
+domain: pagos
+summary: 'La cuenta de la tienda ya no existe en el proveedor (se borró o se desconectó). Apenas payments responde cuenta no encontrada, el api la marca como desconectada: la tienda deja de cobrar online, el comprador ve un aviso claro y el admin alerta al comerciante para que la registre de nuevo.'
+order: 9
+map: money
+steps:
+  - from: store
+    to: api
+    kind: http
+    label: métodos de pago o cobro
+    title: El store pide los métodos o un cobro
+    description: 'GET /payment/config al abrir el checkout o el pago de un pedido, o POST /account/orders/:id/charges al pagar.'
+  - from: api
+    to: payments
+    kind: http
+    label: GET /accounts/:account/methods o POST /charges
+    title: El api usa la cuenta de la tienda
+    description: 'Los métodos se leen de la cuenta y el cobro va a nombre de la tienda, así que ambos la nombran.'
+    term: payment-charge-create
+  - from: payments
+    to: api
+    kind: error
+    label: 404 ACCOUNT_NOT_FOUND
+    title: payments responde cuenta no encontrada
+    description: 'El proveedor dice que la cuenta no existe o fue borrada. Lo mismo pasa al leer la cuenta, abrir una sesión o liberar, y el aviso payment.account.removed lleva al mismo lugar.'
+    term: payment-account-removed
+  - node: api
+    kind: command
+    label: desconecta la cuenta
+    title: El api guarda la desconexión
+    description: 'Borra el registro de la cuenta y guarda cuál era y cuándo se desconectó, una sola vez y con un error en el log. La tienda ya no puede vender: sin métodos de pago, checkout no disponible y el cobro responde 503 STORE_NOT_SELLING sin registrar nada.'
+    term: payment-account-readiness
+  - from: api
+    to: store
+    kind: reply
+    label: sin métodos o 503 STORE_NOT_SELLING
+    title: El store muestra el aviso
+    description: 'En el carrito, el checkout y el pago de un pedido: "Esta loja não pode receber pedidos nem pagamentos online no momento. Tente novamente mais tarde ou fale com a loja.", con el botón de WhatsApp de la tienda si lo tiene. Nunca nombra al proveedor ni la razón.'
+    term: store-readiness
+  - from: admin
+    to: api
+    kind: http
+    label: GET /settings/organization
+    title: El admin ve la readiness DISCONNECTED
+    description: 'El inicio muestra la alerta "⚠ Sua conta de pagamentos foi desconectada" con el botón Reconectar conta (a Pagamentos), el menú marca Finanças y la página de Pagamentos dice cuándo se desconectó. Avisa sin bloquear el resto del admin.'
+  - from: merchant
+    to: admin
+    kind: http
+    label: registrar de nuevo
+    title: El comerciante registra la cuenta otra vez
+    description: 'Sigue el flujo de abrir la cuenta de pago: se abre una cuenta nueva y el api borra la desconexión. Cuando el proveedor la aprueba, la tienda vuelve a cobrar.'
+    term: payment-account-create

@@ -1,6 +1,6 @@
 title: Abrir la cuenta de pago de la tienda
 domain: pagos
-summary: El comerciante registra su cuenta de pago desde el admin, en un formulario propio de Merkaly que pide paso a paso solo lo que falta. La prueba de vida (selfie y documento) se hace en una ventana chica del proveedor. El componente de registro del proveedor queda como respaldo. La cuenta queda activa cuando el proveedor aprueba todo.
+summary: El comerciante registra su cuenta de pago desde el admin, en un formulario propio de Merkaly que pide paso a paso solo lo que falta. La prueba de vida (selfie y documento) se hace en una ventana chica del proveedor. No hay registro alternativo del proveedor, el formulario es el único camino. La cuenta queda activa cuando el proveedor aprueba todo.
 order: 1
 map: money
 steps:
@@ -105,8 +105,8 @@ steps:
     kind: http
     label: leer el estado
     title: El admin muestra el resumen
-    description: 'Lo que falta o está en verificación. Si queda un requisito que el formulario no cubre (por ejemplo, una revisión del proveedor), ofrece el registro alternativo: el componente del proveedor, con una sesión de un solo uso.'
-    term: payment-account-session-create
+    description: 'Lo que falta o está en verificación. Si queda un requisito que el formulario no cubre (por ejemplo, una revisión del proveedor), lo avisa y pide hablar con el soporte de Merkaly.'
+    term: payment-account-readiness
   - node: api
     kind: reply
     label: ACTIVE

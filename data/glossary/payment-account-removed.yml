@@ -1,8 +1,8 @@
 name: payment.account.removed
 type: event
 domain: pagos
-summary: 'La cuenta de pago de una tienda se borró o se desconectó en el proveedor. El api borra su registro y la tienda vuelve a no tener cuenta.'
+summary: 'La cuenta de pago de una tienda se borró, se cerró o se desconectó en el proveedor. El api borra su registro y la tienda vuelve a no tener cuenta.'
 owner: payments
 relations: [merkaly-payments-accounts, payment-account, payment-account-readiness, payment-account-create]
-details: 'Sale del aviso del proveedor de que la plataforma perdió el acceso a la cuenta. Trae solo el id de la cuenta: ya no se puede leer nada de ella y payments no tiene estado, así que no lleva organización y el api busca la que la guarda. Si ninguna la guarda, o el aviso se repite, solo deja un warning. El api también borra el registro cuando payments responde cuenta no encontrada al usarla (leer la cuenta o sus métodos de pago, abrir una sesión, cobrar, liberar). En todos los casos guarda la desconexión: la tienda deja de cobrar online y el admin avisa.'
+details: 'Sale del aviso del proveedor de que la plataforma perdió el acceso a la cuenta o de que la cuenta se cerró. Trae solo el id de la cuenta: ya no se puede leer nada de ella y payments no tiene estado, así que no lleva organización y el api busca la que la guarda. Si ninguna la guarda, o el aviso se repite, solo deja un warning. El api también borra el registro cuando payments responde cuenta no encontrada al usarla (leer la cuenta o sus métodos de pago, abrir una sesión, cobrar, liberar). En todos los casos guarda la desconexión: la tienda deja de cobrar online y el admin avisa.'
 source: payments.merkaly.io src/contract

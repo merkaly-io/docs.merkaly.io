@@ -193,12 +193,3 @@ nodes:
     y: 470
     w: 200
     h: 100
-  - id: api-local
-    label: api local
-    caption: misma cola, otra máquina
-    kind: service
-    term: api
-    x: 960
-    y: 600
-    w: 200
-    h: 70

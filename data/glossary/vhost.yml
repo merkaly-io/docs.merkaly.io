@@ -1,0 +1,10 @@
+name: vhost
+type: concept
+domain: plataforma
+summary: 'Un broker aparte dentro del mismo RabbitMQ: exchanges, colas y mensajes propios. Merkaly tiene uno por entorno, production y development.'
+relations:
+  - exchange
+  - queue
+  - operator-policy
+details: 'El vhost es el path de RABBITMQ_URL (/production, /development). Los servicios de Railway usan production; los locales, development por el proxy TCP público. El vhost por defecto / se borró el 2026-12-03, así que una URL sin vhost falla al conectar. Un entorno nuevo es un vhost nuevo con permisos .* para el usuario; los servicios declaran sus colas al arrancar.'
+source: 'RabbitMQ en Railway (rabbit.merkaly.io)'

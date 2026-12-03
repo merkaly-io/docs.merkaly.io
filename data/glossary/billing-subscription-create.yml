@@ -1,0 +1,8 @@
+name: 'POST /billing/subscriptions'
+type: route
+domain: pagos
+summary: 'El api suscribe la tienda a un plan pago (hoy VARIABLE) en el proveedor de pagos.'
+owner: payments
+relations: [payments, billing-subscription, billing-meter, store-plan]
+details: 'Cuerpo { metadata, idempotencyKey, account, plan }, respuesta PaymentSubscription. Lo acompañan GET /billing/subscriptions/:subscription, DELETE /billing/subscriptions/:subscription (cancela en el momento y factura el uso del período) y GET /billing/subscriptions/:subscription/usage (uso del período actual: units, unitAmount, amount).'
+source: payments.merkaly.io src/controllers/billing.controller.ts

@@ -1,0 +1,8 @@
+name: payment.invoice.failed
+type: event
+domain: pagos
+summary: 'Falló el cobro de una factura del plan (tarjeta rechazada, vencida o sin fondos).'
+owner: payments
+relations: [merkaly-payments-billing, billing-invoice, payment-invoice-paid, card-on-file]
+details: 'Mismos datos que payment.invoice.paid. Sale de invoice.payment_failed. El proveedor reintenta solo; el api guarda el estado y el admin pide cambiar la tarjeta. Si los reintentos se agotan, la suscripción se cancela y la tienda vuelve a FREE.'
+source: payments.merkaly.io src/contract/payment.events.ts

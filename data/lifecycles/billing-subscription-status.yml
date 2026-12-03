@@ -1,0 +1,39 @@
+title: Estado de la suscripción
+domain: pagos
+summary: 'La suscripción del plan VARIABLE de una tienda en el proveedor de pagos. El api guarda una copia y la actualiza solo con los eventos de payments.'
+term: billing-subscription
+order: 8
+flags:
+  - id: billing
+    label: cobra
+    description: 'ACTIVE o PAST_DUE: el medidor cuenta y las facturas se emiten.'
+states:
+  - { id: INCOMPLETE, col: 0, row: 1, initial: true, summary: 'Creada sin poder cobrarse todavía (el primer cobro no se confirmó).' }
+  - { id: ACTIVE, col: 1, row: 1, flags: [billing], summary: 'Al día: el uso se factura al cierre de cada período.' }
+  - { id: PAST_DUE, col: 2, row: 0, flags: [billing], summary: 'Una factura falló y el proveedor la está reintentando.' }
+  - { id: UNPAID, col: 2, row: 2, summary: 'Los reintentos se agotaron y la factura sigue abierta.' }
+  - { id: PAUSED, col: 1, row: 2, summary: 'Pausada en el proveedor: el uso no se factura.' }
+  - { id: CANCELLED, col: 3, row: 1, summary: 'Terminada. La tienda vuelve a FREE.' }
+transitions:
+  - { from: INCOMPLETE, to: ACTIVE, by: stripe, trigger: 'Se confirma (payment.subscription.updated)' }
+  - { from: INCOMPLETE, to: CANCELLED, by: stripe, trigger: 'Vence sin confirmarse (payment.subscription.cancelled)' }
+  - { from: ACTIVE, to: PAST_DUE, by: stripe, trigger: 'Falla el cobro de una factura (payment.invoice.failed)' }
+  - { from: PAST_DUE, to: ACTIVE, by: stripe, trigger: 'Un reintento la cobra (payment.invoice.paid)' }
+  - { from: PAST_DUE, to: UNPAID, by: stripe, trigger: 'Se agotan los reintentos' }
+  - { from: PAST_DUE, to: CANCELLED, by: stripe, trigger: 'Se agotan los reintentos y el proveedor la cancela' }
+  - { from: UNPAID, to: CANCELLED, by: stripe, trigger: 'El proveedor la da de baja' }
+  - { from: ACTIVE, to: PAUSED, by: stripe, trigger: 'Se pausa en el proveedor' }
+  - { from: PAUSED, to: ACTIVE, by: stripe, trigger: 'Se reanuda' }
+  - { from: ACTIVE, to: CANCELLED, by: api, trigger: 'La tienda vuelve a FREE: DELETE /billing/subscriptions/:subscription, factura el uso del período' }
+mappings:
+  - title: Estado de Stripe a estado de la suscripción
+    columns: [Stripe, Merkaly]
+    rows:
+      - { from: incomplete, to: INCOMPLETE }
+      - { from: incomplete_expired, to: CANCELLED }
+      - { from: trialing, to: ACTIVE, note: Merkaly no usa períodos de prueba }
+      - { from: active, to: ACTIVE }
+      - { from: past_due, to: PAST_DUE }
+      - { from: unpaid, to: UNPAID }
+      - { from: paused, to: PAUSED }
+      - { from: canceled, to: CANCELLED }

@@ -1,0 +1,8 @@
+name: serviceFee
+type: concept
+domain: pedidos
+summary: 'Tarifa de servicio de R$ 1 por pedido que paga el comprador cuando la tienda está en el plan FREE. Se suma al total como una línea aparte ("Taxa de serviço") y es de Merkaly.'
+owner: api
+relations: [store-plan, sale, quoted-total, store-profit, split, release, refund]
+details: 'Se muestra desde la primera cotización del checkout (CheckoutQuote.serviceFee, dentro de total) y antes de pagar, como pide el Código de Defesa do Consumidor. La venta la guarda en serviceFee (centavos) y la suma a pricing.total, así que va en el cobro. No se descuenta de la tienda: nunca entra en su ganancia, su split ni sus liberaciones. Queda fija en el checkout (la recotización de la tarjeta usa la de la venta, no el plan de ese momento). Un reembolso total la devuelve; uno parcial, no. En VARIABLE es 0. El dashboard de Merkaly la suma como recaudación (ventas pagadas, sin las reembolsadas enteras ni las de contracargo perdido).'
+source: api.merkaly.io src/domain/order/types/checkout.ts

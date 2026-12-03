@@ -1,0 +1,64 @@
+title: La tienda pasa al plan Variable
+domain: pagos
+summary: El comerciante guarda una tarjeta y elige VARIABLE en el admin. El api suscribe la tienda en el proveedor de pagos, con un precio por uso atado al medidor.
+order: 11
+map: money
+steps:
+  - from: merchant
+    to: admin
+    kind: http
+    label: Plano
+    title: El comerciante abre su plan
+    description: 'El admin muestra el plan, el uso del período, las facturas, la tarjeta y, en FREE, la alerta del límite de 15 pedidos.'
+    term: store-plan
+  - from: admin
+    to: api
+    kind: http
+    label: POST /admin/settings/billing/setup-intents
+    title: Pide guardar una tarjeta
+  - from: api
+    to: payments
+    kind: http
+    label: POST /billing/setup-intents
+    title: El api pide el intento de guardado
+    description: Con la cuenta de pago de la tienda. Si la cuenta todavía no es cliente en el proveedor, payments le agrega esa configuración.
+    term: billing-setup-intent-create
+  - from: payments
+    to: admin
+    kind: reply
+    label: token
+    title: El admin abre el formulario de tarjeta del proveedor
+    description: La tarjeta va directo al proveedor de pagos; Merkaly nunca ve el número.
+    term: card-on-file
+  - from: stripe
+    to: webhooks
+    kind: http
+    label: setup_intent.succeeded
+    title: El proveedor avisa que la tarjeta quedó guardada
+  - from: payments
+    to: api
+    kind: event
+    label: payment.card.saved
+    title: El api guarda la tarjeta
+    description: 'Llama a PATCH /billing/customers/:account para dejarla como la tarjeta por defecto y guarda marca, últimos 4 dígitos y vencimiento.'
+    term: payment-card-saved
+  - from: admin
+    to: api
+    kind: http
+    label: 'PATCH /admin/settings/billing { plan: VARIABLE }'
+    title: El comerciante elige Variable
+    description: Sin tarjeta guardada o sin cuenta de pago, el api responde 409 y no cambia nada.
+  - from: api
+    to: payments
+    kind: http
+    label: POST /billing/subscriptions
+    title: El api crea la suscripción
+    description: payments asegura el medidor y el precio (los crea si faltan) y suscribe la tienda, anclada al día 1 de cada mes. El api guarda la suscripción y el plan VARIABLE.
+    term: billing-subscription-create
+  - from: payments
+    to: api
+    kind: event
+    label: payment.subscription.updated
+    title: Los cambios de la suscripción llegan por evento
+    description: 'Estado y período. Volver a FREE la cancela (DELETE /billing/subscriptions/:subscription) y factura en el momento el uso del período.'
+    term: payment-subscription-updated

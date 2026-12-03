@@ -14,7 +14,7 @@ La [organización](/glosario/organization) vista como tienda.
 - Se ve en `<nombre>.merkaly.store` (o un dominio propio). El host dice qué tienda es; nunca el cliente.
 - Vende en un solo [mercado](/glosario/market) (hoy Brasil, BRL, pt).
 - Está lista para vender cuando tiene productos activos y su [cuenta de pago](/glosario/payment-account) está en condiciones ([readiness](/glosario/store-readiness)). La plataforma cobra por ella y le libera su ganancia cuando se entrega cada paquete: ver [Pagos](/pagos).
-- Paga a Merkaly según su plan: Empezando, Vendiendo o Escalando ([Planes](/tienda/planes)).
+- Paga a Merkaly según su plan: Free (el comprador paga una tarifa de servicio de R$ 1 por pedido) o Variable (R$ 10 por producto único vendido al mes, con tarjeta guardada) ([Planes](/tienda/planes)).
 
 ## Las apps
 

@@ -1,0 +1,8 @@
+name: 'GET /billing/invoices'
+type: route
+domain: pagos
+summary: 'Las facturas del plan de una tienda en el proveedor de pagos, las más nuevas primero.'
+owner: payments
+relations: [payments, billing-invoice]
+details: 'Query account y limit. Responde PaymentInvoice[]. La tarjeta por defecto se lee y se cambia con GET y PATCH /billing/customers/:account ({ card }).'
+source: payments.merkaly.io src/controllers/billing.controller.ts

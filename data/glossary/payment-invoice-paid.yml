@@ -1,0 +1,8 @@
+name: payment.invoice.paid
+type: event
+domain: pagos
+summary: 'Se cobró una factura del plan a la tarjeta guardada.'
+owner: payments
+relations: [merkaly-payments-billing, billing-invoice, payment-invoice-failed]
+details: 'Datos: { invoice, account, subscription, metadata, amount, paid, status, periodStart, periodEnd, paidAt, url }. metadata es la de la suscripción (organization_id). Sale de invoice.paid. Una factura que no es de una suscripción de Merkaly (sin organization_id) se descarta.'
+source: payments.merkaly.io src/contract/payment.events.ts

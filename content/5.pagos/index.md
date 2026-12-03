@@ -112,6 +112,13 @@ El comerciante la registra en el admin, en un formulario propio de Merkaly que p
 
 Junto al estado viaja la lista de requisitos pendientes: qué falta (un dato del titular, la prueba de vida, un documento, la cuenta bancaria, la aceptación) y con qué urgencia. El admin la muestra y ofrece continuar el registro en el formulario, que pide solo lo que falta.
 
+## Lo que la tienda paga a Merkaly
+
+Aparte de las ventas, la tienda paga su [plan](/glosario/store-plan) ([Planes](/tienda/planes), [decisión](/pagos/decisiones/planes-free-y-variable)):
+
+- **Free**: la tienda no paga. El comprador paga una [tarifa de servicio](/glosario/service-fee) de R$ 1 por pedido, que va en el mismo cobro y se queda en la plataforma (nunca se libera a la tienda).
+- **Variable**: R$ 10 por [producto único vendido](/glosario/unique-product-sold) en el mes. Una [suscripción](/glosario/billing-subscription) del proveedor de pagos con un [medidor](/glosario/billing-meter) suma las unidades y la [factura del plan](/glosario/billing-invoice) se cobra sola a la [tarjeta guardada](/glosario/card-on-file) de la tienda. La cuenta de pago de la tienda es también el cliente que paga.
+
 ## Entidades
 
 Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteadas son de otro dominio.
@@ -143,6 +150,7 @@ El reembolso de una venta pagada:
 - [payments no guarda estado](/pagos/decisiones/payments-sin-estado)
 - [Un solo estado del cobro](/pagos/decisiones/un-solo-estado-del-cobro)
 - [Un reembolso negado tiene su propio estado](/pagos/decisiones/reembolso-negado)
+- [Planes Free y Variable, con tarifa de servicio](/pagos/decisiones/planes-free-y-variable) (lo que la tienda paga a Merkaly: suscripción con medidor y tarjeta guardada)
 
 Reemplazadas, se conservan como historia:
 

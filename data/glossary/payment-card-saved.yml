@@ -1,0 +1,8 @@
+name: payment.card.saved
+type: event
+domain: pagos
+summary: 'La tienda guardó una tarjeta para pagar su plan.'
+owner: payments
+relations: [merkaly-payments-billing, card-on-file, billing-setup-intent-create]
+details: 'Datos: { account, metadata, setupIntent, card }, card = { id, brand, last4, expMonth, expYear }. Sale del aviso de Stripe setup_intent.succeeded. El api marca la tarjeta como la de por defecto y guarda sus datos visibles.'
+source: payments.merkaly.io src/contract/payment.events.ts

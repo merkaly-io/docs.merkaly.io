@@ -1,0 +1,8 @@
+name: 'POST /billing/setup-intents'
+type: route
+domain: pagos
+summary: 'El api pide a payments un intento para que la tienda guarde su tarjeta. Responde el token que usa el formulario del proveedor en el admin.'
+owner: payments
+relations: [payments, card-on-file, payment-card-saved, payment-account]
+details: 'Cuerpo { metadata, idempotencyKey, account }, respuesta PaymentSetupIntent { id, metadata, account, status, token }. Si la cuenta de la tienda todavía no es cliente en el proveedor, payments le agrega esa configuración antes.'
+source: payments.merkaly.io src/controllers/billing.controller.ts

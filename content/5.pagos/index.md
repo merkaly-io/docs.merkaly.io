@@ -117,6 +117,11 @@ Junto al estado viaja la lista de requisitos pendientes: qué falta (un dato del
 Aparte de las ventas, la tienda paga su [plan](/glosario/store-plan) ([Planes](/tienda/planes), [decisión](/pagos/decisiones/planes-free-y-variable)):
 
 - **Free**: la tienda no paga. El comprador paga una [tarifa de servicio](/glosario/service-fee) de R$ 1 por pedido, que va en el mismo cobro y se queda en la plataforma (nunca se libera a la tienda).
+
+En toda tienda, con cualquier plan, el comprador paga además la [tarifa de procesamiento](/glosario/processing-fee) del método que elige: la comisión del proveedor de pagos no la pagan ni Merkaly ni la tienda. Las dos van en una sola línea [Fee](/glosario/fee) ([decisión](/pagos/decisiones/comprador-paga-la-fee)).
+
+::content-flow{flow="comprador-paga-fee"}
+::
 - **Variable**: R$ 10 por [producto único vendido](/glosario/unique-product-sold) en el mes. Una [suscripción](/glosario/billing-subscription) del proveedor de pagos con un [medidor](/glosario/billing-meter) suma las unidades y la [factura del plan](/glosario/billing-invoice) se cobra sola a la [tarjeta guardada](/glosario/card-on-file) de la tienda. La cuenta de pago de la tienda es también el cliente que paga.
 
 ## Entidades
@@ -151,6 +156,7 @@ El reembolso de una venta pagada:
 - [Un solo estado del cobro](/pagos/decisiones/un-solo-estado-del-cobro)
 - [Un reembolso negado tiene su propio estado](/pagos/decisiones/reembolso-negado)
 - [Planes Free y Variable, con tarifa de servicio](/pagos/decisiones/planes-free-y-variable) (lo que la tienda paga a Merkaly: suscripción con medidor y tarjeta guardada)
+- [El comprador paga la tarifa de procesamiento, en una sola línea Fee](/pagos/decisiones/comprador-paga-la-fee) (la comisión del proveedor de pagos, por método)
 
 Reemplazadas, se conservan como historia:
 

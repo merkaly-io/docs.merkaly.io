@@ -44,9 +44,9 @@ steps:
     term: sale
   - node: api
     kind: command
-    label: otro método, otro total
-    title: Si paga con otro método, el api recalcula
-    description: 'Si el comprador cambia de método en la página de pago, el api recalcula la tarifa de procesamiento con la tasa del nuevo método, actualiza la venta y el monto del pago y recién después crea el cobro. La recotización de la tarjeta antes de confirmar también la recalcula sobre el nuevo total.'
+    label: el método no cambia
+    title: El método queda fijo desde el checkout
+    description: 'El comprador elige el método dentro del checkout y el cobro se crea con ese mismo pedido, así que la tarifa de procesamiento de la venta ya es la del cobro. Después no se cambia de método. La recotización de la tarjeta al reintentar desde el pedido la recalcula sobre el nuevo total.'
     term: processing-fee
   - from: api
     to: payments

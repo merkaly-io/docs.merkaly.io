@@ -1,22 +1,22 @@
 title: El comprador paga con tarjeta
 domain: pagos
-summary: El store pide cobrar. El api le pide el cobro a payments, que lo crea en la cuenta de la plataforma. El comprador confirma la tarjeta en su navegador, en una sola cuota, y el dinero queda en la plataforma. El cobro con tarjeta dura 24 horas y el comprador no ve ningún plazo; si no se paga, el pedido se cierra solo.
+summary: El comprador elige tarjeta y la carga en el checkout. Al confirmar, el api crea la venta y le pide el cobro a payments, que lo crea en la cuenta de la plataforma. El comprador confirma la tarjeta en su navegador, en una sola cuota, y el dinero queda en la plataforma. El cobro con tarjeta dura 24 horas y el comprador no ve ningún plazo; si no se paga, el pedido se cierra solo.
 order: 2
 map: money
 steps:
   - from: buyer
     to: store
     kind: http
-    label: pagar con tarjeta
+    label: tarjeta en el checkout
     title: El comprador elige tarjeta
-    description: Una sola cuota.
+    description: Una sola cuota. Carga la tarjeta en el mismo checkout.
     term: charge-method-card
   - from: store
     to: api
     kind: http
-    label: checkout
-    title: El store pide cobrar
-    description: Los frontends siempre le hablan al api por HTTP. Nunca a webhooks ni a payments.
+    label: POST /store/account/orders
+    title: Al confirmar, el store pide la venta y su cobro
+    description: Un solo pedido. Los frontends siempre le hablan al api por HTTP. Nunca a webhooks ni a payments.
   - node: api
     kind: event
     label: registra el intento
@@ -46,20 +46,21 @@ steps:
   - from: api
     to: store
     kind: reply
-    label: confirmación
-    title: El store recibe el dato de confirmación
+    label: pedido + confirmación
+    title: El store recibe la venta y el dato de confirmación
+    description: Con eso confirma la tarjeta en el momento, sin otro paso.
   - from: store
     to: api
     kind: http
     label: POST /account/orders/:id/quotes
-    title: Al tocar Pagar, el api cotiza el pedido de nuevo
-    description: 'Igual que el checkout, en el proveedor y sin confiar en montos del cliente. Mismo total: sigue la confirmación. Otro total: el api actualiza el monto del cobro en payments (PATCH /charges/:charge) antes de la confirmación, guarda los precios nuevos y el comprador ve "O valor do pedido foi atualizado para R$ X" y confirma de nuevo. Un producto que ya no se vende: 422 ORDER_ITEMS_UNAVAILABLE, no se cobra nada y el comprador ve un mensaje neutro.'
+    title: Al reintentar desde el pedido, el api cotiza de nuevo
+    description: 'Solo cuando el comprador vuelve a pagar desde la página del pedido (el checkout acaba de cotizar). Igual que el checkout, en el proveedor y sin confiar en montos del cliente. Mismo total: sigue la confirmación. Otro total: el api actualiza el monto del cobro en payments (PATCH /charges/:charge) antes de la confirmación, guarda los precios nuevos y el comprador ve "O valor do pedido foi atualizado para R$ X" y confirma de nuevo. Un producto que ya no se vende: 422 ORDER_ITEMS_UNAVAILABLE, no se cobra nada y el comprador ve un mensaje neutro.'
   - from: store
     to: stripe
     kind: http
     label: confirma la tarjeta
     title: El comprador confirma en su navegador
-    description: Los datos de la tarjeta van del navegador al proveedor. Nunca pasan por el api.
+    description: Los datos de la tarjeta van del navegador al proveedor. Nunca pasan por el api. Si la rechazan, la venta sigue esperando el pago y el comprador reintenta desde la página del pedido (POST /account/orders/:id/charges, con el mismo método).
   - from: stripe
     to: webhooks
     kind: http
@@ -77,5 +78,5 @@ steps:
     kind: error
     label: 24 horas sin pagar
     title: ¿Y si no confirma la tarjeta?
-    description: El cobro con tarjeta tiene una ventana de 24 horas que el comprador no ve (sin cuenta regresiva). Al vencer, la próxima lectura del cobro lo cancela en el proveedor y cancela la venta (cancelledBy EXPIRY), igual que una cancelación. El boleto mantiene su propio vencimiento de 3 días y, si vence, el pedido sigue esperando el pago.
+    description: El cobro con tarjeta tiene una ventana de 24 horas que el comprador no ve (sin cuenta regresiva). Al vencer, la próxima lectura del cobro lo cancela en el proveedor y cancela la venta (cancelledBy EXPIRY), igual que una cancelación. El boleto y el Pix tienen su propio vencimiento y, si vencen, la venta también se cancela.
     term: charge-status-expired

@@ -1,6 +1,6 @@
 title: Del carrito a la venta pagada
 domain: pedidos
-summary: El comprador cotiza, elige cómo le llega, confirma el total y paga con tarjeta, boleto o Pix. La venta nace esperando el pago y pasa a "por pedir" cuando el pago se confirma.
+summary: El comprador cotiza, elige cómo le llega y cómo paga (tarjeta, Pix o boleto) en el mismo checkout, y confirma. Un solo pedido crea la venta y su cobro; el store termina el pago en el momento. La venta nace esperando el pago, pasa a "por pedir" cuando el pago se confirma y se cancela si el Pix o el boleto vencen.
 order: 1
 map: orders
 steps:
@@ -65,9 +65,9 @@ steps:
   - from: store
     to: api
     kind: http
-    label: crear venta (quotedTotal, method, shippingOptions)
-    title: El comprador confirma
-    description: 'El pedido lleva el total que vio, el método de pago y las opciones de envío elegidas. El api recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin cuenta de pagos lista o sin cuenta propia del proveedor), 503 STORE_NOT_SELLING antes de escribir nada.'
+    label: POST /store/account/orders (quotedTotal, method, shippingOptions)
+    title: El comprador elige cómo pagar y confirma
+    description: 'El método de pago se elige dentro del checkout, solo entre los que la tienda ofrece. Con tarjeta, los datos se cargan ahí mismo. El pedido lleva el total que vio, el método y las opciones de envío elegidas. El api recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin cuenta de pagos lista o sin cuenta propia del proveedor), 503 STORE_NOT_SELLING antes de escribir nada. Un método que la tienda no ofrece, o un boleto sin la dirección completa, responde 422 y no crea nada.'
   - node: api
     kind: error
     label: '409 si la opción ya no existe'
@@ -90,14 +90,20 @@ steps:
     kind: command
     label: email.send
     title: El comprador recibe "Pedido criado"
-    description: 'Con la venta ya guardada, el api le pide a signals el email de pedido creado (número y botón "Ver pedido", donde paga). Lleva la marca de la tienda para que el comprador sepa de dónde viene: nombre (también en el asunto), dirección, color principal y logo (solo PNG o JPG). Sale una vez por venta; si signals no responde, la venta sigue igual.'
+    description: 'Con la venta ya guardada, el api le pide a signals el email de pedido creado (número y botón "Ver pedido", donde puede pagar si todavía no lo hizo). Lleva la marca de la tienda para que el comprador sepa de dónde viene: nombre (también en el asunto), dirección, color principal y logo (solo PNG o JPG). Sale una vez por venta; si signals no responde, la venta sigue igual.'
     term: email-send
   - from: api
     to: payments
     kind: http
     label: POST /charges
-    title: El api pide el cobro
-    description: 'Lo detallan los flujos "El comprador paga con tarjeta" y "El comprador paga con boleto" de Pagos. El Pix sigue el camino del boleto, con el QR y el código copia y pega en lugar del boleto, y el pago se confirma en el momento.'
+    title: En el mismo pedido, el api crea el cobro
+    description: 'Con la venta guardada, el api crea el cobro del método elegido y lo responde junto con la venta. Lo detallan los flujos "El comprador paga con tarjeta" y "El comprador paga con boleto" de Pagos. El Pix sigue el camino del boleto, con el QR y el código copia y pega en lugar del boleto, y el pago se confirma en el momento. Si el cobro falla, la venta queda esperando el pago y el comprador vuelve a intentar desde la página del pedido. No hay reserva de stock: el proveedor lo descuenta cuando compramos, después del pago.'
+  - from: api
+    to: store
+    kind: reply
+    label: pedido + cobro
+    title: El store termina el pago y va al pedido
+    description: 'Tarjeta: el store confirma en el navegador con el dato que vino (si la rechazan, la venta sigue esperando el pago y el comprador reintenta desde la página del pedido). Pix: muestra el QR y el código copia y pega en un modal. Boleto: muestra un modal "Visualizar boleto" con el link. Después lleva al comprador a la página del pedido. Si cierra el modal o recarga, el pedido queda pendiente en sus pedidos y su página vuelve a mostrar el QR o el boleto del cobro que sigue vigente, sin crear otro. El método no se cambia después.'
   - from: payments
     to: api
     kind: event
@@ -110,3 +116,10 @@ steps:
     title: La venta queda por pedir
     description: Y arranca sola la compra al proveedor, en segundo plano.
     term: sale-status-to-order
+  - from: payments
+    to: api
+    kind: event
+    label: payment.charge.expired
+    title: ¿Y si el Pix o el boleto vencen?
+    description: El api relee el cobro y, si era el cobro vigente de una venta que espera el pago, cancela la venta sola (cancelledBy EXPIRY). La tarjeta se cierra a las 24 horas, como antes.
+    term: payment-charge-expired

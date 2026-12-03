@@ -1,0 +1,8 @@
+name: 'POST /billing/usage'
+type: route
+domain: pagos
+summary: 'El api le manda a payments un aviso de uso para el medidor: un producto único vendido en el mes.'
+owner: payments
+relations: [payments, billing-meter, unique-product-sold, merkaly-api-billing]
+details: 'Cuerpo { account, metric, identifier, value?, occurredAt? } (metric UNIQUE_PRODUCT_SOLD, value 1 por defecto), respuesta PaymentUsage { identifier, account, metric, value, duplicate }. duplicate: true cuando el proveedor ya tenía ese identificador; no es un error.'
+source: payments.merkaly.io src/controllers/billing.controller.ts

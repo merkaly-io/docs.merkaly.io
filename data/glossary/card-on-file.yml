@@ -1,0 +1,8 @@
+name: tarjeta guardada
+type: concept
+domain: pagos
+summary: 'La tarjeta con la que la tienda paga su plan. Queda guardada en el proveedor de pagos y cada factura se cobra sola.'
+owner: payments
+relations: [billing-setup-intent-create, payment-card-saved, billing-subscription, billing-invoice, payment-account]
+details: 'La cuenta de pago de la tienda es también el cliente que paga (en Stripe, la configuración customer de la cuenta v2). El admin pide un intento de guardado (POST /billing/setup-intents) y la tienda carga la tarjeta en el formulario del proveedor; al confirmarse llega payment.card.saved y el api la marca como la tarjeta por defecto (PATCH /billing/customers/:account) y guarda marca, últimos 4 dígitos y vencimiento. Merkaly nunca ve el número.'
+source: payments.merkaly.io src/contract/payment.types.ts

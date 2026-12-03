@@ -1,0 +1,8 @@
+name: factura del plan
+type: entity
+domain: pagos
+summary: 'Lo que el proveedor de pagos le cobra a la tienda por su plan al cierre de cada período, con la tarjeta guardada.'
+owner: api
+relations: [billing-subscription, payment-invoice-paid, payment-invoice-failed, billing-invoices-search, card-on-file]
+details: 'payments la responde como PaymentInvoice { id, metadata, account, subscription, number, status, amount, paid, periodStart, periodEnd, createdAt, paidAt, url }, con status DRAFT, OPEN, PAID, UNCOLLECTIBLE o VOID. El api guarda cada una que llega por evento en settings.billing.invoices: el admin las lista y el dashboard suma las pagadas como recaudación.'
+source: payments.merkaly.io src/contract/payment.types.ts

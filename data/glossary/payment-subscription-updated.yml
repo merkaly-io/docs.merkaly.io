@@ -1,0 +1,8 @@
+name: payment.subscription.updated
+type: event
+domain: pagos
+summary: 'Se creó o cambió la suscripción de una tienda (estado o período).'
+owner: payments
+relations: [merkaly-payments-billing, billing-subscription, payment-subscription-cancelled]
+details: 'Datos: { subscription, account, metadata, plan, status, currentPeriodStart, currentPeriodEnd, cancelledAt }. Sale de customer.subscription.created y customer.subscription.updated. El api actualiza su copia solo si es la suscripción que guarda.'
+source: payments.merkaly.io src/contract/payment.events.ts

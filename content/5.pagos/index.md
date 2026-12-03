@@ -138,6 +138,7 @@ El reembolso de una venta pagada:
 
 - [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera) (el modelo vigente, con las transferencias al banco automáticas)
 - [El proveedor no es una integración](/proveedores/decisiones/proveedor-no-es-integracion) (proveedor, gateway, integración y configuración)
+- [Los compradores son clientes de Merkaly](/pagos/decisiones/compradores-clientes-de-merkaly) (un cliente por comprador en la cuenta de la plataforma)
 - [payments no guarda estado](/pagos/decisiones/payments-sin-estado)
 - [Un solo estado del cobro](/pagos/decisiones/un-solo-estado-del-cobro)
 - [Un reembolso negado tiene su propio estado](/pagos/decisiones/reembolso-negado)

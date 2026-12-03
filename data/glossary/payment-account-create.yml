@@ -1,8 +1,8 @@
 name: 'POST /accounts'
 type: route
 domain: pagos
-summary: 'Abre la cuenta de pago de una tienda en el proveedor, solo con la organización como referencia, el email de quien la abre y la dirección de la tienda. El resto lo carga el comerciante en el formulario propio del admin, un paso por llamada.'
+summary: 'Abre la cuenta de pago de una tienda en el proveedor, solo con la organización en los metadatos (organization_id), el email de quien la abre y la dirección de la tienda. El resto lo carga el comerciante en el formulario propio del admin, un paso por llamada.'
 owner: payments
 relations: [payments, payment-account, payment-account-readiness, payment-account-session-create]
-details: 'Ruta HTTP de payments: el api la llama por la red privada de Railway. Hasta el 2026-12-01 era el invoke payment.account.create por RabbitMQ. La cuenta nueva se crea con el id de la organización como nombre comercial (business_profile.name), así el panel de la plataforma la lista por organización. Es idempotente por la organización y un intento (attempt) que elige el api: un intento nuevo crea una cuenta nueva aunque la anterior se haya borrado hace menos de 24 horas, y el mismo intento, repetido tras un corte, devuelve la misma cuenta sin duplicarla.'
+details: 'Ruta HTTP de payments: el api la llama por la red privada de Railway. Hasta el 2026-12-01 era el invoke payment.account.create por RabbitMQ. El panel de la plataforma muestra la organización en los metadatos de la cuenta. Es idempotente por la llave que arma el api con la organización y un intento: un intento nuevo crea una cuenta nueva aunque la anterior se haya borrado hace menos de 24 horas, y el mismo intento, repetido tras un corte, devuelve la misma cuenta sin duplicarla.'
 source: payments.merkaly.io src/controllers/account.controller.ts

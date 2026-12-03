@@ -1,0 +1,44 @@
+title: Factura del plan pagada o fallida
+domain: pagos
+summary: Al cierre de cada período el proveedor de pagos emite la factura del plan VARIABLE y la cobra a la tarjeta guardada. payments traduce el resultado y el api lo guarda para el admin y el dashboard.
+order: 13
+map: money
+steps:
+  - node: stripe
+    kind: command
+    label: cierre del período
+    title: El proveedor emite la factura
+    description: Las unidades del medidor del mes por R$ 10 cada una. Se cobra sola a la tarjeta guardada.
+    term: billing-invoice
+  - from: stripe
+    to: webhooks
+    kind: http
+    label: invoice.paid o invoice.payment_failed
+    title: El proveedor avisa el resultado
+  - from: webhooks
+    to: payments
+    kind: event
+    label: payment.notification.received
+    title: El aviso llega a payments
+    term: payment-notification-received
+  - from: payments
+    to: api
+    kind: event
+    label: payment.invoice.paid
+    title: Factura pagada
+    description: El api la guarda en settings.billing.invoices. El dashboard de Merkaly la suma como recaudación del período y de la tienda.
+    term: payment-invoice-paid
+  - from: payments
+    to: api
+    kind: error
+    label: payment.invoice.failed
+    title: Factura fallida
+    description: El api guarda el estado y el admin pide cambiar la tarjeta. El proveedor reintenta solo; la suscripción queda vencida (PAST_DUE) mientras tanto.
+    term: payment-invoice-failed
+  - from: payments
+    to: api
+    kind: event
+    label: payment.subscription.cancelled
+    title: Si los reintentos se agotan, vuelve a Free
+    description: El proveedor cancela la suscripción y la tienda vuelve a FREE, con un aviso en el log.
+    term: payment-subscription-cancelled

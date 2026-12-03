@@ -4,5 +4,5 @@ domain: pagos
 summary: 'Registra que el titular aceptó los términos del proveedor de pagos en el formulario de Merkaly, con la fecha, la IP y el navegador de quien aceptó.'
 owner: payments
 relations: [payments, payment-account, payment-account-update]
-details: 'El admin solo la llama después de mostrar los enlaces que el proveedor exige (contrato de cuenta conectada, política de privacidad y divulgación del adquirente) y de que el titular marque su consentimiento explícito. Es el único lugar donde se nombra al proveedor. En el admin: POST /admin/settings/gateways/subaccount/acceptances (el api toma la IP y el navegador del pedido).'
+details: 'El admin solo la llama después de mostrar los enlaces que el proveedor exige (contrato de cuenta conectada, política de privacidad y divulgación del adquirente) y de que el titular marque su consentimiento explícito. Es el único lugar donde se nombra al proveedor. En el admin: POST /admin/settings/gateways/subaccount/acceptances (el api toma la IP y el navegador del pedido). El proveedor sigue listando los términos más de un minuto después de aceptarlos: payments no reenvía una aceptación de los últimos 10 minutos (un clic repetido conserva la primera) y el admin no vuelve a mostrar el paso en la misma visita.'
 source: payments.merkaly.io src/controllers/account.controller.ts

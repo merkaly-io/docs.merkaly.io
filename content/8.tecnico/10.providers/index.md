@@ -7,8 +7,8 @@ navigation:
 ---
 
 providers is the only service that talks to the goods providers Merkaly buys from: AliExpress today,
-CJDropshipping later, plus a sandbox mode for end-to-end tests (`SANDBOX_MODE=true`) that answers
-fake data under the real provider names. The contract belongs to Merkaly and
+CJDropshipping later, plus a sandbox mode (`SANDBOX_MODE=true`) where the real provider answers everything
+except creating orders, which are simulated. The contract belongs to Merkaly and
 describes the business (products, quotes, import taxes, addresses, purchases, tracking and the
 provider account connection); each provider adapts to it inside the service. It mirrors
 [payments](/tecnico/payments): stateless, called by the api over HTTP, provider pushes translated

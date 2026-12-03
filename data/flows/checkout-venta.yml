@@ -36,7 +36,7 @@ steps:
     kind: http
     label: POST /providers/aliexpress/tax-estimates
     title: El api pide los impuestos
-    description: providers calcula el impuesto de importación de cada pedido de AliExpress (uno por tienda y servicio de envío) y lo reparte entre sus líneas. Lo detalla el flujo "Calcular los impuestos de importación".
+    description: providers calcula el impuesto de importación de cada pedido de AliExpress (uno por tienda y servicio de envío) y lo reparte entre sus líneas. En la cotización del store pide también los impuestos de las otras opciones de envío (hasta 2 pedidos más, en paralelo), así cada opción ya viene con sus números. Lo detalla el flujo "Calcular los impuestos de importación".
     term: import-tax
   - from: providers
     to: api
@@ -56,12 +56,11 @@ steps:
     title: El comprador ve el total y las opciones de envío
     description: 'Cada opción muestra su velocidad (Econômico, Padrão, Expresso), su plazo y su precio. Nunca el nombre del transportista ni del proveedor.'
     term: shipping-option
-  - from: store
-    to: api
-    kind: http
-    label: POST /store/checkout/quotes (shippingOptions)
+  - node: store
+    kind: command
+    label: sin recotizar
     title: El comprador elige otra opción
-    description: 'El store recotiza con la opción elegida; flete, impuestos y total cambian con ella. Si esa opción ya no existe, la cotización vuelve a la más barata.'
+    description: 'El cambio es instantáneo: cada opción ya trae su flete, sus impuestos y el plazo de cada línea, así que el store cambia flete, impuestos y total sin pedir otra cotización. Solo recotiza si cambian el CEP o los productos, y entonces manda las opciones elegidas (si una ya no existe, vuelve a la más barata).'
     term: shipping-option
   - from: store
     to: api

@@ -39,7 +39,7 @@ steps:
     kind: http
     label: POST /providers/aliexpress/tax-estimates
     title: El api pide la estimación de impuestos
-    description: Con las líneas, su costo, su flete y el servicio de envío de cada una, y el estado del comprador.
+    description: Con las líneas, su costo, su flete y el servicio de envío de cada una, y el estado del comprador. En la cotización del store también pide los impuestos de las otras opciones de envío, en rondas (la segunda opción de cada elección en un pedido, la tercera en otro, en paralelo), para que el comprador cambie de opción sin recotizar.
     term: import-tax
   - node: providers
     kind: command

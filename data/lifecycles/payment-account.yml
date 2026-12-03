@@ -15,7 +15,7 @@ states:
   - { id: ACTIVE, col: 1, row: 0, flags: [receives, withdraws], summary: 'Recibe liberaciones y sus transferencias al banco salen.' }
   - { id: RESTRICTED, col: 1, row: 2, summary: 'Puede solo una de las dos cosas (recibir o transferir al banco), o el proveedor la tiene retenida.' }
   - { id: REJECTED, col: 2, row: 1, summary: 'El proveedor rechazó la cuenta.' }
-  - { id: REMOVED, col: 3, row: 1, summary: 'La cuenta se borró o se desconectó en el proveedor. El api borra su registro y la tienda vuelve a no tener cuenta: el próximo registro abre una nueva.' }
+  - { id: DISCONNECTED, col: 3, row: 1, summary: 'La cuenta se borró o se desconectó en el proveedor. El api borra su registro y guarda la desconexión (qué cuenta y cuándo): la tienda deja de cobrar online (sin métodos de pago, checkout no disponible) y el admin avisa "Sua conta de pagamentos foi desconectada" con el enlace a Pagamentos. El próximo registro abre una cuenta nueva y borra la desconexión.' }
 transitions:
   - { from: PENDING, to: ACTIVE, by: stripe, trigger: 'El titular completa el formulario de registro y la prueba de vida, y el proveedor lo aprueba (payment.account.updated)' }
   - { from: PENDING, to: RESTRICTED, by: stripe, trigger: 'Se habilita solo recibir o solo transferir al banco (payment.account.updated)' }
@@ -23,7 +23,8 @@ transitions:
   - { from: ACTIVE, to: RESTRICTED, by: stripe, trigger: 'Aparece un requisito nuevo o vence uno, o el proveedor retiene la cuenta' }
   - { from: RESTRICTED, to: ACTIVE, by: stripe, trigger: 'El titular completa lo que faltaba continuando el registro' }
   - { from: RESTRICTED, to: REJECTED, by: stripe, trigger: 'El proveedor rechaza la cuenta' }
-  - { from: PENDING, to: REMOVED, by: stripe, trigger: 'La cuenta se borra o se desconecta en el proveedor (payment.account.removed)' }
-  - { from: ACTIVE, to: REMOVED, by: stripe, trigger: 'La cuenta se borra o se desconecta en el proveedor (payment.account.removed)' }
-  - { from: RESTRICTED, to: REMOVED, by: stripe, trigger: 'La cuenta se borra o se desconecta en el proveedor (payment.account.removed)' }
-  - { from: REJECTED, to: REMOVED, by: stripe, trigger: 'La cuenta se borra en el proveedor (payment.account.removed)' }
+  - { from: PENDING, to: DISCONNECTED, by: stripe, trigger: 'La cuenta se borra o se desconecta en el proveedor (payment.account.removed, o payments responde cuenta no encontrada al usarla)' }
+  - { from: ACTIVE, to: DISCONNECTED, by: stripe, trigger: 'La cuenta se borra o se desconecta en el proveedor (payment.account.removed, o payments responde cuenta no encontrada al usarla)' }
+  - { from: RESTRICTED, to: DISCONNECTED, by: stripe, trigger: 'La cuenta se borra o se desconecta en el proveedor (payment.account.removed, o payments responde cuenta no encontrada al usarla)' }
+  - { from: REJECTED, to: DISCONNECTED, by: stripe, trigger: 'La cuenta se borra en el proveedor (payment.account.removed, o payments responde cuenta no encontrada al usarla)' }
+  - { from: DISCONNECTED, to: PENDING, by: stripe, trigger: 'El comerciante registra la cuenta de nuevo desde el admin: se abre una cuenta nueva y se borra la desconexión' }

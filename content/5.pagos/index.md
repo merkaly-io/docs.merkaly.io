@@ -143,6 +143,7 @@ El reembolso de una venta pagada:
 - [payments no guarda estado](/pagos/decisiones/payments-sin-estado)
 - [Un solo estado del cobro](/pagos/decisiones/un-solo-estado-del-cobro)
 - [Un reembolso negado tiene su propio estado](/pagos/decisiones/reembolso-negado)
+- [Planes Free y Variable, con tarifa de servicio](/pagos/decisiones/planes-free-y-variable) (lo que la tienda paga a Merkaly: suscripción con medidor y tarjeta guardada)
 
 Reemplazadas, se conservan como historia:
 

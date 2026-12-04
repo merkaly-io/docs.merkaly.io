@@ -1,6 +1,6 @@
 title: Envío y entrega
 domain: pedidos
-summary: El proveedor despacha, el api sigue cada paquete por su número de seguimiento y la entrega llega por el tracking o por la confirmación del comprador.
+summary: El proveedor despacha, el api sigue cada paquete por su número de seguimiento y la entrega llega por el tracking o por la confirmación del comprador. La venta se concluye cuando el comprador confirma o a los 7 días de la entrega.
 order: 3
 map: orders
 steps:
@@ -59,9 +59,9 @@ steps:
   - from: buyer
     to: store
     kind: http
-    label: Confirmar recibido
+    label: Confirmar recebimento
     title: El comprador confirma que recibió
-    description: Puede hacerlo en SHIPPED, o en DELIVERED dentro de los 7 días de la entrega si todavía no confirmó.
+    description: Puede hacerlo en SHIPPED, o en DELIVERED dentro de los 7 días de la entrega si todavía no confirmó. Confirmar cierra su ventana de reembolso.
   - from: store
     to: api
     kind: http
@@ -69,10 +69,10 @@ steps:
     title: El store avisa la recepción
   - node: api
     kind: event
-    label: DELIVERED
-    title: La venta queda entregada
-    description: Cada envío abierto pasa a DELIVERED, recibido por el comprador. El tracking del proveedor también puede marcarla sola, o el proveedor al informar recibidas todas las compras (DELIVERED).
-    term: sale-status-delivered
+    label: COMPLETED
+    title: La venta queda entregada y concluida
+    description: Cada envío abierto pasa a DELIVERED, recibido por el comprador, y la venta pasa a COMPLETED (en SHIPPED guarda antes DELIVERED en su historial). El tracking del proveedor o el proveedor al informar recibidas todas las compras la dejan solo DELIVERED.
+    term: sale-status-completed
   - from: api
     to: providers
     kind: http
@@ -85,3 +85,9 @@ steps:
     title: La ganancia del paquete se libera
     description: Cuando el proveedor avisa que un paquete se entregó, la ganancia de la tienda de ese paquete pasa a su cuenta de pago en el momento. Lo detalla el flujo "Liberar la ganancia de un paquete" de Pagos. Desde la entrega corren 7 días para que el comprador pida el reembolso.
     term: release
+  - node: api
+    kind: event
+    label: order.sale.completion.due
+    title: A los 7 días la venta se concluye sola
+    description: Al pasar a DELIVERED el api deja un aviso diferido en merkaly.api-completion.delay hasta el fin de la ventana. Al llegar, la venta entregada y pagada pasa a COMPLETED; si el comprador pidió el reembolso ya está cancelada, y en disputa espera a que se resuelva. Lo concluido cuenta para el plan Variable.
+    term: order-sale-completion-due

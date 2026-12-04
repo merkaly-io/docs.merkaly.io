@@ -1,31 +1,33 @@
 title: Se reporta el uso del plan Variable
 domain: pagos
-summary: Cuando una venta se entrega en una tienda VARIABLE, cada producto que todavía no contó en el mes suma una unidad en el medidor del proveedor de pagos, con un identificador que no se cuenta dos veces.
+summary: Cuando una venta se concluye en una tienda VARIABLE (el comprador confirma o pasan 7 días desde la entrega), cada producto que todavía no contó en el mes suma una unidad en el medidor del proveedor de pagos, con un identificador que no se cuenta dos veces.
 order: 12
 map: money
 steps:
-  - from: aliexpress
-    to: webhooks
+  - from: buyer
+    to: store
     kind: http
-    label: paquete entregado
-    title: El proveedor de productos avisa la entrega
+    label: Confirmar recebimento
+    title: El comprador confirma, o termina la ventana
+    description: El comprador confirma que recibió, o llega order.sale.completion.due a los 7 días de la entrega (merkaly.api-completion). Con un reembolso pedido dentro de la ventana la venta ya está cancelada y nunca se concluye.
+    term: order-sale-completion-due
   - node: api
     kind: command
-    label: DELIVERED
-    title: La venta pasa a entregada
-    description: El estado se deriva. Cuando cambia a DELIVERED en una venta del checkout, el api publica order.sale.delivered después del commit.
-    term: sale-status-delivered
+    label: COMPLETED
+    title: La venta pasa a concluida
+    description: El estado se deriva. Cuando cambia a COMPLETED en una venta del checkout, el api publica order.sale.completed después del commit.
+    term: sale-status-completed
   - node: api
     kind: event
-    label: order.sale.delivered
+    label: order.sale.completed
     title: El api se avisa a sí mismo
     description: Por la cola merkaly.api-billing. El consumidor relee la venta y no hace nada si la tienda no está en VARIABLE.
-    term: order-sale-delivered
+    term: order-sale-completed
   - node: api
     kind: command
     label: productos nuevos del mes
     title: Anota los productos únicos del mes
-    description: 'Mes calendario en UTC (el período de la suscripción). Cada par (mes, producto) se anota una sola vez en settings.billing.usage; un producto que ya contó este mes no vuelve a contar.'
+    description: 'El mes de la conclusión, calendario en UTC (el período de la suscripción). No cuentan los ítems que canceló el proveedor y se reembolsaron. Cada par (mes, producto) se anota una sola vez en settings.billing.usage; un producto que ya contó este mes no vuelve a contar.'
     term: unique-product-sold
   - from: api
     to: payments

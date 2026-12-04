@@ -1,0 +1,8 @@
+name: COMPLETED
+type: status
+domain: pedidos
+summary: 'Estado final de una venta entregada: el comprador confirmó que recibió ("Confirmar recebimento") o pasaron 7 días desde la entrega sin que pidiera el reembolso. En el store se ve como "Concluído".'
+owner: api
+relations: [sale, sale-status-delivered, order-sale-completed, unique-product-sold]
+details: 'Se deriva como los demás: la venta está entregada y además el comprador confirmó, o la entrega (la última del envío, si no la fecha en que la venta pasó a DELIVERED) tiene 7 días o más. Pide el pago PAID y ningún reembolso abierto en la venta (pendiente, negado o en proceso): un reembolso abierto suspende la ventana; si se concreta la venta sigue el camino del reembolso, y si se cierra sin devolver el dinero se concluye en ese momento (si ya pasaron los 7 días) o cuando se cumplan. En disputa espera como DELIVERED. Una vez concluida no vuelve atrás. Cierra el reembolso y la confirmación del comprador. Es el momento en que la venta cuenta para el plan Variable; la ganancia de la tienda no espera a este estado, se libera en la entrega.'
+source: api.merkaly.io src/domain/order/enums/sale.enum.ts

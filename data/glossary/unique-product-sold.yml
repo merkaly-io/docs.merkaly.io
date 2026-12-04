@@ -1,8 +1,8 @@
 name: producto único vendido
 type: concept
 domain: pagos
-summary: 'Lo que cobra el plan VARIABLE: cada producto con al menos una venta entregada en el mes cuenta una vez, sin importar unidades, variantes ni ventas.'
+summary: 'Lo que cobra el plan VARIABLE: cada producto con al menos una venta concluida en el mes cuenta una vez, sin importar unidades, variantes ni ventas.'
 owner: api
-relations: [billing-meter, store-plan, order-sale-delivered, sale-status-delivered, product]
-details: 'Cuenta en el momento en que la venta pasa a DELIVERED, venta por venta. El mes es el calendario en UTC, alineado con el período de la suscripción (anclada al día 1). El api anota cada par (mes, producto) en settings.billing.usage (único) y avisa al medidor solo los que todavía no avisó; un aviso fallido queda anotado con su error y se reintenta. Las ventas importadas y las de tiendas en FREE no cuentan.'
+relations: [billing-meter, store-plan, order-sale-completed, sale-status-completed, product]
+details: 'Cuenta en el momento en que la venta pasa a COMPLETED (el comprador confirma o pasan 7 días desde la entrega), venta por venta, en el mes de esa conclusión. El mes es el calendario en UTC, alineado con el período de la suscripción (anclada al día 1). El api anota cada par (mes, producto) en settings.billing.usage (único) y avisa al medidor solo los que todavía no avisó; un aviso fallido queda anotado con su error y se reintenta. Las ventas importadas y las de tiendas en FREE no cuentan. Una venta reembolsada entera dentro de la ventana queda CANCELLED y nunca cuenta; un ítem que canceló el proveedor y se reembolsó tampoco. Nada se descuenta del medidor después de la conclusión.'
 source: api.merkaly.io src/domain/order/flows/sale.usage.report.flow.ts

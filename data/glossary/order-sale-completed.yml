@@ -1,0 +1,8 @@
+name: order.sale.completed
+type: event
+domain: pedidos
+summary: 'Una venta del checkout pasó a COMPLETED. El api se lo avisa a sí mismo para contar sus productos en el plan VARIABLE.'
+owner: api
+relations: [merkaly-api-billing, unique-product-sold, billing-meter, sale-status-completed]
+details: 'Datos: { sale }, con la organización en el sobre. Lo publica OrderSaleStatusService.recompute después del commit, solo cuando el estado cambia a COMPLETED y la venta es del checkout. El consumidor relee la venta y no hace nada si la tienda no está en VARIABLE.'
+source: api.merkaly.io src/domain/order/types/sale.events.ts

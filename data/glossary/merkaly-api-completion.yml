@@ -1,0 +1,8 @@
+name: merkaly.api-completion
+type: queue
+domain: pedidos
+summary: 'Cola del api que concluye las ventas entregadas cuando termina su ventana de 7 días (order.sale.completion.due).'
+owner: api
+relations: [merkaly-api, order-sale-completion-due, sale-status-completed, retry-queue, dead-letter-queue]
+details: 'No tiene binding con un exchange: los mensajes llegan desde merkaly.api-completion.delay, donde esperan su expiración, por el dead letter del exchange por defecto. Cada expiración dura como mucho 7 días, así que un mensaje detrás de otro llega tarde menos que eso, nunca antes.'
+source: api.merkaly.io src/infrastructure/controllers/broker.controller.ts

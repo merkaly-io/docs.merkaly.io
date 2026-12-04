@@ -38,6 +38,7 @@ La primera regla que se cumple gana.
 | `PROVIDER_CANCELLED` | Sin compras vivas y una compra ya pedida fue cancelada por el proveedor. |
 | `TO_ORDER` | Pagada, sin compra viva pedida todavía (ninguna, o todas `TO_PLACE` o `FAILED`). |
 | `DELIVERED` | El proveedor informa recibidas todas las compras vivas (`DELIVERED`), o todas salieron del proveedor (`SHIPPED` o `DELIVERED`) y cada envío con seguimiento está entregado. |
+| `COMPLETED` | Entregada (cualquiera de las dos reglas de `DELIVERED`) y además el comprador confirmó que recibió, o pasaron 7 días desde la entrega con el pago pagado y sin reembolso abierto (un reembolso abierto suspende la ventana). Final. |
 | `SHIPPED` | Todas las compras vivas salieron del proveedor (`SHIPPED` o `DELIVERED`) y cada envío está en tránsito o entregado. |
 | `TO_PAY` | Una compra viva está pedida pero sin pagar en el proveedor. La paga Merkaly, en la cuenta del proveedor que opera para la tienda; el comerciante no tiene nada que hacer. |
 | `ORDERED` | En cualquier otro caso: pedida y pagada, esperando el despacho. |
@@ -50,8 +51,8 @@ Un envío `PENDING` se ignora si otro ya se mueve. Un envío en `EXCEPTION` nunc
 | --- | --- | --- | --- |
 | Cancelar | comerciante | `AWAITING_PAYMENT`, `TO_ORDER`, `TO_PAY`, `ORDERED` o `PROVIDER_CANCELLED`, sin compra viva pagada en el proveedor (si no, 409) | Compras sin pagar canceladas; pago pendiente cancelado o pagado reembolsado |
 | Cancelar | comprador (pedido propio del store) | `AWAITING_PAYMENT`, o pagada sin compra pagada en el proveedor | Igual que el comerciante, sin aprobación; reembolso total |
-| Pedir reembolso | comprador | `DELIVERED`, pagada, dentro de los 7 días de la entrega | Venta cancelada por el comprador; las compras se mantienen (ya están pagadas); reembolso total. La ganancia ya estaba liberada: lo devuelto queda como [deuda](/glosario/debt) de la tienda, junto con todo lo que cobró el proveedor (productos, flete e impuestos) |
-| Confirmar recibido | comprador | `SHIPPED`, o `DELIVERED` dentro de los 7 días si todavía no confirmó | Envíos entregados por el comprador; venta `DELIVERED` |
+| Pedir reembolso | comprador | `DELIVERED`, pagada, dentro de los 7 días de la entrega (cerrado una vez `COMPLETED`) | Venta cancelada por el comprador; las compras se mantienen (ya están pagadas); reembolso total. La ganancia ya estaba liberada: lo devuelto queda como [deuda](/glosario/debt) de la tienda, junto con todo lo que cobró el proveedor (productos, flete e impuestos) |
+| Confirmar recibido | comprador | `SHIPPED`, o `DELIVERED` dentro de los 7 días si todavía no confirmó | Envíos entregados por el comprador; venta `COMPLETED` (cierra su reembolso) |
 | Marcar entregado | nadie | | No existe: ver la [decisión](/pedidos/decisiones/sin-entregado-manual) |
 
 Las acciones del comprador son idempotentes: un doble clic nunca reembolsa dos veces.
@@ -85,6 +86,7 @@ La compra automática, paso a paso:
 - [Los descuentos del proveedor son de Merkaly](/pedidos/decisiones/descuentos-del-proveedor)
 - [El lucro de la tienda se fija en el checkout](/pedidos/decisiones/lucro-fijo-en-el-checkout)
 - [Checkout en un paso](/pedidos/decisiones/checkout-en-un-paso)
+- [La venta se concluye después de la entrega](/pedidos/decisiones/venta-concluida)
 
 ## En el código
 

@@ -1,6 +1,6 @@
 name: origen de la venta
 type: concept
 domain: pedidos
-summary: 'CHECKOUT (el store), IMPORT (un pedido hecho fuera de Merkaly) o ADMIN (reservado: no hay ventas manuales).'
+summary: 'CHECKOUT (el store) o ADMIN (reservado: no hay ventas manuales).'
 relations: [sale]
-details: 'Las ventas importadas quedan fuera de las métricas de la tienda y de los flujos de pago.'
+details: 'No hay ventas importadas desde el 2026-12-04: toda venta nace en el checkout y se cobra con Stripe. Ver la decisión "Sin ventas importadas".'

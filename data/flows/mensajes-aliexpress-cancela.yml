@@ -56,7 +56,8 @@ steps:
     kind: event
     label: '@HandleEvent'
     title: El api encuentra la tienda
-    description: 'Resuelve la organización por el vendedor de AliExpress. Vendedor desconocido es un rechazo definitivo: ack y aviso en el log.'
+    term: provider-order-index
+    description: 'Busca la organización y la compra en el índice de pedidos por (cuenta, pedido de AliExpress). Un pedido que todavía no está en el índice se reintenta (.retry, después .dlq) y queda en el log como error.'
   - from: api
     to: providers
     kind: http

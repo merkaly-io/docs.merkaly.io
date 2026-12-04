@@ -56,5 +56,5 @@ steps:
     kind: event
     label: '@HandleEvent'
     title: El api actualiza la compra
-    description: Resuelve la organización por el vendedor y relee el pedido en providers por HTTP. El comprador nunca ve el nombre del proveedor.
+    description: Encuentra la organización y la compra en el índice de pedidos por (cuenta, pedido de AliExpress), porque las cuentas del pool sirven a todas las tiendas, y relee el pedido en providers por HTTP con la cuenta que lo creó. Si el pedido no está en el índice todavía (la compra puede no haber respondido), se reintenta; un fallo del índice o una cuenta que no coincide queda en el log como error. El comprador nunca ve el nombre del proveedor.
 map: messaging

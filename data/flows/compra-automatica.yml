@@ -1,6 +1,6 @@
 title: Compra automática al proveedor
 domain: pedidos
-summary: Con el pago online confirmado, el api compra al proveedor solo, en dos pasos en cola (armar las compras y pedir cada una), en la cuenta de AliExpress que Merkaly opera para la tienda. El api le pide cada compra a providers, que arma los pedidos y los crea en AliExpress. Los pedidos se crean sin pagar, porque AliExpress todavía no permite pagarlos por api.
+summary: Con el pago online confirmado, el api compra al proveedor solo, en dos pasos en cola (armar las compras y pedir cada una), con una cuenta activa del pool de AliExpress de Merkaly. El api le pide cada compra a providers, que arma los pedidos y los crea en AliExpress. Los pedidos se crean sin pagar, porque AliExpress todavía no permite pagarlos por api.
 order: 2
 map: orders
 steps:
@@ -18,9 +18,9 @@ steps:
     term: procurement
   - node: api
     kind: command
-    label: una compra por cuenta
+    label: una compra por proveedor
     title: Arma las compras
-    description: Agrupa los ítems por cuenta del proveedor (una compra por cuenta) y recotiza el costo real con providers (POST /providers/aliexpress/quotes). La compra nace TO_PLACE.
+    description: Agrupa los ítems por proveedor (una compra por proveedor, nunca por tienda) y recotiza el costo real con providers (POST /providers/aliexpress/quotes). La compra nace TO_PLACE.
     term: purchase
   - node: api
     kind: error
@@ -32,7 +32,7 @@ steps:
     kind: error
     label: .retry → .dlq
     title: ¿Y si AliExpress limita al cotizar?
-    description: Un límite de AliExpress (RATE_LIMITED de providers) o una falla pasajera (proveedor o providers caídos, red) vuelve a la cola cada 30 segundos, hasta 5 veces, y empieza de cero. Después el mensaje termina en la .dlq. Un rechazo definitivo (sin cuenta conectada, cotización que no cierra) no se reintenta.
+    description: Un límite de AliExpress (RATE_LIMITED de providers) o una falla pasajera (proveedor o providers caídos, red) vuelve a la cola cada 30 segundos, hasta 5 veces, y empieza de cero. Después el mensaje termina en la .dlq. Un rechazo definitivo (ninguna cuenta del pool para leer, cotización que no cierra) no se reintenta.
     term: retry-queue
   - node: api
     kind: command
@@ -45,7 +45,7 @@ steps:
     kind: http
     label: POST /providers/aliexpress/purchases
     title: El api pide la compra a providers
-    description: Una sola llamada con todas las líneas de la compra, la referencia de la compra, el destinatario y la dirección. Una compra ya pedida o cancelada se salta.
+    description: Una sola llamada con todas las líneas de la compra, la referencia de la compra, el destinatario y la dirección, con los tokens de la primera cuenta ACTIVE del pool que se puede usar (primero las que nunca se bloquearon, después la que se bloqueó hace más tiempo, al final la más antigua) y el modo de la tienda. Una tienda de prueba nunca crea un pedido real (providers lo simula). Una compra ya pedida o cancelada se salta.
     term: purchase
   - node: providers
     kind: command
@@ -79,9 +79,21 @@ steps:
     term: purchase
   - node: api
     kind: error
+    label: ACCOUNT_BLOCKED
+    title: ¿Y si AliExpress bloquea la cuenta?
+    description: 'La cuenta queda BLOCKED (el log y el dashboard lo avisan) y las líneas que todavía no se pidieron se mandan, con la misma referencia, a la siguiente cuenta activa del pool, en el mismo intento. Los pedidos que la cuenta bloqueada ya creó se siguen sincronizando con ella hasta el final. Una compra puede quedar repartida entre dos cuentas: se sincroniza una vez por cuenta y se combinan los resultados.'
+    term: supplier-account
+  - node: api
+    kind: error
+    label: PROVIDER_NO_ACTIVE_ACCOUNT
+    title: ¿Y si no queda ninguna cuenta activa?
+    description: 'La compra espera, no se pierde: queda FAILED con PROVIDER_NO_ACTIVE_ACCOUNT, sin reintento del broker, y entra en la lista de espera del pool. El dashboard muestra cuántas compras esperan y avisa que no queda cuenta activa. Apenas el equipo activa o conecta una cuenta, el api vuelve a publicar order.purchase.place por cada compra en espera y se pide sola.'
+    term: account-pool
+  - node: api
+    kind: error
     label: PROVIDER_ORDER_FAILED
-    title: ¿Y si AliExpress rechaza la cuenta o al comprador?
-    description: No se arreglan reintentando. providers los responde con códigos propios (ACCOUNT_REFUSED, ACCESS_DENIED, RECIPIENT_DOCUMENT_INVALID, ADDRESS_INVALID). Si es de la cuenta (incompleta, bloqueada o con la sesión vencida), la resuelve Merkaly desde el dashboard; el comerciante solo ve que Merkaly ya fue avisada. Si es del comprador (CPF que no coincide con el nombre, dirección inválida), el error queda en la compra, el admin lo marca y el comerciante lo corrige y pide de nuevo con el botón.
+    title: ¿Y si AliExpress rechaza el token o al comprador?
+    description: No se arreglan reintentando. providers los responde con códigos propios (ACCESS_DENIED, RECIPIENT_DOCUMENT_INVALID, ADDRESS_INVALID). Un token rechazado deja la cuenta vencida y Merkaly la reconecta desde el dashboard; el comerciante solo ve que Merkaly ya fue avisada. Si es del comprador (CPF que no coincide con el nombre, dirección inválida), el error queda en la compra, el admin lo marca y el comerciante lo corrige y pide de nuevo con el botón.
     term: sale-attention
   - from: aliexpress
     to: providers
@@ -94,7 +106,7 @@ steps:
     kind: reply
     label: requests + orders
     title: providers devuelve los pedidos creados
-    description: Una entrada por solicitud, con sus líneas y sus pedidos, en el orden en que se mandaron. Cada ítem queda en su propio pedido, con su estado (AWAITING_PAYMENT) y sus cargos. Si providers renovó el token en la llamada, la conexión nueva vuelve en x-provider-connection y el api la guarda antes que nada.
+    description: Una entrada por solicitud, con sus líneas y sus pedidos, en el orden en que se mandaron. Cada ítem queda en su propio pedido, con su estado (AWAITING_PAYMENT) y sus cargos. Cada solicitud trae la cuenta que la creó: el api la guarda en la compra y escribe el índice de pedidos (cuenta, pedido) a tienda y compra, porque AliExpress nunca devuelve la referencia. Si providers renovó el token en la llamada, la conexión nueva vuelve en x-provider-connection y el api la guarda antes que nada.
     term: supplier-order
   - node: api
     kind: event
@@ -107,7 +119,7 @@ steps:
     kind: http
     label: POST .../orders/:order/payments
     title: Merkaly paga el pedido
-    description: En la cuenta que Merkaly opera para la tienda. Hoy AliExpress no permite pagar por api (las capacidades de providers lo dicen y la llamada responde UNSUPPORTED), así que el pedido queda creado esperando el pago.
+    description: En la cuenta del pool que creó el pedido. Hoy AliExpress no permite pagar por api (las capacidades de providers lo dicen y la llamada responde UNSUPPORTED), así que el pedido queda creado esperando el pago.
   - from: aliexpress
     to: webhooks
     kind: http
@@ -131,7 +143,7 @@ steps:
     kind: http
     label: POST .../purchases/syncs
     title: El api relee la compra
-    description: El mismo camino que el botón Sincronizar del admin.
+    description: Encuentra la tienda y la compra en el índice de pedidos (cuenta y pedido de AliExpress) y relee con la cuenta que creó el pedido, por el mismo camino que el botón Sincronizar del admin. Si el pedido no está en el índice todavía, se reintenta y queda en el log.
   - from: providers
     to: aliexpress
     kind: http

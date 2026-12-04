@@ -67,7 +67,7 @@ steps:
     kind: http
     label: POST /store/account/orders (quotedTotal, method, shippingOptions)
     title: El comprador elige cómo pagar y confirma
-    description: 'El método de pago se elige dentro del checkout, solo entre los que la tienda ofrece. Con tarjeta, los datos se cargan ahí mismo. El pedido lleva el total que vio, el método y las opciones de envío elegidas. El api recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin cuenta de pagos lista o sin cuenta propia del proveedor), 503 STORE_NOT_SELLING antes de escribir nada. Un método que la tienda no ofrece, o un boleto sin la dirección completa, responde 422 y no crea nada.'
+    description: 'El método de pago se elige dentro del checkout, solo entre los que la tienda ofrece. Con tarjeta, los datos se cargan ahí mismo. El pedido lleva el total que vio, el método y las opciones de envío elegidas. El api recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin cuenta de pagos lista o sin ninguna cuenta del pool de Merkaly que pueda cotizar), 503 STORE_NOT_SELLING antes de escribir nada. Un método que la tienda no ofrece, o un boleto sin la dirección completa, responde 422 y no crea nada.'
   - node: api
     kind: error
     label: '409 si la opción ya no existe'

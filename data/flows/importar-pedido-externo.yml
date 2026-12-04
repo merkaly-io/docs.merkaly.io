@@ -1,6 +1,6 @@
 title: Importar un pedido hecho fuera de Merkaly
 domain: proveedores
-summary: Un pedido que el comerciante hizo directo en AliExpress entra como venta IMPORT, con su compra y sus envíos, sin ganancia ni cliente.
+summary: Un pedido hecho a mano directo en AliExpress, en una cuenta del pool, entra como venta IMPORT, con su compra y sus envíos, sin ganancia ni cliente.
 order: 2
 map: catalog
 steps:
@@ -19,7 +19,7 @@ steps:
     kind: http
     label: GET /providers/aliexpress/orders/:order
     title: El api pide el pedido a providers
-    description: Con los tokens de la cuenta de AliExpress de la tienda y el mercado.
+    description: Con la cuenta del pool que el índice de pedidos tiene para ese pedido o, si no está, probando cada cuenta que se puede usar hasta encontrarlo, y con el mercado. Al importarlo queda en el índice.
   - from: providers
     to: aliexpress
     kind: http

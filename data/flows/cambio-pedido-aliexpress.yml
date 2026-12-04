@@ -56,5 +56,5 @@ steps:
     kind: event
     label: '@HandleEvent'
     title: El api actualiza la compra
-    description: Encuentra la organización y la compra en el índice de pedidos por (cuenta, pedido de AliExpress), porque las cuentas del pool sirven a todas las tiendas, y relee el pedido en providers por HTTP con la cuenta que lo creó. Si el pedido no está en el índice todavía (la compra puede no haber respondido), se reintenta; un fallo del índice o una cuenta que no coincide queda en el log como error. El comprador nunca ve el nombre del proveedor.
+    description: Encuentra la organización y la venta en la cobranza que lleva el pedido (order_<pedido> = aliexpress, búsqueda de payments), porque las cuentas del pool sirven a todas las tiendas, encuentra la compra en esa organización por el id del pedido y relee el pedido en providers por HTTP con la cuenta que lo creó. Si la búsqueda todavía no ve el pedido (la compra puede no haber respondido o Stripe no lo indexó), se reintenta cada 30 segundos hasta 10 veces y después va a la .dlq; una cuenta que no coincide queda en el log como error. El comprador nunca ve el nombre del proveedor.
 map: messaging

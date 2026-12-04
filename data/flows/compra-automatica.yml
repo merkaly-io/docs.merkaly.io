@@ -8,7 +8,7 @@ steps:
     kind: event
     label: order.sale.paid
     title: El pago confirmado avisa a la cola
-    description: Con el pago guardado, el api publica order.sale.paid en su exchange. Solo el pago online lo publica, nunca una venta importada. Si la publicación falla, queda en el log y nunca hace fallar el pago.
+    description: Con el pago guardado, el api publica order.sale.paid en su exchange. Solo el pago online lo publica (toda venta se cobra online). Si la publicación falla, queda en el log y nunca hace fallar el pago.
     term: order-sale-paid
   - node: api
     kind: command
@@ -87,7 +87,7 @@ steps:
     kind: error
     label: PROVIDER_NO_ACTIVE_ACCOUNT
     title: ¿Y si no queda ninguna cuenta activa?
-    description: 'La compra espera, no se pierde: queda FAILED con PROVIDER_NO_ACTIVE_ACCOUNT, sin reintento del broker, y entra en la lista de espera del pool. El dashboard muestra cuántas compras esperan y avisa que no queda cuenta activa. Apenas el equipo activa o conecta una cuenta, el api vuelve a publicar order.purchase.place por cada compra en espera y se pide sola.'
+    description: 'La compra espera, no se pierde: queda FAILED con PROVIDER_NO_ACTIVE_ACCOUNT, sin reintento del broker: esa compra es su entrada en la lista de espera de su organización. El dashboard muestra cuántas compras esperan en todas las organizaciones y avisa que no queda cuenta activa. Apenas el equipo activa o conecta una cuenta, el api recorre las organizaciones, vuelve a publicar order.purchase.place por cada compra en espera y se pide sola.'
     term: account-pool
   - node: api
     kind: error
@@ -106,7 +106,7 @@ steps:
     kind: reply
     label: requests + orders
     title: providers devuelve los pedidos creados
-    description: Una entrada por solicitud, con sus líneas y sus pedidos, en el orden en que se mandaron. Cada ítem queda en su propio pedido, con su estado (AWAITING_PAYMENT) y sus cargos. Cada solicitud trae la cuenta que la creó: el api la guarda en la compra y escribe el índice de pedidos (cuenta, pedido) a tienda y compra, porque AliExpress nunca devuelve la referencia. Si providers renovó el token en la llamada, la conexión nueva vuelve en x-provider-connection y el api la guarda antes que nada.
+    description: 'Una entrada por solicitud, con sus líneas y sus pedidos, en el orden en que se mandaron. Cada ítem queda en su propio pedido, con su estado (AWAITING_PAYMENT) y sus cargos. Cada solicitud trae la cuenta que la creó: el api la guarda en la compra y escribe cada pedido en la cobranza de la venta (order_<pedido> = aliexpress, con payments), porque AliExpress nunca devuelve la referencia. Una venta sin cobranza online no llega a crear pedidos. Si providers renovó el token en la llamada, la conexión nueva vuelve en x-provider-connection y el api la guarda antes que nada.'
     term: supplier-order
   - node: api
     kind: event
@@ -143,7 +143,7 @@ steps:
     kind: http
     label: POST .../purchases/syncs
     title: El api relee la compra
-    description: Encuentra la tienda y la compra en el índice de pedidos (cuenta y pedido de AliExpress) y relee con la cuenta que creó el pedido, por el mismo camino que el botón Sincronizar del admin. Si el pedido no está en el índice todavía, se reintenta y queda en el log.
+    description: 'Busca con payments la cobranza que lleva el pedido (order_<pedido> = aliexpress): trae la tienda y la venta. Encuentra la compra en esa tienda por el id del pedido y relee con la cuenta que la creó, por el mismo camino que el botón Sincronizar del admin. Si la búsqueda todavía no ve el pedido (Stripe tarda en indexar), se reintenta cada 30 segundos hasta 10 veces y después va a la .dlq.'
   - from: providers
     to: aliexpress
     kind: http

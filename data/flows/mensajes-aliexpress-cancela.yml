@@ -56,8 +56,8 @@ steps:
     kind: event
     label: '@HandleEvent'
     title: El api encuentra la tienda
-    term: provider-order-index
-    description: 'Busca la organización y la compra en el índice de pedidos por (cuenta, pedido de AliExpress). Un pedido que todavía no está en el índice se reintenta (.retry, después .dlq) y queda en el log como error.'
+    term: provider-order-charge-key
+    description: 'Busca la organización y la venta en la cobranza que lleva el pedido (order_<pedido> = aliexpress, con payments) y la compra en esa organización. Un pedido que la búsqueda todavía no ve se reintenta (.retry cada 30 segundos, 10 veces, después .dlq).'
   - from: api
     to: providers
     kind: http

@@ -14,7 +14,7 @@ states:
   - { id: PAID, col: 2, row: 1, flags: [live], summary: 'Pagada en el proveedor, sin despachar.' }
   - { id: SHIPPED, col: 3, row: 1, flags: [live], summary: 'Salió del depósito del proveedor rumbo al destino (también en parte); desde acá cuentan los envíos.' }
   - { id: DELIVERED, col: 4, row: 1, flags: [live], summary: 'El proveedor informa que el comprador la recibió. Es final: la sincronización de la venta la saltea, pero un aviso del proveedor la sigue sincronizando (un reembolso tardío).' }
-  - { id: FAILED, col: 1, row: 2, flags: [live], summary: 'El proveedor la rechazó, entera o en parte; se puede volver a pedir. Si alguna solicitud ya creó pedidos, se conservan y al pedir de nuevo solo se manda lo que falta. Sin ninguna cuenta activa en el pool queda FAILED con PROVIDER_NO_ACTIVE_ACCOUNT, en la lista de espera, y se vuelve a pedir sola cuando hay una.' }
+  - { id: FAILED, col: 1, row: 2, flags: [live], summary: 'El proveedor la rechazó, entera o en parte; se puede volver a pedir. Si alguna solicitud ya creó pedidos, se conservan y al pedir de nuevo solo se manda lo que falta. Sin ninguna cuenta activa en el pool queda FAILED con PROVIDER_NO_ACTIVE_ACCOUNT (su entrada en la lista de espera de la organización) y se vuelve a pedir sola cuando hay una.' }
   - { id: CANCELLED, col: 2, row: 3, summary: 'Cancelada con la venta (sin pagar todavía) o por el proveedor (todos sus pedidos). Una sincronización nunca la revive.' }
 transitions:
   - { from: TO_PLACE, to: AWAITING_PAYMENT, by: aliexpress, trigger: 'Se pide: PLACE_ORDER_SUCCESS' }

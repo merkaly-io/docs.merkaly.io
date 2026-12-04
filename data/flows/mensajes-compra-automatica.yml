@@ -8,7 +8,7 @@ steps:
     kind: event
     label: emit order.sale.paid
     title: El pago online quedó confirmado
-    description: 'El api publica el hecho en su propio exchange, merkaly.api. Una venta importada nunca lo publica.'
+    description: 'El api publica el hecho en su propio exchange, merkaly.api.'
     term: order-sale-paid
   - from: x-api
     to: q-api-procurement
@@ -84,6 +84,6 @@ steps:
     kind: reply
     label: requests + orders
     title: providers devuelve los pedidos creados
-    description: 'La compra queda AWAITING_PAYMENT y el api escribe el índice de pedidos. Merkaly paga en la cuenta del pool que creó el pedido y el aviso vuelve por el mensaje 53.'
+    description: 'La compra queda AWAITING_PAYMENT y el api escribe cada pedido en la cobranza de la venta. Merkaly paga en la cuenta del pool que creó el pedido y el aviso vuelve por el mensaje 53.'
     term: supplier-order
 map: messaging

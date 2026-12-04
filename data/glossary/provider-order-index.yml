@@ -1,8 +1,0 @@
-name: índice de pedidos del proveedor
-type: entity
-domain: proveedores
-summary: 'Dice a qué tienda y a qué compra pertenece cada pedido de AliExpress de una cuenta del pool: (cuenta, pedido) a organización y compra. Es global, no de una tienda.'
-owner: api
-relations: [account-pool, supplier-account, supplier-order, purchase, provider-order-status-changed]
-details: 'Hace falta porque las cuentas del pool sirven a todas las tiendas y AliExpress nunca devuelve la referencia de Merkaly (out_order_id): ni al leer el pedido, ni en una búsqueda, ni en el aviso 53. Se escribe cuando providers responde la compra (también los pedidos ya creados de una falla parcial) y al importar un pedido externo. El aviso de un pedido busca ahí su tienda; si no está, se reintenta (la compra puede no haber respondido todavía) y queda en el log como error, igual que un pedido indexado con otra cuenta. Sin verificar todavía: que el vendedor del aviso 53 sea el mismo seller_id del token. Vive en la colección providers.orders de la base platform.'
-source: api.merkaly.io src/domain/settings/services/provider.pool.service.ts

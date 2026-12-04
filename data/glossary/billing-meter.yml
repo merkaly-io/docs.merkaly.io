@@ -3,6 +3,6 @@ type: concept
 domain: pagos
 summary: 'Contador del proveedor de pagos que suma el uso de cada tienda en el período de su suscripción. Merkaly tiene uno por métrica; hoy solo productos únicos vendidos.'
 owner: payments
-relations: [unique-product-sold, billing-subscription, billing-usage-create, stripe, store-plan]
-details: 'Se define una sola vez en la cuenta de la plataforma (Stripe Billing Meter, event_name merkaly_unique_product_sold, agregación suma). payments lo crea solo la primera vez que lo necesita si no existe. El medidor suma, no cuenta distintos: por eso el api manda un solo aviso por producto y por mes, con valor 1 y el identificador <organización>:<producto>:<AAAA-MM>, que el proveedor rechaza si se repite. El precio de VARIABLE (R$ 10 por unidad, de configuración) está atado al medidor.'
+relations: [unique-product-sold, billing-subscription, billing-usage-create, stripe, store-plan, store-mode]
+details: 'Se define una sola vez en la cuenta de la plataforma (Stripe Billing Meter, event_name merkaly_unique_product_sold, agregación suma). payments lo crea solo la primera vez que lo necesita si no existe. El medidor suma, no cuenta distintos: por eso el api manda un solo aviso por producto y por mes, con valor 1 y el identificador <organización>:<producto>:<AAAA-MM>, que el proveedor rechaza si se repite. El precio de VARIABLE (R$ 10 por unidad, de configuración) está atado al medidor. Las tiendas de prueba (modo test) nunca le mandan uso.'
 source: payments.merkaly.io src/providers/stripe

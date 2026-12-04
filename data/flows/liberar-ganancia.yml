@@ -1,27 +1,33 @@
-title: Liberar la ganancia de un paquete
+title: Liberar la ganancia de un pago
 domain: pagos
-summary: Cuando el proveedor de productos avisa que un paquete se entregó, la ganancia de la tienda de ese paquete pasa del saldo de la plataforma a su cuenta de pago, en el momento. Un cobro puede tener varias liberaciones, una por paquete.
+summary: En cuanto el cobro se paga, la ganancia de la tienda (la parte tienda del reparto del cobro) pasa del saldo de la plataforma a su cuenta de pago y queda retenida ahí hasta 30 días. Una liberación por pago.
 order: 5
 map: money
 steps:
-  - from: aliexpress
+  - from: stripe
     to: webhooks
     kind: http
-    label: paquete entregado
-    title: El proveedor de productos avisa la entrega
+    label: cobro pagado
+    title: El proveedor de pagos avisa el pago
   - from: webhooks
+    to: payments
+    kind: event
+    label: payment.notification.received
+    title: payments lo traduce
+    term: payment-notification-received
+  - from: payments
     to: api
     kind: event
-    label: provider.order.status_changed
+    label: payment.charge.paid
     title: El aviso llega al api
-    description: El api relee el pedido y el seguimiento. Lo detalla el flujo "Envío y entrega" de Pedidos.
-    term: provider-order-status-changed
+    description: El api relee el cobro y confirma el pago de la venta.
+    term: payment-charge-paid
   - node: api
     kind: command
-    label: ganancia del paquete
+    label: parte tienda del reparto
     title: El api calcula cuánto libera
-    description: Suma la ganancia de la tienda de las líneas que viajan en ese paquete. La ganancia por línea se guardó en el pago al hacer el checkout.
-    term: split
+    description: La parte tienda del reparto del cobro (la misma de la metadata del cobro), menos lo de los ítems ya cancelados. Si es 0 o menos no se libera nada.
+    term: charge-split
   - node: api
     kind: command
     label: comisión (por definir)
@@ -33,24 +39,30 @@ steps:
     kind: http
     label: POST /releases
     title: El api pide la liberación
-    description: 'Con la referencia organización, venta y paquete: repetir el pedido no libera dos veces.'
+    description: 'Con la referencia organización, venta y pago: repetir el pedido no libera dos veces.'
     term: payment-release-create
   - from: payments
     to: stripe
     kind: http
     label: plataforma → cuenta de la tienda
     title: payments mueve el dinero
-    description: Sin espera de 7 días. Se puede liberar aunque el dinero del cobro todavía no esté disponible en la plataforma.
+    description: Atada al cobro. Con Pix o boleto, que tardan unos 2 días hábiles en estar disponibles, la liberación se completa cuando llega ese dinero, antes de que el saldo de la plataforma vaya al banco.
   - from: payments
     to: api
     kind: reply
     label: PaymentRelease
     title: Vuelve la liberación
-    description: El api la guarda. El dinero ya está en la cuenta de la tienda. De ahí se transfiere solo a su banco; la tienda no lo pide.
+    description: El api la guarda. El dinero queda retenido en la cuenta de la tienda hasta 30 días y después se transfiere solo a su banco; la tienda no lo pide.
     term: release
   - node: api
     kind: event
-    label: un paquete, una liberación
-    title: Se repite por cada paquete
-    description: Una venta con tres paquetes libera tres veces, cada una cuando su paquete llega. El resto del dinero de la venta queda en la plataforma.
+    label: costo del proveedor + ingreso de Merkaly
+    title: Lo que queda en la plataforma
+    description: Solo el costo del proveedor (con el que se paga la tarjeta corporativa de las compras) y el ingreso de Merkaly. El proveedor de pagos lo transfiere al banco de Merkaly todos los días.
+    term: merkaly-main-account
+  - node: api
+    kind: error
+    label: reintento
+    title: ¿Y si la liberación falla?
+    description: El pago no se frena. La liberación se reintenta con el siguiente aviso del cobro o la siguiente sincronización del pedido; con una disputa abierta espera a que se gane.
     term: release

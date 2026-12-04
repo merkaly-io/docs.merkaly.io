@@ -14,10 +14,10 @@ Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuel
 
 - La plataforma (Merkaly) cobra al comprador. El dinero queda en la [cuenta de la plataforma](/glosario/merkaly-main-account) en el [proveedor de pagos](/glosario/gateway).
 - Cada tienda tiene una [cuenta de pago](/glosario/payment-account) en el proveedor, que el comerciante registra en el admin, en un formulario propio de Merkaly (la prueba de vida la toma una ventana del proveedor).
-- La ganancia de la tienda se [libera](/glosario/release) por paquete: cuando un paquete se entrega, la ganancia de ese paquete pasa a la cuenta de la tienda. No hay espera de 7 días.
+- La ganancia de la tienda se [libera](/glosario/release) en cuanto el cobro se paga: la parte tienda del [reparto del cobro](/glosario/charge-split) pasa a la cuenta de la tienda y queda retenida ahí hasta 30 días. En la plataforma quedan solo el costo del proveedor y el ingreso de Merkaly, que van al banco de Merkaly todos los días.
 - La [comisión de Merkaly](/glosario/commission) se descuenta al liberar y se devuelve si hay reembolso. La fórmula está por definir.
 - El comprador paga con [tarjeta](/glosario/charge-method-card) (una sola cuota), con [boleto](/glosario/charge-method-boleto) o con [Pix](/glosario/charge-method-pix). La tienda ofrece solo los métodos que tiene habilitados y que además están activos en su cuenta de pago.
-- En el extracto del comprador la vendedora es la tienda: aparece su nombre, no el de Merkaly. El dinero igual queda en la cuenta de la plataforma hasta cada liberación.
+- En el extracto del comprador la vendedora es la tienda: aparece su nombre, no el de Merkaly. El dinero entra a la cuenta de la plataforma y la ganancia de la tienda sale a su cuenta apenas se paga.
 - Los [reembolsos](/glosario/refund) los emite la plataforma en el momento. Los [contracargos](/glosario/chargeback) golpean a la plataforma.
 - Lo que la tienda queda debiendo es una [deuda](/glosario/debt). Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.
 - El dinero de la cuenta de pago se [transfiere solo](/glosario/withdrawal) a la cuenta bancaria registrada de la tienda. La tienda nunca lo pide: en Brasil el proveedor no permite transferencias a pedido.
@@ -31,7 +31,7 @@ Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuel
 ```mermaid
 flowchart LR
   B["Comprador"] -- "tarjeta, boleto o Pix" --> M["Cuenta de la plataforma"]
-  M -- "liberación: ganancia de cada paquete entregado" --> T["Cuenta de la tienda"]
+  M -- "liberación: ganancia de la tienda, al pagar" --> T["Cuenta de la tienda"]
   T -- "transferencia automática" --> K["Cuenta bancaria de la tienda"]
   M -- "reembolso, en el momento" --> B
   T -- "reversa de la liberación" --> M
@@ -44,20 +44,19 @@ flowchart LR
 | --- | --- |
 | El pedido (ítems, flete, impuestos) | el comprador, a la plataforma |
 | El costo de la compra al proveedor de productos | Merkaly, de su parte del cobro |
-| La [comisión de Merkaly](/glosario/commission) | la tienda, al liberar cada paquete. Fórmula por definir (hoy 0). Se devuelve si hay reembolso |
+| La [comisión de Merkaly](/glosario/commission) | la tienda, al liberar. Fórmula por definir (hoy 0). Se devuelve si hay reembolso |
 | La [tarifa del proveedor de pagos](/glosario/provider-fee) | el proveedor la descuenta de cada cobro. Si el cobro se reembolsa, la paga la tienda (deuda). Si en una venta normal se le suma al comprador: por definir |
-| Un reembolso | la plataforma lo adelanta. Recupera lo ya liberado revirtiendo la liberación; lo que no recupera es deuda de la tienda |
+| Un reembolso | la plataforma. Primero recupera lo liberado revirtiendo la liberación y después reembolsa; lo que no recupera lo absorbe y es deuda de la tienda |
 | Un contracargo | la plataforma. Es deuda de la tienda solo si la disputa se pierde |
 
 ## Cuándo recibe la tienda su dinero
 
 | Momento | Qué pasa |
 | --- | --- |
-| El comprador paga | Todo el dinero queda en la cuenta de la plataforma. La tienda todavía no recibe nada. |
-| Un paquete se entrega | La ganancia de la tienda de ese paquete se libera a su cuenta de pago, menos la comisión. Un cobro puede tener varias liberaciones. |
-| Unos 30 días después de un pago con tarjeta brasileña | El proveedor transfiere solo el saldo de la cuenta de pago a la cuenta bancaria registrada, en una transferencia automática diaria. La tienda no la pide. |
+| El comprador paga | El dinero entra a la cuenta de la plataforma y en el momento la ganancia de la tienda se libera a su cuenta de pago, menos la comisión. Una liberación por pago. Con Pix o boleto se completa cuando el dinero del cobro está disponible. |
+| Hasta 30 días después | La ganancia queda retenida en la cuenta de pago de la tienda. Luego el proveedor la transfiere sola a la cuenta bancaria registrada, en una transferencia automática diaria. La tienda no la pide. |
 
-La ganancia de cada línea se calcula en el checkout (precio de venta menos costo del proveedor) y se guarda en el pago ([split](/glosario/split)). Mira los recorridos en [Liberar la ganancia de un paquete](/flujos/liberar-ganancia) y [Transferencia automática al banco](/flujos/transferencia-al-banco).
+La ganancia de cada línea se calcula en el checkout (precio de venta menos costo del proveedor) y se guarda en el pago ([split](/glosario/split)). Mira los recorridos en [Liberar la ganancia de un pago](/flujos/liberar-ganancia) y [Transferencia automática al banco](/flujos/transferencia-al-banco).
 
 ## El saldo de la tienda
 
@@ -80,12 +79,12 @@ La plataforma devuelve el dinero al comprador en el momento, sin esperar al prov
 
 | Caso | Qué pasa con la tienda |
 | --- | --- |
-| La ganancia todavía no se liberó | Nada: el dinero estaba en la plataforma. |
-| La ganancia ya se liberó y sigue en su cuenta | Se recupera revirtiendo la liberación. |
-| La ganancia ya se liberó y ya se transfirió a su banco | Lo que no se recupera queda como deuda. |
+| La ganancia todavía no se liberó (la liberación falló) | Nada: el dinero estaba en la plataforma. |
+| La ganancia sigue en su cuenta (dentro de los 30 días) | Se recupera revirtiendo la liberación, antes de reembolsar. |
+| La ganancia ya se transfirió a su banco | Igual se reembolsa: la plataforma absorbe lo que no se recupera y queda como deuda. |
 | La tarifa del proveedor de pagos del cobro reembolsado | Deuda de la tienda. |
 | El proveedor de productos devuelve después el costo de la compra | Se cancela la parte del costo de la deuda. |
-| Arrepentimiento dentro de los 7 días de la entrega | Deuda de la tienda: la ganancia ya estaba liberada y además asume todo lo que cobró el proveedor (productos, flete e impuestos). Merkaly no responde ([decisión](/pedidos/decisiones/lucro-fijo-en-el-checkout)). |
+| Arrepentimiento dentro de los 7 días de la entrega | La ganancia se revierte y además la tienda asume como deuda todo lo que cobró el proveedor (productos, flete e impuestos). Merkaly no responde ([decisión](/pedidos/decisiones/lucro-fijo-en-el-checkout)). |
 | Contracargo perdido | Deuda de la tienda. Un contracargo abierto o ganado no le cuesta nada. |
 | Reembolso de un boleto | El proveedor no puede reembolsarlo. El proceso está por definir. |
 
@@ -157,6 +156,7 @@ El reembolso de una venta pagada:
 - [Un reembolso negado tiene su propio estado](/pagos/decisiones/reembolso-negado)
 - [Planes Free y Variable, con tarifa de servicio](/pagos/decisiones/planes-free-y-variable) (lo que la tienda paga a Merkaly: suscripción con medidor y tarjeta guardada)
 - [El comprador paga la tarifa de procesamiento, en una sola línea Fee](/pagos/decisiones/comprador-paga-la-fee) (la comisión del proveedor de pagos, por método)
+- [La ganancia de la tienda sale al pagar y espera 30 días en su cuenta](/pagos/decisiones/ganancia-al-pagar) (la liberación al pagar y la reversa antes del reembolso)
 
 Reemplazadas, se conservan como historia:
 

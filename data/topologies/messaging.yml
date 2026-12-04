@@ -76,7 +76,7 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
     term: merkaly-api-billing
     bindings:
       - exchange: merkaly.api
-        keys: [order.sale.delivered]
+        keys: [order.sale.completed]
         publishers: [api]
   - name: merkaly.payments-charges
     consumer: api
@@ -213,8 +213,8 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
       - { publisher: api, exchange: merkaly.signals, queue: merkaly.signals-emails, message: email.send }
   - id: plan
     title: El plan de la tienda
-    summary: 'Cada venta entregada de una tienda en VARIABLE avisa al medidor sus productos nuevos del mes (POST /billing/usage, fuera del broker). Al cierre del período Stripe cobra la factura, payments traduce el aviso y el api la guarda.'
+    summary: 'Cada venta concluida de una tienda en VARIABLE avisa al medidor sus productos nuevos del mes (POST /billing/usage, fuera del broker). Al cierre del período Stripe cobra la factura, payments traduce el aviso y el api la guarda.'
     hops:
-      - { publisher: api, exchange: merkaly.api, queue: merkaly.api-billing, message: order.sale.delivered }
+      - { publisher: api, exchange: merkaly.api, queue: merkaly.api-billing, message: order.sale.completed }
       - { publisher: webhooks, exchange: merkaly.payments, queue: merkaly.payments-notifications, message: payment.notification.received }
       - { publisher: payments, exchange: merkaly.payments, queue: merkaly.payments-billing, message: payment.invoice.paid }

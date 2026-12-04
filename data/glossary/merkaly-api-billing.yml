@@ -1,8 +1,8 @@
 name: merkaly.api-billing
 type: queue
 domain: pagos
-summary: 'Cola del api que reporta el uso del plan VARIABLE: cada venta entregada (order.sale.delivered) avisa al medidor sus productos nuevos del mes.'
+summary: 'Cola del api que reporta el uso del plan VARIABLE: cada venta concluida (order.sale.completed) avisa al medidor sus productos nuevos del mes.'
 owner: api
-relations: [merkaly-api, order-sale-delivered, unique-product-sold, billing-usage-create, retry-queue, dead-letter-queue]
+relations: [merkaly-api, order-sale-completed, unique-product-sold, billing-usage-create, retry-queue, dead-letter-queue]
 details: 'Un aviso al medidor que falla queda anotado con su error y el mensaje vuelve por la .retry: el identificador <organización>:<producto>:<AAAA-MM> evita contarlo dos veces.'
 source: api.merkaly.io src/infrastructure/controllers/broker.controller.ts

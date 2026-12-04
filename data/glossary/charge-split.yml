@@ -1,0 +1,8 @@
+name: chargeSplit
+type: concept
+domain: pagos
+summary: 'Reparto del cobro: cómo se divide lo que paga el comprador en tres partes (Merkaly, proveedor y tienda) más la tarifa de procesamiento, que queda afuera de las tres.'
+owner: api
+relations: [split, service-fee, processing-fee, provider, store-profit, release, sale-status-delivered, finance-payment, refund]
+details: 'Se calcula en el checkout con las líneas guardadas en el pago (split.lines) y viaja en la metadata del cobro (split_merkaly, split_provider, split_merchant, split_processing, en centavos). Merkaly es la tarifa de servicio: su ingreso. Proveedor es el costo de los productos más flete e impuestos de importación: el dinero reservado para pagar las compras al proveedor (la factura de la tarjeta corporativa). Tienda es lo que resta, su ganancia, que se transfiere a su cuenta con la entrega: antes de DELIVERED está por transferir, desde DELIVERED o COMPLETED ya transferida. La tarifa de procesamiento la paga el comprador y se la queda el proveedor de pagos. El dashboard de Merkaly (Fluxo de caixa) suma este reparto por mes (UTC, por fecha de pago) y por tienda, solo con pagos online que siguen cobrados: sin ventas canceladas, reembolsadas enteras ni con contracargo perdido. Los reembolsos parciales van en una línea aparte, sin descontarlos de ninguna parte.'
+source: api.merkaly.io src/domain/order/utils/sale.profit.ts

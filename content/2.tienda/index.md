@@ -34,7 +34,7 @@ Quién entra a cada una está en [Identidad](/identidad).
 | productos | cantidad de productos activos |
 | pagos | la [cuenta de pago](/glosario/payment-account) de la tienda está en condiciones ([su estado](/ciclos/payment-account)). La regla exacta con el modelo de pagos del 2026-11-30 está por definir en el api |
 | lista | productos > 0 y pagos |
-| proveedor (el admin no lo usa) | la [conexión con AliExpress](/glosario/supplier-connection) está vigente; la gestiona Merkaly desde el dashboard |
+| proveedor (el admin no lo usa) | alguna cuenta del [pool de cuentas](/glosario/account-pool) de Merkaly puede cotizar; el pool lo gestiona Merkaly desde el dashboard |
 
 Todo sale de datos guardados, sin llamar a ningún proveedor. Sin pagos, el store muestra el checkout como no disponible, sin decir por qué.
 

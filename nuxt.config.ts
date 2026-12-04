@@ -65,6 +65,8 @@ export default defineNuxtConfig({
     '/decisiones/un-mensaje-por-proveedor': { redirect: { statusCode: 301, to: '/pagos/decisiones/un-mensaje-por-proveedor' } },
     '/decisiones/un-solo-estado-del-cobro': { redirect: { statusCode: 301, to: '/pagos/decisiones/un-solo-estado-del-cobro' } },
     '/decisiones/webhooks-puerta-sin-exchange': { redirect: { statusCode: 301, to: '/plataforma/decisiones/webhooks-puerta-sin-exchange' } },
+    '/glosario/catalog-account': { redirect: { statusCode: 301, to: '/glosario/account-pool' } }, // pool of Merkaly accounts, no catalog account (2026-12-04)
+    '/ciclos/supplier-connection': { redirect: { statusCode: 301, to: '/ciclos/supplier-account' } }, // no per-store connection readiness: pool account status
     '/**': {
       headers: {
         'referrer-policy': 'strict-origin-when-cross-origin',

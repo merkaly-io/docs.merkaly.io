@@ -1,8 +1,8 @@
-name: cuenta del proveedor
+name: cuenta del pool
 type: entity
 domain: proveedores
-summary: 'La cuenta de compradora de AliExpress de una organización, creada y operada por Merkaly con el email <org_id>@procurement.merkaly.store y los datos del owner. Una por organización, nunca compartida.'
+summary: 'Una de las cuentas de compradora de AliExpress de Merkaly, del pool que comparten todas las tiendas. Estado ACTIVE (crea pedidos), BLOCKED (AliExpress la bloqueó) o DISCONNECTED (el equipo la sacó a mano).'
 owner: api
-relations: [provider, supplier-connection, aliexpress]
-details: 'El alta es manual porque AliExpress no expone una API para crear cuentas: crear, verificar, aceptar los términos del Dropshipping Center y autorizar la app (la autorización se hace desde el dashboard, nunca desde el admin del comerciante). Los emails de esas cuentas llegan por el ruteo de correo del subdominio procurement.merkaly.store. El equipo ve el estado de cada una en el dashboard (Clientes → Provedores). Si AliExpress bloquea una cuenta, solo esa organización deja de comprar.'
-source: api.merkaly.io src/domain/settings
+relations: [account-pool, provider, supplier-connection, provider-order-index, aliexpress]
+details: 'Solo una cuenta ACTIVE crea pedidos nuevos. BLOCKED la pone el api cuando AliExpress se niega a crear un pedido con ella (ACCOUNT_BLOCKED); DISCONNECTED la pone el equipo. En los tres estados la cuenta sigue sincronizando los pedidos que ya creó. Guarda el id de vendedor (sellerId), el email, un nombre (label), cuándo y por qué se bloqueó, y los tokens cifrados. El alta en AliExpress es manual (crear, verificar, aceptar los términos del Dropshipping Center); después se conecta por OAuth desde el dashboard y entra ACTIVE. Ver su ciclo y la decisión "Pool de cuentas de AliExpress".'
+source: api.merkaly.io src/domain/settings/entities/provider.account.entity.ts

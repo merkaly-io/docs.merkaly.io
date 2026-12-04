@@ -1,6 +1,6 @@
-title: Conectar la cuenta de AliExpress
+title: Conectar una cuenta al pool de AliExpress
 domain: proveedores
-summary: El equipo de Merkaly conecta desde el dashboard la cuenta de AliExpress que creó para la organización. Sin esa conexión la tienda no vende ni pide al proveedor (el catálogo se lee con la cuenta de catálogo de Merkaly); el comerciante no puede conectarla ni desconectarla.
+summary: El equipo de Merkaly conecta desde el dashboard una cuenta de AliExpress de Merkaly al pool que comparten todas las tiendas. La cuenta entra ACTIVE y las compras que esperaban una cuenta activa se piden solas. El comerciante nunca ve el pool.
 order: 1
 map: catalog
 steps:
@@ -9,37 +9,37 @@ steps:
     kind: http
     label: Conectar
     title: Se pide la conexión
-    description: 'Clientes > la organización > Proveedores, en el dashboard. Solo el equipo de Merkaly; el admin de la tienda no muestra la cuenta ni su estado.'
+    description: 'Página de las cuentas del pool en el dashboard. Solo el equipo de Merkaly; no es de ninguna tienda y el admin no la muestra. Antes, la cuenta se creó en AliExpress, se verificó y aceptó los términos del Dropshipping Center.'
   - from: dashboard
     to: api
     kind: http
-    label: GET /dashboard/clients/:client/providers/:provider/connection
-    title: El api firma un state
-    description: 'Junto con el estado de la conexión, el api arma un state firmado (organización, proveedor, un valor al azar y vencimiento de 10 minutos). No se guarda nada.'
+    label: GET /dashboard/providers/:provider/accounts
+    title: El api lista el pool y firma un state
+    description: 'Devuelve las cuentas del pool en su orden (estado, nombre, sin tokens), cuántas compras esperan una cuenta activa y un state firmado (quien opera, proveedor, un valor al azar y vencimiento de 10 minutos). No se guarda nada.'
   - from: api
     to: providers
     kind: http
     label: GET /providers/aliexpress/authorization
     title: El api pide la URL de autorización
-    description: Con la dirección de vuelta al dashboard y el state. La clave de la app de AliExpress vive solo en providers; el dashboard ya no arma la URL.
+    description: Con la dirección de vuelta al dashboard y el state. La clave de la app de AliExpress vive solo en providers.
   - from: providers
     to: api
     kind: reply
     label: '{ url }'
     title: providers devuelve la URL
-    description: El api se la entrega al dashboard junto con el estado de la conexión.
+    description: El api se la entrega al dashboard junto con la lista.
   - from: dashboard
     to: aliexpress
     kind: http
     label: oauth/authorize
     title: AliExpress pide permiso
-    description: 'El dashboard abre la URL de providers. Se entra con la cuenta de la organización y se autoriza a Merkaly; vuelve al dashboard con un código y el mismo state. Antes, la cuenta tiene que haber aceptado los términos del Dropshipping Center. Si el navegador muestra un error propio (no de AliExpress), son cookies viejas de aliexpress.com: incógnito o borrarlas.'
+    description: 'El dashboard abre la URL de providers. Se entra con la cuenta que se quiere sumar y se autoriza a Merkaly; vuelve al dashboard con un código y el mismo state. Si el navegador muestra un error propio (no de AliExpress), son cookies viejas de aliexpress.com: incógnito o borrarlas.'
   - from: dashboard
     to: api
     kind: http
-    label: POST /dashboard/clients/:client/providers/:provider/connection { code, state }
+    label: POST /dashboard/providers/:provider/accounts { code, state }
     title: El dashboard manda el código
-    description: 'El api lo hace en la base de esa organización. Primero verifica el state: firma, organización, proveedor y vencimiento; si algo no coincide responde 400 y el código no se usa.'
+    description: 'Primero verifica el state: firma, quien opera, proveedor y vencimiento; si algo no coincide responde 400 y el código no se usa.'
   - from: api
     to: providers
     kind: http
@@ -58,25 +58,19 @@ steps:
     description: Tokens con sus vencimientos, el email y el id de la cuenta (el id de vendedor de AliExpress). providers no guarda nada.
   - node: api
     kind: command
-    label: guarda la conexión
-    title: Guarda la conexión
-    description: Tokens (nunca salen en una respuesta a los frontends), vencimiento y el id de vendedor de la cuenta.
-    term: supplier-connection
-  - from: api
-    to: auth0
-    kind: http
-    label: aliexpressSellerId
-    title: Asocia el vendedor a la tienda
-    description: Así los avisos de AliExpress, que solo traen el vendedor, encuentran la tienda. Si falla, solo se registra en el log.
+    label: guarda la cuenta ACTIVE
+    title: La cuenta entra al pool
+    description: En la base de plataforma (providers.accounts), no en una tienda. Una cuenta que ya estaba en el pool solo recibe los tokens nuevos. Los tokens nunca salen en una respuesta a los frontends.
+    term: supplier-account
   - node: api
     kind: command
-    label: settings.provider.product.sync
-    title: Vuelve a sincronizar el catálogo
-    description: Si la tienda no tenía cuenta propia (o estaba vencida), cada producto importado se pone en cola para sincronizarse con la cuenta nueva, en segundo plano. Los precios no se migran.
-    term: settings-provider-product-sync
+    label: order.purchase.place
+    title: Las compras en espera se piden solas
+    description: Cada compra que había quedado sin cuenta activa (PROVIDER_NO_ACTIVE_ACCOUNT) se vuelve a pedir en su tienda. Lo mismo pasa al activar una cuenta bloqueada o desconectada.
+    term: order-purchase-place
   - node: api
     kind: reply
-    label: READY
-    title: Lista para vender y pedir
-    description: El api manda los tokens en cada llamada a providers, que los renueva cuando al de acceso le quedan menos de 5 minutos (o AliExpress dice que venció) y devuelve la conexión renovada en el encabezado x-provider-connection. El api la guarda antes de usar la respuesta, también en una respuesta de error, porque AliExpress invalida el token de renovación anterior. Si no se puede renovar, providers responde ACCESS_DENIED, la conexión queda EXPIRED y hay que reconectar.
+    label: ACTIVE
+    title: Lista para comprar
+    description: El api manda los tokens en cada llamada a providers, que los renueva cuando al de acceso le quedan menos de 5 minutos (o AliExpress dice que venció) y devuelve la conexión renovada en el encabezado x-provider-connection. El api la guarda en la cuenta antes de usar la respuesta, también en una respuesta de error, porque AliExpress invalida el token de renovación anterior. Si no se puede renovar, providers responde ACCESS_DENIED, la cuenta queda vencida y hay que reconectarla.
     term: supplier-connection

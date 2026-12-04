@@ -22,7 +22,7 @@ steps:
     kind: event
     label: '@HandleEvent'
     title: Paso 1, armar las compras
-    description: 'Agrupa los ítems por cuenta del proveedor y recotiza el costo real. Si la venta ya tiene compras (mensaje repetido o compra a mano), no hace nada.'
+    description: 'Agrupa los ítems por proveedor y recotiza el costo real. Si la venta ya tiene compras (mensaje repetido o compra a mano), no hace nada.'
     term: procurement
   - from: api
     to: providers
@@ -84,6 +84,6 @@ steps:
     kind: reply
     label: requests + orders
     title: providers devuelve los pedidos creados
-    description: 'La compra queda AWAITING_PAYMENT. El comerciante paga en su cuenta y el aviso vuelve por el mensaje 53.'
+    description: 'La compra queda AWAITING_PAYMENT y el api escribe el índice de pedidos. Merkaly paga en la cuenta del pool que creó el pedido y el aviso vuelve por el mensaje 53.'
     term: supplier-order
 map: messaging

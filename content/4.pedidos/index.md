@@ -40,7 +40,7 @@ La primera regla que se cumple gana.
 | `DELIVERED` | El proveedor informa recibidas todas las compras vivas (`DELIVERED`), o todas salieron del proveedor (`SHIPPED` o `DELIVERED`) y cada envío con seguimiento está entregado. |
 | `COMPLETED` | Entregada (cualquiera de las dos reglas de `DELIVERED`) y además el comprador confirmó que recibió, o pasaron 7 días desde la entrega con el pago pagado y sin reembolso abierto (un reembolso abierto suspende la ventana). Final. |
 | `SHIPPED` | Todas las compras vivas salieron del proveedor (`SHIPPED` o `DELIVERED`) y cada envío está en tránsito o entregado. |
-| `TO_PAY` | Una compra viva está pedida pero sin pagar en el proveedor. La paga Merkaly, en la cuenta del proveedor que opera para la tienda; el comerciante no tiene nada que hacer. |
+| `TO_PAY` | Una compra viva está pedida pero sin pagar en el proveedor. La paga Merkaly, en la cuenta del pool que creó el pedido; el comerciante no tiene nada que hacer. |
 | `ORDERED` | En cualquier otro caso: pedida y pagada, esperando el despacho. |
 
 Un envío `PENDING` se ignora si otro ya se mueve. Un envío en `EXCEPTION` nunca mueve la venta solo: el admin lo marca y el comerciante decide.

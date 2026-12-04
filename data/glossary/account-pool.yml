@@ -1,0 +1,8 @@
+name: pool de cuentas
+type: concept
+domain: proveedores
+summary: 'Las cuentas de compradora de AliExpress de Merkaly con las que compran todas las tiendas. El comerciante nunca conecta ni ve una (marca blanca).'
+owner: api
+relations: [supplier-account, supplier-connection, provider-order-index, aliexpress, purchase, supplier-error-code]
+details: 'Una compra nueva usa la primera cuenta ACTIVE que se puede usar, en el orden del pool: primero las que nunca se bloquearon, después la que se bloqueó hace más tiempo y al final la más antigua. Lo que sigue a un pedido (sincronizar, tracking, acciones) usa la cuenta que lo creó, sin importar su estado. El catálogo se lee con una cuenta ACTIVE y, si no hay, con una BLOCKED. Si AliExpress bloquea la cuenta al comprar (ACCOUNT_BLOCKED), las líneas que faltan pasan con la misma referencia a la siguiente cuenta activa. Sin ninguna cuenta activa la compra queda FAILED con PROVIDER_NO_ACTIVE_ACCOUNT en una lista de espera y se pide sola cuando se activa o se conecta una cuenta. La tienda vende mientras alguna cuenta pueda cotizar. Datos de Merkaly, no de una tienda: base platform de Mongo, colecciones providers.accounts (las cuentas), providers.orders (el índice de pedidos) y providers.waiting (la lista de espera). El equipo lo gestiona desde el dashboard. Ver la decisión "Pool de cuentas de AliExpress".'
+source: api.merkaly.io src/domain/settings/providers/provider.account.service.ts

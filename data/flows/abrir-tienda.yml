@@ -31,7 +31,7 @@ steps:
     kind: reply
     label: checkout.available + readiness
     title: El store sabe si puede vender
-    description: Sin cuenta de pago lista o sin cuenta propia del proveedor conectada, el checkout no está disponible (sin decir por qué ni qué proveedor). Nunca llama al proveedor de pagos ni a AliExpress.
+    description: Sin cuenta de pago lista o sin ninguna cuenta del pool de Merkaly que pueda cotizar, el checkout no está disponible (sin decir por qué ni qué proveedor). Nunca llama al proveedor de pagos ni a AliExpress.
     term: store-readiness
   - from: store
     to: api

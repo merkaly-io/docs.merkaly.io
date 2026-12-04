@@ -1,7 +1,7 @@
 name: AliExpress
 type: provider
 domain: proveedores
-summary: 'Proveedor de productos de hoy, con una cuenta por organización operada por Merkaly. Avisa cambios de pedido (mensaje 53) y de producto (mensajes 61 y 15). Merkaly le habla solo a través de providers. El comprador nunca ve su nombre.'
+summary: 'Proveedor de productos de hoy. Merkaly compra con un pool de cuentas propias que comparten todas las tiendas. Avisa cambios de pedido (mensaje 53) y de producto (mensajes 61 y 15). Merkaly le habla solo a través de providers. El comprador nunca ve su nombre.'
 details: 'No tiene sandbox propio: con el modo sandbox de providers todo es AliExpress real menos crear el pedido, que se simula (pedidos sbx_). No permite cancelar un pedido por api. Solo acepta ciudades de su propia lista; el checkout las valida.'
 owner: api
 relations:
@@ -10,3 +10,4 @@ relations:
   - provider-order-status-changed
   - provider-product-updated
   - supplier-connection
+  - account-pool

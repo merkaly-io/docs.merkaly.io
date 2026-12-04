@@ -19,8 +19,8 @@ steps:
     kind: http
     label: GET /providers/aliexpress/products?url=
     title: El api pide el producto a providers
-    description: Con los tokens de la cuenta propia de la tienda o, si todavía no tiene, de la cuenta de catálogo de Merkaly (solo lectura), y con el mercado de la tienda. Elegir la cuenta es regla del api; providers solo usa la que recibe.
-    term: supplier-connection
+    description: Con los tokens de una cuenta activa del pool de Merkaly (si no hay, de una bloqueada, que todavía puede leer) y con el mercado de la tienda. Elegir la cuenta es regla del api; providers solo usa la que recibe.
+    term: account-pool
   - from: providers
     to: aliexpress
     kind: http

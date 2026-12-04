@@ -60,13 +60,13 @@ entities:
     term: store-page
     summary: La home que el comerciante edita.
   - id: connection
-    label: Conexión con AliExpress
-    caption: settings.providers
+    label: Pool de cuentas
+    caption: de Merkaly, base platform
     outside: true
     col: 2
     row: 0
-    term: supplier-connection
-    summary: La cuenta del comerciante en el proveedor.
+    term: account-pool
+    summary: Las cuentas de AliExpress de Merkaly con las que compran todas las tiendas.
 relations:
   - { from: organization, to: domain, label: responde en, many: true }
   - { from: organization, to: settings, label: se configura con }

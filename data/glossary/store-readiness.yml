@@ -1,6 +1,6 @@
 name: readiness de la tienda
 type: concept
 domain: tienda
-summary: 'Si la tienda está lista: productos activos, si puede cobrar, y lista = productos > 0 y el checkout disponible. El checkout está disponible solo con la cuenta de pagos lista y la cuenta propia del proveedor conectada.'
-relations: [payment-account-readiness, supplier-connection, store-profile]
-details: 'Sale solo de datos guardados, sin llamar al proveedor, porque corre en cada armado de página del store. El store nunca sabe cuál de las dos falta (tampoco si la cuenta de pagos se desconectó): muestra el mismo aviso neutro con el WhatsApp de la tienda. El admin la usa para sus avisos, también para decirle al comerciante que las ventas empiezan cuando Merkaly conecte la cuenta del proveedor.'
+summary: 'Si la tienda está lista: productos activos, si puede cobrar, y lista = productos > 0 y el checkout disponible. El checkout está disponible solo con la cuenta de pagos lista y alguna cuenta del pool de Merkaly que pueda cotizar.'
+relations: [payment-account-readiness, account-pool, store-profile]
+details: 'Sale solo de datos guardados, sin llamar al proveedor, porque corre en cada armado de página del store. El store nunca sabe cuál de las dos falta (tampoco si la cuenta de pagos se desconectó): muestra el mismo aviso neutro con el WhatsApp de la tienda. El admin la usa para sus avisos.'

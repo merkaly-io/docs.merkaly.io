@@ -2,5 +2,5 @@ name: SupplierErrorCodeEnum
 type: concept
 domain: proveedores
 summary: 'Códigos estables de los errores del proveedor, para que el admin muestre su propio texto. El error crudo solo va al log.'
-relations: [supplier-connection, purchase]
-details: 'PROVIDER_ACCESS_DENIED (409, token rechazado), PROVIDER_REQUEST_REJECTED (422), PROVIDER_NO_DELIVERY (422, ningún origen del producto entrega en el país del mercado: no se puede importar), PROVIDER_UNAVAILABLE (502), PROVIDER_RECIPIENT_DOCUMENT_INVALID (422, CPF del destinatario rechazado), PROVIDER_CONNECTION_REQUIRED y PROVIDER_CONNECTION_EXPIRED (409).'
+relations: [account-pool, purchase]
+details: 'PROVIDER_ACCESS_DENIED (409, token rechazado), PROVIDER_REQUEST_REJECTED (422), PROVIDER_NO_DELIVERY (422, ningún origen del producto entrega en el país del mercado: no se puede importar), PROVIDER_UNAVAILABLE (502), PROVIDER_RECIPIENT_DOCUMENT_INVALID (422, CPF del destinatario rechazado), PROVIDER_CONNECTION_REQUIRED y PROVIDER_CONNECTION_EXPIRED (409, ninguna cuenta del pool se puede usar para leer), PROVIDER_NO_ACTIVE_ACCOUNT (409, ninguna cuenta activa para crear el pedido: la compra espera en la lista de espera y se pide sola cuando vuelve a haber una).'

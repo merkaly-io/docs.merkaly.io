@@ -6,7 +6,7 @@ entities:
     col: 0
     row: 0
     term: organization
-    summary: La tienda. Guarda en Auth0 el id de vendedor de su cuenta de AliExpress.
+    summary: La tienda. No tiene cuenta propia en el proveedor; compra con el pool de Merkaly.
   - id: supplier
     label: Proveedor
     caption: settings.providers
@@ -14,20 +14,22 @@ entities:
     row: 0
     term: provider
     summary: Una fuente de dropshipping de la tienda. Uno por proveedor en cada tienda; hoy AliExpress.
-  - id: connection
-    label: Conexión
-    caption: account, una por organización, OAuth
+  - id: account
+    label: Cuenta del pool
+    caption: platform providers.accounts, de Merkaly
     col: 2
     row: 0
-    term: supplier-connection
-    summary: La cuenta de AliExpress que Merkaly opera para la tienda, conectada desde el dashboard. Sin ella, nada funciona.
+    term: supplier-account
+    summary: Una cuenta de compradora de AliExpress de Merkaly, compartida por todas las tiendas. Solo una ACTIVE crea pedidos.
     fields:
-      - name: tokens
-        note: nunca salen en una respuesta
-      - name: expiresAt
-        note: se renueva sola antes de vencer
+      - name: status
+        note: ACTIVE, BLOCKED o DISCONNECTED
       - name: sellerId
-        note: con él los avisos encuentran la tienda
+        note: id de la cuenta en AliExpress
+      - name: tokens
+        note: cifrados, nunca salen en una respuesta
+      - name: blockedAt
+        note: ordena el pool después de un bloqueo
   - id: vendor
     label: Vendedor
     caption: contacto del proveedor
@@ -50,10 +52,18 @@ entities:
     col: 2
     row: 1
     term: purchase
-    summary: El pedido de la tienda a AliExpress, hecho con la conexión.
+    summary: El pedido de la tienda a AliExpress. Cada pedido guarda la cuenta del pool que lo creó.
+  - id: index
+    label: Índice de pedidos
+    caption: platform providers.orders
+    col: 3
+    row: 0
+    term: provider-order-index
+    summary: (cuenta, pedido de AliExpress) a organización y compra. Con él los avisos encuentran la tienda.
 relations:
   - { from: organization, to: supplier, label: compra en, many: true }
-  - { from: supplier, to: connection, label: se usa con }
+  - { from: supplier, to: account, label: compra con, many: true }
   - { from: supplier, to: vendor, label: tiene, many: true }
   - { from: vendor, to: product, label: vende, many: true }
-  - { from: connection, to: purchase, label: pide, many: true }
+  - { from: account, to: purchase, label: pide, many: true }
+  - { from: index, to: purchase, label: apunta a, many: true }

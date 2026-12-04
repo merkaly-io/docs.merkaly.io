@@ -1,29 +1,24 @@
-title: Cuenta del proveedor de la organización
+title: Cuenta del pool
 domain: proveedores
-summary: 'Cada organización tiene su propia cuenta de compradora en AliExpress, creada y operada por Merkaly. Los primeros pasos son manuales (AliExpress no tiene API para crear cuentas); después el estado sale de la conexión y de los pedidos.'
+summary: 'Cada cuenta de compradora de AliExpress del pool de Merkaly. Solo una cuenta ACTIVE crea pedidos nuevos; en cualquier estado sigue sincronizando los pedidos que ya creó. El alta en AliExpress es manual (no tiene API para crear cuentas); desde la conexión el estado vive en el api.'
 term: supplier-account
-order: 2
+order: 1
 flags:
   - id: manual
     label: paso manual
-    description: 'Lo hace una persona del equipo de Merkaly y lo marca en el dashboard (Clientes → Provedores).'
-  - id: working
-    label: opera
-    description: 'Se puede importar, sincronizar, cotizar y pedir.'
+    description: 'Lo hace una persona del equipo de Merkaly, fuera de Merkaly o desde el dashboard.'
+  - id: buying
+    label: compra
+    description: 'Crea pedidos nuevos. Las demás cuentas solo siguen los pedidos que ya hicieron.'
 states:
-  - { id: TO_CREATE, col: 0, row: 0, initial: true, flags: [manual], summary: 'La organización existe y todavía no tiene cuenta. El email es <org_id>@procurement.merkaly.store y los datos son los del owner (nombre, CPF).' }
-  - { id: VERIFYING, col: 1, row: 0, flags: [manual], summary: 'Cuenta creada; AliExpress la está verificando (email, SMS al owner).' }
-  - { id: TERMS_PENDING, col: 2, row: 0, flags: [manual], summary: 'Verificada; falta aceptar los términos del Dropshipping Center. Sin eso la autorización de la app falla.' }
-  - { id: TO_CONNECT, col: 3, row: 0, flags: [manual], summary: 'Lista para autorizar la app de Merkaly (OAuth). Por ahora se conecta desde el admin de la organización.' }
-  - { id: CONNECTED, col: 4, row: 0, flags: [working], summary: 'Conectada y vigente (la conexión está READY).' }
-  - { id: EXPIRED, col: 4, row: 1, summary: 'El token venció y no se pudo renovar. Hay que reconectar.' }
-  - { id: BLOCKED, col: 4, row: 2, summary: 'AliExpress no deja comprar con la cuenta (por ejemplo A006_INVALID_ACCOUNT_INFO). Se resuelve con el soporte de AliExpress.' }
+  - { id: TO_CONNECT, col: 0, row: 0, initial: true, flags: [manual], summary: 'Todavía no está en el pool. El equipo crea la cuenta en AliExpress, la verifica y acepta los términos del Dropshipping Center (sin eso la autorización de la app falla).' }
+  - { id: ACTIVE, col: 1, row: 0, flags: [buying], summary: 'En el pool y lista para comprar. Una compra nueva usa la primera ACTIVE que se puede usar: primero las que nunca se bloquearon, después la que se bloqueó hace más tiempo, al final la más antigua. Si su token vence y no se puede renovar, deja de usarse hasta reconectarla.' }
+  - { id: BLOCKED, col: 2, row: 0, summary: 'AliExpress se negó a crear un pedido con ella (ACCOUNT_BLOCKED, por ejemplo A006_INVALID_ACCOUNT_INFO). No crea pedidos nuevos, pero sus pedidos en curso se siguen sincronizando hasta el final y todavía puede leer el catálogo. El dashboard avisa.' }
+  - { id: DISCONNECTED, col: 1, row: 1, summary: 'El equipo la sacó del pool a mano. No crea pedidos nuevos ni lee el catálogo; sigue los pedidos que ya hizo.' }
 transitions:
-  - { from: TO_CREATE, to: VERIFYING, by: operador, trigger: 'Crea la cuenta en AliExpress y la marca como creada' }
-  - { from: VERIFYING, to: TERMS_PENDING, by: operador, trigger: 'AliExpress verificó la cuenta' }
-  - { from: TERMS_PENDING, to: TO_CONNECT, by: operador, trigger: 'Acepta los términos en ds.aliexpress.com' }
-  - { from: TO_CONNECT, to: CONNECTED, by: aliexpress, trigger: 'Autoriza la app de Merkaly (OAuth) desde el admin de la organización' }
-  - { from: CONNECTED, to: EXPIRED, by: aliexpress, trigger: 'Vence el token y el refresh ya no sirve' }
-  - { from: EXPIRED, to: CONNECTED, by: aliexpress, trigger: 'Reconecta' }
-  - { from: CONNECTED, to: BLOCKED, by: api, trigger: 'Un pedido falla con un error de cuenta (A006, USER_ACCOUNT_DISABLED, BLACKLIST_BUYER_IN_LIST)' }
-  - { from: BLOCKED, to: CONNECTED, by: operador, trigger: 'Soporte de AliExpress libera la cuenta y un pedido vuelve a pasar' }
+  - { from: TO_CONNECT, to: ACTIVE, by: operador, trigger: 'La conecta desde el dashboard (OAuth). Las compras que esperaban una cuenta se piden solas' }
+  - { from: ACTIVE, to: BLOCKED, by: api, trigger: 'Un pedido responde ACCOUNT_BLOCKED: las líneas que faltan pasan a la siguiente cuenta activa' }
+  - { from: BLOCKED, to: ACTIVE, by: operador, trigger: 'El soporte de AliExpress la libera y el equipo la activa en el dashboard. Las compras que esperaban se piden solas' }
+  - { from: ACTIVE, to: DISCONNECTED, by: operador, trigger: 'La desconecta en el dashboard' }
+  - { from: BLOCKED, to: DISCONNECTED, by: operador, trigger: 'La desconecta en el dashboard' }
+  - { from: DISCONNECTED, to: ACTIVE, by: operador, trigger: 'La activa en el dashboard. Las compras que esperaban se piden solas' }

@@ -4,5 +4,5 @@ domain: pagos
 summary: 'El plan VARIABLE de una tienda en el proveedor de pagos: un precio mensual por uso, atado al medidor, que se cobra a la tarjeta guardada.'
 owner: payments
 relations: [store-plan, billing-meter, billing-invoice, card-on-file, billing-subscription-create, payment-subscription-updated, payment-subscription-cancelled]
-details: 'payments la crea con POST /billing/subscriptions y responde PaymentSubscription { id, metadata, account, plan, status, currentPeriodStart, currentPeriodEnd, cancelledAt, createdAt }. Se ancla al día 1 (períodos de mes calendario), sin prorrateo. El api guarda una copia en settings.billing y la actualiza con payment.subscription.updated y payment.subscription.cancelled. Si se cancela la suscripción guardada, la tienda vuelve a FREE.'
+details: 'payments la crea con POST /billing/subscriptions y responde PaymentSubscription { id, metadata, account, plan, status, currentPeriodStart, currentPeriodEnd, cancelledAt, createdAt }. Se ancla al día 1 (períodos de mes calendario), sin prorrateo. El api guarda una copia en settings.billing y la actualiza con payment.subscription.updated y payment.subscription.cancelled. Si se cancela la suscripción guardada, la tienda vuelve a FREE (el api escribe plan FREE en la metadata de la organización de Auth0).'
 source: payments.merkaly.io src/contract/payment.types.ts

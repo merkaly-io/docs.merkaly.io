@@ -1,6 +1,6 @@
 name: comisión de Merkaly
 type: concept
 domain: pagos
-summary: 'La parte de Merkaly en la ganancia de un paquete. Se descuenta al liberar y se devuelve si hay reembolso. Todavía no hay fórmula: está por definir y hoy vale 0.'
+summary: 'La parte de Merkaly en la ganancia liberada de un pago. Se descuenta al liberar y se devuelve si hay reembolso. Todavía no hay fórmula: está por definir y hoy vale 0.'
 relations: [release, refund]
 details: 'El precio de Merkaly hoy es por plan, mensual. La comisión por liberación ya tiene su lugar en el modelo para cuando se defina.'

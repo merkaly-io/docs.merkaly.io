@@ -1,7 +1,7 @@
 name: 'POST /releases'
 type: route
 domain: pagos
-summary: 'Libera la ganancia de la tienda de un paquete a su cuenta de pago, menos la comisión de Merkaly.'
+summary: 'Libera la ganancia de la tienda de un pago a su cuenta de pago, menos la comisión de Merkaly. El api la llama en cuanto el cobro se paga.'
 owner: payments
 relations: [payments, release, payment-account, commission]
 details: 'Ruta HTTP de payments: el api la llama por la red privada de Railway. Hasta el 2026-12-01 era el invoke payment.release.create por RabbitMQ.'

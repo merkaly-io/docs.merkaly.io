@@ -10,8 +10,8 @@ navigation:
 
 De dónde salen los productos y a quién se le compra cada venta.
 
-- Un [proveedor](/glosario/provider) es una fuente de dropshipping: su catálogo aparece en la tienda y los pedidos se hacen ahí automáticamente. No es una [integración](/glosario/integration): es una parte de la [configuración](/glosario/settings) de la tienda, con su propia colección porque guarda secretos, tokens y estado operativo ([la decisión](/proveedores/decisiones/proveedor-no-es-integracion)).
-- Hoy el único proveedor es [AliExpress](/glosario/aliexpress), con **una cuenta por organización**, creada y operada por Merkaly ([cuenta del proveedor](/glosario/supplier-account)), que se conecta desde el dashboard. Comprar exige esa cuenta: sin ella la tienda arma su catálogo con la [cuenta de catálogo](/glosario/catalog-account) de Merkaly, pero no vende ([la decisión](/proveedores/decisiones/cuenta-de-catalogo)).
+- Un [proveedor](/glosario/provider) es una fuente de dropshipping: su catálogo aparece en la tienda y los pedidos se hacen ahí automáticamente. No es una [integración](/glosario/integration): es una parte de la [configuración](/glosario/settings) de la tienda ([la decisión](/proveedores/decisiones/proveedor-no-es-integracion)). Las cuentas con las que se compra son de Merkaly, no de la tienda.
+- Hoy el único proveedor es [AliExpress](/glosario/aliexpress). Merkaly compra con un [pool de cuentas](/glosario/account-pool) propias que comparten todas las tiendas; el equipo las conecta, activa y desconecta desde el dashboard y el comerciante nunca ve ninguna ([la decisión](/proveedores/decisiones/pool-de-cuentas)). Cada compra nueva va a la primera [cuenta](/glosario/supplier-account) activa; si AliExpress la bloquea, pasa a la siguiente, y si no queda ninguna, la compra espera y se pide sola cuando vuelve a haber una.
 - El proveedor alimenta el [catálogo](/catalogo) (importar y sincronizar) y los [pedidos](/pedidos) (cotizar, comprar, seguir y cancelar).
 - Cada tienda vende en un solo [mercado](/glosario/market) (hoy Brasil). Las lecturas usan ese país; el costo real se recotiza con el destino del pedido.
 - El comprador nunca ve al proveedor. Los documentos internos sí lo nombran.
@@ -23,10 +23,10 @@ De dónde salen los productos y a quién se le compra cada venta.
 | Importar un producto | Vista previa y luego importación, siempre releyendo al proveedor. Solo entran las variantes con un origen que entrega en el país del mercado |
 | Sincronizar | En cola y en segundo plano: cuando un comprador agrega el producto al carrito o cuando el comerciante lo pide; no hay sondeo |
 | Cotizar | Costo, stock y flete por línea; el impuesto de importación sale de las reglas del proveedor |
-| Comprar | Una solicitud sin pagar por grupo de envío de la compra (tienda, servicio y origen; Choice junto); el comerciante la paga en su cuenta |
-| Seguir | Avisos de pedido (mensaje 53) más la relectura del pedido y del tracking |
+| Comprar | Una solicitud sin pagar por grupo de envío de la compra (tienda, servicio y origen; Choice junto), con una cuenta activa del pool; Merkaly la paga en esa cuenta |
+| Seguir | Avisos de pedido (mensaje 53), que encuentran la tienda por el [índice de pedidos](/glosario/provider-order-index), más la relectura del pedido y del tracking con la cuenta que lo creó |
 | Cancelar | AliExpress no lo permite por api: el pedido queda sin pagar y se cierra solo |
-| Importar un pedido externo | Venta IMPORT con su compra y sus envíos |
+| Importar un pedido externo | Venta IMPORT con su compra y sus envíos (un pedido hecho a mano en una cuenta del pool; queda en el índice) |
 
 ## Lo que AliExpress no dice
 
@@ -34,7 +34,7 @@ De dónde salen los productos y a quién se le compra cada venta.
 - **Impuesto de importación**: ninguna llamada lo cotiza. Cada proveedor trae sus reglas por país: AliExpress cobra por pedido (uno por tienda y servicio de envío) con las reglas de la Receita y el ICMS del estado del comprador. Un envío desde el mismo país no paga. Ver [la decisión](/proveedores/decisiones/impuestos-de-importacion) y [el flujo](/flujos/calcular-impuestos).
 - **Ciudades**: solo acepta las de su propia lista. El checkout y la edición de la entrega la validan; si la lista no responde, aceptan la ciudad con un aviso.
 - **Plazo de pago**: cada pedido sin pagar tiene el suyo, de 2 horas a 20 días.
-- **Sandbox**: no hay. providers tiene un modo sandbox (`SANDBOX_MODE=true`): todo es AliExpress real (conexión, productos, cotizaciones, impuestos, direcciones, avisos) menos crear el pedido, que se simula con pedidos `sbx_` que se pagan y avanzan solos. Ver [la decisión](/proveedores/decisiones/servicio-de-proveedores).
+- **Sandbox**: no hay. providers tiene un modo sandbox (`SANDBOX_MODE=true`): todo es AliExpress real (conexión, productos, cotizaciones, impuestos, direcciones, avisos) menos crear el pedido, que se simula con pedidos `sbx_` que se pagan y avanzan solos. Ver [la decisión](/proveedores/decisiones/servicio-de-proveedores). Una [tienda de prueba](/glosario/store-mode) usa ese sandbox en cada llamada, aunque providers corra en modo real: nunca crea un pedido real en AliExpress.
 
 ## Valores de las opciones
 
@@ -70,8 +70,9 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 ## Decisiones
 
 - [El proveedor no es una integración](/proveedores/decisiones/proveedor-no-es-integracion)
-- [Una cuenta de AliExpress por organización](/proveedores/decisiones/cuenta-por-organizacion)
-- [Cuenta de catálogo de Merkaly](/proveedores/decisiones/cuenta-de-catalogo)
+- [Pool de cuentas de AliExpress](/proveedores/decisiones/pool-de-cuentas)
+- [Una cuenta de AliExpress por organización](/proveedores/decisiones/cuenta-por-organizacion) (reemplazada)
+- [Cuenta de catálogo de Merkaly](/proveedores/decisiones/cuenta-de-catalogo) (reemplazada)
 - [Servicio de proveedores separado y sin estado](/proveedores/decisiones/servicio-de-proveedores)
 - [Solo la cuenta propia del comerciante](/proveedores/decisiones/solo-cuenta-propia) (reemplazada)
 - [Un solo mercado por tienda](/proveedores/decisiones/mercado-unico)
@@ -81,9 +82,8 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 
 | Dónde | Qué hay |
 | --- | --- |
-| [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `provider.*`: cuenta del proveedor, importación, sincronización, cotización y pedidos |
-| [api.merkaly.io `src/domain/settings/providers/aliexpress`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings/providers/aliexpress) | Un archivo por rol: transporte, conexión, adaptadores y mappers |
-| [api.merkaly.io `src/application/dashboard/controllers/settings.provider.connection.controller.ts`](https://github.com/merkaly-io/api.merkaly.io/blob/master/src/application/dashboard/controllers/settings.provider.connection.controller.ts) | Conexión de la cuenta desde el dashboard (solo el equipo de Merkaly) |
+| [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `provider.*`: pool de cuentas, índice de pedidos, importación, sincronización, cotización y pedidos |
+| [api.merkaly.io `src/application/dashboard/controllers/settings.provider.account.controller.ts`](https://github.com/merkaly-io/api.merkaly.io/blob/master/src/application/dashboard/controllers/settings.provider.account.controller.ts) | Cuentas del pool desde el dashboard: listar, conectar, activar, desconectar (solo el equipo de Merkaly) |
 | [webhooks.merkaly.io `src`](https://github.com/merkaly-io/webhooks.merkaly.io/tree/master/src) | La puerta de los avisos de AliExpress |
 
 ## Glosario

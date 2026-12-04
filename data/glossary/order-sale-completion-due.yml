@@ -1,0 +1,8 @@
+name: order.sale.completion.due
+type: event
+domain: pedidos
+summary: 'Aviso diferido: terminó la ventana de 7 días de una venta entregada. El api lo recibe y recalcula la venta, que pasa a COMPLETED si sigue entregada y pagada.'
+owner: api
+relations: [merkaly-api-completion, sale-status-completed, sale-status-delivered]
+details: 'Datos: { sale }, con la organización en el sobre. Cuando una venta pasa a DELIVERED el api lo deja en merkaly.api-completion.delay, una cola que nadie consume, con una expiración hasta el fin de la ventana; el broker lo pasa a merkaly.api-completion al expirar (la misma demora nativa del sandbox de providers, sin cron ni timers). Si otra entrega movió la fecha, se vuelve a dejar hasta el nuevo fin. Si no se pudo dejar, se anota fuerte en el log y la venta se concluye en su próximo recálculo.'
+source: api.merkaly.io src/domain/order/services/sale.completion.scheduler.ts

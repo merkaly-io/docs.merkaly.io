@@ -1,6 +1,6 @@
 title: Reembolsar un pago
 domain: pagos
-summary: La plataforma le devuelve el dinero al comprador en el momento, sin esperar al proveedor de productos. Si la ganancia de la tienda ya se había liberado, se recupera revirtiendo la liberación. Lo que no se puede recuperar y la tarifa del proveedor de pagos quedan como deuda de la tienda.
+summary: La plataforma le devuelve el dinero al comprador en el momento, sin esperar al proveedor de productos. Primero recupera la ganancia de la tienda revirtiendo la liberación y después reembolsa. Lo que no se puede recuperar (la plataforma lo absorbe) y la tarifa del proveedor de pagos quedan como deuda de la tienda.
 order: 6
 map: money
 steps:
@@ -20,8 +20,21 @@ steps:
   - from: api
     to: payments
     kind: http
+    label: POST /releases/:release/reversals
+    title: Primero recupera lo liberado
+    description: La ganancia de la tienda se liberó al pagar, así que antes de reembolsar el api revierte la liberación (entera en un reembolso total o una cancelación, la parte de los ítems en uno parcial). La comisión de Merkaly de esa liberación se devuelve. Repetirlo no revierte dos veces.
+    term: payment-release-reverse
+  - node: api
+    kind: error
+    label: la plataforma absorbe
+    title: ¿Y si ya se transfirió al banco de la tienda?
+    description: 'La reversa falla por falta de saldo (pasaron los 30 días de retención). Igual se reembolsa al comprador: la plataforma pone la diferencia, que queda como deuda de la tienda, y el api lo registra como error. Si la reversa falla por otro motivo, el reembolso queda debido y se reintenta.'
+    term: debt
+  - from: api
+    to: payments
+    kind: http
     label: POST /refunds
-    title: Pide el reembolso
+    title: Después pide el reembolso
     description: En el momento. No espera a que el proveedor de productos devuelva nada.
     term: payment-refund-create
   - from: payments
@@ -31,19 +44,6 @@ steps:
     title: payments lo pide al proveedor de pagos
     description: Sale del saldo de la plataforma. Un boleto no se puede reembolsar así; ese proceso está por definir.
     term: merkaly-main-account
-  - from: api
-    to: payments
-    kind: http
-    label: POST /releases/:release/reversals
-    title: Recupera lo ya liberado
-    description: Si la ganancia de esos paquetes ya se había liberado a la tienda, el api revierte la liberación. La comisión de Merkaly de esa liberación se devuelve.
-    term: payment-release-reverse
-  - node: api
-    kind: error
-    label: deuda
-    title: ¿Y si ya se transfirió al banco de la tienda?
-    description: La reversa falla por falta de saldo. Lo que no se pudo recuperar queda como deuda de la tienda.
-    term: debt
   - node: api
     kind: command
     label: deuda por la tarifa
@@ -67,5 +67,5 @@ steps:
     kind: error
     label: arrepentimiento
     title: Arrepentimiento después de la entrega
-    description: 'Si el comprador pide el reembolso dentro de los 7 días de la entrega, la ganancia ya estaba liberada y se revierte. Además, todo lo que cobró el proveedor (productos, flete e impuestos) queda como deuda de la tienda: Merkaly no responde en ese caso.'
+    description: 'Si el comprador pide el reembolso dentro de los 7 días de la entrega, la ganancia se revierte como en cualquier reembolso. Además, todo lo que cobró el proveedor (productos, flete e impuestos) queda como deuda de la tienda: Merkaly no responde en ese caso.'
     term: debt

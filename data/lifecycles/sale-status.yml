@@ -30,7 +30,7 @@ transitions:
   - { from: SHIPPED, to: DELIVERED, trigger: 'Todos los envíos entregados por el tracking, o el proveedor informa recibidas todas las compras vivas' }
   - { from: SHIPPED, to: COMPLETED, by: comprador, trigger: 'El comprador confirma que recibió: la venta queda entregada y concluida a la vez (el historial guarda las dos)' }
   - { from: DELIVERED, to: COMPLETED, by: comprador, trigger: 'El comprador confirma que recibió dentro de los 7 días de la entrega' }
-  - { from: DELIVERED, to: COMPLETED, trigger: 'Pasan 7 días desde la entrega sin reembolso, con el pago pagado (en disputa espera a que se resuelva)' }
+  - { from: DELIVERED, to: COMPLETED, trigger: 'Pasan 7 días desde la entrega con el pago pagado y sin reembolso abierto (un reembolso abierto suspende la ventana; si se cierra sin devolver el dinero, se concluye en ese momento o al cumplirse los 7 días; en disputa espera a que se resuelva)' }
   - { from: ORDERED, to: PROVIDER_CANCELLED, by: aliexpress, trigger: 'El proveedor cancela todo y la cancelación automática falla' }
   - { from: PROVIDER_CANCELLED, to: CANCELLED, trigger: 'El comerciante cancela y reembolsa' }
   - { from: PROVIDER_CANCELLED, to: TO_ORDER, trigger: 'El comerciante vuelve a comprar (compra nueva)' }

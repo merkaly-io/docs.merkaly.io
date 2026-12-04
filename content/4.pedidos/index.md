@@ -38,7 +38,7 @@ La primera regla que se cumple gana.
 | `PROVIDER_CANCELLED` | Sin compras vivas y una compra ya pedida fue cancelada por el proveedor. |
 | `TO_ORDER` | Pagada, sin compra viva pedida todavía (ninguna, o todas `TO_PLACE` o `FAILED`). |
 | `DELIVERED` | El proveedor informa recibidas todas las compras vivas (`DELIVERED`), o todas salieron del proveedor (`SHIPPED` o `DELIVERED`) y cada envío con seguimiento está entregado. |
-| `COMPLETED` | Entregada (cualquiera de las dos reglas de `DELIVERED`) y además el comprador confirmó que recibió, o pasaron 7 días desde la entrega con el pago pagado. Final. |
+| `COMPLETED` | Entregada (cualquiera de las dos reglas de `DELIVERED`) y además el comprador confirmó que recibió, o pasaron 7 días desde la entrega con el pago pagado y sin reembolso abierto (un reembolso abierto suspende la ventana). Final. |
 | `SHIPPED` | Todas las compras vivas salieron del proveedor (`SHIPPED` o `DELIVERED`) y cada envío está en tránsito o entregado. |
 | `TO_PAY` | Una compra viva está pedida pero sin pagar en el proveedor. La paga Merkaly, en la cuenta del proveedor que opera para la tienda; el comerciante no tiene nada que hacer. |
 | `ORDERED` | En cualquier otro caso: pedida y pagada, esperando el despacho. |

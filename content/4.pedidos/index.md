@@ -10,7 +10,7 @@ navigation:
 
 Cómo una venta pasa del carrito a la puerta del comprador.
 
-- La [venta](/glosario/sale) es lo que el comprador compró. Nace en el checkout del store o en una importación; el admin no crea ventas.
+- La [venta](/glosario/sale) es lo que el comprador compró. Nace solo en el checkout del store y se cobra online; el admin no crea ni importa ventas.
 - Para cumplirla, la tienda hace una [compra](/glosario/purchase) al proveedor por cada cuenta del proveedor. Con el pago online confirmado, esa compra es [automática](/glosario/procurement).
 - El proveedor despacha en uno o varios [envíos](/glosario/shipment), cada uno con su seguimiento. Una compra está `SHIPPED` cuando salió del depósito del proveedor rumbo al destino y `DELIVERED` cuando el proveedor informa que el comprador la recibió.
 - El estado de la venta **se deriva** del pago, las compras y los envíos. Nadie lo escribe.

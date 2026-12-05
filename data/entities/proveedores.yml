@@ -53,17 +53,17 @@ entities:
     row: 1
     term: purchase
     summary: El pedido de la tienda a AliExpress. Cada pedido guarda la cuenta del pool que lo creó.
-  - id: index
-    label: Índice de pedidos
-    caption: platform providers.orders
+  - id: chargekey
+    label: Pedido en la cobranza
+    caption: metadata de la cobranza (Stripe)
     col: 3
     row: 0
-    term: provider-order-index
-    summary: (cuenta, pedido de AliExpress) a organización y compra. Con él los avisos encuentran la tienda.
+    term: provider-order-charge-key
+    summary: order_<pedido> = aliexpress en la cobranza de la venta. Con él los avisos encuentran la tienda y la venta.
 relations:
   - { from: organization, to: supplier, label: compra en, many: true }
   - { from: supplier, to: account, label: compra con, many: true }
   - { from: supplier, to: vendor, label: tiene, many: true }
   - { from: vendor, to: product, label: vende, many: true }
   - { from: account, to: purchase, label: pide, many: true }
-  - { from: index, to: purchase, label: apunta a, many: true }
+  - { from: chargekey, to: purchase, label: apunta a, many: true }

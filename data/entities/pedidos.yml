@@ -19,7 +19,7 @@ entities:
       - name: delivery
         note: destinatario, dirección, flete e impuestos por línea, estimación de entrega
       - name: source
-        note: CHECKOUT o IMPORT
+        note: CHECKOUT (ADMIN reservado)
       - name: cancelledBy
         note: MERCHANT, BUYER o PROVIDER
   - id: payment

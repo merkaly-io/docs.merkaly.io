@@ -24,9 +24,8 @@ De dónde salen los productos y a quién se le compra cada venta.
 | Sincronizar | En cola y en segundo plano: cuando un comprador agrega el producto al carrito o cuando el comerciante lo pide; no hay sondeo |
 | Cotizar | Costo, stock y flete por línea; el impuesto de importación sale de las reglas del proveedor |
 | Comprar | Una solicitud sin pagar por grupo de envío de la compra (tienda, servicio y origen; Choice junto), con una cuenta activa del pool; Merkaly la paga en esa cuenta |
-| Seguir | Avisos de pedido (mensaje 53), que encuentran la tienda por el [índice de pedidos](/glosario/provider-order-index), más la relectura del pedido y del tracking con la cuenta que lo creó |
+| Seguir | Avisos de pedido (mensaje 53), que encuentran la tienda por la [clave del pedido en la cobranza](/glosario/provider-order-charge-key) de la venta, más la relectura del pedido y del tracking con la cuenta que lo creó |
 | Cancelar | AliExpress no lo permite por api: el pedido queda sin pagar y se cierra solo |
-| Importar un pedido externo | Venta IMPORT con su compra y sus envíos (un pedido hecho a mano en una cuenta del pool; queda en el índice) |
 
 ## Lo que AliExpress no dice
 
@@ -82,7 +81,7 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 
 | Dónde | Qué hay |
 | --- | --- |
-| [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `provider.*`: pool de cuentas, índice de pedidos, importación, sincronización, cotización y pedidos |
+| [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Archivos `provider.*`: pool de cuentas, lista de espera, importación de productos, sincronización, cotización y pedidos |
 | [api.merkaly.io `src/application/dashboard/controllers/settings.provider.account.controller.ts`](https://github.com/merkaly-io/api.merkaly.io/blob/master/src/application/dashboard/controllers/settings.provider.account.controller.ts) | Cuentas del pool desde el dashboard: listar, conectar, activar, desconectar (solo el equipo de Merkaly) |
 | [webhooks.merkaly.io `src`](https://github.com/merkaly-io/webhooks.merkaly.io/tree/master/src) | La puerta de los avisos de AliExpress |
 

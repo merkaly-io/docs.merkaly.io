@@ -1,0 +1,12 @@
+title: Plan de la tienda
+domain: pagos
+summary: 'El plan actual de una tienda. Vive en la metadata de su organización en Auth0 (plan), la fuente de verdad, así sobrevive a un reset de la base. Si falta, la tienda está en FREE.'
+term: store-plan
+order: 9
+states:
+  - { id: FREE, col: 0, row: 1, initial: true, summary: 'Toda tienda nueva (plan FREE en la metadata desde el registro, o sin la clave). El comprador paga la tarifa de servicio.' }
+  - { id: VARIABLE, col: 1, row: 1, summary: 'Suscripción con medidor: R$ 10 por producto único vendido en el mes, con la tarjeta guardada.' }
+transitions:
+  - { from: FREE, to: VARIABLE, by: api, trigger: 'El comerciante elige Variable en el admin (con cuenta de pago y tarjeta): el api crea la suscripción y escribe plan VARIABLE en Auth0' }
+  - { from: VARIABLE, to: FREE, by: api, trigger: 'El comerciante vuelve a Free: el api cancela la suscripción (factura el uso del período) y escribe plan FREE en Auth0' }
+  - { from: VARIABLE, to: FREE, by: stripe, trigger: 'La suscripción termina en el proveedor (payment.subscription.cancelled): el api escribe plan FREE en Auth0 y borra la suscripción guardada' }

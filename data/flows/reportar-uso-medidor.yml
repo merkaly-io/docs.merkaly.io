@@ -21,7 +21,7 @@ steps:
     kind: event
     label: order.sale.completed
     title: El api se avisa a sí mismo
-    description: Por la cola merkaly.api-billing. El consumidor no hace nada si la tienda es de prueba (modo test) o no está en VARIABLE.
+    description: Por la cola merkaly.api-billing. El consumidor no hace nada si la tienda no está en VARIABLE (plan de la metadata de Auth0). Si el modo de la tienda no coincide con el entorno de payments (GET /environment, test o live), descarta el aviso con un aviso SEVERE en el log.
     term: order-sale-completed
   - node: api
     kind: command

@@ -6,7 +6,9 @@ navigation:
   icon: i-lucide-layers
 ---
 
-El api guarda todos los registros y aplica las reglas de negocio. Código: [merkaly-io/api.merkaly.io](https://github.com/merkaly-io/api.merkaly.io). Los README de carpeta (`src/domain/**/README.md`, `src/infrastructure/README.md`) siguen en el repo, junto al código.
+El api guarda todos los registros y aplica las reglas de negocio. Código: [merkaly-io/api.merkaly.io](https://github.com/merkaly-io/api.merkaly.io). Los README de carpeta (`src/tenant/**/README.md`, `src/infrastructure/README.md`) siguen en el repo, junto al código.
+
+Los datos viven en dos capas, en la misma instancia de Mongo: `src/tenant` es la base de cada organización (cuenta, catálogo, pedidos, finanzas, configuración de la tienda y demás) y `src/platform` (próxima, aún no existe) será la base global `platform`, con los datos de Merkaly. `src/platform` nunca importa de `src/tenant`. Detalle en [Business domain boundaries](/tecnico/api/architecture/domains#data-layers).
 
 ## Arquitectura
 

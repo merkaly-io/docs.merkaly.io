@@ -84,9 +84,9 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 
 | Dónde | Qué hay |
 | --- | --- |
-| [api.merkaly.io `src/domain/catalog`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/catalog) | Productos, variantes, categorías y la regla de precio |
-| [api.merkaly.io `src/domain/content`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/content) | Páginas de la tienda |
-| [api.merkaly.io `src/domain/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/settings) | Importación y sincronización desde el proveedor |
+| [api.merkaly.io `src/tenant/catalog`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/catalog) | Productos, variantes, categorías y la regla de precio |
+| [api.merkaly.io `src/tenant/content`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/content) | Páginas de la tienda |
+| [api.merkaly.io `src/tenant/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/settings) | Importación y sincronización desde el proveedor |
 
 ## Glosario
 

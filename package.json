@@ -28,6 +28,6 @@
     "changelogen": "^0.6.2",
     "eslint": "^10.16.0",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.0"
   }
 }

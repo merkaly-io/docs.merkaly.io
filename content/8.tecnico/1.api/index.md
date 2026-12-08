@@ -6,7 +6,7 @@ navigation:
   icon: i-lucide-layers
 ---
 
-El api guarda todos los registros y aplica las reglas de negocio. Código: [merkaly-io/api.merkaly.io](https://github.com/merkaly-io/api.merkaly.io). Los README de carpeta (`src/domain/**/README.md`, `src/infrastructure/README.md`) siguen en el repo, junto al código.
+El api guarda todos los registros y aplica las reglas de negocio. Código: [merkaly-io/api.merkaly.io](https://github.com/merkaly-io/api.merkaly.io). Los README de carpeta (`src/tenant/**/README.md`, `src/infrastructure/README.md`) siguen en el repo, junto al código.
 
 ## Arquitectura
 

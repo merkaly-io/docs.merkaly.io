@@ -57,7 +57,7 @@ steps:
     kind: event
     label: la tienda resuelve ya
     title: El api recarga sus tiendas
-    description: El api relee esa organización y la guarda en el directorio de tiendas, así su dominio responde enseguida. Después guarda al dueño en la caché del equipo.
+    description: El api relee esa organización y la guarda en el directorio de tiendas, así su dominio responde enseguida. La fila nueva nace con el modo por defecto (test antes del lanzamiento) y plan FREE. Después guarda al dueño en la caché del equipo.
     term: tenant-map
   - from: api
     to: www

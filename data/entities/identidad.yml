@@ -54,7 +54,7 @@ entities:
       - name: display_name
         note: nombre que se muestra
       - name: metadata
-        note: createdAt, ownerUserId, email, mode
+        note: createdAt, ownerUserId, email
   - id: domain
     label: Dominio
     caption: Auth0, descubrimiento

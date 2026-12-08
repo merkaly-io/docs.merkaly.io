@@ -53,7 +53,7 @@ steps:
     kind: http
     label: POST /billing/subscriptions
     title: El api crea la suscripción
-    description: payments asegura el medidor y el precio (los crea si faltan) y suscribe la tienda, anclada al día 1 de cada mes. El api guarda la suscripción en settings.billing y después escribe plan VARIABLE en la metadata de la organización de Auth0 (la fuente de verdad del plan). Si esa escritura falla, un reintento reusa la suscripción guardada y no crea otra.
+    description: payments asegura el medidor y el precio (los crea si faltan) y suscribe la tienda, anclada al día 1 de cada mes. El api guarda la suscripción en settings.billing y después escribe plan VARIABLE en el directorio de tiendas (la fuente de verdad del plan). Si esa escritura falla, un reintento reusa la suscripción guardada y no crea otra.
     term: billing-subscription-create
   - from: payments
     to: api

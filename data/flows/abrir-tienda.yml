@@ -1,6 +1,6 @@
 title: Un comprador abre la tienda
 domain: tienda
-summary: El host dice qué tienda es. El api la encuentra en su mapa sin preguntarle a Auth0 y devuelve el perfil público y si el checkout está disponible.
+summary: El host dice qué tienda es. El api la encuentra en su directorio de tiendas sin preguntarle a Auth0 y devuelve el perfil público y si el checkout está disponible.
 order: 2
 map: store
 steps:

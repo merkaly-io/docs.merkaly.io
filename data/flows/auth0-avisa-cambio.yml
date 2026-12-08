@@ -1,6 +1,6 @@
 title: Auth0 avisa un cambio de organización
 domain: identidad
-summary: Auth0 avisa por Event Streams. webhooks entrega en el exchange del dominio identidad y el api relee la organización para mantener su mapa de tiendas.
+summary: Auth0 avisa por Event Streams. webhooks entrega en el exchange del dominio identidad y el api relee la organización para mantener su directorio de tiendas.
 order: 5
 map: messaging
 steps:
@@ -40,5 +40,5 @@ steps:
     kind: event
     label: '@HandleEvent'
     title: El api relee la organización
-    description: 'El evento es solo un aviso: el api lee la organización y sus dominios desde Auth0. created y updated recargan; deleted la quita del mapa.'
+    description: 'El evento es solo un aviso: el api lee la organización y sus dominios desde Auth0. created y updated actualizan su fila del directorio; deleted la borra.'
     term: tenant-map

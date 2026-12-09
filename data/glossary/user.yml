@@ -2,6 +2,6 @@ name: usuario
 type: entity
 domain: identidad
 summary: Una persona con cuenta en Auth0. Puede ser dueña o miembro de varias tiendas, staff de Merkaly o comprador.
-relations: [membership, account-linking, personal-identity, auth0, payment-customer]
-details: 'Auth0 es la fuente de verdad. app_metadata.merkaly guarda lo que solo escribe el api (identity, y gatewayCustomerId: el comprador como cliente de pago de la plataforma); user_metadata guarda lo que la persona edita (teléfono, idioma, foto propia). El name es el único nombre de la persona: lo edita en su perfil y, con login social, Auth0 lo actualiza desde el proveedor en cada login. La foto que se muestra es la propia si existe; si no, la del proveedor de login.'
+relations: [membership, account-linking, personal-identity, profile-address, auth0, payment-customer]
+details: 'Auth0 es la fuente de verdad. app_metadata.merkaly guarda lo que solo escribe el api (identity, address, y gatewayCustomerId: el comprador como cliente de pago de la plataforma); user_metadata guarda lo que la persona edita (teléfono, idioma, foto propia). El name es el único nombre de la persona: lo edita en su perfil y, con login social, Auth0 lo actualiza desde el proveedor en cada login. La foto que se muestra es la propia si existe; si no, la del proveedor de login.'
 source: api.merkaly.io src/domain/account

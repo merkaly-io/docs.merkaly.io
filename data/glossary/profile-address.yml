@@ -1,0 +1,7 @@
+name: app_metadata.merkaly.address
+type: concept
+domain: identidad
+summary: Dirección de la persona (CEP, calle, número opcional, complemento, barrio, ciudad y UF), guardada en Auth0 junto a los datos personales. Solo el api la escribe; nunca viaja en los tokens.
+relations: [user, personal-identity, payment-account]
+details: 'Se carga y se cambia desde el perfil (bloque Endereço del admin, con autocompletado por CEP). El cadastro de la conta de recebimento no vuelve a pedir lo que ya está en el perfil: lo muestra como resumen y lo envía; si el proveedor lo marca como fallido, se corrige ahí y se guarda también en el perfil (desde el 2026-12-09).'
+source: api.merkaly.io src/tenant/account/services/user.service.ts

@@ -9,6 +9,7 @@ steps:
     kind: http
     label: Finalizar compra
     title: El comprador va al checkout
+    description: 'La entrega arranca con la dirección guardada en su cuenta; si no tiene, con la de su último pedido, y si tampoco, con el formulario vacío. Con la dirección completa, la muestra al instante.'
   - from: store
     to: api
     kind: http
@@ -98,6 +99,11 @@ steps:
     label: POST /charges
     title: En el mismo pedido, el api crea el cobro
     description: 'Con la venta guardada, el api crea el cobro del método elegido y lo responde junto con la venta. Lo detallan los flujos "El comprador paga con tarjeta" y "El comprador paga con boleto" de Pagos. El Pix sigue el camino del boleto, con el QR y el código copia y pega en lugar del boleto, y el pago se confirma en el momento. Si el cobro falla, la venta queda esperando el pago y el comprador vuelve a intentar desde la página del pedido. No hay reserva de stock: el proveedor lo descuenta cuando compramos, después del pago.'
+  - node: api
+    kind: command
+    label: dirección de la cuenta
+    title: La primera compra guarda la dirección
+    description: 'Si el comprador no tiene una dirección guardada en su cuenta, el api guarda la de entrega como la suya, antes de responder. Si ya tiene una, no la toca. Si no se puede guardar, la venta sigue igual.'
   - from: api
     to: store
     kind: reply

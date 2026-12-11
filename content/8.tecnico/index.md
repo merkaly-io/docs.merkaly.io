@@ -26,6 +26,7 @@ Cada repositorio conserva solo sus README de carpeta, junto al código que expli
 | [www](/tecnico/www) | Convenciones de la landing (tema, locales, componentes) y el flujo técnico de la creación de tienda. |
 | [signals](/tecnico/signals) | El comando `email.send`, sus colas y fallos, y el setup del servicio de correos. |
 | [webhooks](/tecnico/webhooks) | El gateway de proveedores: flujo, ruteo, logs y el contrato de AliExpress, Auth0 y Stripe. |
+| [mcp](/tecnico/mcp) | El servidor MCP: tools para un LLM sobre el api, con OAuth de Auth0 y el token del usuario. |
 
 ## Releases
 

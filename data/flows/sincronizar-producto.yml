@@ -49,8 +49,15 @@ steps:
     kind: command
     label: solo lo del proveedor
     title: Actualiza lo que es del proveedor
-    description: Costo (y el precio de venta con el mismo margen), stock, opciones, origen, imagen, atributos y datos del proveedor. Nunca toca nombre, descripción, activo, categoría, póster ni margen.
+    description: Costo (y el precio de venta con el mismo margen), stock, opciones, origen, imagen, atributos y datos del proveedor. Nunca toca nombre, descripción, activo, póster ni margen.
     term: variant-price
+  - from: api
+    to: providers
+    kind: http
+    label: GET /providers/aliexpress/categories/:category
+    title: Si el producto no tiene categoría, le pone la del proveedor
+    description: 'Solo cuando el producto no tiene categoría (importado antes de traer categorías, o porque falló la lectura). Se resuelve igual que al importar: se crean las que falten y el producto queda en la última. Una categoría ya puesta, por la importación o por el comerciante, nunca se cambia. Si la lectura falla, la sincronización sigue sin categoría y queda en el log.'
+    term: category
   - node: api
     kind: event
     label: faltan / nuevas

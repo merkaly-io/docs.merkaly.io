@@ -1,7 +1,7 @@
 name: categoría
 type: entity
 domain: catalogo
-summary: 'Agrupa productos en un árbol (hoy de dos niveles). Tiene ícono y póster opcionales.'
+summary: 'Agrupa productos en un árbol. Tiene ícono y póster opcionales. Las que crea la importación siguen el árbol del proveedor.'
 owner: api
 relations: [product]
-details: 'El nombre es único. Buscar por una categoría trae también los productos de sus subcategorías.'
+details: 'El nombre es único. Buscar por una categoría trae también los productos de sus subcategorías. Al importar un producto se crean las categorías del proveedor que falten, con su jerarquía (en AliExpress hasta 4 niveles), y el producto queda en la última. Cada una guarda de qué categoría del proveedor salió, así la misma nunca se crea dos veces; si ya existe una con el mismo nombre, se reusa sin cambiarla. Se editan, mueven y borran como cualquier otra, y cambiarles la categoría a un producto importado es del comerciante: la sincronización solo pone la del proveedor cuando el producto no tiene ninguna, y nunca cambia una ya puesta. El store nunca ve el proveedor.'

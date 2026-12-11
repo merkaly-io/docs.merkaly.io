@@ -1,72 +1,69 @@
 title: Importar un producto
 domain: catalogo
-summary: El comerciante pega el link de un producto de AliExpress, ve la vista previa y lo importa. El producto nace con todas sus variantes, activo y con el margen elegido.
+summary: El comerciante pega uno o varios links de AliExpress. El api encola cada uno, responde al instante y crea los productos en segundo plano, sin publicar. En el listado aparecen como "Configurar" para elegir la imagen principal y el margen; al guardar se publican.
 order: 1
 map: catalog
 steps:
   - from: merchant
     to: admin
     kind: http
-    label: link del producto
-    title: El comerciante pega el link
+    label: links de los productos
+    title: El comerciante pega los links
+    description: Uno por línea, hasta 20. No hay vista previa; las variantes y el margen se ven al configurar.
   - from: admin
     to: api
     kind: http
-    label: POST .../products/preview
-    title: El admin pide la vista previa
+    label: POST .../imports
+    title: El admin envía los links
+    description: El api responde 202 al instante, sin esperar al proveedor. El admin avisa que los productos aparecen en unos segundos y recarga el listado.
+  - node: api
+    kind: command
+    label: settings.provider.product.import
+    title: El api encola un comando por link
+    description: Publica cada link en su cola merkaly.api-catalog. Si el broker no responde, importa en el mismo proceso para no perder el pedido.
+    term: settings-provider-product-import
   - from: api
     to: providers
     kind: http
     label: GET /providers/aliexpress/products?url=
     title: El api pide el producto a providers
-    description: Con los tokens de una cuenta activa del pool de Merkaly (si no hay, de una bloqueada, que todavía puede leer) y con el mercado de la tienda. Elegir la cuenta es regla del api; providers solo usa la que recibe.
+    description: Con los tokens de una cuenta activa del pool de Merkaly (si no hay, de una bloqueada, que todavía puede leer) y con el mercado de la tienda. Elegir la cuenta es regla del api; providers solo usa la que recibe. Nunca confía en datos del cliente.
     term: account-pool
   - from: providers
     to: aliexpress
     kind: http
     label: ds.product.get + flete
     title: providers lee el producto y comprueba la entrega
-    description: Consulta el flete una vez por país de origen (no por variante) para saber cuáles entregan en el país del mercado, y solo los orígenes que hacen falta. Si AliExpress no responde por su límite de consultas, reintenta y, si sigue igual, responde RATE_LIMITED y el admin pide intentar de nuevo en un momento.
+    description: Consulta el flete una vez por país de origen (no por variante) para saber cuáles entregan en el país del mercado, y solo los orígenes que hacen falta. Si AliExpress no responde por su límite de consultas, reintenta.
   - from: providers
     to: api
     kind: reply
     label: producto normalizado
     title: providers responde el producto
-    description: Cada combinación de opciones con su primer origen que entrega en el país del mercado (el del mercado si tiene stock, si no el de mayor stock), su costo en la moneda del mercado y el flete más barato de una unidad de la variante principal, solo informativo. Si ningún origen entrega, NO_DELIVERY.
-  - from: api
-    to: admin
-    kind: reply
-    label: vista previa
-    title: El comerciante ve qué va a importar
-    description: Solo las variantes con un origen que entrega en el país del mercado, con sus opciones, costo, flete, días de preparación y el margen por defecto (10 %). Avisa si ya está importado o si alguna opción no tiene un valor claro. Si providers respondió NO_DELIVERY, el api responde que el producto no se puede importar (PROVIDER_NO_DELIVERY). No guarda nada.
-  - from: admin
-    to: api
-    kind: http
-    label: POST .../imports (margen)
-    title: El comerciante importa
-  - from: api
-    to: providers
-    kind: http
-    label: GET /providers/aliexpress/products/:product
-    title: El api lo vuelve a leer
-    description: Nunca confía en los datos que manda el cliente. 409 si ya está importado.
-  - from: providers
-    to: aliexpress
-    kind: http
-    label: ds.product.get + flete
-    title: providers comprueba la entrega de nuevo
-    description: Igual que la vista previa; providers recuerda unos minutos la respuesta de cada origen, así que normalmente no vuelve a consultar el flete.
-  - from: providers
-    to: api
-    kind: reply
-    label: producto normalizado
-    title: providers responde el producto
+    description: Cada combinación de opciones con su primer origen que entrega en el país del mercado (el del mercado si tiene stock, si no el de mayor stock) y su costo en la moneda del mercado. Si ningún origen entrega, NO_DELIVERY.
   - node: api
     kind: command
     label: una transacción
-    title: Crea el producto y sus variantes
-    description: 'Una variante por cada combinación de opciones con entrega; la primera es la principal. Activo, precio = costo más el margen, sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El título y la descripción ya llegan limpios: providers quita el nombre de la tienda de AliExpress (al principio o al final del título, tras un separador, y del inicio de la descripción). Cada combinación de opciones queda con el único origen que eligió providers. Una combinación sin ningún origen con entrega no viene en la respuesta y no se importa. El vendedor de AliExpress queda guardado aparte.'
+    title: Crea el producto sin publicar
+    description: 'Una variante por cada combinación de opciones con entrega; la primera es la principal. El producto nace inactivo y pendiente de configurar; las variantes, activas. Precio = costo más el margen por defecto (10 %), sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El título y la descripción ya llegan limpios: providers quita el nombre de la tienda de AliExpress. El vendedor de AliExpress queda guardado aparte.'
     term: product
+  - node: api
+    kind: event
+    label: falla
+    title: Si falla, queda en el log
+    description: Ya importado, link que no es un producto o sin entrega en el mercado no se reintentan; el producto simplemente no aparece. Los errores pasajeros se reintentan y después van a la cola de descarte.
+  - from: merchant
+    to: admin
+    kind: http
+    label: Configurar
+    title: El comerciante configura el producto
+    description: En el listado, el producto pendiente muestra "Configurar" en vez del interruptor de la tienda. Elige la imagen principal y el margen (por variante o el mismo para todas).
+  - from: admin
+    to: api
+    kind: http
+    label: PATCH /catalog/products/:id
+    title: Guardar y publicar
+    description: Guarda el póster y los precios y activa el producto. La primera publicación lo deja configurado para siempre; después se publica o despublica con el interruptor.
   - from: api
     to: store
     kind: reply

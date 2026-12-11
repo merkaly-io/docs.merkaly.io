@@ -6,5 +6,5 @@ owner: api
 relations:
   - merkaly-api-catalog
   - product
-details: 'Quien lo pide recibe la respuesta al instante (202); la lectura del proveedor y la creación ocurren después. El producto nace inactivo y pendiente de configurar. Si el producto ya está importado o el link no sirve, el mensaje se descarta y solo queda en el log; repetirlo no duplica nada.'
+details: 'Quien lo pide recibe la respuesta al instante (202); la lectura del proveedor y la creación ocurren después. El producto nace inactivo y pendiente de configurar, con la categoría del proveedor (las que falten se crean); si la categoría no se puede leer, entra sin categoría. Si el producto ya está importado o el link no sirve, el mensaje se descarta y solo queda en el log; repetirlo no duplica nada.'
 source: api.merkaly.io src/tenant/settings/types/provider.events.ts

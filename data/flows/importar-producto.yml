@@ -41,11 +41,18 @@ steps:
     label: producto normalizado
     title: providers responde el producto
     description: Cada combinación de opciones con su primer origen que entrega en el país del mercado (el del mercado si tiene stock, si no el de mayor stock) y su costo en la moneda del mercado. Si ningún origen entrega, NO_DELIVERY.
+  - from: api
+    to: providers
+    kind: http
+    label: GET /providers/aliexpress/categories/:category
+    title: El api pide la categoría del producto
+    description: Con la categoría que trajo el producto, pide su camino completo (de la categoría raíz a la del producto) con los nombres en el idioma del mercado (pt). providers lo arma con ds.category.get, subiendo por cada padre. Si el producto no trae categoría o la lectura falla, el producto se importa igual, sin categoría, y el error queda en el log.
+    term: category
   - node: api
     kind: command
     label: una transacción
     title: Crea el producto sin publicar
-    description: 'Una variante por cada combinación de opciones con entrega; la primera es la principal. El producto nace inactivo y pendiente de configurar; las variantes, activas. Precio = costo más el margen por defecto (10 %), sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El título y la descripción ya llegan limpios: providers quita el nombre de la tienda de AliExpress. El vendedor de AliExpress queda guardado aparte.'
+    description: 'Una variante por cada combinación de opciones con entrega; la primera es la principal. El producto nace inactivo y pendiente de configurar; las variantes, activas. Precio = costo más el margen por defecto (10 %), sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El título y la descripción ya llegan limpios: providers quita el nombre de la tienda de AliExpress. El vendedor de AliExpress queda guardado aparte. Cada nivel del camino de categorías se busca primero por la categoría del proveedor de la que salió, después por nombre (una categoría que el comerciante ya tiene se reusa tal cual) y si no existe se crea debajo del nivel anterior; la última queda como categoría del producto.'
     term: product
   - node: api
     kind: event

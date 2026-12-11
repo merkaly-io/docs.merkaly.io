@@ -1,6 +1,6 @@
 title: Envío y entrega
 domain: pedidos
-summary: El proveedor despacha, el api sigue cada paquete por su número de seguimiento y la entrega llega por el tracking o por la confirmación del comprador. La venta se concluye cuando el comprador confirma o a los 7 días de la entrega.
+summary: El proveedor despacha, el api sigue cada paquete por su número de seguimiento y la entrega llega por el tracking o por la confirmación del comprador, paquete por paquete. La venta se concluye cuando cada paquete está confirmado, por el comprador o a los 7 días de su entrega.
 order: 3
 map: orders
 steps:
@@ -60,25 +60,26 @@ steps:
     to: store
     kind: http
     label: Confirmar recebimento
-    title: El comprador confirma que recibió
-    description: Puede hacerlo en SHIPPED, o en DELIVERED dentro de los 7 días de la entrega si todavía no confirmó. Confirmar cierra su ventana de reembolso.
+    title: El comprador confirma que recibió un paquete
+    description: Cada paquete se confirma por separado, desde su tarjeta en el pedido. Puede hacerlo con el paquete enviado (SHIPPED), o entregado (DELIVERED) dentro de los 7 días de su entrega si todavía no lo confirmó; pasado ese plazo el paquete cuenta como confirmado. El store sabe qué paquetes faltan por el receipt de cada uno (confirmable, confirmed, until).
   - from: store
     to: api
     kind: http
-    label: POST .../receipt
-    title: El store avisa la recepción
+    label: POST .../packages/:package/receipt
+    title: El store avisa la recepción del paquete
+    description: El paquete se identifica por su id (el primer ítem de la venta que lleva; cada ítem está en un solo paquete).
   - node: api
     kind: event
-    label: COMPLETED
-    title: La venta queda entregada y concluida
-    description: Cada envío abierto pasa a DELIVERED, recibido por el comprador, y la venta pasa a COMPLETED (en SHIPPED guarda antes DELIVERED en su historial). El tracking del proveedor o el proveedor al informar recibidas todas las compras la dejan solo DELIVERED.
+    label: DELIVERED / COMPLETED
+    title: El paquete queda entregado y la venta se recalcula
+    description: Los envíos abiertos del paquete pasan a DELIVERED y los ya entregados quedan recibidos por el comprador (si no tenía ninguno se crea uno con sus ítems). La venta pasa a DELIVERED cuando llegaron todos sus paquetes y a COMPLETED cuando cada uno está confirmado, por el comprador o por su plazo (en SHIPPED guarda antes DELIVERED en su historial). El tracking del proveedor o el proveedor al informar recibidas todas las compras la dejan solo DELIVERED.
     term: sale-status-completed
   - from: api
     to: providers
     kind: http
     label: POST .../orders/:order/receipts
     title: Le avisa al proveedor
-    description: Solo si el proveedor puede confirmar la recepción (sus capacidades, GET /providers/aliexpress). AliExpress no puede (la llamada responde UNSUPPORTED); el pedido se cierra allá solo. Un fallo nunca deshace la confirmación.
+    description: Solo por los pedidos del proveedor de ese paquete, cuando el comprador lo confirmó antes de que se entregara, y solo si el proveedor puede confirmar la recepción (sus capacidades, GET /providers/aliexpress). AliExpress no puede (la llamada responde UNSUPPORTED); el pedido se cierra allá solo. Un fallo nunca deshace la confirmación.
   - node: api
     kind: reply
     label: liberación
@@ -89,5 +90,5 @@ steps:
     kind: event
     label: order.sale.completion.due
     title: A los 7 días la venta se concluye sola
-    description: Al pasar a DELIVERED el api deja un aviso diferido en merkaly.api-completion.delay hasta el fin de la ventana. Al llegar, la venta entregada y pagada pasa a COMPLETED; si el comprador pidió el reembolso ya está cancelada, y en disputa espera a que se resuelva. Lo concluido cuenta para el plan Variable.
+    description: Al pasar a DELIVERED el api deja un aviso diferido en merkaly.api-completion.delay hasta el fin de la ventana, que cierra a los 7 días de la última entrega que el comprador no confirmó (si confirma un paquete, la ventana se acorta). Al llegar, la venta entregada y pagada pasa a COMPLETED; si el comprador pidió el reembolso ya está cancelada, y en disputa espera a que se resuelva. Lo concluido cuenta para el plan Variable.
     term: order-sale-completion-due

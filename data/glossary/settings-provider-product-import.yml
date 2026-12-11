@@ -1,0 +1,10 @@
+name: settings.provider.product.import
+type: command
+domain: catalogo
+summary: Pide importar un producto del proveedor a partir de su link. El api manda uno por cada link que el comerciante pega en "Importar do fornecedor".
+owner: api
+relations:
+  - merkaly-api-catalog
+  - product
+details: 'Quien lo pide recibe la respuesta al instante (202); la lectura del proveedor y la creación ocurren después. El producto nace inactivo y pendiente de configurar. Si el producto ya está importado o el link no sirve, el mensaje se descarta y solo queda en el log; repetirlo no duplica nada.'
+source: api.merkaly.io src/tenant/settings/types/provider.events.ts

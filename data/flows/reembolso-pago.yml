@@ -67,5 +67,5 @@ steps:
     kind: error
     label: arrepentimiento
     title: Arrepentimiento después de la entrega
-    description: 'El comprador solicita el reembolso dentro de los 7 días de la entrega y nada se reembolsa hasta que el comerciante lo aprueba, con la devolución del proveedor de productos ya registrada. La ganancia se revierte como en cualquier reembolso (movimiento "Venta revertida"); el costo del proveedor no es deuda de la tienda porque el proveedor ya lo devolvió. La tarifa del proveedor de pagos del reembolso sí es deuda de la tienda. Si el proveedor niega la devolución, Merkaly niega la solicitud con el mismo motivo y no se reembolsa nada.'
+    description: 'Hoy se atiende a mano: el comprador contacta a la tienda (Reembolso tras la entrega, solo a mano por ahora, 2026-12-12). Lo que sigue está en pausa. El comprador solicita el reembolso dentro de los 7 días de la entrega y nada se reembolsa hasta que el comerciante lo aprueba, con la devolución del proveedor de productos ya registrada. La ganancia se revierte como en cualquier reembolso (movimiento "Venta revertida"); el costo del proveedor no es deuda de la tienda porque el proveedor ya lo devolvió. La tarifa del proveedor de pagos del reembolso sí es deuda de la tienda. Si el proveedor niega la devolución, Merkaly niega la solicitud con el mismo motivo y no se reembolsa nada.'
     term: debt

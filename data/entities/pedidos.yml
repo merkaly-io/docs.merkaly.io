@@ -22,6 +22,13 @@ entities:
         note: CHECKOUT (ADMIN reservado)
       - name: cancelledBy
         note: MERCHANT, BUYER o PROVIDER
+  - id: refund-request
+    label: Solicitud de reembolso
+    caption: después de la entrega
+    col: 4
+    row: 0
+    term: refund-request
+    summary: La crea el comprador en una venta entregada; el comerciante la aprueba cuando el proveedor de productos ya devolvió el dinero.
   - id: payment
     label: Pago
     caption: pagos
@@ -89,6 +96,8 @@ relations:
   - { from: sale, to: item, label: tiene, many: true }
   - { from: sale, to: payment, label: se paga con }
   - { from: payment, to: refund, label: devuelve, many: true }
+  - { from: sale, to: refund-request, label: puede tener }
+  - { from: refund-request, to: refund, label: al aprobarse produce }
   - { from: sale, to: purchase, label: se cumple con, many: true }
   - { from: purchase, to: supplier-order, label: vuelve como, many: true }
   - { from: supplier-order, to: refund, label: si se cancela, many: true }

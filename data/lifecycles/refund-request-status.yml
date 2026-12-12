@@ -1,0 +1,16 @@
+title: Estado de la solicitud de reembolso
+domain: pedidos
+summary: 'El comprador la crea en una venta entregada; el comerciante la aprueba en el admin, y solo cuando el proveedor de productos ya le devolvió el dinero a Merkaly. Mientras está abierta, la venta no se concluye sola.'
+term: refund-request
+order: 4
+flags:
+  - id: open
+    label: abierta
+    description: 'Suspende la ventana de 7 días hacia COMPLETED. El comprador ve "Reembolso solicitado" y el admin marca la venta con la atención REFUND_REQUESTED.'
+states:
+  - { id: REQUESTED, col: 0, row: 1, initial: true, flags: [open], summary: 'Solicitada por el comprador. Merkaly gestiona la devolución con el proveedor de productos. "Aprobar reembolso" se habilita cuando el sistema registra que el proveedor reembolsó las compras de la venta (cómo entra esa confirmación: por definir).' }
+  - { id: APPROVED, col: 1, row: 0, summary: 'Aprobada por el comerciante: reembolso total al comprador y la venta pasa a REFUNDED. El costo del proveedor no es deuda de la tienda; la ganancia liberada se revierte.' }
+  - { id: REJECTED, col: 1, row: 2, summary: 'Por definir: si el proveedor de productos niega la devolución, el comerciante la rechaza y la venta vuelve a su ventana hacia COMPLETED, o la absorbe y aprueba igual.' }
+transitions:
+  - { from: REQUESTED, to: APPROVED, by: comerciante, trigger: 'Aprueba en el admin, con la devolución del proveedor de productos ya registrada' }
+  - { from: REQUESTED, to: REJECTED, by: comerciante, trigger: 'Por definir: el proveedor de productos negó la devolución' }

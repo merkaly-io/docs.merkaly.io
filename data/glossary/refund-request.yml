@@ -1,0 +1,7 @@
+name: solicitud de reembolso
+type: entity
+domain: pedidos
+summary: 'Lo que crea el comprador al pedir el reembolso de una venta entregada, dentro de los 7 días de la entrega. No cancela ni reembolsa nada: el comerciante la aprueba en el admin cuando el proveedor de productos ya le devolvió el dinero a Merkaly.'
+owner: api
+relations: [sale, sale-status-delivered, sale-status-refunded, refund, sale-attention, debt]
+details: 'Una por venta, idempotente: pedirla de nuevo devuelve la misma. Mientras está abierta (REQUESTED) la venta sigue DELIVERED, la ventana de 7 días hacia COMPLETED queda suspendida y el comprador ve "Reembolso solicitado". Merkaly gestiona la devolución con el proveedor de productos (el comerciante no tiene acceso a esa cuenta y el comprador nunca lo ve). "Aprobar reembolso" se habilita solo cuando el sistema registra que el proveedor reembolsó las compras de la venta; cómo entra esa confirmación está por definir. Al aprobar, reembolso total al comprador y la venta pasa a REFUNDED. Si el proveedor niega la devolución: por definir. Decisión: El reembolso después de la entrega se solicita y el comerciante lo aprueba (2026-12-12).'

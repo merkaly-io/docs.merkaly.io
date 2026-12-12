@@ -3,8 +3,6 @@ import { useAppConfig, useRoute } from '#imports';
 
 const appConfig = useAppConfig();
 const route = useRoute();
-
-const isActive = (to: string) => route.path === to || route.path.startsWith(`${to}/`); // the list and its pages
 </script>
 
 <template>
@@ -15,7 +13,7 @@ const isActive = (to: string) => route.path === to || route.path.startsWith(`${t
       :to="link.to"
       :label="link.label"
       :icon="link.icon"
-      :active="isActive(link.to)"
+      :active="isLinkActive(route.path, link.to)"
       color="neutral"
       variant="ghost"
       active-color="primary"

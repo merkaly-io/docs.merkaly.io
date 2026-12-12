@@ -7,11 +7,7 @@ const props = defineProps({
 
 const { data } = await useAsyncData('docs-index', loadDocsIndex);
 
-const view = computed(() => {
-  const topology = data.value?.topologies.find(item => item.stem === props.topology);
-
-  return topology ? buildTopologyView(topology, data.value?.terms ?? []) : undefined;
-});
+const view = computed(() => findTopologyView(props.topology, data.value));
 
 if (import.meta.prerender && view.value?.issues.length) { // a broken reference fails the build; at runtime the alert below shows it
   throw createError({ fatal: true, message: `data/topologies/${props.topology}.yml: ${view.value.issues.join('; ')}`, statusCode: 500 });

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from '#imports';
 import type { PropType } from 'vue';
-import type { TopologyNode, TopologyView } from '~/utils/topology.view';
+import type { TopologyView } from '~/utils/topology.view';
 
 const view = defineModel({ required: true, type: Object as PropType<TopologyView> });
 
@@ -28,8 +28,6 @@ const activeNodes = computed(() => {
 });
 
 const isSelected = (kind: 'journey' | 'node', id: string) => selection.value?.kind === kind && selection.value.id === id;
-
-const getHexagon = (node: TopologyNode) => `${node.x + 14},${node.y} ${node.x + node.w - 14},${node.y} ${node.x + node.w},${node.y + node.h / 2} ${node.x + node.w - 14},${node.y + node.h} ${node.x + 14},${node.y + node.h} ${node.x},${node.y + node.h / 2}`;
 
 function toggleSelection(kind: 'journey' | 'node', id: string) {
   selection.value = isSelected(kind, id) ? null : { id, kind };
@@ -95,7 +93,7 @@ watch(() => view.value.nodes, clearSelection);
           >
             <title v-text="`${node.label} (${TOPOLOGY_LABELS.kinds[node.kind]})`" />
 
-            <polygon v-if="node.kind === 'exchange'" :points="getHexagon(node)" />
+            <polygon v-if="node.kind === 'exchange'" :points="getHexagonPoints(node)" />
 
             <rect v-else :x="node.x" :y="node.y" :width="node.w" :height="node.h" :rx="node.kind === 'queue' ? 8 : 12" />
 

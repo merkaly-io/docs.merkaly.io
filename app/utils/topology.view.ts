@@ -1,4 +1,5 @@
 import type { GlossaryCollectionItem, TopologiesCollectionItem } from '@nuxt/content';
+import type { DocsIndex } from '~/utils/docs.index';
 
 export type TopologyNodeKind = 'publisher' | 'exchange' | 'queue' | 'consumer';
 
@@ -343,4 +344,10 @@ export const buildTopologyView = (topology: Topology, terms: GlossaryCollectionI
     title: topology.title,
     width: TOPOLOGY_LAYOUT.width,
   };
+};
+
+export const findTopologyView = (stem: string, index?: DocsIndex | null) => { // the map and both tables of one data/topologies file
+  const topology = index?.topologies.find(item => item.stem === stem);
+
+  return topology ? buildTopologyView(topology, index?.terms ?? []) : undefined;
 };

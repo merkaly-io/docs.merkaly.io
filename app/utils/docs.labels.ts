@@ -1,4 +1,4 @@
-import type { Domain, NodeKind, StepKind, TermType } from '#shared/utils/docs';
+import type { Domain, StepKind, TermType } from '#shared/utils/docs';
 
 // Spanish UI copy in one place: the future i18n selector swaps this file for locale messages
 
@@ -34,16 +34,6 @@ export const STEP_KIND_LABELS: Record<StepKind, string> = {
   event: 'evento',
   http: 'HTTP',
   reply: 'respuesta',
-};
-
-export const NODE_KIND_LABELS: Record<NodeKind, string> = {
-  actor: 'persona',
-  app: 'app de Merkaly',
-  exchange: 'exchange',
-  gate: 'puerta',
-  provider: 'externo',
-  queue: 'cola',
-  service: 'servicio',
 };
 
 export const FLOW_SPEEDS = [

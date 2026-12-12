@@ -17,7 +17,7 @@ const groups = useSidebarGroups(navigation);
       :to="link.to"
       :label="link.label"
       :icon="link.icon"
-      :active="route.path === link.to || route.path.startsWith(`${link.to}/`)"
+      :active="isLinkActive(route.path, link.to)"
       color="neutral"
       variant="soft"
       active-color="primary"

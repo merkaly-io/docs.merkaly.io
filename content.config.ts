@@ -78,7 +78,7 @@ const lifecycleSchema = z.object({
   term: z.string().optional(), // glossary stem of the entity
   title: z.string(),
   transitions: z.array(z.object({
-    by: z.string().optional(), // glossary stem of who triggers it
+    by: z.string().optional(), // who triggers it: a glossary stem when there is one (stripe, api), plain text otherwise (comprador)
     from: z.string(),
     to: z.string(),
     trigger: z.string(),

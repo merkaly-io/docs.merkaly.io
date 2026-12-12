@@ -1,0 +1,8 @@
+name: paquete del comprador
+type: concept
+domain: pedidos
+summary: 'Lo que el comprador ve como un paquete de su pedido (fulfillment.packages): los ítems que viajan juntos, con su etapa, sus envíos y si puede confirmar que lo recibió.'
+owner: api
+relations: [sale, shipment, purchase, sale-status-completed]
+details: 'Uno por pedido al proveedor y por grupo de envíos; los ítems que todavía no se pidieron comparten uno al final. Su id es el primer ítem de la venta que lleva (cada ítem está en un solo paquete). Su receipt dice si se puede confirmar ahora (confirmable), si el comprador ya lo confirmó (confirmed) y hasta cuándo (until: 7 días desde su entrega; después cuenta como confirmado). Se confirma con POST /store/account/orders/:id/packages/:package/receipt; la venta se concluye cuando todos los paquetes están confirmados.'
+source: api.merkaly.io src/tenant/order/utils/buyer.package.ts

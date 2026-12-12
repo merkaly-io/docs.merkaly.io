@@ -10,8 +10,8 @@ states:
   - { id: EXCEPTION, col: 1, row: 2, summary: 'Devuelto, perdido o retenido. Nunca mueve la venta solo: el admin lo marca y el comerciante decide (reembolsar o volver a enviar).' }
 transitions:
   - { from: PENDING, to: IN_TRANSIT, trigger: 'Primer evento POSTED o IN_TRANSIT' }
-  - { from: IN_TRANSIT, to: DELIVERED, trigger: 'Evento DELIVERED, el proveedor dice recibido, o el comprador confirma' }
-  - { from: PENDING, to: DELIVERED, trigger: 'El comprador confirma la recepción' }
+  - { from: IN_TRANSIT, to: DELIVERED, trigger: 'Evento DELIVERED, el proveedor dice recibido, o el comprador confirma su paquete' }
+  - { from: PENDING, to: DELIVERED, trigger: 'El comprador confirma la recepción de su paquete' }
   - { from: IN_TRANSIT, to: EXCEPTION, trigger: 'Evento EXCEPTION' }
   - { from: EXCEPTION, to: IN_TRANSIT, trigger: 'Llega un evento más nuevo en tránsito' }
 mappings:

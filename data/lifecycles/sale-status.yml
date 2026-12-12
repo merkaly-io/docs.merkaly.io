@@ -17,7 +17,7 @@ states:
   - { id: ORDERED, col: 2, row: 1, flags: [cancellable], term: sale-status-ordered, summary: 'Pedida y pagada en el proveedor, esperando el despacho.' }
   - { id: SHIPPED, col: 3, row: 1, term: sale-status-shipped, summary: 'Todas las compras vivas salieron del proveedor y cada envío está en tránsito o entregado.' }
   - { id: DELIVERED, col: 4, row: 1, term: sale-status-delivered, summary: 'El proveedor informa recibidas todas las compras vivas, o todas salieron del proveedor y cada envío con seguimiento está entregado (por el tracking o por el comerciante). La ganancia ya se liberó; el comprador todavía puede confirmar o pedir el reembolso.' }
-  - { id: COMPLETED, col: 5, row: 1, term: sale-status-completed, summary: 'Final: el comprador confirmó que recibió, o pasaron 7 días desde la entrega con el pago pagado. Cierra el reembolso del comprador y cuenta para el plan Variable.' }
+  - { id: COMPLETED, col: 5, row: 1, term: sale-status-completed, summary: 'Final: cada paquete está confirmado, por el comprador o porque pasaron 7 días desde su entrega, con el pago pagado. Cierra el reembolso del comprador y cuenta para el plan Variable.' }
   - { id: PROVIDER_CANCELLED, col: 2, row: 2, flags: [action, cancellable], term: sale-status-supplier-cancelled, summary: 'El proveedor canceló y la cancelación automática de la venta falló.' }
   - { id: CANCELLED, col: 1, row: 3, term: sale-status-cancelled, summary: 'Cancelada por el comerciante, el comprador o el proveedor; o reembolsada o contracargada sin compra pagada en el proveedor.' }
 transitions:
@@ -28,9 +28,9 @@ transitions:
   - { from: TO_PAY, to: ORDERED, by: aliexpress, trigger: 'El comerciante paga en su cuenta del proveedor' }
   - { from: ORDERED, to: SHIPPED, by: aliexpress, trigger: 'Todas las compras vivas salieron del proveedor' }
   - { from: SHIPPED, to: DELIVERED, trigger: 'Todos los envíos entregados por el tracking, o el proveedor informa recibidas todas las compras vivas' }
-  - { from: SHIPPED, to: COMPLETED, by: comprador, trigger: 'El comprador confirma que recibió: la venta queda entregada y concluida a la vez (el historial guarda las dos)' }
-  - { from: DELIVERED, to: COMPLETED, by: comprador, trigger: 'El comprador confirma que recibió dentro de los 7 días de la entrega' }
-  - { from: DELIVERED, to: COMPLETED, trigger: 'Pasan 7 días desde la entrega con el pago pagado y sin reembolso abierto (un reembolso abierto suspende la ventana; si se cierra sin devolver el dinero, se concluye en ese momento o al cumplirse los 7 días; en disputa espera a que se resuelva)' }
+  - { from: SHIPPED, to: COMPLETED, by: comprador, trigger: 'El comprador confirma el último paquete que faltaba y todos los demás ya estaban confirmados: la venta queda entregada y concluida a la vez (el historial guarda las dos)' }
+  - { from: DELIVERED, to: COMPLETED, by: comprador, trigger: 'El comprador confirma el último paquete que faltaba, dentro de los 7 días de su entrega' }
+  - { from: DELIVERED, to: COMPLETED, trigger: 'Pasan 7 días desde la última entrega que el comprador no confirmó, con el pago pagado y sin reembolso abierto (un reembolso abierto suspende la ventana; si se cierra sin devolver el dinero, se concluye en ese momento o al cumplirse los 7 días; en disputa espera a que se resuelva)' }
   - { from: ORDERED, to: PROVIDER_CANCELLED, by: aliexpress, trigger: 'El proveedor cancela todo y la cancelación automática falla' }
   - { from: PROVIDER_CANCELLED, to: CANCELLED, trigger: 'El comerciante cancela y reembolsa' }
   - { from: PROVIDER_CANCELLED, to: TO_ORDER, trigger: 'El comerciante vuelve a comprar (compra nueva)' }

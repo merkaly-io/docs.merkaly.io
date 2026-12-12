@@ -87,6 +87,7 @@ La compra automática, paso a paso:
 - [El lucro de la tienda se fija en el checkout](/pedidos/decisiones/lucro-fijo-en-el-checkout)
 - [Checkout en un paso](/pedidos/decisiones/checkout-en-un-paso)
 - [La venta se concluye después de la entrega](/pedidos/decisiones/venta-concluida)
+- [El comprador confirma la recepción paquete por paquete](/pedidos/decisiones/recepcion-por-paquete)
 
 ## En el código
 

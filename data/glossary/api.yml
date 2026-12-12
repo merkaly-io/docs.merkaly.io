@@ -6,4 +6,4 @@ relations:
   - merkaly-api
   - payments
   - frontends
-source: api.merkaly.io src/domain/settings/README.md
+source: api.merkaly.io src/tenant/settings/README.md

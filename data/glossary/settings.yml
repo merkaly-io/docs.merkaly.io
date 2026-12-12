@@ -5,4 +5,4 @@ summary: 'Cómo está armada la tienda. Es un espacio con cuatro partes, cada un
 owner: api
 relations: [organization-settings, gateway, provider, integration, payment-account]
 details: 'Proveedores y gateways no son claves sueltas de la tabla de valores: cada uno tiene su propia colección y su propio esquema (settings.providers y settings.gateways) porque tienen su propio esquema y estado operativo. Los valores de la organización están en la colección settings.organizations, un documento por clave. El gateway tiene un solo documento por tienda; sin documento responde los valores por defecto.'
-source: api.merkaly.io src/domain/settings
+source: api.merkaly.io src/tenant/settings

@@ -4,4 +4,4 @@ domain: pedidos
 summary: 'Todas las compras vivas salieron del depósito del proveedor (SHIPPED o DELIVERED) y cada envío está en tránsito o entregado.'
 owner: api
 relations: [sale]
-source: api.merkaly.io src/domain/order/enums/sale.enum.ts
+source: api.merkaly.io src/tenant/order/enums/sale.enum.ts

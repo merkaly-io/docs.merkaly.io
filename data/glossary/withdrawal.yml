@@ -5,4 +5,4 @@ summary: 'El paso del saldo de la cuenta de la tienda a su cuenta bancaria regis
 owner: api
 relations: [store-balance, debt, payment-account, payment-payout-created, payment-payout-paid, payment-payout-failed]
 details: 'En Brasil el proveedor de pagos no permite transferencias a pedido: lo liberado sale solo, en una transferencia automática diaria, unos 30 días después de que el comprador pagó con una tarjeta brasileña. El api anota cada una solo cuando llega su evento (una por id de payout del proveedor), con el monto, el estado (PENDING, IN_TRANSIT, PAID, FAILED o CANCELLED) y la fecha estimada de llegada. Un evento repetido no la duplica y uno viejo nunca pisa un estado más nuevo. Las deudas no la bloquean ni la reducen.'
-source: api.merkaly.io src/domain/finance/entities/withdrawal.entity.ts
+source: api.merkaly.io src/tenant/finance/entities/withdrawal.entity.ts

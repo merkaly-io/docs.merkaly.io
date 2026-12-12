@@ -5,4 +5,4 @@ summary: 'Una de las cuentas de compradora de AliExpress de Merkaly, del pool qu
 owner: api
 relations: [account-pool, provider, supplier-connection, provider-order-charge-key, aliexpress]
 details: 'Solo una cuenta ACTIVE crea pedidos nuevos. BLOCKED la pone el api cuando AliExpress se niega a crear un pedido con ella (ACCOUNT_BLOCKED); DISCONNECTED la pone el equipo. En los tres estados la cuenta sigue sincronizando los pedidos que ya creó. Guarda el id de vendedor (sellerId), el email, un nombre (label), cuándo y por qué se bloqueó, y los tokens cifrados. El alta en AliExpress es manual (crear, verificar, aceptar los términos del Dropshipping Center); después se conecta por OAuth desde el dashboard y entra ACTIVE. Ver su ciclo y la decisión "Pool de cuentas de AliExpress".'
-source: api.merkaly.io src/domain/settings/types/provider.account.ts
+source: api.merkaly.io src/platform/entities/provider.account.entity.ts

@@ -5,4 +5,4 @@ summary: 'El comprador disputa un cobro ante su banco (en el contrato, una dispu
 owner: api
 relations: [finance-payment, charge-status-disputed, debt, payment-dispute-opened, payment-dispute-closed, merkaly-main-account]
 details: 'Cada disputa tiene su motivo, su monto y una fecha límite para responder. Las pruebas se mandan una sola vez. La regla vale también si el contracargo llega antes de la entrega. Nunca es un reembolso.'
-source: api.merkaly.io src/domain/finance/entities/chargeback.entity.ts
+source: api.merkaly.io src/tenant/finance/entities/chargeback.entity.ts

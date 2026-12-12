@@ -4,4 +4,4 @@ domain: pedidos
 summary: 'Venta cancelada (por MERCHANT, BUYER o PROVIDER), o reembolsada o contracargada sin compra pagada en el proveedor.'
 owner: api
 relations: [sale]
-source: api.merkaly.io src/domain/order/enums/sale.enum.ts
+source: api.merkaly.io src/tenant/order/enums/sale.enum.ts

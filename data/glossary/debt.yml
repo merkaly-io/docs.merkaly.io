@@ -5,4 +5,4 @@ summary: 'Lo que la tienda le debe a Merkaly, anotado en el libro del api (finan
 owner: api
 relations: [refund, release, chargeback, withdrawal, store-balance, provider-fee, merkaly-main-account]
 details: 'Nace de cuatro casos: lo liberado que no se pudo recuperar en un reembolso, la tarifa del proveedor de pagos de un cobro reembolsado, un arrepentimiento dentro de los 7 días de la entrega (la tienda asume todo lo que cobró el proveedor: productos, flete e impuestos; Merkaly no responde), y un contracargo perdido. Si después el proveedor de productos devuelve el costo de la compra, esa parte de la deuda se cancela. Una tienda con deuda sigue vendiendo y sus transferencias al banco siguen saliendo: como son automáticas, no hay un momento donde frenarlas. Cómo se cobra la deuda es una decisión posterior.'
-source: api.merkaly.io src/domain/finance/entities/debt.entity.ts
+source: api.merkaly.io src/tenant/finance/entities/debt.entity.ts

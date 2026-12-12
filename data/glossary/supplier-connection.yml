@@ -5,4 +5,4 @@ summary: 'La autorización OAuth de una cuenta del pool a Merkaly: sus tokens y 
 owner: api
 relations: [supplier-account, account-pool, provider, aliexpress, supplier-vendor, market]
 details: 'Se conecta solo desde el dashboard, por el equipo de Merkaly; conectar una cuenta que ya está en el pool le guarda los tokens nuevos. Los tokens nunca salen en una respuesta. providers los renueva cuando vencen y devuelve la conexión renovada en la respuesta; el api la guarda antes de usar la respuesta, también en una de error, porque AliExpress invalida el token de renovación anterior. Si providers responde ACCESS_DENIED, la cuenta queda vencida y el equipo la reconecta.'
-source: api.merkaly.io src/domain/settings/providers/provider.account.service.ts
+source: api.merkaly.io src/platform/entities/provider.account.entity.ts

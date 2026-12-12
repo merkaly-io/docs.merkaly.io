@@ -5,4 +5,4 @@ summary: 'Lo que el comprador compró (order.sales). Guarda lo acordado en el ch
 owner: api
 relations: [purchase, shipment, payment-charge, sale-source, sale-attention]
 details: 'delivery guarda destinatario, dirección, flete, impuestos de importación y la estimación de entrega, por línea. cancelledBy dice quién la canceló (MERCHANT, BUYER, PROVIDER, o EXPIRY cuando un pedido con tarjeta no se pagó en 24 horas). El admin no crea ni edita ventas: solo nacen del checkout o de una importación. Numeración SLS.<año><mes>.<n>.'
-source: api.merkaly.io src/domain/order
+source: api.merkaly.io src/tenant/order

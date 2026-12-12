@@ -7,11 +7,7 @@ const props = defineProps({
 
 const { data } = await useAsyncData('docs-index', loadDocsIndex);
 
-const view = computed(() => {
-  const topology = data.value?.topologies.find(item => item.stem === props.topology);
-
-  return topology ? buildTopologyView(topology, data.value?.terms ?? []) : undefined;
-});
+const view = computed(() => findTopologyView(props.topology, data.value));
 </script>
 
 <template>

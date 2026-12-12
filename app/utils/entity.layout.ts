@@ -1,4 +1,5 @@
 import type { EntitiesCollectionItem } from '@nuxt/content';
+import type { Point } from '~/utils/diagram.geometry';
 
 export type EntityMapView = Pick<EntitiesCollectionItem, 'entities' | 'relations'>;
 
@@ -7,8 +8,6 @@ export type MapEntity = EntitiesCollectionItem['entities'][number];
 export type MapRelation = EntitiesCollectionItem['relations'][number];
 
 export const ENTITY_LAYOUT = { cellHeight: 136, cellWidth: 250, height: 58, padding: 18, width: 168 };
-
-type Point = readonly [number, number];
 
 export const getEntityBox = (entity: MapEntity) => ({
   height: ENTITY_LAYOUT.height,
@@ -28,14 +27,6 @@ const getEntityCenter = (entity: MapEntity): Point => {
   return [box.x + box.width / 2, box.y + box.height / 2];
 };
 
-const clipToEntity = (center: Point, toward: Point): Point => { // where the line from the center leaves the box
-  const dx = toward[0] - center[0];
-  const dy = toward[1] - center[1];
-  const scale = Math.min(ENTITY_LAYOUT.width / 2 / (Math.abs(dx) || 1e-6), ENTITY_LAYOUT.height / 2 / (Math.abs(dy) || 1e-6));
-
-  return [center[0] + dx * Math.min(scale, 1), center[1] + dy * Math.min(scale, 1)];
-};
-
 const getUnit = (start: Point, end: Point): Point => {
   const length = Math.hypot(end[0] - start[0], end[1] - start[1]) || 1;
 
@@ -43,8 +34,8 @@ const getUnit = (start: Point, end: Point): Point => {
 };
 
 export const getRelationShape = (from: MapEntity, to: MapEntity) => {
-  const tail = clipToEntity(getEntityCenter(from), getEntityCenter(to));
-  const head = clipToEntity(getEntityCenter(to), getEntityCenter(from));
+  const tail = clipToBox(ENTITY_LAYOUT, [getEntityCenter(from), getEntityCenter(to)]);
+  const head = clipToBox(ENTITY_LAYOUT, [getEntityCenter(to), getEntityCenter(from)]);
 
   const [ux, uy] = getUnit(tail, head);
   const side: Point = [uy * 9, -ux * 9]; // marks sit beside the line, the verb tag stays on it

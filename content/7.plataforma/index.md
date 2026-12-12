@@ -61,7 +61,7 @@ Cómo se hablan los servicios de Merkaly. Cada servicio hace una sola cosa y los
 | [webhooks.merkaly.io `src`](https://github.com/merkaly-io/webhooks.merkaly.io/tree/master/src) | La puerta de entrada de los proveedores |
 | [payments.merkaly.io `src`](https://github.com/merkaly-io/payments.merkaly.io/tree/master/src) | El único que habla con el proveedor de pagos |
 | [signals.merkaly.io `src`](https://github.com/merkaly-io/signals.merkaly.io/tree/master/src) | Notificaciones |
-| [nest `docs`](https://github.com/merkaly-io/nest/tree/master/docs) | Contrato de eventos y mensajería compartida |
+| [nest](/tecnico/nest) | Contrato de eventos y mensajería compartida |
 
 ## Glosario
 

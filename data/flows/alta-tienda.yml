@@ -32,13 +32,13 @@ steps:
     kind: http
     label: GET /auth/me/identity
     title: ¿Ya tiene datos personales?
-    description: 'Si responde 404, www pide CPF y fecha de nacimiento (el nombre es el del usuario). Si ya existen, no los vuelve a pedir.'
+    description: 'Si responde 404, el asistente de /create suma el paso Seus dados (CPF y fecha de nacimiento). Si ya existen, no los vuelve a pedir y el asistente queda en dos pasos.'
   - from: www
     to: api
     kind: http
     label: POST /www/onboarding
     title: Manda los datos de la tienda
-    description: Nombre de la tienda y, si faltan, los datos personales. Hace falta estar logueado.
+    description: 'Al terminar el asistente: Sua loja (nombre, con una vista previa de la tienda mientras se escribe), Contato (correo de la tienda, opcional, se puede omitir) y Seus dados solo si faltan. Hace falta estar logueado.'
     term: www-onboarding
   - node: api
     kind: command
@@ -69,4 +69,4 @@ steps:
     kind: http
     label: /auth?organization=<id>
     title: www abre el admin
-    description: El admin hace su propio login, ya dentro de la tienda nueva, y abre el onboarding.
+    description: 'Mientras tanto, www muestra una pantalla de transición con los pasos que siguen en el admin. El admin hace su propio login, ya dentro de la tienda nueva, y abre el onboarding.'

@@ -10,3 +10,4 @@ payments es el único servicio que habla con el proveedor de pagos. El contrato 
 
 - [Contrato: api y payments (rutas HTTP, eventos y errores)](/tecnico/payments/contract)
 - [Runbook: Stripe en modo real (checklist del paso de prueba a real)](/tecnico/payments/go-live)
+- [Runbook: destinos de webhooks de Stripe (script para crearlos y guardar sus secretos)](/tecnico/payments/stripe-webhooks)

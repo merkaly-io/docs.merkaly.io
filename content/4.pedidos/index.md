@@ -32,7 +32,7 @@ La primera regla que se cumple gana.
 
 | Estado | Regla |
 | --- | --- |
-| `REFUNDED` | El comerciante aprobó la [solicitud de reembolso](/glosario/refund-request) y el pago está reembolsado. Final. |
+| `REFUNDED` | El comerciante aprobó la [solicitud de reembolso](/glosario/refund-request) y el pago está reembolsado. Final. En pausa con la solicitud: hoy ninguna venta llega acá. |
 | `CANCELLED` | La venta fue cancelada, el pago está cancelado, o está reembolsado o contracargado sin compra viva pagada en el proveedor. |
 | `AWAITING_PAYMENT` | El pago no está pagado (ni en disputa). |
 | `DELIVERED` | Sin compras vivas y todos los envíos del comerciante entregados. |
@@ -52,14 +52,14 @@ Un envío `PENDING` se ignora si otro ya se mueve. Un envío en `EXCEPTION` nunc
 | --- | --- | --- | --- |
 | Cancelar | comerciante | `AWAITING_PAYMENT`, `TO_ORDER`, `TO_PAY`, `ORDERED` o `PROVIDER_CANCELLED`, sin compra viva pagada en el proveedor (si no, 409) | Compras sin pagar canceladas; pago pendiente cancelado o pagado reembolsado |
 | Cancelar | comprador (pedido propio del store) | `AWAITING_PAYMENT`, o pagada sin compra pagada en el proveedor | Igual que el comerciante, sin aprobación; reembolso total |
-| Solicitar reembolso | comprador | `DELIVERED`, pagada, dentro de los 7 días de la entrega (cerrado una vez `COMPLETED`) | Crea una [solicitud de reembolso](/glosario/refund-request). La venta no se cancela ni se reembolsa todavía; la ventana de 7 días queda suspendida y el comprador ve "Reembolso solicitado". Merkaly gestiona la devolución con el proveedor de productos |
-| Aprobar reembolso | comerciante, solo en el admin | Solicitud abierta y el proveedor de productos ya le devolvió a Merkaly las compras de la venta (antes, deshabilitado) | Reembolso total al comprador; venta `REFUNDED` ("Reembolsado"). El costo del proveedor no es deuda de la tienda; la ganancia liberada se revierte y, si ya se transfirió al banco, queda como [deuda](/glosario/debt) ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)) |
+| Solicitar reembolso | comprador | En pausa desde el 2026-12-12: el store no la ofrece y el api la rechaza (409) | Nada. Para devolver el producto o arrepentirse (CDC art. 49, 7 días desde la entrega), el comprador contacta a la tienda desde "Precisa de ajuda?" y el caso se atiende a mano ([decisión](/pedidos/decisiones/reembolso-tras-la-entrega-a-mano)). Cuando se retome, creará una [solicitud de reembolso](/glosario/refund-request) ([decisión en pausa](/pedidos/decisiones/reembolso-con-aprobacion)) |
+| Aprobar reembolso | comerciante, solo en el admin | En pausa con la solicitud de reembolso: hoy no existe | Cuando se retome: reembolso total al comprador y venta `REFUNDED` ([decisión en pausa](/pedidos/decisiones/reembolso-con-aprobacion)) |
 | Confirmar recibido | comprador | `SHIPPED`, o `DELIVERED` dentro de los 7 días si todavía no confirmó | Envíos entregados por el comprador; venta `COMPLETED` (cierra su reembolso) |
 | Marcar entregado | nadie | | No existe: ver la [decisión](/pedidos/decisiones/sin-entregado-manual) |
 
-Las acciones del comprador son idempotentes: un doble clic nunca reembolsa dos veces ni crea dos solicitudes. Cancelar antes de que Merkaly le pague al proveedor sigue reembolsando en el momento.
+Las acciones del comprador son idempotentes: un doble clic nunca cancela ni reembolsa dos veces. Cancelar antes de que Merkaly le pague al proveedor sigue reembolsando en el momento.
 
-La devolución del proveedor de productos se registra sola: con su aviso (push) si lo manda, o al sincronizar su pedido. Si el proveedor la niega, Merkaly niega la solicitud con el mismo motivo (el comprador lo ve sin mención al proveedor) y la venta retoma su ventana hacia `COMPLETED` ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)).
+Después de la entrega el comprador no reembolsa nada desde el store: el flujo de devolución con el proveedor de productos (disputa, código de devolución, envío del producto) es manual y no está definido ([decisión](/pedidos/decisiones/reembolso-tras-la-entrega-a-mano)).
 
 ## Entidades
 
@@ -95,7 +95,8 @@ La compra automática, paso a paso:
 - [La venta se concluye después de la entrega](/pedidos/decisiones/venta-concluida)
 - [Sin ventas importadas](/pedidos/decisiones/sin-ventas-importadas)
 - [El comprador confirma la recepción paquete por paquete](/pedidos/decisiones/recepcion-por-paquete)
-- [El reembolso después de la entrega se solicita y el comerciante lo aprueba](/pedidos/decisiones/reembolso-con-aprobacion)
+- [El reembolso después de la entrega se solicita y el comerciante lo aprueba](/pedidos/decisiones/reembolso-con-aprobacion) (en pausa)
+- [Reembolso tras la entrega, solo a mano por ahora](/pedidos/decisiones/reembolso-tras-la-entrega-a-mano)
 
 ## En el código
 

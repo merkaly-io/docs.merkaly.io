@@ -75,7 +75,7 @@ Cada transferencia tiene su [estado](/ciclos/withdrawal-status) y aparece en los
 
 ## Reembolsos y deudas
 
-La plataforma devuelve el dinero al comprador en el momento cuando se cancela una venta antes de pagarle al proveedor de productos. Después de la entrega, el comprador solo solicita el reembolso: se devuelve cuando el comerciante lo aprueba en el admin, y eso se habilita cuando el proveedor ya le devolvió el dinero a Merkaly ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)).
+La plataforma devuelve el dinero al comprador en el momento cuando se cancela una venta antes de pagarle al proveedor de productos. Después de la entrega el comprador no pide el reembolso en el store: contacta a la tienda y el caso se atiende a mano ([decisión](/pedidos/decisiones/reembolso-tras-la-entrega-a-mano)). La solicitud que aprueba el comerciante cuando el proveedor ya le devolvió el dinero a Merkaly está en pausa ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)).
 
 | Caso | Qué pasa con la tienda |
 | --- | --- |
@@ -83,7 +83,7 @@ La plataforma devuelve el dinero al comprador en el momento cuando se cancela un
 | La ganancia sigue en su cuenta (dentro de los 30 días) | Se recupera revirtiendo la liberación, antes de reembolsar. |
 | La ganancia ya se transfirió a su banco | Igual se reembolsa: la plataforma absorbe lo que no se recupera y queda como deuda. |
 | La tarifa del proveedor de pagos del cobro reembolsado | Deuda de la tienda. |
-| Arrepentimiento dentro de los 7 días de la entrega | El comerciante aprueba el reembolso cuando el proveedor de productos ya devolvió lo que cobró: ese costo no es deuda de la tienda. Se le quita la ganancia liberada, como en cualquier reembolso (movimiento "Venta revertida"), y la tarifa del proveedor de pagos del reembolso es deuda. Si el proveedor niega la devolución, Merkaly niega la solicitud con el mismo motivo y no se reembolsa nada ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)). |
+| Arrepentimiento dentro de los 7 días de la entrega | Se atiende a mano: el comprador contacta a la tienda ([decisión](/pedidos/decisiones/reembolso-tras-la-entrega-a-mano)). La solicitud con aprobación, en la que el costo del proveedor ya no es deuda de la tienda, está en pausa ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)). |
 | Contracargo perdido | Deuda de la tienda. Un contracargo abierto o ganado no le cuesta nada. |
 | Reembolso de un boleto | El proveedor no puede reembolsarlo. El proceso está por definir. |
 

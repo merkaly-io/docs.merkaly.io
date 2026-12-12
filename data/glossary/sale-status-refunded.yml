@@ -1,7 +1,7 @@
 name: REFUNDED
 type: status
 domain: pedidos
-summary: 'Estado final de una venta entregada cuyo reembolso aprobó el comerciante: el comprador recibió todo lo que pagó. En el admin y en el store se ve como "Reembolsado", no como cancelada.'
+summary: 'En pausa con la solicitud de reembolso desde el 2026-12-12: hoy ninguna venta llega acá. Estado final de una venta entregada cuyo reembolso aprobó el comerciante: el comprador recibió todo lo que pagó. En el admin y en el store se ve como "Reembolsado", no como cancelada.'
 owner: api
 relations: [sale, refund-request, sale-status-delivered, refund]
 details: 'Se deriva como los demás: hay una solicitud de reembolso aprobada y el pago está reembolsado. Mientras el reembolso del proveedor de pagos está en curso, la venta sigue mostrando la solicitud aprobada. No cuenta para el plan Variable. Decisión: El reembolso después de la entrega se solicita y el comerciante lo aprueba (2026-12-12).'

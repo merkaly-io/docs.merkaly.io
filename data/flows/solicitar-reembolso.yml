@@ -1,6 +1,6 @@
 title: Solicitar el reembolso de una venta entregada
 domain: pedidos
-summary: 'El comprador solicita el reembolso dentro de los 7 días de la entrega. Nada se cancela ni se reembolsa todavía: Merkaly gestiona la devolución con el proveedor de productos y el comerciante aprueba en el admin cuando esa devolución está registrada. Recién ahí el comprador recibe todo lo que pagó.'
+summary: 'En pausa desde el 2026-12-12 (Reembolso tras la entrega, solo a mano por ahora): el store no la ofrece y el api la rechaza; el comprador contacta a la tienda. El comprador solicita el reembolso dentro de los 7 días de la entrega. Nada se cancela ni se reembolsa todavía: Merkaly gestiona la devolución con el proveedor de productos y el comerciante aprueba en el admin cuando esa devolución está registrada. Recién ahí el comprador recibe todo lo que pagó.'
 order: 8
 map: orders
 steps:
@@ -9,7 +9,7 @@ steps:
     kind: command
     label: Solicitar reembolso
     title: El comprador lo solicita
-    description: 'En una venta DELIVERED, pagada y dentro de los 7 días de la entrega. Después ve "Reembolso solicitado". El store nunca menciona al proveedor.'
+    description: 'En pausa: hoy el store no ofrece la acción y el api responde 409 ORDER_REFUND_PAUSED. En una venta DELIVERED, pagada y dentro de los 7 días de la entrega. Después ve "Reembolso solicitado". El store nunca menciona al proveedor.'
     term: refund-request
   - from: store
     to: api

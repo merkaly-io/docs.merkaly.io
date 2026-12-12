@@ -1,6 +1,6 @@
 title: Estado de la solicitud de reembolso
 domain: pedidos
-summary: 'El comprador la crea en una venta entregada; el comerciante la aprueba en el admin, y solo cuando el proveedor de productos ya le devolvió el dinero a Merkaly. Mientras está abierta, la venta no se concluye sola.'
+summary: 'En pausa desde el 2026-12-12 (Reembolso tras la entrega, solo a mano por ahora): el store no la ofrece y el api la rechaza; el comprador contacta a la tienda. El comprador la crea en una venta entregada; el comerciante la aprueba en el admin, y solo cuando el proveedor de productos ya le devolvió el dinero a Merkaly. Mientras está abierta, la venta no se concluye sola.'
 term: refund-request
 order: 4
 flags:

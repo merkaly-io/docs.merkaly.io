@@ -9,3 +9,4 @@ navigation:
 La consola interna del equipo de Merkaly. Código: [merkaly-io/dashboard.merkaly.io](https://github.com/merkaly-io/dashboard.merkaly.io). Los README de carpeta siguen en el repo, junto al código.
 
 - [Pages](/tecnico/dashboard/pages)
+- [Finance cockpit](/tecnico/dashboard/finance)

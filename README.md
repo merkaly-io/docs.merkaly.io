@@ -49,8 +49,8 @@ app/
 server/plugins/llms.ts   # adds the data collections to /llms.txt and /llms-full.txt
 ```
 
-The file name (stem) is the id and the URL: `data/glossary/payment-confirmed.yml` is `/glosario/payment-confirmed`,
-and other files reference it as `payment-confirmed`. Nested fields are optional in the schemas (Content does not
+The file name (stem) is the id and the URL: `data/glossary/payment-notification-received.yml` is `/glosario/payment-notification-received`,
+and other files reference it as `payment-notification-received`. Nested fields are optional in the schemas (Content does not
 apply zod defaults to nested data), components read them with a fallback.
 
 ## Domains
@@ -111,19 +111,19 @@ source: repo path/to/file.ts     # optional
 `data/flows/<stem>.yml`, over the nodes of a map:
 
 ```yaml
-title: Pago confirmado (Asaas)
+title: Pago confirmado
 domain: pagos
 summary: One or two lines.
 order: 1
 map: messaging
 steps:
-  - from: asaas                  # a message travels between two nodes
+  - from: stripe                 # a message travels between two nodes
     to: webhooks
     kind: http                   # event, reply, http, error, command (sets the color)
-    label: POST /asaas           # text on the moving packet
-    title: Asaas avisa por HTTP  # step list and panel
+    label: POST /stripe          # text on the moving packet
+    title: El proveedor avisa por HTTP # step list and panel
     description: What happens and why.
-    term: payment-confirmed      # optional, glossary stem of the message
+    term: payment-notification-received # optional, glossary stem of the message
   - node: webhooks               # work inside one node: the node pulses with a bubble
     kind: event
     label: quita datos personales
@@ -132,7 +132,7 @@ steps:
 
 A new node goes in the map (`data/maps/<stem>.yml`) with its position (`x`, `y`, `w`, `h` in a `width` x
 `height` viewBox), `kind` (actor, app, provider, gate, exchange, queue, service) and its glossary `term`. Embed a flow in any
-markdown page with `::content-flow{flow="pago-confirmado-asaas"}` (`autoplay` optional).
+markdown page with `::content-flow{flow="pago-confirmado"}` (`autoplay` optional).
 
 ## Change an exchange or a queue
 
@@ -181,16 +181,16 @@ domain: pagos
 summary: One or two lines.
 term: payment-charge             # glossary stem of the entity
 flags:                           # optional groups of states, shown on the state and explained below
-  - { id: paid, label: pagado, description: APPROVED o SETTLED. }
+  - { id: open, label: se puede pagar, description: 'PENDING: el cobro espera el pago.' }
 states:
-  - { id: PENDING, col: 0, row: 1, initial: true, flags: [paid], term: charge-status-pending, summary: Sin pagar. }
+  - { id: PENDING, col: 0, row: 1, initial: true, flags: [open], term: charge-status-pending, summary: Sin pagar. }
 transitions:
-  - { from: PENDING, to: SETTLED, by: asaas, trigger: 'RECEIVED: el Pix entra pagado' }
+  - { from: PENDING, to: PAID, by: payments, trigger: 'el proveedor avisa que el cobro se pagó' }
 mappings:                        # optional translation tables (provider status to ours)
-  - title: Estado de Asaas a estado del cobro
-    columns: [Asaas, Merkaly]
+  - title: Estado del proveedor a estado del cobro
+    columns: [Proveedor, Merkaly]
     rows:
-      - { from: RECEIVED, to: SETTLED, note: optional }
+      - { from: succeeded, to: PAID, note: optional }
 ```
 
 `col` and `row` place the state on a grid. Quote any flow style value that has a comma or a colon.

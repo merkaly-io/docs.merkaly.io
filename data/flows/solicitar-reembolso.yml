@@ -1,0 +1,62 @@
+title: Solicitar el reembolso de una venta entregada
+domain: pedidos
+summary: 'El comprador solicita el reembolso dentro de los 7 días de la entrega. Nada se cancela ni se reembolsa todavía: Merkaly gestiona la devolución con el proveedor de productos y el comerciante aprueba en el admin cuando esa devolución está registrada. Recién ahí el comprador recibe todo lo que pagó.'
+order: 8
+map: orders
+steps:
+  - from: buyer
+    to: store
+    kind: command
+    label: Solicitar reembolso
+    title: El comprador lo solicita
+    description: 'En una venta DELIVERED, pagada y dentro de los 7 días de la entrega. Después ve "Reembolso solicitado". El store nunca menciona al proveedor.'
+    term: refund-request
+  - from: store
+    to: api
+    kind: http
+    label: solicitud
+    title: El api crea la solicitud
+    description: 'Solicitud REQUESTED, una por venta: pedirla de nuevo devuelve la misma. La venta sigue DELIVERED y la ventana de 7 días hacia COMPLETED queda suspendida. El admin marca la venta con la atención REFUND_REQUESTED.'
+    term: refund-request
+  - from: api
+    to: providers
+    kind: http
+    label: devolución
+    title: Merkaly gestiona la devolución con el proveedor
+    description: 'Merkaly le pagó al proveedor de productos, así que es quien pide la devolución de las compras de la venta. El comerciante no tiene acceso a esa cuenta.'
+    term: providers
+  - from: aliexpress
+    to: providers
+    kind: reply
+    label: reembolsado
+    title: El proveedor devuelve el dinero a Merkaly
+    description: 'Si AliExpress manda un aviso (push) que lo indique, se usa ese. Si no, providers lo detecta al sincronizar el pedido del proveedor (reembolsado o disputa resuelta). El sandbox lo simula.'
+    term: aliexpress
+  - from: providers
+    to: api
+    kind: event
+    label: devolución registrada
+    title: El api registra la devolución
+    description: 'Con todas las compras de la venta reembolsadas por el proveedor, "Aprobar reembolso" se habilita en el admin. Antes, el botón está deshabilitado.'
+    term: refund-request
+  - from: merchant
+    to: admin
+    kind: command
+    label: Aprobar reembolso
+    title: El comerciante aprueba
+    description: 'Solo desde el admin, en la atención de la venta. Si el proveedor negó la devolución no hay nada que aprobar: Merkaly negó la solicitud (REJECTED) con el mismo motivo, el comprador lo ve sin mención al proveedor y la venta retoma su ventana hacia COMPLETED.'
+    term: sale-attention
+  - from: admin
+    to: api
+    kind: http
+    label: aprobación
+    title: La solicitud queda aprobada
+    description: 'Solicitud APPROVED. El reembolso sigue el flujo "Reembolsar un pago" de Pagos: primero se revierte la ganancia liberada (movimiento "Venta revertida"; si ya se transfirió al banco, deuda de la tienda) y después se reembolsa todo. La tarifa del proveedor de pagos del reembolso también es deuda de la tienda. El costo del proveedor no.'
+    term: refund
+  - from: api
+    to: payments
+    kind: http
+    label: POST /refunds
+    title: Reembolso total al comprador
+    description: 'Por el proveedor de pagos. Cuando llega el reembolso, la venta pasa a REFUNDED ("Reembolsado"), nunca a cancelada.'
+    term: payment-refund-create

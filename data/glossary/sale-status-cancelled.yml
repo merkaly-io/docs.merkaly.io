@@ -1,7 +1,7 @@
 name: CANCELLED
 type: status
 domain: pedidos
-summary: 'Venta cancelada (por MERCHANT, BUYER o PROVIDER), o reembolsada o contracargada sin compra pagada en el proveedor.'
+summary: 'Venta cancelada (por MERCHANT, BUYER o PROVIDER), o reembolsada o contracargada sin compra pagada en el proveedor. El reembolso aprobado después de la entrega no la cancela: es REFUNDED.'
 owner: api
-relations: [sale]
+relations: [sale, sale-status-refunded]
 source: api.merkaly.io src/tenant/order/enums/sale.enum.ts

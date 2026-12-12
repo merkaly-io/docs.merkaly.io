@@ -1,7 +1,7 @@
 name: DELIVERED
 type: status
 domain: pedidos
-summary: 'El proveedor informa recibidas todas las compras vivas, o todas salieron del proveedor y cada envío con seguimiento está entregado. La ganancia de la tienda de cada paquete se libera cuando ese paquete se entrega. Desde la entrega corren 7 días para que el comprador pida el reembolso o confirme que recibió; al terminar, o cuando confirma, la venta pasa a COMPLETED.'
+summary: 'El proveedor informa recibidas todas las compras vivas, o todas salieron del proveedor y cada envío con seguimiento está entregado. La ganancia de la tienda de cada paquete se libera cuando ese paquete se entrega. Desde la entrega corren 7 días para que el comprador solicite el reembolso o confirme que recibió; al terminar, o cuando confirma, la venta pasa a COMPLETED. Una solicitud de reembolso abierta suspende la ventana: la venta espera aquí hasta que el comerciante la aprueba (pasa a REFUNDED) o se cierra.'
 owner: api
-relations: [sale, sale-status-completed]
+relations: [sale, sale-status-completed, refund-request, sale-status-refunded]
 source: api.merkaly.io src/tenant/order/enums/sale.enum.ts

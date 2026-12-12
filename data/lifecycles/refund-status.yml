@@ -1,6 +1,6 @@
 title: Estado del reembolso
 domain: pagos
-summary: 'Cada reembolso apunta a un cobro y sale del saldo de la plataforma, en el momento, sin esperar al proveedor de productos. Ninguno pasa de lo que el comprador pagó. Un boleto no se reembolsa por el proveedor de pagos: ese proceso está por definir.'
+summary: 'Cada reembolso apunta a un cobro y sale del saldo de la plataforma. Al cancelar antes de pagarle al proveedor de productos sale en el momento; después de la entrega, solo cuando el comerciante aprueba la solicitud de reembolso, con la devolución del proveedor ya registrada. Ninguno pasa de lo que el comprador pagó. Un boleto no se reembolsa por el proveedor de pagos: ese proceso está por definir.'
 term: refund
 order: 3
 states:

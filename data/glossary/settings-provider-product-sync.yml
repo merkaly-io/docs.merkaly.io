@@ -8,4 +8,4 @@ relations:
   - product-supplier-state
   - variant-price
 details: 'Quien lo pide recibe la respuesta al instante; la lectura del proveedor ocurre después. Desde la tienda no se publica si el producto ya se leyó en los últimos 10 minutos; desde el admin se publica siempre. Repetir el mensaje no hace daño: la sincronización vuelve a dejar el producto igual al proveedor.'
-source: api.merkaly.io src/domain/settings/types/provider.events.ts
+source: api.merkaly.io src/tenant/settings/types/provider.events.ts

@@ -5,4 +5,4 @@ summary: 'Quien procesa el cobro de una venta: el proveedor de pagos. Cada tiend
 owner: api
 relations: [stripe, asaas, payment-account, payment-charge, payments, settings, provider]
 details: 'El modelo decidido el 2026-11-30 usa Stripe; el anterior usaba Asaas. El api nunca habla con el gateway ni ve su nombre: lo hace payments.merkaly.io. El nombre del proveedor tampoco llega al comerciante ni al comprador.'
-source: api.merkaly.io src/domain/settings
+source: api.merkaly.io src/tenant/settings

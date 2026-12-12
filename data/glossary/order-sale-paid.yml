@@ -8,4 +8,4 @@ relations:
   - procurement
   - order-purchase-place
 details: 'Se publica justo después de guardar el pago, sin outbox: si falla o el api se cae en ese instante, la venta muestra AUTO_PROCUREMENT_FAILED a los 30 minutos.'
-source: api.merkaly.io src/domain/order/types/sale.events.ts
+source: api.merkaly.io src/tenant/order/types/sale.events.ts

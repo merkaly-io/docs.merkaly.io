@@ -5,4 +5,4 @@ summary: 'Contenido que el comerciante edita en el store (hoy solo la home). Blo
 owner: api
 relations: [category]
 details: 'Sin borrador: guardar publica. Lo que no está guardado muestra el contenido de fábrica del store. En los bloques de productos (novedades, tendencias, ofertas) solo se edita el título; los productos son los últimos activos.'
-source: api.merkaly.io src/domain/content
+source: api.merkaly.io src/tenant/content

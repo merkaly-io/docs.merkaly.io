@@ -4,4 +4,4 @@ domain: identidad
 summary: Datos personales de la persona (CPF y fecha de nacimiento), guardados en Auth0. Solo el api los escribe; nunca viajan en los tokens.
 relations: [user, www-onboarding]
 details: 'Un CPF no puede estar en dos cuentas (409). Se editan siempre desde el perfil (no se bloquean desde el 2026-12-01) y en la tienda pre-llenan el destinatario del checkout. No guardan nombre: el único es el name del usuario en Auth0, que el checkout usa junto al CPF (desde el 2026-12-01). Ver el ciclo de vida "Datos personales".'
-source: api.merkaly.io src/domain/account/services
+source: api.merkaly.io src/tenant/account/services

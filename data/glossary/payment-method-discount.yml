@@ -2,7 +2,7 @@ name: paymentMethodDiscount
 type: concept
 domain: pedidos
 summary: 'Desconto por forma de pagamento: lo que el comprador ahorra con el método elegido frente al más caro que ofrece la tienda. Es solo presentación: no cambia el total ni lo que se cobra.'
-owner: store
+owner: frontends
 relations: [fee, processing-fee, quoted-total]
 details: 'El método más caro de la cotización es el precio de referencia. El resumen del checkout muestra la Fee de ese método y, en la línea Desconto, la diferencia entre su total y el del método elegido; si el elegido es el de referencia, la línea muestra "—". Así el comprador ve cuánto ahorra con Pix o tarjeta en vez de ver una Fee que cambia. Debajo va la línea Cupom, que muestra "—" hasta que existan cupones. Las tarjetas de método muestran el mismo ahorro como insignia. El store lo calcula con los totales por método que ya trae la cotización; el api no guarda ni expone un descuento, y la venta sigue guardando solo la Fee del método elegido.'
 source: store.merkaly.io app/utils/checkout.payload.ts

@@ -8,4 +8,4 @@ relations:
   - procurement
   - purchase
 details: 'Cada compra se pide y se reintenta sola. Una falla pasajera (límite de AliExpress, proveedor caído, red) vuelve por la .retry; una cuenta bloqueada por AliExpress pasa las líneas que faltan a la siguiente cuenta activa del pool; sin ninguna, la compra queda FAILED con PROVIDER_NO_ACTIVE_ACCOUNT y este comando se vuelve a publicar cuando se activa o se conecta una cuenta. Un rechazo del comprador (CPF, dirección) o un token rechazado queda en la compra (PROVIDER_ORDER_FAILED) y no se reintenta. Repetir el mensaje no duplica el pedido: una compra ya pedida o cancelada se salta y AliExpress reconoce el mismo id externo.'
-source: api.merkaly.io src/domain/order/types/purchase.events.ts
+source: api.merkaly.io src/tenant/order/types/purchase.events.ts

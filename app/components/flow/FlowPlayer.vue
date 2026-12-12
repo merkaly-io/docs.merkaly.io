@@ -239,7 +239,7 @@ onBeforeUnmount(pauseFlow);
 
             <polygon
               v-if="node.kind === 'exchange'"
-              :points="`${node.x + 14},${node.y} ${node.x + node.w - 14},${node.y} ${node.x + node.w},${node.y + node.h / 2} ${node.x + node.w - 14},${node.y + node.h} ${node.x + 14},${node.y + node.h} ${node.x},${node.y + node.h / 2}`"
+              :points="getHexagonPoints(node)"
             />
 
             <rect v-else :x="node.x" :y="node.y" :width="node.w" :height="node.h" :rx="node.kind === 'actor' ? node.h / 2 : node.kind === 'queue' ? 8 : 12" />

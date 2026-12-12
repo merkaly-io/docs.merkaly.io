@@ -61,6 +61,8 @@ const finished = computed(() => currentIndex.value >= flow.value.steps.length);
 
 const getKindColor = (kind: StepKind) => `var(--mk-kind-${kind})`;
 
+const getLabelY = (node: FlowNode) => ['gate', 'service'].includes(node.kind) ? node.y + 24 : node.y + node.h / 2 - (node.h > 40 ? 3 : 1); // tall nodes keep it at the top
+
 const isCancelled = (token: number) => token !== run;
 
 const waitFor = (ms: number, token: number) => promiseTimeout(ms / speed.value).then(() => !isCancelled(token));
@@ -246,7 +248,7 @@ onBeforeUnmount(pauseFlow);
 
             <text
               :x="node.x + node.w / 2"
-              :y="['gate', 'service'].includes(node.kind) ? node.y + 24 : node.y + node.h / 2 - (node.h > 40 ? 3 : 1)"
+              :y="getLabelY(node)"
               text-anchor="middle"
               class="flow-player__label"
               v-text="node.label"
@@ -254,7 +256,7 @@ onBeforeUnmount(pauseFlow);
 
             <text
               :x="node.x + node.w / 2"
-              :y="(['gate', 'service'].includes(node.kind) ? node.y + 24 : node.y + node.h / 2 - (node.h > 40 ? 3 : 1)) + 15"
+              :y="getLabelY(node) + 15"
               text-anchor="middle"
               class="flow-player__caption"
               v-text="node.caption"

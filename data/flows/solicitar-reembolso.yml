@@ -30,7 +30,7 @@ steps:
     kind: reply
     label: reembolsado
     title: El proveedor devuelve el dinero a Merkaly
-    description: 'Por definir cómo entra la confirmación: providers la detecta al sincronizar el pedido del proveedor (reembolsado o disputa resuelta), con el sandbox simulándola (recomendada), o un operador de Merkaly la marca a mano en el dashboard.'
+    description: 'Si AliExpress manda un aviso (push) que lo indique, se usa ese. Si no, providers lo detecta al sincronizar el pedido del proveedor (reembolsado o disputa resuelta). El sandbox lo simula.'
     term: aliexpress
   - from: providers
     to: api
@@ -44,14 +44,14 @@ steps:
     kind: command
     label: Aprobar reembolso
     title: El comerciante aprueba
-    description: 'Solo desde el admin, en la atención de la venta. Si el proveedor negó la devolución: por definir (rechazar la solicitud, o absorber y aprobar igual).'
+    description: 'Solo desde el admin, en la atención de la venta. Si el proveedor negó la devolución no hay nada que aprobar: Merkaly negó la solicitud (REJECTED) con el mismo motivo, el comprador lo ve sin mención al proveedor y la venta retoma su ventana hacia COMPLETED.'
     term: sale-attention
   - from: admin
     to: api
     kind: http
     label: aprobación
     title: La solicitud queda aprobada
-    description: 'Solicitud APPROVED. El reembolso sigue el flujo "Reembolsar un pago" de Pagos: primero se revierte la ganancia liberada (movimiento "Venta revertida"; si ya se transfirió al banco, deuda de la tienda) y después se reembolsa todo. El costo del proveedor no es deuda de la tienda.'
+    description: 'Solicitud APPROVED. El reembolso sigue el flujo "Reembolsar un pago" de Pagos: primero se revierte la ganancia liberada (movimiento "Venta revertida"; si ya se transfirió al banco, deuda de la tienda) y después se reembolsa todo. La tarifa del proveedor de pagos del reembolso también es deuda de la tienda. El costo del proveedor no.'
     term: refund
   - from: api
     to: payments

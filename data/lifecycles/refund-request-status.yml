@@ -8,9 +8,9 @@ flags:
     label: abierta
     description: 'Suspende la ventana de 7 días hacia COMPLETED. El comprador ve "Reembolso solicitado" y el admin marca la venta con la atención REFUND_REQUESTED.'
 states:
-  - { id: REQUESTED, col: 0, row: 1, initial: true, flags: [open], summary: 'Solicitada por el comprador. Merkaly gestiona la devolución con el proveedor de productos. "Aprobar reembolso" se habilita cuando el sistema registra que el proveedor reembolsó las compras de la venta (cómo entra esa confirmación: por definir).' }
-  - { id: APPROVED, col: 1, row: 0, summary: 'Aprobada por el comerciante: reembolso total al comprador y la venta pasa a REFUNDED. El costo del proveedor no es deuda de la tienda; la ganancia liberada se revierte.' }
-  - { id: REJECTED, col: 1, row: 2, summary: 'Por definir: si el proveedor de productos niega la devolución, el comerciante la rechaza y la venta vuelve a su ventana hacia COMPLETED, o la absorbe y aprueba igual.' }
+  - { id: REQUESTED, col: 0, row: 1, initial: true, flags: [open], summary: 'Solicitada por el comprador. Merkaly gestiona la devolución con el proveedor de productos. "Aprobar reembolso" se habilita cuando el sistema registra que el proveedor reembolsó las compras de la venta (la confirmación entra sola: si AliExpress manda un aviso (push) que la indique, se usa ese; si no, providers la detecta al sincronizar el pedido del proveedor (el sandbox la simula)).' }
+  - { id: APPROVED, col: 1, row: 0, summary: 'Aprobada por el comerciante: reembolso total al comprador y la venta pasa a REFUNDED. El costo del proveedor no es deuda de la tienda; la ganancia liberada se revierte y la tarifa del proveedor de pagos del reembolso es deuda de la tienda.' }
+  - { id: REJECTED, col: 1, row: 2, summary: 'Negada por Merkaly porque el proveedor de productos negó la devolución, con el mismo motivo. El comprador ve ese motivo, sin mención al proveedor. La venta sigue su curso: la ventana de 7 días hacia COMPLETED se reanuda (si ya pasaron, se concluye en ese momento).' }
 transitions:
   - { from: REQUESTED, to: APPROVED, by: comerciante, trigger: 'Aprueba en el admin, con la devolución del proveedor de productos ya registrada' }
-  - { from: REQUESTED, to: REJECTED, by: comerciante, trigger: 'Por definir: el proveedor de productos negó la devolución' }
+  - { from: REQUESTED, to: REJECTED, by: providers, trigger: 'El proveedor de productos niega la devolución: Merkaly niega la solicitud con el mismo motivo' }

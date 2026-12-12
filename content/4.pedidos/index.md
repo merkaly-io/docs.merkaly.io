@@ -59,7 +59,7 @@ Un envío `PENDING` se ignora si otro ya se mueve. Un envío en `EXCEPTION` nunc
 
 Las acciones del comprador son idempotentes: un doble clic nunca reembolsa dos veces ni crea dos solicitudes. Cancelar antes de que Merkaly le pague al proveedor sigue reembolsando en el momento.
 
-Por definir ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)): cómo entra la confirmación de la devolución del proveedor de productos, y qué pasa con la solicitud si el proveedor la niega.
+La devolución del proveedor de productos se registra sola: con su aviso (push) si lo manda, o al sincronizar su pedido. Si el proveedor la niega, Merkaly niega la solicitud con el mismo motivo (el comprador lo ve sin mención al proveedor) y la venta retoma su ventana hacia `COMPLETED` ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)).
 
 ## Entidades
 

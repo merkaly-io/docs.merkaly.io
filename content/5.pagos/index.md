@@ -83,7 +83,7 @@ La plataforma devuelve el dinero al comprador en el momento cuando se cancela un
 | La ganancia sigue en su cuenta (dentro de los 30 días) | Se recupera revirtiendo la liberación, antes de reembolsar. |
 | La ganancia ya se transfirió a su banco | Igual se reembolsa: la plataforma absorbe lo que no se recupera y queda como deuda. |
 | La tarifa del proveedor de pagos del cobro reembolsado | Deuda de la tienda. |
-| Arrepentimiento dentro de los 7 días de la entrega | El comerciante aprueba el reembolso cuando el proveedor de productos ya devolvió lo que cobró: ese costo no es deuda de la tienda. Solo se le quita la ganancia liberada, como en cualquier reembolso (movimiento "Venta revertida"). Si el proveedor niega la devolución: por definir ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)). |
+| Arrepentimiento dentro de los 7 días de la entrega | El comerciante aprueba el reembolso cuando el proveedor de productos ya devolvió lo que cobró: ese costo no es deuda de la tienda. Se le quita la ganancia liberada, como en cualquier reembolso (movimiento "Venta revertida"), y la tarifa del proveedor de pagos del reembolso es deuda. Si el proveedor niega la devolución, Merkaly niega la solicitud con el mismo motivo y no se reembolsa nada ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)). |
 | Contracargo perdido | Deuda de la tienda. Un contracargo abierto o ganado no le cuesta nada. |
 | Reembolso de un boleto | El proveedor no puede reembolsarlo. El proceso está por definir. |
 

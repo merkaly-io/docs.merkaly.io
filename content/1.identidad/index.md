@@ -54,6 +54,7 @@ El registro, de punta a punta:
 - [Un solo rol por usuario](/identidad/decisiones/un-rol-por-usuario)
 - [Cambiar el subdominio no redirige](/identidad/decisiones/subdominio-sin-redireccion)
 - [Auth0 manda en la identidad de la tienda](/identidad/decisiones/auth0-fuente-de-verdad)
+- [Un solo nombre por persona](/identidad/decisiones/un-solo-nombre)
 
 ## En el código
 

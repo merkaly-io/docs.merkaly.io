@@ -157,6 +157,8 @@ El reembolso de una venta pagada:
 - [Planes Free y Variable, con tarifa de servicio](/pagos/decisiones/planes-free-y-variable) (lo que la tienda paga a Merkaly: suscripción con medidor y tarjeta guardada)
 - [El comprador paga la tarifa de procesamiento, en una sola línea Fee](/pagos/decisiones/comprador-paga-la-fee) (la comisión del proveedor de pagos, por método)
 - [La ganancia de la tienda sale al pagar y espera 30 días en su cuenta](/pagos/decisiones/ganancia-al-pagar) (la liberación al pagar y la reversa antes del reembolso)
+- [El plan y el modo de la tienda viven en el directorio](/pagos/decisiones/plan-y-modo-en-el-directorio)
+- [El medidor del plan solo recibe uso si los entornos coinciden](/pagos/decisiones/medidor-con-entornos-iguales)
 
 Reemplazadas, se conservan como historia:
 
@@ -166,6 +168,7 @@ Reemplazadas, se conservan como historia:
 - [Merkaly presta lo que falta de un reembolso](/pagos/decisiones/merkaly-presta-reembolsos)
 - [El split manda a la tienda solo su lucro](/pagos/decisiones/split-solo-el-lucro)
 - [Quién absorbe la tarifa del Pix en un reembolso](/pagos/decisiones/tarifa-en-reembolsos)
+- [El plan actual de la tienda vive en Auth0](/pagos/decisiones/plan-en-auth0)
 
 ## Por definir
 

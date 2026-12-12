@@ -1,0 +1,8 @@
+name: receita perdida
+type: concept
+domain: pagos
+summary: 'La tarifa de servicio de una venta pagada que volvió al comprador: venta cancelada, cobro reembolsado entero (hecho o por hacer) o contracargo perdido.'
+owner: api
+relations: [merkaly-revenue, pending-revenue, service-fee, refund, chargeback]
+details: 'No suma en la receita Merkaly; el cockpit la muestra aparte, restada. Un reembolso parcial no devuelve la tarifa de servicio, así que no la pierde.'
+source: api.merkaly.io src/application/dashboard/services/finance.period.service.ts

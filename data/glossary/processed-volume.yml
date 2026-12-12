@@ -1,0 +1,8 @@
+name: volumen procesado
+type: concept
+domain: pagos
+summary: 'Lo que pagaron los compradores en un período: la suma de los cobros online pagados en él, pase lo que pase después (reembolso o contracargo incluidos). Es la cifra principal del cockpit financiero del dashboard.'
+owner: api
+relations: [charge-split, merkaly-revenue, service-fee, processing-fee, merkaly-main-account, sale]
+details: 'Cada cobro se reparte con el mismo reparto del cobro que viaja en su metadata: la ganancia de las tiendas (se libera a sus cuentas), el costo del proveedor de productos (productos, flete e impuestos que Merkaly le paga), la tarifa de procesamiento (se la queda el proveedor de pagos) y la tarifa de servicio (de Merkaly). Las cuatro suman el volumen. Se fecha por el día en que se pagó el cobro y se compara con la ventana del mismo largo justo antes. El número de pedidos es la cantidad de cobros pagados (uno por venta) y el ticket medio es volumen dividido pedidos. Lo reembolsado no se resta del volumen: se ve en la receita perdida y en Em risco.'
+source: api.merkaly.io src/application/dashboard/services/finance.period.service.ts

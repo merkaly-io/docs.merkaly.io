@@ -1,7 +1,7 @@
 title: Se reporta el uso del plan Variable
 domain: pagos
 summary: Cuando una venta se concluye en una tienda VARIABLE (el comprador confirma o pasan 7 días desde la entrega), cada producto que todavía no contó en el mes suma una unidad en el medidor del proveedor de pagos, con un identificador que no se cuenta dos veces.
-order: 12
+order: 13
 map: money
 steps:
   - from: buyer

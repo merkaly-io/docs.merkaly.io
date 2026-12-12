@@ -1,7 +1,7 @@
 title: Factura del plan pagada o fallida
 domain: pagos
 summary: Al cierre de cada período el proveedor de pagos emite la factura del plan VARIABLE y la cobra a la tarjeta guardada. payments traduce el resultado y el api lo guarda para el admin y el dashboard.
-order: 13
+order: 14
 map: money
 steps:
   - node: stripe

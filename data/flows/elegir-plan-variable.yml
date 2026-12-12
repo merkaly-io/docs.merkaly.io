@@ -1,7 +1,7 @@
 title: La tienda pasa al plan Variable
 domain: pagos
 summary: El comerciante guarda una tarjeta y elige VARIABLE en el admin. El api suscribe la tienda en el proveedor de pagos, con un precio por uso atado al medidor.
-order: 11
+order: 12
 map: money
 steps:
   - from: merchant

@@ -53,6 +53,7 @@ Cómo se hablan los servicios de Merkaly. Cada servicio hace una sola cosa y los
 ## Decisiones
 
 - [webhooks es la puerta, sin exchange propio](/plataforma/decisiones/webhooks-puerta-sin-exchange)
+- [Un remitente de email por superficie](/plataforma/decisiones/remitentes-por-superficie)
 
 ## En el código
 

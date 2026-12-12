@@ -1,6 +1,6 @@
 title: Preparar la tienda para vender
 domain: tienda
-summary: Después del registro, el inicio del admin guía cuatro pasos. Los dos primeros (cuenta de pago y primer producto) son obligatorios; personalizar la tienda y la primera venta son opcionales. La tienda está lista cuando tiene productos activos y puede cobrar.
+summary: Después del registro, el inicio del admin guía cuatro pasos en este orden, primer producto, personalizar la tienda, cuenta de pago y primera venta. Primer producto y cuenta de pago son obligatorios; personalizar la tienda y la primera venta son opcionales. La tienda está lista cuando tiene productos activos y puede cobrar.
 order: 1
 map: store
 steps:
@@ -9,24 +9,24 @@ steps:
     kind: http
     label: /
     title: El comerciante llega al onboarding
-    description: www lo manda al inicio después de crear la tienda. Mientras falte uno de los dos primeros pasos, el inicio abre el asistente en vez del panel; se puede saltar y vuelve desde la tarjeta del inicio. Con los dos hechos, el inicio muestra el panel y la tarjeta ofrece personalizar y la primera venta como opcionales.
+    description: www lo manda al inicio después de crear la tienda. Mientras falte el primer producto o la cuenta de pago, el inicio abre el asistente en vez del panel; se puede saltar y vuelve desde la tarjeta del inicio. Con los dos hechos, el inicio muestra el panel y la tarjeta ofrece personalizar y la primera venta como opcionales.
+  - from: admin
+    to: api
+    kind: http
+    label: importar producto
+    title: Paso 1, el primer producto
+    description: Disponible desde el inicio. Lo detalla el flujo "Importar un producto". La cuenta del proveedor no es un paso; la gestiona Merkaly desde el dashboard y el comerciante nunca la ve.
   - from: admin
     to: api
     kind: http
     label: registrar la cuenta de pago
-    title: Paso 1, la cuenta de pago
-    description: Lo detalla el flujo "Abrir la cuenta de pago de la tienda".
+    title: Paso 3, la cuenta de pago
+    description: Se abre con un producto importado; personalizar la tienda (paso 2) es opcional y no la bloquea. Lo detalla el flujo "Abrir la cuenta de pago de la tienda".
   - from: api
     to: payments
     kind: http
     label: POST /accounts
     title: payments registra la cuenta de pago
-  - from: admin
-    to: api
-    kind: http
-    label: importar producto
-    title: Paso 2, el primer producto
-    description: Lo detalla el flujo "Importar un producto". La cuenta del proveedor no es un paso; la gestiona Merkaly desde el dashboard y el comerciante nunca la ve.
   - node: api
     kind: event
     label: readiness

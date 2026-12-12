@@ -123,6 +123,10 @@ En toda tienda, con cualquier plan, el comprador paga además la [tarifa de proc
 ::
 - **Variable**: R$ 10 por [producto único vendido](/glosario/unique-product-sold) en el mes. Una [suscripción](/glosario/billing-subscription) del proveedor de pagos con un [medidor](/glosario/billing-meter) suma las unidades y la [factura del plan](/glosario/billing-invoice) se cobra sola a la [tarjeta guardada](/glosario/card-on-file) de la tienda. La cuenta de pago de la tienda es también el cliente que paga.
 
+## Lo que ve Merkaly
+
+El [cockpit financiero](/pagos/cockpit-financiero) del dashboard junta, para un período, el [volumen procesado](/glosario/processed-volume), la [receita Merkaly](/glosario/merkaly-revenue) (realizada, a realizar y perdida, más los planes), el [dinero en riesgo](/glosario/money-at-risk) y la caja de la cuenta de la plataforma.
+
 ## Entidades
 
 Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteadas son de otro dominio.
@@ -159,6 +163,7 @@ El reembolso de una venta pagada:
 - [La ganancia de la tienda sale al pagar y espera 30 días en su cuenta](/pagos/decisiones/ganancia-al-pagar) (la liberación al pagar y la reversa antes del reembolso)
 - [El plan y el modo de la tienda viven en el directorio](/pagos/decisiones/plan-y-modo-en-el-directorio)
 - [El medidor del plan solo recibe uso si los entornos coinciden](/pagos/decisiones/medidor-con-entornos-iguales)
+- [La receita transaccional se realiza a los 7 días de la entrega](/pagos/decisiones/receita-realizada-a-los-7-dias) (propuesta, el cockpit financiero del dashboard)
 
 Reemplazadas, se conservan como historia:
 
@@ -186,6 +191,7 @@ Reemplazadas, se conservan como historia:
 | [Contrato de payments](/tecnico/payments/contract) | El contrato entre el api y payments: rutas HTTP, eventos y errores |
 | [Eventos de Stripe](/tecnico/webhooks/stripe) | Cómo entran los avisos del proveedor por webhooks |
 | [api.merkaly.io `src/tenant/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/settings) | Archivos `gateway.*`: la cuenta de pago de la tienda y el cliente HTTP de payments |
+| [api.merkaly.io `src/application/dashboard`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/application/dashboard) | Los reportes del dashboard, entre ellos el cockpit financiero |
 | [api.merkaly.io `src/tenant/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/finance) | Registros: pagos, reembolsos, transferencias al banco, contracargos y deudas (en migración) |
 
 ## Glosario

@@ -55,7 +55,7 @@ Un envío `PENDING` se ignora si otro ya se mueve. Un envío en `EXCEPTION` nunc
 | Solicitar reembolso | comprador | En pausa desde el 2026-12-12: el store no la ofrece y el api no tiene la ruta | Nada. Para devolver el producto o arrepentirse (CDC art. 49, 7 días desde la entrega), el comprador contacta a la tienda desde "Precisa de ajuda?" y el caso se atiende a mano ([decisión](/pedidos/decisiones/reembolso-tras-la-entrega-a-mano)). Cuando se retome, creará una [solicitud de reembolso](/glosario/refund-request) ([decisión en pausa](/pedidos/decisiones/reembolso-con-aprobacion)) |
 | Aprobar reembolso | comerciante, solo en el admin | En pausa con la solicitud de reembolso: hoy no existe | Cuando se retome: reembolso total al comprador y venta `REFUNDED` ([decisión en pausa](/pedidos/decisiones/reembolso-con-aprobacion)) |
 | Reintentar reembolso | comerciante, solo en el admin | Venta cancelada con el reembolso debido (`REFUND_PENDING` o `REFUND_DENIED`) | Vuelve a pedir ese reembolso; nunca crea uno nuevo. Tras pagarle al proveedor, el reembolso se atiende a mano ([decisión](/pedidos/decisiones/reembolso-tras-la-entrega-a-mano)) |
-| Corregir el destinatario | comprador (pedido propio del store) | Una compra de la venta `FAILED` porque el proveedor rechazó el CPF o el nombre (`PROVIDER_RECIPIENT_DOCUMENT_INVALID`) | Cambian solo el nombre completo y el CPF; la compra se vuelve a pedir sola. El comerciante no edita el destinatario ([decisión](/pedidos/decisiones/comprador-corrige-el-destinatario)) |
+| Corregir la entrega | comprador (pedido propio del store) | Una compra de la venta `FAILED` porque el proveedor rechazó el destinatario (`PROVIDER_RECIPIENT_DOCUMENT_INVALID`) o la dirección (`PROVIDER_ADDRESS_INVALID`), dentro de los 3 días del rechazo | Cambia solo lo rechazado (nombre completo y CPF, o la dirección); la compra se vuelve a pedir sola. Si vence el plazo, la venta se cancela con reembolso total. El comerciante no edita la entrega ([decisión](/pedidos/decisiones/comprador-corrige-la-entrega)) |
 | Confirmar recibido | comprador | `SHIPPED`, o `DELIVERED` dentro de los 7 días si todavía no confirmó | Envíos entregados por el comprador; venta `COMPLETED` (cierra la ventana de 7 días) |
 | Marcar entregado | nadie | | No existe: ver la [decisión](/pedidos/decisiones/sin-entregado-manual) |
 
@@ -99,7 +99,7 @@ La compra automática, paso a paso:
 - [El comprador confirma la recepción paquete por paquete](/pedidos/decisiones/recepcion-por-paquete)
 - [El reembolso después de la entrega se solicita y el comerciante lo aprueba](/pedidos/decisiones/reembolso-con-aprobacion) (en pausa)
 - [Reembolso tras la entrega, solo a mano por ahora](/pedidos/decisiones/reembolso-tras-la-entrega-a-mano)
-- [Solo el comprador corrige el destinatario rechazado](/pedidos/decisiones/comprador-corrige-el-destinatario)
+- [Solo el comprador corrige los datos de entrega rechazados](/pedidos/decisiones/comprador-corrige-la-entrega)
 
 ## En el código
 

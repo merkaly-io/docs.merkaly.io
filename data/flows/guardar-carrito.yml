@@ -25,7 +25,7 @@ steps:
     kind: reply
     label: carrito
     title: La tienda lo pone en el navegador
-    description: 'Reemplaza la copia local, con dos excepciones: si quedaron cambios sin guardar de una visita anterior gana la copia local, y si el comprador llenó un carrito antes de iniciar sesión se juntan las líneas de los dos (la cantidad local gana).'
+    description: 'Reemplaza la copia local, con dos excepciones: si quedaron cambios sin guardar de una visita anterior gana la copia local, y si el comprador llenó un carrito antes de iniciar sesión se juntan las líneas de los dos (la cantidad local gana). Una línea de la copia local que el api dejó fuera se revisa contra el catálogo: si la tienda ya no la vende queda en el carrito marcada como no disponible hasta que el comprador la quite; si se sigue vendiendo, se quitó en otro navegador y desaparece.'
   - from: buyer
     to: store
     kind: http

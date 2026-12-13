@@ -10,3 +10,4 @@ states:
 transitions:
   - { from: PENDING, to: SUCCEEDED, by: stripe, trigger: 'El reembolso llega (payment.refund.succeeded)' }
   - { from: PENDING, to: FAILED, by: stripe, trigger: 'El reembolso falla (payment.refund.failed)' }
+  - { from: SUCCEEDED, to: FAILED, by: stripe, trigger: 'El proveedor lo falla días después de completarlo (payment.refund.failed): el dinero no llegó al comprador. Vuelve a estar debido, el admin lo ve y lo reintenta' }

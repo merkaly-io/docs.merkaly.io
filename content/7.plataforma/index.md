@@ -54,6 +54,7 @@ Cómo se hablan los servicios de Merkaly. Cada servicio hace una sola cosa y los
 
 - [webhooks es la puerta, sin exchange propio](/plataforma/decisiones/webhooks-puerta-sin-exchange)
 - [Un remitente de email por superficie](/plataforma/decisiones/remitentes-por-superficie)
+- [Toda operación se hace en Merkaly](/plataforma/decisiones/operaciones-solo-en-merkaly) (nunca en el panel de Stripe ni de otro tercero)
 
 ## En el código
 

@@ -167,6 +167,7 @@ El reembolso de una venta pagada:
 - [Un cobro que llega disputado retiene la venta](/pagos/decisiones/cobro-disputado-retiene-la-venta) (el contracargo antes de confirmar el pago)
 - [Un cobro reembolsado antes de confirmar el pago cancela la venta](/pagos/decisiones/cobro-reembolsado-cancela-la-venta) (el reembolso en el proveedor antes de confirmar el pago)
 - [Toda operación se hace en Merkaly](/plataforma/decisiones/operaciones-solo-en-merkaly) (un reembolso en el panel de Stripe no se aplica a la venta)
+- [Los intentos de pago fallidos quedan en el historial de la venta](/pagos/decisiones/intentos-fallidos-en-el-historial) (la tarjeta rechazada o la autenticación fallida, sin datos de la tarjeta)
 
 Reemplazadas, se conservan como historia:
 

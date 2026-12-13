@@ -9,7 +9,7 @@ steps:
     kind: http
     label: Confirmar recebimento
     title: El comprador confirma, o termina la ventana
-    description: El comprador confirma que recibió, o llega order.sale.completion.due a los 7 días de la entrega (merkaly.api-completion). Con un reembolso pedido dentro de la ventana la venta ya está cancelada y nunca se concluye.
+    description: El comprador confirma que recibió, o llega order.sale.completion.due a los 7 días de la entrega (merkaly.api-completion). Una venta cancelada nunca se concluye; el arrepentimiento después de la entrega se atiende a mano fuera de la plataforma.
     term: order-sale-completion-due
   - node: api
     kind: command

@@ -39,7 +39,7 @@ steps:
     kind: http
     label: POST /releases
     title: El api pide la liberación
-    description: 'Con la referencia organización, venta y pago: repetir el pedido no libera dos veces.'
+    description: 'Con la referencia organización, venta y pago más el número de intento: repetir el pedido no libera dos veces. Si el proveedor la rechaza seguro (cuenta no lista o no encontrada, sin saldo), el siguiente intento lleva otro número y puede salir con otro monto u otra cuenta.'
     term: payment-release-create
   - from: payments
     to: stripe

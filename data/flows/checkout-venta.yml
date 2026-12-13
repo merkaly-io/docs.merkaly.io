@@ -66,9 +66,9 @@ steps:
   - from: store
     to: api
     kind: http
-    label: POST /store/account/orders (checkoutKey, quotedTotal, method, shippingOptions)
+    label: POST /store/account/orders (idempotencyKey, quotedTotal, method, shippingOptions)
     title: El comprador elige cómo pagar y confirma
-    description: 'El método de pago se elige dentro del checkout, solo entre los que la tienda ofrece. Con tarjeta, los datos se cargan ahí mismo. El pedido lleva la llave del checkout (una por cada vez que el comprador lo abre), el total que vio, el método y las opciones de envío elegidas. Si esa llave ya creó una venta del comprador (un reintento tras un corte o un 504), el api responde esa venta con su cobro vigente y no crea otra ni recotiza. Si no, recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin cuenta de pagos lista o sin ninguna cuenta del pool de Merkaly que pueda cotizar), 503 STORE_NOT_SELLING antes de escribir nada. Un método que la tienda no ofrece, o un boleto sin la dirección completa, responde 422 y no crea nada.'
+    description: 'El método de pago se elige dentro del checkout, solo entre los que la tienda ofrece. Con tarjeta, los datos se cargan ahí mismo. El pedido lleva la llave de idempotencia del checkout (idempotencyKey, una por cada vez que el comprador lo abre), el total que vio, el método y las opciones de envío elegidas. Si esa llave ya creó una venta del comprador (un reintento tras un corte o un 504), el api responde esa venta con su cobro vigente y no crea otra ni recotiza. Si no, recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin cuenta de pagos lista o sin ninguna cuenta del pool de Merkaly que pueda cotizar), 503 STORE_NOT_SELLING antes de escribir nada. Un método que la tienda no ofrece, o un boleto sin la dirección completa, responde 422 y no crea nada.'
   - node: api
     kind: error
     label: '409 si la opción ya no existe'

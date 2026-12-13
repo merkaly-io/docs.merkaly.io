@@ -100,6 +100,7 @@ La compra automática, paso a paso:
 - [El reembolso después de la entrega se solicita y el comerciante lo aprueba](/pedidos/decisiones/reembolso-con-aprobacion) (en pausa)
 - [Reembolso tras la entrega, solo a mano por ahora](/pedidos/decisiones/reembolso-tras-la-entrega-a-mano)
 - [Solo el comprador corrige los datos de entrega rechazados](/pedidos/decisiones/comprador-corrige-la-entrega)
+- [El historial de la venta dice quién confirmó la recepción](/pedidos/decisiones/historial-de-la-recepcion) (el comprador o el plazo automático)
 
 ## En el código
 

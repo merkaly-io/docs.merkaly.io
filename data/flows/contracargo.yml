@@ -31,14 +31,14 @@ steps:
     kind: event
     label: DISPUTED + OPEN
     title: Pago en disputa, contracargo abierto
-    description: El dinero en disputa sale del saldo de la plataforma. La tienda todavía no debe nada.
+    description: 'El dinero en disputa sale del saldo de la plataforma. La tienda todavía no debe nada. Mientras siga abierta no se le pide al proveedor, ni automático ni a mano (409); lo que ya se le pidió sigue.'
     term: chargeback
   - from: api
     to: admin
     kind: reply
     label: PAYMENT_DISPUTED
     title: El admin pide pruebas
-    description: Pruebas de entrega, antes de la fecha límite.
+    description: 'Pruebas de entrega, antes de la fecha límite. El próximo paso de la venta es "Aguardando a contestação", sin botón de pedir al proveedor.'
     term: sale-attention
   - from: api
     to: payments
@@ -56,7 +56,7 @@ steps:
     kind: reply
     label: WON → PAID
     title: Si gana
-    description: 'El pago vuelve a pagado. La tienda no debe nada. Una venta retenida recién ahora se pide al proveedor y libera la ganancia.'
+    description: 'El pago vuelve a pagado. La tienda no debe nada. Una venta retenida recién ahora se pide al proveedor y libera la ganancia. Si quedó una compra sin pedir, el comerciante la pide desde el admin.'
   - node: api
     kind: error
     label: LOST → deuda

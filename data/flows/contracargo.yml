@@ -45,7 +45,7 @@ steps:
     kind: http
     label: POST /disputes/:dispute/evidence
     title: Se mandan las pruebas
-    description: Un texto y hasta 3 archivos. El envío es definitivo, una sola vez por disputa.
+    description: 'Un texto y hasta 3 archivos, desde el admin y nunca en el panel del proveedor de pagos (Toda operación se hace en Merkaly). El envío es definitivo, una sola vez por disputa.'
   - from: payments
     to: api
     kind: event

@@ -24,6 +24,7 @@ Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuel
 - El [api](/glosario/api) guarda todos los registros y las reglas. Solo [payments](/glosario/payments) habla con el proveedor, y no guarda estado.
 - El comprador nunca ve el nombre del proveedor de pagos. El comerciante lo ve solo en la ventana de prueba de vida del proveedor y en los enlaces a sus términos que muestra el formulario; los textos propios de Merkaly no lo nombran. Donde hay que nombrarlo, es [Stripe](/glosario/stripe).
 - El estado del pago es consecuencia del estado de la venta: lo mueven los flujos de la venta, nunca una persona.
+- Toda operación se hace en Merkaly, nunca en el panel de Stripe. Un reembolso hecho ahí no se aplica a la venta y se corrige a mano ([decisión](/plataforma/decisiones/operaciones-solo-en-merkaly)).
 - El dinero siempre va en centavos enteros, en BRL.
 
 ## El camino del dinero
@@ -165,6 +166,7 @@ El reembolso de una venta pagada:
 - [La receita transaccional se realiza a los 7 días de la entrega](/pagos/decisiones/receita-realizada-a-los-7-dias) (propuesta, el cockpit financiero del dashboard)
 - [Un cobro que llega disputado retiene la venta](/pagos/decisiones/cobro-disputado-retiene-la-venta) (el contracargo antes de confirmar el pago)
 - [Un cobro reembolsado antes de confirmar el pago cancela la venta](/pagos/decisiones/cobro-reembolsado-cancela-la-venta) (el reembolso en el proveedor antes de confirmar el pago)
+- [Toda operación se hace en Merkaly](/plataforma/decisiones/operaciones-solo-en-merkaly) (un reembolso en el panel de Stripe no se aplica a la venta)
 
 Reemplazadas, se conservan como historia:
 

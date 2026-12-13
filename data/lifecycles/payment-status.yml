@@ -11,10 +11,10 @@ states:
   - { id: REFUND_PROCESSING, col: 3, row: 0, summary: 'El reembolso se pidió; el dinero todavía no volvió al comprador.' }
   - { id: REFUND_DENIED, col: 3, row: 1, summary: 'El reembolso falló en el proveedor de pagos. Sigue debido al comprador; el admin lo marca y lo puede reintentar.' }
   - { id: REFUNDED, col: 4, row: 1, summary: 'Reembolsado por completo.' }
-  - { id: DISPUTED, col: 2, row: 2, term: chargeback, summary: 'El comprador abrió un contracargo. Golpea a la plataforma.' }
+  - { id: DISPUTED, col: 2, row: 2, term: chargeback, summary: 'El comprador abrió un contracargo. Golpea a la plataforma. Si el cobro llegó disputado antes de confirmar el pago, la venta queda retenida: sin compra al proveedor ni liberación.' }
   - { id: CHARGED_BACK, col: 3, row: 2, summary: 'Contracargo perdido: queda como deuda de la tienda.' }
 transitions:
-  - { from: PENDING, to: PAID, by: payments, trigger: 'El cobro se paga (payment.charge.paid) y el api lo relee' }
+  - { from: PENDING, to: PAID, by: payments, trigger: 'El cobro se paga (payment.charge.paid) y el api lo relee. Si el cobro ya llega disputado, pasa enseguida a DISPUTED en el mismo paso' }
   - { from: PENDING, to: CANCELLED, trigger: 'Se cancela la venta sin pagar' }
   - { from: PAID, to: REFUND_PENDING, trigger: 'Se cancela la venta pagada' }
   - { from: REFUND_PENDING, to: REFUND_PROCESSING, by: payments, trigger: 'La plataforma emite el reembolso, en el momento' }
@@ -22,5 +22,5 @@ transitions:
   - { from: REFUND_PROCESSING, to: REFUND_DENIED, by: payments, trigger: 'El reembolso falla (payment.refund.failed)' }
   - { from: REFUND_DENIED, to: REFUND_PROCESSING, by: payments, trigger: 'El admin reintenta' }
   - { from: PAID, to: DISPUTED, by: payments, trigger: 'Se abre un contracargo (payment.dispute.opened)' }
-  - { from: DISPUTED, to: PAID, by: payments, trigger: 'Contracargo ganado (payment.dispute.closed)' }
-  - { from: DISPUTED, to: CHARGED_BACK, by: payments, trigger: 'Contracargo perdido (payment.dispute.closed)' }
+  - { from: DISPUTED, to: PAID, by: payments, trigger: 'Contracargo ganado (payment.dispute.closed). Una venta retenida recién entonces se pide al proveedor y libera la ganancia' }
+  - { from: DISPUTED, to: CHARGED_BACK, by: payments, trigger: 'Contracargo perdido (payment.dispute.closed). Una venta retenida se cancela' }

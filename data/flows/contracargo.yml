@@ -24,6 +24,11 @@ steps:
     term: payment-dispute-opened
   - node: api
     kind: event
+    label: pago pendiente → retenida
+    title: Si el pago todavía no estaba confirmado
+    description: 'El cobro llegó disputado antes de verse pagado. El api relee el cobro y confirma la venta igual, pero retenida: sin compra al proveedor ni liberación hasta resolver la disputa. Da lo mismo qué aviso llegue primero.'
+  - node: api
+    kind: event
     label: DISPUTED + OPEN
     title: Pago en disputa, contracargo abierto
     description: El dinero en disputa sale del saldo de la plataforma. La tienda todavía no debe nada.
@@ -51,10 +56,10 @@ steps:
     kind: reply
     label: WON → PAID
     title: Si gana
-    description: El pago vuelve a pagado. La tienda no debe nada.
+    description: 'El pago vuelve a pagado. La tienda no debe nada. Una venta retenida recién ahora se pide al proveedor y libera la ganancia.'
   - node: api
     kind: error
     label: LOST → deuda
     title: Si pierde
-    description: 'El dinero volvió al comprador y el monto queda como deuda de la tienda. Vale igual si el contracargo llegó antes de la entrega. Si ya se compró al proveedor de productos, el admin lo marca: el pedido sigue.'
+    description: 'El dinero volvió al comprador y el monto queda como deuda de la tienda. Vale igual si el contracargo llegó antes de la entrega. Una venta retenida se cancela: no hubo compra al proveedor ni liberación. Si ya se compró al proveedor de productos, el admin lo marca: el pedido sigue.'
     term: debt

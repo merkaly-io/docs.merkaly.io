@@ -37,7 +37,7 @@ La primera regla que se cumple gana.
 | `AWAITING_PAYMENT` | El pago no está pagado (ni en disputa). |
 | `DELIVERED` | Sin compras vivas y todos los envíos del comerciante entregados. |
 | `PROVIDER_CANCELLED` | Sin compras vivas y una compra ya pedida fue cancelada por el proveedor. |
-| `TO_ORDER` | Pagada, sin compra viva pedida todavía (ninguna, o todas `TO_PLACE` o `FAILED`). |
+| `TO_ORDER` | Pagada, sin compra viva pedida todavía (ninguna, o todas `TO_PLACE` o `FAILED`). Si el cobro llegó con un contracargo antes de confirmar el pago, queda retenida en `TO_ORDER` hasta resolver la disputa ([decisión](/pagos/decisiones/cobro-disputado-retiene-la-venta)). |
 | `DELIVERED` | El proveedor informa recibidas todas las compras vivas (`DELIVERED`), o todas salieron del proveedor (`SHIPPED` o `DELIVERED`) y cada envío con seguimiento está entregado. |
 | `COMPLETED` | Entregada (cualquiera de las dos reglas de `DELIVERED`) y además el comprador confirmó que recibió, o pasaron 7 días desde la entrega con el pago pagado y sin reembolso ni solicitud de reembolso abiertos (una solicitud abierta suspende la ventana). Final. |
 | `SHIPPED` | Todas las compras vivas salieron del proveedor (`SHIPPED` o `DELIVERED`) y cada envío está en tránsito o entregado. |

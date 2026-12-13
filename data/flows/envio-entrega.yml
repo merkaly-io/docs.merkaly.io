@@ -84,11 +84,11 @@ steps:
     kind: reply
     label: liberación
     title: La ganancia del paquete se libera
-    description: Cuando el proveedor avisa que un paquete se entregó, la ganancia de la tienda de ese paquete pasa a su cuenta de pago en el momento. Lo detalla el flujo "Liberar la ganancia de un paquete" de Pagos. Desde la entrega corren 7 días para que el comprador solicite el reembolso.
+    description: Cuando el proveedor avisa que un paquete se entregó, la ganancia de la tienda de ese paquete pasa a su cuenta de pago en el momento. Lo detalla el flujo "Liberar la ganancia de un paquete" de Pagos. Desde la entrega corren 7 días para que el comprador confirme o se arrepienta (el arrepentimiento hoy se atiende a mano).
     term: release
   - node: api
     kind: event
     label: order.sale.completion.due
     title: A los 7 días la venta se concluye sola
-    description: Al pasar a DELIVERED el api deja un aviso diferido en merkaly.api-completion.delay hasta el fin de la ventana, que cierra a los 7 días de la última entrega que el comprador no confirmó (si confirma un paquete, la ventana se acorta). Al llegar, la venta entregada y pagada pasa a COMPLETED; con una solicitud de reembolso abierta espera a que se resuelva (aprobada pasa a REFUNDED), y en disputa espera a que se resuelva. Lo concluido cuenta para el plan Variable.
+    description: Al pasar a DELIVERED el api deja un aviso diferido en merkaly.api-completion.delay hasta el fin de la ventana, que cierra a los 7 días de la última entrega que el comprador no confirmó (si confirma un paquete, la ventana se acorta). Al llegar, la venta entregada y pagada pasa a COMPLETED; en disputa espera a que se resuelva. Lo concluido cuenta para el plan Variable.
     term: order-sale-completion-due

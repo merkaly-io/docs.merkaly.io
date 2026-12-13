@@ -10,7 +10,7 @@ states:
   - { id: REFUND_PENDING, col: 2, row: 0, summary: 'Reembolso debido: todavía no se pidió o no se pudo pedir. También un boleto pagado, que no se reembolsa por el proveedor (proceso por definir).' }
   - { id: REFUND_PROCESSING, col: 3, row: 0, summary: 'El reembolso se pidió; el dinero todavía no volvió al comprador.' }
   - { id: REFUND_DENIED, col: 3, row: 1, summary: 'El reembolso falló en el proveedor de pagos. Sigue debido al comprador; el admin lo marca y lo puede reintentar.' }
-  - { id: REFUNDED, col: 4, row: 1, summary: 'Reembolsado por completo.' }
+  - { id: REFUNDED, col: 4, row: 1, summary: 'Reembolsado por completo. Solo vuelve a REFUND_DENIED si el proveedor falla el reembolso después de completarlo.' }
   - { id: DISPUTED, col: 2, row: 2, term: chargeback, summary: 'El comprador abrió un contracargo. Golpea a la plataforma. Si el cobro llegó disputado antes de confirmar el pago, la venta queda retenida: sin compra al proveedor ni liberación.' }
   - { id: CHARGED_BACK, col: 3, row: 2, summary: 'Contracargo perdido: queda como deuda de la tienda.' }
 transitions:
@@ -21,6 +21,7 @@ transitions:
   - { from: REFUND_PROCESSING, to: REFUNDED, by: payments, trigger: 'El reembolso llega (payment.refund.succeeded)' }
   - { from: REFUND_PROCESSING, to: REFUND_DENIED, by: payments, trigger: 'El reembolso falla (payment.refund.failed)' }
   - { from: REFUND_DENIED, to: REFUND_PROCESSING, by: payments, trigger: 'El admin reintenta' }
+  - { from: REFUNDED, to: REFUND_DENIED, by: payments, trigger: 'El reembolso que había llegado falla días después en el proveedor (payment.refund.failed). Sigue debido al comprador' }
   - { from: PAID, to: DISPUTED, by: payments, trigger: 'Se abre un contracargo (payment.dispute.opened)' }
   - { from: DISPUTED, to: PAID, by: payments, trigger: 'Contracargo ganado (payment.dispute.closed). Una venta retenida recién entonces se pide al proveedor y libera la ganancia' }
   - { from: DISPUTED, to: CHARGED_BACK, by: payments, trigger: 'Contracargo perdido (payment.dispute.closed). Una venta retenida se cancela' }

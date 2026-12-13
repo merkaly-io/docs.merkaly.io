@@ -34,7 +34,7 @@ transitions:
   - { from: DELIVERED, to: COMPLETED, trigger: 'Pasan 7 días desde la última entrega que el comprador no confirmó, con el pago pagado y sin reembolso ni solicitud de reembolso abiertos (una solicitud abierta suspende la ventana; si se cierra sin devolver el dinero, se concluye en ese momento o al cumplirse los 7 días; en disputa espera a que se resuelva)' }
   - { from: ORDERED, to: PROVIDER_CANCELLED, by: aliexpress, trigger: 'El proveedor cancela todo y la cancelación automática falla' }
   - { from: PROVIDER_CANCELLED, to: CANCELLED, trigger: 'El comerciante cancela y reembolsa' }
-  - { from: PROVIDER_CANCELLED, to: TO_ORDER, trigger: 'El comerciante vuelve a comprar (compra nueva)' }
+  - { from: PROVIDER_CANCELLED, to: TO_ORDER, trigger: 'El comerciante vuelve a comprar (compra nueva, sin las unidades ya reembolsadas)' }
   - { from: TO_ORDER, to: CANCELLED, trigger: 'Cancelan y se reembolsa todo, hay reembolso o contracargo sin compra pagada, o vencen los 3 días para que el comprador corrija la entrega que el proveedor rechazó (al leer el pedido, cancelledBy CORRECTION_EXPIRY, con reembolso total)' }
   - { from: TO_PAY, to: CANCELLED, trigger: 'Cancelan: la compra sin pagar se cancela y el pago se reembolsa' }
   - { from: ORDERED, to: CANCELLED, by: aliexpress, trigger: 'El proveedor cancela la única compra viva: se cancela y reembolsa' }

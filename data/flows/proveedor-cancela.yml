@@ -53,7 +53,7 @@ steps:
     kind: event
     label: CANCELLED (PROVIDER)
     title: Todos los pedidos cancelados
-    description: La compra queda CANCELLED. Si era la única viva, la venta se cancela por el mismo camino que la del comerciante y reembolsa lo que queda (nunca más de lo pagado).
+    description: La compra queda CANCELLED. Si era la única viva, la venta se cancela por el mismo camino que la del comerciante y reembolsa lo que queda (nunca más de lo pagado), incluidos los reembolsos de ítems que siguen debidos.
     term: sale-status-cancelled
   - node: api
     kind: error

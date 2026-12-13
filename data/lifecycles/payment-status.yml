@@ -15,7 +15,7 @@ states:
   - { id: CHARGED_BACK, col: 3, row: 2, summary: 'Contracargo perdido: queda como deuda de la tienda.' }
 transitions:
   - { from: PENDING, to: PAID, by: payments, trigger: 'El cobro se paga (payment.charge.paid) y el api lo relee. Si el cobro ya llega disputado, pasa enseguida a DISPUTED en el mismo paso' }
-  - { from: PENDING, to: CANCELLED, trigger: 'Se cancela la venta sin pagar' }
+  - { from: PENDING, to: CANCELLED, trigger: 'Se cancela la venta sin pagar. También si su cobro llega reembolsado por completo antes de confirmarse: el dinero ya volvió y la venta se cancela sola (cancelledBy CHARGE_REFUNDED)' }
   - { from: PAID, to: REFUND_PENDING, trigger: 'Se cancela la venta pagada' }
   - { from: REFUND_PENDING, to: REFUND_PROCESSING, by: payments, trigger: 'La plataforma emite el reembolso, en el momento' }
   - { from: REFUND_PROCESSING, to: REFUNDED, by: payments, trigger: 'El reembolso llega (payment.refund.succeeded)' }

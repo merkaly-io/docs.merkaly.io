@@ -45,7 +45,7 @@ states:
     term: charge-status-refunded
     col: 2
     row: 0
-    summary: Reembolsado por completo.
+    summary: 'Reembolsado por completo. Si llega así antes de confirmar el pago, nunca lo confirma: la venta se cancela.'
   - id: DISPUTED
     term: charge-status-disputed
     col: 2
@@ -80,6 +80,10 @@ transitions:
     to: DISPUTED
     by: stripe
     trigger: 'El cobro llega con un contracargo antes de verse pagado: el api lo toma como pagado y retiene la venta hasta resolver la disputa'
+  - from: PENDING
+    to: REFUNDED
+    by: stripe
+    trigger: 'El cobro se reembolsa en el proveedor de pagos antes de que el api vea el pago (payment.refund.succeeded de un reembolso hecho en el panel, o una lectura): la venta se cancela sola (cancelledBy CHARGE_REFUNDED)'
   - from: DISPUTED
     to: PAID
     by: stripe

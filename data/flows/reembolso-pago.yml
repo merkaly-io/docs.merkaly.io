@@ -58,12 +58,6 @@ steps:
     description: El pago pasa a reembolsado. Si el proveedor no lo puede completar llega payment.refund.failed y el reembolso sigue debido.
     term: payment-refund-succeeded
   - node: api
-    kind: reply
-    label: baja la deuda
-    title: Si el proveedor de productos devuelve el costo
-    description: Un reembolso posterior del proveedor de productos por el costo de una compra cancela la parte del costo de una deuda de la tienda, si la hay. Hoy ningún caso vigente deja esa deuda (ver Deuda de la tienda).
-    term: debt
-  - node: api
     kind: error
     label: arrepentimiento
     title: Arrepentimiento después de la entrega

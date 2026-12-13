@@ -1,7 +1,7 @@
 name: DISPUTED
 type: status
 domain: pagos
-summary: 'El comprador abrió un contracargo sobre el cobro.'
+summary: 'El comprador abrió un contracargo sobre el cobro. Para el api el cobro está pagado: si llega así antes de confirmar el pago, la venta se confirma retenida.'
 owner: payments
 relations: [payment-charge, chargeback, payment-dispute-opened]
 source: payments.merkaly.io src/contract

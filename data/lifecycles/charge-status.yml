@@ -50,7 +50,7 @@ states:
     term: charge-status-disputed
     col: 2
     row: 2
-    summary: El comprador abrió un contracargo.
+    summary: 'El comprador abrió un contracargo. También cuenta como pagado: si llega así antes de confirmar el pago, la venta se confirma retenida.'
 transitions:
   - from: PENDING
     to: PAID
@@ -76,6 +76,10 @@ transitions:
     to: DISPUTED
     by: stripe
     trigger: 'El comprador abre un contracargo (payment.dispute.opened)'
+  - from: PENDING
+    to: DISPUTED
+    by: stripe
+    trigger: 'El cobro llega con un contracargo antes de verse pagado: el api lo toma como pagado y retiene la venta hasta resolver la disputa'
   - from: DISPUTED
     to: PAID
     by: stripe

@@ -93,7 +93,7 @@ steps:
     kind: error
     label: PROVIDER_ORDER_FAILED
     title: ¿Y si AliExpress rechaza el token o al comprador?
-    description: No se arreglan reintentando. providers los responde con códigos propios (ACCESS_DENIED, RECIPIENT_DOCUMENT_INVALID, ADDRESS_INVALID). Un token rechazado deja la cuenta vencida y Merkaly la reconecta desde el dashboard; el comerciante solo ve que Merkaly ya fue avisada. Si es del comprador (CPF que no coincide con el nombre, dirección inválida), el error queda en la compra, el admin lo marca y el comerciante lo corrige y pide de nuevo con el botón.
+    description: No se arreglan reintentando. providers los responde con códigos propios (ACCESS_DENIED, RECIPIENT_DOCUMENT_INVALID, ADDRESS_INVALID). Un token rechazado deja la cuenta vencida y Merkaly la reconecta desde el dashboard; el comerciante solo ve que Merkaly ya fue avisada. Si AliExpress rechaza el destinatario (CPF y nombre) o la dirección, solo el comprador lo corrige desde su pedido en el store, en 3 días, y la compra se vuelve a pedir sola; mientras tanto el admin espera al comprador y no ofrece pedirla de nuevo. Si el plazo vence, la venta se cancela con reembolso total (ver El comprador corrige la entrega).
     term: sale-attention
   - from: aliexpress
     to: providers

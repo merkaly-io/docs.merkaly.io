@@ -1,7 +1,7 @@
 name: payment.charge.failed
 type: event
 domain: pagos
-summary: 'El pago del cobro no pasó.'
+summary: 'El pago del cobro no pasó. El api relee el cobro y anota el intento fallido en el historial de la venta, sin datos de la tarjeta.'
 owner: payments
 relations: [merkaly-payments-charges, payment-charge, charge-status-failed]
 source: payments.merkaly.io src/contract

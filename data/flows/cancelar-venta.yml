@@ -39,7 +39,7 @@ steps:
     kind: http
     label: POST /refunds
     title: Pide el reembolso
-    description: Después del commit. La plataforma lo emite en el momento; lo detalla el flujo "Reembolsar un pago" de Pagos.
+    description: 'Después del commit. Devuelve lo que queda del pago, incluidos los reembolsos de ítems que el proveedor canceló y siguen debidos (PENDING o DENIED): el reembolso total los reemplaza y nadie los vuelve a pedir. La plataforma lo emite en el momento; lo detalla el flujo "Reembolsar un pago" de Pagos.'
     term: payment-refund-create
   - from: payments
     to: api

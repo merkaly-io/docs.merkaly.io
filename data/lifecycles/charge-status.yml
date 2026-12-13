@@ -50,7 +50,7 @@ states:
     term: charge-status-disputed
     col: 2
     row: 2
-    summary: 'El comprador abrió un contracargo. También cuenta como pagado: si llega así antes de confirmar el pago, la venta se confirma retenida.'
+    summary: 'El comprador abrió un contracargo, abierto o perdido. Si se gana, vuelve a PAID. El resultado se lee en el contracargo (OPEN, UNDER_REVIEW, WON, LOST), no en el cobro. También cuenta como pagado: si llega así antes de confirmar el pago, la venta se confirma retenida.'
 transitions:
   - from: PENDING
     to: PAID

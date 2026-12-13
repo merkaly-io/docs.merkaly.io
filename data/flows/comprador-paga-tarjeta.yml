@@ -60,7 +60,7 @@ steps:
     kind: http
     label: confirma la tarjeta
     title: El comprador confirma en su navegador
-    description: Los datos de la tarjeta van del navegador al proveedor. Nunca pasan por el api. Si la rechazan, la venta sigue esperando el pago y el comprador reintenta desde la página del pedido (POST /account/orders/:id/charges, con el mismo método).
+    description: Los datos de la tarjeta van del navegador al proveedor. Nunca pasan por el api. Si la rechazan, la venta sigue esperando el pago y el comprador reintenta desde la página del pedido (POST /account/orders/:id/charges, con el mismo método). Cada intento fallido (payment.charge.failed) queda en el historial de la venta que ve el comerciante.
   - from: stripe
     to: webhooks
     kind: http

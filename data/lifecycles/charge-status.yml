@@ -59,7 +59,7 @@ transitions:
   - from: PENDING
     to: FAILED
     by: stripe
-    trigger: 'El pago no pasa (payment.charge.failed)'
+    trigger: 'El pago no pasa (payment.charge.failed): el intento queda en el historial de la venta'
   - from: PENDING
     to: EXPIRED
     by: stripe

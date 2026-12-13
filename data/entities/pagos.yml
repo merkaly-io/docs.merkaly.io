@@ -55,6 +55,8 @@ entities:
         note: el cobro vigente, con su único estado
       - name: attempts
         note: cada cobro, del más viejo al más nuevo
+      - name: failures
+        note: cada intento de pago fallido (cobro y fecha), sin datos de la tarjeta
       - name: split.lines
         note: la ganancia de la tienda por línea (variante y ganancia)
   - id: refund

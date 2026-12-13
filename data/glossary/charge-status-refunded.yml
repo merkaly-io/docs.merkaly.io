@@ -1,7 +1,7 @@
 name: REFUNDED
 type: status
 domain: pagos
-summary: 'Reembolsado por completo. Un reembolso parcial no cambia el estado.'
+summary: 'Reembolsado por completo. Un reembolso parcial no cambia el estado. Si el api lo ve así antes de confirmar el pago, la venta se cancela (cancelledBy CHARGE_REFUNDED).'
 owner: payments
 relations: [payment-charge, refund, payment-refund-succeeded]
 source: payments.merkaly.io src/contract

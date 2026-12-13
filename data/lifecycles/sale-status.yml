@@ -20,10 +20,10 @@ states:
   - { id: COMPLETED, col: 5, row: 1, term: sale-status-completed, summary: 'Final: cada paquete está confirmado, por el comprador o porque pasaron 7 días desde su entrega, con el pago pagado. Cierra el reembolso del comprador y cuenta para el plan Variable.' }
   - { id: REFUNDED, col: 5, row: 2, term: sale-status-refunded, summary: 'En pausa con la solicitud de reembolso desde el 2026-12-12: hoy ninguna venta llega acá. Final: el comerciante aprobó la solicitud de reembolso, con la devolución del proveedor de productos ya registrada, y el comprador recibió todo lo que pagó. Se ve como "Reembolsado", no como cancelada.' }
   - { id: PROVIDER_CANCELLED, col: 2, row: 2, flags: [action, cancellable], term: sale-status-supplier-cancelled, summary: 'El proveedor canceló y la cancelación automática de la venta falló.' }
-  - { id: CANCELLED, col: 1, row: 3, term: sale-status-cancelled, summary: 'Cancelada por el comerciante, el comprador, el proveedor o al vencer un plazo (cobro sin pagar, entrega sin corregir); o reembolsada o contracargada sin compra pagada en el proveedor.' }
+  - { id: CANCELLED, col: 1, row: 3, term: sale-status-cancelled, summary: 'Cancelada por el comerciante, el comprador, el proveedor o al vencer un plazo (cobro sin pagar, entrega sin corregir), o porque su cobro se reembolsó antes de confirmar el pago; o reembolsada o contracargada sin compra pagada en el proveedor.' }
 transitions:
   - { from: AWAITING_PAYMENT, to: TO_ORDER, by: payments, trigger: 'Se confirma el pago online' }
-  - { from: AWAITING_PAYMENT, to: CANCELLED, trigger: 'El comerciante o el comprador cancela, el pago se cancela, o vence su cobro sin pagarse: la tarjeta a las 24 horas, el Pix o el boleto en su fecha (limpieza silenciosa, cancelledBy EXPIRY)' }
+  - { from: AWAITING_PAYMENT, to: CANCELLED, trigger: 'El comerciante o el comprador cancela, el pago se cancela, o vence su cobro sin pagarse: la tarjeta a las 24 horas, el Pix o el boleto en su fecha (limpieza silenciosa, cancelledBy EXPIRY). También si su cobro se reembolsa en el proveedor de pagos antes de confirmar el pago (cancelledBy CHARGE_REFUNDED, sin compra ni reembolso de nuestro lado)' }
   - { from: TO_ORDER, to: TO_PAY, by: aliexpress, trigger: 'El pedido se crea sin pagar en el proveedor' }
   - { from: TO_ORDER, to: ORDERED, by: aliexpress, trigger: 'El pedido queda creado y pagado (o con el pago sin confirmar)' }
   - { from: TO_PAY, to: ORDERED, by: aliexpress, trigger: 'El comerciante paga en su cuenta del proveedor' }

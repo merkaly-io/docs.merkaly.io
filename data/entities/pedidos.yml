@@ -21,7 +21,7 @@ entities:
       - name: source
         note: CHECKOUT (ADMIN reservado)
       - name: cancelledBy
-        note: MERCHANT, BUYER o PROVIDER
+        note: MERCHANT, BUYER, PROVIDER o el sistema (EXPIRY, CORRECTION_EXPIRY, CHARGE_REFUNDED)
   - id: refund-request
     label: Solicitud de reembolso
     caption: después de la entrega

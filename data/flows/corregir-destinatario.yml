@@ -1,0 +1,54 @@
+title: El comprador corrige el destinatario
+domain: pedidos
+summary: 'AliExpress rechaza el CPF o el nombre del destinatario al crear el pedido. Solo el comprador lo corrige, desde su pedido en el store, y la compra se vuelve a pedir sola. El admin espera al comprador y no ofrece pedir de nuevo.'
+order: 9
+map: orders
+steps:
+  - from: aliexpress
+    to: providers
+    kind: reply
+    label: CPF rechazado
+    title: AliExpress rechaza el destinatario
+    description: 'Al crear el pedido (ds.order.create), el CPF no coincide con el nombre completo. No crea nada. AliExpress no tiene cómo prevalidarlo antes.'
+  - from: providers
+    to: api
+    kind: reply
+    label: RECIPIENT_DOCUMENT_INVALID
+    title: providers lo devuelve con su código
+    description: '422. El api guarda la compra FAILED con PROVIDER_RECIPIENT_DOCUMENT_INVALID y no la reintenta: con los mismos datos fallaría igual.'
+    term: supplier-error-code
+  - node: api
+    kind: error
+    label: RECIPIENT_CORRECTION_PENDING
+    title: El admin espera al comprador
+    description: 'La venta sigue TO_ORDER. El admin muestra el motivo y, como próximo paso, que se espera la corrección del comprador, sin el botón de pedir al proveedor. La atención RECIPIENT_CORRECTION_PENDING solo informa. Pedir esa compra a mano responde 409 mientras el rechazo siga.'
+    term: sale-attention
+  - from: store
+    to: buyer
+    kind: reply
+    label: aviso en el pedido
+    title: El comprador ve el aviso
+    description: 'En el detalle del pedido: no se pudo confirmar el envío con el nombre y el CPF informados, y un formulario para corregirlos. Nunca nombra al proveedor.'
+  - from: buyer
+    to: store
+    kind: command
+    label: Corrigir dados
+    title: El comprador corrige nombre y CPF
+    description: 'Solo esos dos campos. El CPF se valida antes de enviar; el nombre tiene que ser completo (nombre y apellido).'
+  - from: store
+    to: api
+    kind: http
+    label: PATCH .../delivery/recipient
+    title: El api guarda la corrección
+    description: 'Solo si una compra de la venta espera la corrección (si no, 409) y si cambió el nombre o el CPF (si no, 422). En una transacción cambia el destinatario de la venta y quita el rechazo de esas compras.'
+  - node: api
+    kind: command
+    label: order.purchase.place
+    title: La compra se vuelve a pedir sola
+    description: 'Después del commit, un mensaje por compra a la cola de la compra automática. Si la publicación se pierde, queda en el log y el admin ofrece pedirla a mano. Si AliExpress vuelve a rechazar el destinatario, el comprador ve el aviso otra vez.'
+    term: order-purchase-place
+  - node: api
+    kind: error
+    label: Decisión pendiente
+    title: ¿Y si el comprador no corrige?
+    description: 'Todavía sin plazo: la venta queda pagada y esperando. La propuesta es el mismo plazo que el vencimiento del pago, y al vencer cancelar con reembolso total; falta confirmarla. Mientras tanto el comprador puede cancelar el pedido.'

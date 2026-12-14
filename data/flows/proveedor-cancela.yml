@@ -53,11 +53,11 @@ steps:
     kind: event
     label: CANCELLED (PROVIDER)
     title: Todos los pedidos cancelados
-    description: La compra queda CANCELLED. Si era la única viva, la venta se cancela por el mismo camino que la del comerciante y reembolsa lo que queda (nunca más de lo pagado), incluidos los reembolsos de ítems que siguen debidos.
+    description: La compra queda CANCELLED. Si otras compras de la venta siguen vivas, se reembolsan sus ítems como en el paso anterior. Si era la única viva, no se reembolsa por ítem, la cancelación queda en la venta. La venta se cancela por el mismo camino que la del comerciante y reembolsa lo que queda (nunca más de lo pagado), incluidos los reembolsos de ítems que siguen debidos.
     term: sale-status-cancelled
   - node: api
     kind: error
     label: PROVIDER_CANCELLED
     title: ¿Y si la cancelación automática falla?
-    description: La venta queda PROVIDER_CANCELLED y el admin lo marca. El comerciante cancela y reembolsa, o vuelve a pedir. Al volver a pedir solo se compran las unidades que el comprador no recibió de vuelta; las ya reembolsadas (con su parte del flete y los impuestos) quedan fuera. Si todas se reembolsaron, no hay nada que pedir y el api responde 409.
+    description: La venta queda PROVIDER_CANCELLED y el admin lo marca. El comerciante cancela y reembolsa, o vuelve a pedir. Al volver a pedir solo se compran las unidades que el comprador no recibió de vuelta; las ya reembolsadas (con su parte del flete y los impuestos) quedan fuera. Si todas se reembolsaron, no hay nada que pedir y el api responde 409. Mientras la venta espera, no se reembolsa nada por ítem; y después de volver a pedir, las sincronizaciones no reembolsan los ítems cancelados que la compra nueva vuelve a comprar.
     term: sale-status-supplier-cancelled

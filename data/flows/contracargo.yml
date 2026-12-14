@@ -61,5 +61,5 @@ steps:
     kind: error
     label: LOST → deuda
     title: Si pierde
-    description: 'El dinero volvió al comprador y el monto queda como deuda de la tienda. Vale igual si el contracargo llegó antes de la entrega. Una venta retenida se cancela: no hubo compra al proveedor ni liberación. Si ya se compró al proveedor de productos, el admin lo marca: el pedido sigue.'
+    description: 'El dinero volvió al comprador. La tienda debe lo que salió de la plataforma y no volvió: las tarifas del cobro y de la disputa, las compras pagadas al proveedor de productos y lo liberado que no se recuperó; nunca la comisión de Merkaly. Vale igual si el contracargo llegó antes de la entrega. Una venta retenida se cancela: no hubo compra al proveedor ni liberación, la deuda son solo las tarifas. Si ya se compró al proveedor de productos, el admin lo marca: el pedido sigue.'
     term: debt

@@ -85,7 +85,7 @@ La plataforma devuelve el dinero al comprador en el momento cuando se cancela un
 | La ganancia ya se transfirió a su banco | Igual se reembolsa: la plataforma absorbe lo que no se recupera y queda como deuda. |
 | La tarifa del proveedor de pagos del cobro reembolsado | Deuda de la tienda. |
 | Arrepentimiento dentro de los 7 días de la entrega | Se atiende a mano: el comprador contacta a la tienda ([decisión](/pedidos/decisiones/reembolso-tras-la-entrega-a-mano)). La solicitud con aprobación, en la que el costo del proveedor ya no es deuda de la tienda, está en pausa ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)). |
-| Contracargo perdido | Deuda de la tienda. Un contracargo abierto o ganado no le cuesta nada. |
+| Contracargo perdido | Deuda de la tienda: las tarifas del cobro y de la disputa, las compras pagadas al proveedor y lo liberado que no se recuperó; nunca la comisión de Merkaly ([decisión](/pagos/decisiones/deuda-del-contracargo-perdido)). Un contracargo abierto o ganado no le cuesta nada. |
 | Reembolso de un boleto | El proveedor no puede reembolsarlo. El proceso está por definir. |
 
 La deuda por ahora solo se anota y se muestra. No se cobra, no bloquea nada y no se resta de ningún saldo: la tienda sigue vendiendo y sus transferencias al banco siguen saliendo. Cómo se cobra es una decisión posterior.
@@ -168,6 +168,7 @@ El reembolso de una venta pagada:
 - [Un cobro reembolsado antes de confirmar el pago cancela la venta](/pagos/decisiones/cobro-reembolsado-cancela-la-venta) (el reembolso en el proveedor antes de confirmar el pago)
 - [Toda operación se hace en Merkaly](/plataforma/decisiones/operaciones-solo-en-merkaly) (un reembolso en el panel de Stripe no se aplica a la venta)
 - [Los intentos de pago fallidos quedan en el historial de la venta](/pagos/decisiones/intentos-fallidos-en-el-historial) (la tarjeta rechazada o la autenticación fallida, sin datos de la tarjeta)
+- [La deuda de un contracargo perdido es lo que la plataforma perdió de verdad](/pagos/decisiones/deuda-del-contracargo-perdido) (tarifas, compras pagadas y lo liberado no recuperado; nunca la comisión)
 
 Reemplazadas, se conservan como historia:
 

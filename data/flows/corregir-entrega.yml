@@ -1,6 +1,6 @@
 title: El comprador corrige la entrega
 domain: pedidos
-summary: 'AliExpress rechaza el destinatario (nombre y CPF) o la dirección al crear el pedido. Solo el comprador lo corrige, desde su pedido en el store y en 3 días, y la compra se vuelve a pedir sola. Si no corrige a tiempo, la venta se cancela con reembolso total.'
+summary: 'AliExpress rechaza el destinatario (nombre y CPF) o la dirección al crear el pedido. Solo el comprador lo corrige, desde su pedido en el store y en 3 días, y la compra se vuelve a pedir sola. Si no corrige a tiempo, la venta se cancela con reembolso total; si otra compra de la venta ya está pagada en el proveedor, solo se cancela la compra rechazada y se reembolsan sus ítems.'
 order: 9
 map: orders
 steps:
@@ -52,5 +52,5 @@ steps:
     kind: error
     label: CORRECTION_EXPIRY
     title: Si vencen los 3 días
-    description: 'Vencimiento perezoso, como el del cobro: al leer el pedido (store o admin) o al intentar corregirlo, si el plazo pasó, la venta se cancela con reembolso total por el camino de siempre (cancelledBy CORRECTION_EXPIRY). Se puede porque la compra rechazada no está pagada al proveedor.'
+    description: 'Vencimiento perezoso, como el del cobro: al leer el pedido (store o admin) o al intentar corregirlo, si el plazo pasó, la venta se cancela con reembolso total por el camino de siempre (cancelledBy CORRECTION_EXPIRY). Se puede porque la compra rechazada no está pagada al proveedor. Si otra compra de la venta ya está pagada en el proveedor, la venta no se puede cancelar: se cancela solo la compra rechazada y sus ítems se reembolsan (con su flete e impuestos) por el mismo camino que una compra cancelada por el proveedor. El resto de la venta sigue.'
     term: sale

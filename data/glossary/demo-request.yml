@@ -1,0 +1,7 @@
+name: demo.requests
+type: entity
+domain: plataforma
+summary: Solicitud de demo que alguien manda desde el formulario de www. Se guarda en la base de plataforma (no es de ninguna tienda) y el equipo la ve en el dashboard.
+relations: [api]
+details: 'Guarda nombre, email, empresa, teléfono y mensaje (opcionales), idioma (en, es, pt), source (página o campaña del formulario) y la fecha en que llegó (createdAt). Entra por POST /www/leads (validado y con límite de 5 cada 10 minutos por IP); si Mongo falla, www muestra el error en vez de dar por recibida una solicitud que no se guardó. El dashboard la lista con GET /dashboard/demo-requests, la más nueva primero. Desde el 2026-12-13; antes solo se anotaba en el log.'
+source: api.merkaly.io src/platform/services/demo.request.service.ts

@@ -1,0 +1,7 @@
+name: debido al proveedor
+type: concept
+domain: pagos
+summary: 'Lo que la tienda todavía debe pagar al proveedor de productos por sus ventas pagadas, en el Financeiro del admin. Separa lo que nadie puede comprar ahora: lo que espera al comprador y lo que espera una disputa.'
+relations: [store-balance, purchase, sale-status-to-order, sale-status-to-pay, delivery-correction, chargeback]
+details: 'El total suma las ventas pagadas en TO_ORDER o TO_PAY con sus compras sin pagar (o la estimación del catálogo si todavía no hay compra). Un pago DISPUTED cuenta como pagado. Dos partes del total no se pueden comprar ahora, en el mismo orden que el próximo paso del admin: primero la venta con un pago en disputa (awaitingDispute, se compra si la disputa se gana), después la que tiene una compra rechazada por los datos de entrega (awaitingBuyer, se compra cuando el comprador corrige). El total no cambia: ese dinero sigue debido al proveedor. El admin muestra el total en la tarjeta "Devido ao fornecedor" y, como alerta roja, solo lo que falta comprar (el total menos las dos partes). Cada parte tiene su aviso informativo: "Compra de <monto> no fornecedor aguarda o comprador" y "Compra de <monto> no fornecedor aguarda a disputa". El monto de esos avisos es el costo de la compra, no dinero retenido de la tienda: lo retenido es la cifra "Valor retido" del saldo.'
+source: api.merkaly.io GET /admin/finance/balance (meta.providerDue)

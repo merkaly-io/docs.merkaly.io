@@ -15,7 +15,7 @@ steps:
     kind: http
     label: importar producto
     title: Paso 1, el primer producto
-    description: Disponible desde el inicio. Lo detalla el flujo "Importar un producto". La cuenta del proveedor no es un paso; la gestiona Merkaly desde el dashboard y el comerciante nunca la ve.
+    description: Disponible desde el inicio. Lo detalla el flujo "Importar un producto". Cuenta como hecho cuando hay un producto publicado; con un borrador importado y nada publicado, el paso muestra que falta revisar (precio y margen) y publicar, con "Revisar e publicar". La cuenta del proveedor no es un paso; la gestiona Merkaly desde el dashboard y el comerciante nunca la ve.
   - from: admin
     to: api
     kind: http

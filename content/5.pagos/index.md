@@ -169,6 +169,7 @@ El reembolso de una venta pagada:
 - [Toda operación se hace en Merkaly](/plataforma/decisiones/operaciones-solo-en-merkaly) (un reembolso en el panel de Stripe no se aplica a la venta)
 - [Los intentos de pago fallidos quedan en el historial de la venta](/pagos/decisiones/intentos-fallidos-en-el-historial) (la tarjeta rechazada o la autenticación fallida, sin datos de la tarjeta)
 - [La deuda de un contracargo perdido es lo que la plataforma perdió de verdad](/pagos/decisiones/deuda-del-contracargo-perdido) (tarifas, compras pagadas y lo liberado no recuperado; nunca la comisión)
+- [Un reconciliador recupera los avisos perdidos](/pagos/decisiones/reconciliador) (cada 30 minutos, solo con RECONCILER_ENABLED=true)
 
 Reemplazadas, se conservan como historia:
 

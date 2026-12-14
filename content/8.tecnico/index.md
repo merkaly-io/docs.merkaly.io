@@ -23,6 +23,7 @@ Cada repositorio conserva solo sus README de carpeta, junto al código que expli
 | [admin](/tecnico/admin) | El layout del admin y cómo se relacionan las páginas con él. |
 | [dashboard](/tecnico/dashboard) | La convención de páginas del dashboard (la misma del admin). |
 | [nest](/tecnico/nest) | Mensajería entre servicios con `@merkaly/nest` y la propuesta del paquete. |
+| [nuxt](/tecnico/nuxt) | El módulo Nuxt de las apps: cabeceras de seguridad, proxys `/api` y `/phog` y la sesión de Auth0. |
 | [www](/tecnico/www) | Convenciones de la landing (tema, locales, componentes) y el flujo técnico de la creación de tienda. |
 | [signals](/tecnico/signals) | El comando `email.send`, sus colas y fallos, y el setup del servicio de correos. |
 | [webhooks](/tecnico/webhooks) | El gateway de proveedores: flujo, ruteo, logs y el contrato de AliExpress, Auth0 y Stripe. |

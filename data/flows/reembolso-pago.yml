@@ -59,6 +59,12 @@ steps:
     term: payment-refund-succeeded
   - node: api
     kind: error
+    label: pago tardío o doble
+    title: ¿Y si el comprador paga tarde o paga dos veces?
+    description: 'Un cobro pagado con la venta ya cancelada (un boleto pagado tarde) se reembolsa entero solo, una vez. Un segundo cobro pagado cuando el pago ya quedó pagado por otro (un boleto pagado dos veces, Pix y boleto) también: el pago se queda con el primero y el segundo vuelve entero, un reembolso por cobro, así que un aviso repetido no lo pide dos veces. Ese dinero no es de la venta: no cuenta en el tope del pago, no revierte la liberación, no deja deuda de la tienda y no frena la conclusión de la venta. Con tarjeta o Pix lo hace el proveedor de pagos; un boleto queda debido y aparece en el dashboard /finance (Boletos a reembolsar) y en la ficha del pedido, para devolverlo a mano. Si el segundo cobro llega disputado, sigue el contracargo.'
+    term: refund
+  - node: api
+    kind: error
     label: arrepentimiento
     title: Arrepentimiento después de la entrega
     description: 'Hoy se atiende a mano: el comprador contacta a la tienda (Reembolso tras la entrega, solo a mano por ahora, 2026-12-12). Lo que sigue está en pausa. El comprador solicita el reembolso dentro de los 7 días de la entrega y nada se reembolsa hasta que el comerciante lo aprueba, con la devolución del proveedor de productos ya registrada. La ganancia se revierte como en cualquier reembolso (movimiento "Venta revertida"); el costo del proveedor no es deuda de la tienda porque el proveedor ya lo devolvió. La tarifa del proveedor de pagos del reembolso sí es deuda de la tienda. Si el proveedor niega la devolución, Merkaly niega la solicitud con el mismo motivo y no se reembolsa nada.'

@@ -69,5 +69,5 @@ steps:
     kind: error
     label: reembolso por definir
     title: ¿Y si hay que devolverlo?
-    description: Un boleto no se puede reembolsar por el proveedor de pagos. El proceso para devolver un boleto está por definir y se decide cuando llegue el primer pedido.
+    description: Un boleto no se puede reembolsar por el proveedor de pagos. El proceso para devolver un boleto está por definir y se decide cuando llegue el primer pedido. Si lo paga dos veces, o paga Pix y boleto, el segundo queda como reembolso debido en el dashboard /finance (Boletos a reembolsar) y en la ficha del pedido.
     term: refund

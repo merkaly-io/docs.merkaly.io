@@ -1,6 +1,6 @@
 title: Importar un producto
 domain: catalogo
-summary: El comerciante pega uno o varios links de AliExpress. El api encola cada uno, responde al instante y crea los productos en segundo plano, sin publicar. En el listado aparecen como "Configurar" para elegir la imagen principal y el margen; al guardar se publican.
+summary: El comerciante pega uno o varios links de AliExpress. El api avisa cuáles ya estaban importados, encola los demás, responde al instante y crea los productos en segundo plano, sin publicar. En el listado aparecen como "Configurar" para elegir la imagen principal y el margen; al guardar se publican.
 order: 1
 map: catalog
 steps:
@@ -15,7 +15,7 @@ steps:
     kind: http
     label: POST .../imports
     title: El admin envía los links
-    description: El api responde 202 al instante, sin esperar al proveedor. El admin avisa que los productos aparecen en unos segundos y recarga el listado.
+    description: 'Antes de responder, el api busca en el catálogo el producto de cada link de producto (/item/<id>.html): los que ya están importados vuelven en la respuesta con su producto y no se encolan. Responde 202 al instante con los demás, sin esperar al proveedor; si todos ya estaban importados, 409. El admin avisa que los productos aparecen en unos segundos, recarga el listado y, si hubo links ya importados, los muestra con un enlace al producto. Los links cortos o de afiliado solo se resuelven en segundo plano.'
   - node: api
     kind: command
     label: settings.provider.product.import
@@ -58,7 +58,7 @@ steps:
     kind: event
     label: falla
     title: Si falla, queda en el log
-    description: Ya importado, link que no es un producto o sin entrega en el mercado no se reintentan; el producto simplemente no aparece. Los errores pasajeros se reintentan y después van a la cola de descarte.
+    description: Ya importado (un link corto que el api no pudo revisar antes), link que no es un producto o sin entrega en el mercado no se reintentan; el producto simplemente no aparece. Los errores pasajeros se reintentan y después van a la cola de descarte.
   - from: merchant
     to: admin
     kind: http

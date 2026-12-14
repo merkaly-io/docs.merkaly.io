@@ -14,4 +14,4 @@ states:
     row: 0
     summary: Guardados en Auth0. La persona los cambia cuando quiere desde su perfil y el api devuelve el CPF completo solo a su dueño. En la tienda pre-llenan el destinatario del checkout.
 transitions:
-  - { from: SIN_DATOS, to: EDITABLE, by: api, trigger: 'Registro en www (POST /www/onboarding) o PUT /auth/me/identity. 409 si otra cuenta ya tiene el CPF' }
+  - { from: SIN_DATOS, to: EDITABLE, by: api, trigger: 'Registro en www (POST /www/onboarding) o PUT /auth/me/identity. Si otra cuenta ya tiene el CPF, 400 igual que un CPF inválido' }

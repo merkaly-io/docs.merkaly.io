@@ -44,7 +44,7 @@ steps:
     kind: command
     label: CPF único
     title: El api guarda los datos personales
-    description: 'Si faltan, los guarda en app_metadata.merkaly.identity. Si otra cuenta ya tiene ese CPF, responde 409. Si ya existían, ganan los guardados.'
+    description: 'Si faltan, los guarda en app_metadata.merkaly.identity. Si otra cuenta ya tiene ese CPF, responde el mismo 400 que a un CPF inválido, sin decir que existe. Si ya existían, ganan los guardados.'
     term: personal-identity
   - from: api
     to: auth0

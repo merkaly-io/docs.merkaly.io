@@ -109,8 +109,8 @@ steps:
     to: api
     kind: event
     label: payment.account.updated
-    title: El api relee la cuenta
-    description: Guarda el estado, si puede recibir, si sus transferencias al banco pueden salir, el banco y los requisitos que quedan.
+    title: El api guarda el estado del aviso
+    description: Guarda el estado que trae el aviso, sin volver a leer la cuenta (si puede recibir, si sus transferencias al banco pueden salir, el banco y los requisitos que quedan). Un aviso más viejo que lo guardado se ignora.
     term: payment-account-updated
   - from: admin
     to: api

@@ -40,7 +40,7 @@ steps:
     kind: command
     label: venta con serviceFee y processingFee
     title: La venta guarda las tarifas por separado
-    description: 'serviceFee y processingFee quedan aparte en la venta y pricing.total las suma; el pago pendiente es por ese total. El split de la tienda se arma solo con la ganancia de los productos.'
+    description: 'serviceFee y processingFee quedan aparte en la venta y pricing.total las suma; el pago pendiente es por ese total. También guarda methodDiscount, lo que ahorra el método elegido frente al más caro, solo para mostrarlo en el pedido (no entra en el total). El split de la tienda se arma solo con la ganancia de los productos.'
     term: sale
   - node: api
     kind: command

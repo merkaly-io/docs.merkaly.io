@@ -20,6 +20,7 @@ states:
   - { id: COMPLETED, col: 5, row: 1, term: sale-status-completed, summary: 'Final: cada paquete está confirmado, por el comprador o porque pasaron 7 días desde su entrega, con el pago pagado. Cierra el reembolso del comprador y cuenta para el plan Variable.' }
   - { id: REFUNDED, col: 5, row: 2, term: sale-status-refunded, summary: 'En pausa con la solicitud de reembolso desde el 2026-12-12: hoy ninguna venta llega acá. Final: el comerciante aprobó la solicitud de reembolso, con la devolución del proveedor de productos ya registrada, y el comprador recibió todo lo que pagó. Se ve como "Reembolsado", no como cancelada.' }
   - { id: PROVIDER_CANCELLED, col: 2, row: 2, flags: [action, cancellable], term: sale-status-supplier-cancelled, summary: 'El proveedor canceló y la cancelación automática de la venta falló.' }
+  - { id: CHARGED_BACK, col: 5, row: 0, term: sale-status-charged-back, summary: 'Final: el comprador ganó la disputa (pago CHARGED_BACK) y ya había una compra pagada en el proveedor. El pedido sigue, pero la venta no cuenta como ingreso y la ganancia de la tienda es 0.' }
   - { id: CANCELLED, col: 1, row: 3, term: sale-status-cancelled, summary: 'Cancelada por el comerciante, el comprador, el proveedor o al vencer un plazo (cobro sin pagar, entrega sin corregir), o porque su cobro se reembolsó antes de confirmar el pago; o reembolsada o contracargada sin compra pagada en el proveedor.' }
 transitions:
   - { from: AWAITING_PAYMENT, to: TO_ORDER, by: payments, trigger: 'Se confirma el pago online' }
@@ -38,6 +39,9 @@ transitions:
   - { from: TO_ORDER, to: CANCELLED, trigger: 'Cancelan y se reembolsa todo, hay reembolso o contracargo sin compra pagada, o vencen los 3 días para que el comprador corrija la entrega que el proveedor rechazó (al leer el pedido, cancelledBy CORRECTION_EXPIRY, con reembolso total)' }
   - { from: TO_PAY, to: CANCELLED, trigger: 'Cancelan: la compra sin pagar se cancela y el pago se reembolsa' }
   - { from: ORDERED, to: CANCELLED, by: aliexpress, trigger: 'El proveedor cancela la única compra viva: se cancela y reembolsa' }
+  - { from: SHIPPED, to: CHARGED_BACK, by: comprador, trigger: 'El comprador gana la disputa con una compra ya pagada en el proveedor: el pedido sigue (también desde TO_PAY u ORDERED)' }
+  - { from: DELIVERED, to: CHARGED_BACK, by: comprador, trigger: 'El comprador gana la disputa después de la entrega' }
+  - { from: COMPLETED, to: CHARGED_BACK, by: comprador, trigger: 'El comprador gana una disputa abierta después de concluir' }
   - { from: DELIVERED, to: REFUNDED, by: comerciante, trigger: 'En pausa desde el 2026-12-12. Aprueba en el admin la solicitud de reembolso del comprador (pedida dentro de los 7 días de la entrega), cuando el proveedor de productos ya le devolvió el dinero a Merkaly; se concreta al llegar el reembolso' }
 mappings:
   - title: Estado de la venta a etapa que ve el comprador
@@ -52,4 +56,5 @@ mappings:
       - { from: DELIVERED, to: DELIVERED }
       - { from: COMPLETED, to: COMPLETED, note: Concluído }
       - { from: CANCELLED, to: CANCELLED }
+      - { from: CHARGED_BACK, to: CANCELLED, note: 'El dinero volvió al comprador; cada paquete sigue mostrando su envío' }
       - { from: REFUNDED, to: REFUNDED, note: 'Reembolsado; con una solicitud abierta, DELIVERED se muestra como "Reembolso solicitado"' }

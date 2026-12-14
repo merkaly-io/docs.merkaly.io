@@ -1,0 +1,8 @@
+name: CHARGED_BACK
+type: status
+domain: pedidos
+summary: 'Estado final de una venta cuyo comprador ganó la disputa (pago CHARGED_BACK) cuando ya había una compra pagada en el proveedor. El pedido sigue, pero el dinero volvió al comprador.'
+owner: api
+relations: [sale, chargeback, sale-status-cancelled, sale-status-completed]
+details: 'Se deriva como los demás y gana sobre los estados de envío: vale en camino, entregada o ya concluida, y no vuelve atrás. Sin compra pagada en el proveedor la venta se cancela. No cuenta como venta pagada ni entregada (admin y dashboard), no suma al gasto del cliente y la ganancia de la tienda es 0. No tiene próximo paso; el admin mantiene la alerta del contracargo perdido con el pedido del proveedor en curso. El comprador la ve como cancelada. Es un estado de la venta, no del pago.'
+source: api.merkaly.io src/tenant/order/enums/sale.enum.ts

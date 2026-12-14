@@ -34,6 +34,7 @@ La primera regla que se cumple gana.
 | --- | --- |
 | `REFUNDED` | El comerciante aprobó la [solicitud de reembolso](/glosario/refund-request) y el pago está reembolsado. Final. En pausa con la solicitud: hoy ninguna venta llega acá. |
 | `CANCELLED` | La venta fue cancelada, el pago está cancelado, o está reembolsado o contracargado sin compra viva pagada en el proveedor. |
+| `CHARGED_BACK` | El pago está contracargado (disputa perdida) y hay una compra viva pagada en el proveedor: el pedido sigue, pero el dinero volvió al comprador. Final, también después de la entrega o de concluir. No cuenta como ingreso ([decisión](/pedidos/decisiones/venta-contracargada)). |
 | `AWAITING_PAYMENT` | El pago no está pagado (ni en disputa). |
 | `DELIVERED` | Sin compras vivas y todos los envíos del comerciante entregados. |
 | `PROVIDER_CANCELLED` | Sin compras vivas y una compra ya pedida fue cancelada por el proveedor. |
@@ -102,6 +103,7 @@ La compra automática, paso a paso:
 - [Solo el comprador corrige los datos de entrega rechazados](/pedidos/decisiones/comprador-corrige-la-entrega)
 - [El historial de la venta dice quién confirmó la recepción](/pedidos/decisiones/historial-de-la-recepcion) (el comprador o el plazo automático)
 - [Correos del pedido al comprador](/pedidos/decisiones/correos-al-comprador)
+- [Una venta con el contracargo perdido termina en CHARGED_BACK](/pedidos/decisiones/venta-contracargada) (fuera de las métricas de ingreso)
 
 ## En el código
 

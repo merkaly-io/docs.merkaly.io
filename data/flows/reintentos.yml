@@ -1,6 +1,6 @@
 title: 'El handler falla: reintentos'
 domain: plataforma
-summary: 'Un error pasajero no pierde el mensaje: espera 30 s en la cola .retry, vuelve hasta 5 veces y, si sigue fallando, queda 14 días en la .dlq. Un rechazo definitivo se confirma y queda en el log.'
+summary: 'Un error pasajero no pierde el mensaje: espera 30 s en la cola .retry, vuelve hasta 5 veces por defecto (720 o 10 en algunas colas) y, si sigue fallando, queda 14 días en la .dlq. Un rechazo definitivo se confirma y queda en el log.'
 order: 6
 steps:
   - from: q-payments-charges
@@ -44,7 +44,7 @@ steps:
     kind: error
     label: 6.º fallo
     title: A la .dlq
-    description: Tras 5 reintentos el mensaje se rechaza sin volver a la cola, el broker lo deja en .dlq y el log marca ERROR [DLQ].
+    description: Tras el último reintento (5 por defecto) el mensaje se rechaza sin volver a la cola, el broker lo deja en .dlq y el log marca ERROR [DLQ].
     term: dead-letter-queue
   - node: q-dlq
     kind: error

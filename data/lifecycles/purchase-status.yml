@@ -44,6 +44,6 @@ mappings:
       - { from: FINISH + BUYER_ACCEPT_GOODS, to: DELIVERED, note: 'aunque el motivo de cierre sea CANCELED' }
       - { from: FINISH con motivo de cancelación, to: CANCELLED, note: 'cancelado, vencido, cerrado, rechazado o reembolsado' }
       - { from: FINISH + SELLER_SEND_GOODS, to: DELIVERED }
-      - { from: FINISH sin despachar, to: CANCELLED }
-      - { from: IN_CANCEL, to: CANCELLED }
+      - { from: FINISH sin despachar ni motivo de cierre, to: sin cambio, note: 'UNKNOWN en providers: la compra conserva su estado anterior' }
+      - { from: IN_CANCEL, to: sin cambio, note: 'UNKNOWN en providers: la cancelación pedida no es final y el vendedor todavía puede despachar' }
       - { from: otro valor, to: sin cambio, note: 'UNKNOWN en providers: la compra conserva su estado anterior' }

@@ -9,7 +9,7 @@ steps:
     kind: http
     label: /onboarding
     title: El comerciante llega al onboarding
-    description: www lo manda a /onboarding después de crear la tienda. Mientras la organización no tenga cuenta de pago, cualquier página del admin lleva al dueño o a un admin al onboarding; no se puede saltar. Es una página propia, con el encabezado del admin y sin el menú lateral. Si la cuenta quedó desconectada o rechazada no vuelve a aparecer, porque el tipo de titular no se puede cambiar; eso se corrige en Pagos.
+    description: www lo manda a /onboarding después de crear la tienda. Mientras la organización no tenga cuenta de pago, al abrir el admin el dueño o un admin entra al onboarding; se revisa una vez por carga de página, no en cada navegación. Es una página propia, con el encabezado del admin y sin el menú lateral. Si la cuenta quedó desconectada o rechazada no vuelve a aparecer, porque el tipo de titular no se puede cambiar; eso se corrige en Pagos.
   - from: merchant
     to: admin
     kind: http

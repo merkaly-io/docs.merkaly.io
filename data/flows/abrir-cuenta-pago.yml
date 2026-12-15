@@ -1,6 +1,6 @@
 title: Abrir la cuenta de pago de la tienda
 domain: pagos
-summary: El comerciante registra su cuenta de pago desde el admin, en un formulario propio de Merkaly con pocos pasos (tipo de titular, sus datos de una vez, términos y prueba de vida) que pide solo lo que falta. La prueba de vida (selfie y documento) se hace en una ventana chica del proveedor. No hay registro alternativo del proveedor, el formulario es el único camino. La cuenta queda activa cuando el proveedor aprueba todo.
+summary: El comerciante registra su cuenta de pago desde el admin, en un formulario propio de Merkaly con pocos pasos (tipo de titular, sus datos de una vez, términos y prueba de vida) que pide solo lo que falta. La prueba de vida (selfie y documento) se hace en una página segura alojada por el proveedor, en la misma pestaña, y después se vuelve al registro. No hay registro alternativo del proveedor, el formulario es el único camino. La cuenta queda activa cuando el proveedor aprueba todo.
 order: 1
 map: money
 steps:
@@ -83,16 +83,16 @@ steps:
   - from: admin
     to: api
     kind: http
-    label: POST /settings/gateways/subaccount/verifications
+    label: POST /settings/gateways/subaccount/links
     title: El admin abre la prueba de vida
-    description: 'Obligatoria en Brasil y la única parte que no va por API: payments responde un token de un solo uso y el admin abre la ventana chica del proveedor (selfie y documento).'
-    term: payment-account-verification-create
+    description: 'Obligatoria en Brasil y la única parte que no va por API (el proveedor no ofrece su verificación de identidad en Brasil): payments responde un enlace de un solo uso a la página segura del proveedor y el admin lleva al comerciante ahí, en la misma pestaña. Si el enlace venció o ya se usó, una página del admin pide uno nuevo y redirige.'
+    term: payment-account-link-create
   - from: merchant
     to: stripe
     kind: http
     label: selfie y documento
     title: El comerciante hace la prueba de vida
-    description: 'Al terminar, el admin relee la cuenta: si algún dato no coincide con lo verificado, el paso vuelve marcado para corregirlo.'
+    description: 'La página segura pide solo lo que falta ahora (con el resto ya enviado, la selfie y la foto del documento). Al terminar vuelve al registro, que relee la cuenta: si algún dato no coincide con lo verificado, el paso vuelve marcado para corregirlo.'
     term: payment-account-readiness
   - from: stripe
     to: webhooks

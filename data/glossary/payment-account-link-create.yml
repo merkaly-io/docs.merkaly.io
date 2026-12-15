@@ -1,0 +1,8 @@
+name: 'POST /accounts/:account/links'
+type: route
+domain: pagos
+summary: 'Abre la prueba de vida del titular (selfie y foto del documento) en una página segura alojada por el proveedor: responde un enlace de un solo uso al que el admin manda al comerciante en la misma pestaña.'
+owner: payments
+relations: [payments, payment-account, payment-account-update, payment-account-readiness]
+details: 'Es lo único del registro que no se puede enviar por API, y en Brasil es obligatorio: sin ella la cuenta queda restringida. El proveedor no ofrece su verificación de identidad en Brasil, así que se usa su página de registro alojada (Account Link, account_onboarding, solo lo que se pide ahora), que con el resto ya enviado por el formulario pide solo la selfie y el documento. El cuerpo lleva returnUrl (adonde vuelve al terminar) y refreshUrl (adonde cae un enlace vencido o ya usado, que pide uno nuevo); responde { url, expiresAt }. El enlace vence en minutos y no se guarda. En una empresa la hace el representante. En el admin: POST /admin/settings/gateways/subaccount/links, con URLs https del admin.'
+source: payments.merkaly.io src/controllers/account.controller.ts

@@ -13,7 +13,7 @@ navigation:
 Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuelve el dinero y cómo llega a la cuenta bancaria de la tienda.
 
 - La plataforma (Merkaly) cobra al comprador. El dinero queda en la [cuenta de la plataforma](/glosario/merkaly-main-account) en el [proveedor de pagos](/glosario/gateway).
-- Cada tienda tiene una [cuenta de pago](/glosario/payment-account) en el proveedor, que el comerciante registra en el admin, en un formulario propio de Merkaly (la prueba de vida la toma una ventana del proveedor).
+- Cada tienda tiene una [cuenta de pago](/glosario/payment-account) en el proveedor, que el comerciante registra en el admin, en un formulario propio de Merkaly (la prueba de vida la toma una página segura alojada por el proveedor).
 - La ganancia de la tienda se [libera](/glosario/release) en cuanto el cobro se paga: la parte tienda del [reparto del cobro](/glosario/charge-split) pasa a la cuenta de la tienda y queda retenida ahí hasta 30 días. En la plataforma quedan solo el costo del proveedor y el ingreso de Merkaly, que van al banco de Merkaly todos los días.
 - La [comisión de Merkaly](/glosario/commission) se descuenta al liberar y se devuelve si hay reembolso. La fórmula está por definir.
 - El comprador paga con [tarjeta](/glosario/charge-method-card) (una sola cuota), con [boleto](/glosario/charge-method-boleto) o con [Pix](/glosario/charge-method-pix). La tienda ofrece solo los métodos que tiene habilitados y que además están activos en su cuenta de pago.
@@ -22,7 +22,7 @@ Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuel
 - Lo que la tienda queda debiendo es una [deuda](/glosario/debt). Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.
 - El dinero de la cuenta de pago se [transfiere solo](/glosario/withdrawal) a la cuenta bancaria registrada de la tienda. La tienda nunca lo pide: en Brasil el proveedor no permite transferencias a pedido.
 - El [api](/glosario/api) guarda todos los registros y las reglas. Solo [payments](/glosario/payments) habla con el proveedor, y no guarda estado.
-- El comprador nunca ve el nombre del proveedor de pagos. El comerciante lo ve solo en la ventana de prueba de vida del proveedor y en los enlaces a sus términos que muestra el formulario; los textos propios de Merkaly no lo nombran. Donde hay que nombrarlo, es [Stripe](/glosario/stripe).
+- El comprador nunca ve el nombre del proveedor de pagos. El comerciante lo ve solo en la página segura de prueba de vida del proveedor y en los enlaces a sus términos que muestra el formulario; los textos propios de Merkaly no lo nombran. Donde hay que nombrarlo, es [Stripe](/glosario/stripe).
 - El estado del pago es consecuencia del estado de la venta: lo mueven los flujos de la venta, nunca una persona.
 - Toda operación se hace en Merkaly, nunca en el panel de Stripe. Un reembolso hecho ahí no se aplica a la venta y se corrige a mano ([decisión](/plataforma/decisiones/operaciones-solo-en-merkaly)).
 - El dinero siempre va en centavos enteros, en BRL.
@@ -100,7 +100,7 @@ La deuda por ahora solo se anota y se muestra. No se cobra, no bloquea nada y no
 
 ## La cuenta de pago de la tienda
 
-El comerciante la registra en el admin, en un formulario propio de Merkaly que pide solo lo que falta: el tipo de titular (persona o empresa); en un solo paso sus datos (o los de la empresa y su representante), la facturación mensual estimada y la cuenta bancaria; los documentos si el proveedor los pide y la aceptación de los términos. La prueba de vida (selfie y documento) la toma una ventana chica del proveedor, que no se puede reemplazar. Merkaly pasa esos datos al proveedor sin guardarlos. No hay registro alternativo del proveedor: el formulario es el único camino. Ver [Cuenta de pago de la tienda](/ciclos/payment-account) y el flujo [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago).
+El comerciante la registra en el admin, en un formulario propio de Merkaly que pide solo lo que falta: el tipo de titular (persona o empresa); en un solo paso sus datos (o los de la empresa y su representante), la facturación mensual estimada y la cuenta bancaria; los documentos si el proveedor los pide y la aceptación de los términos. La prueba de vida (selfie y documento) la toma una página segura alojada por el proveedor, en la misma pestaña, que no se puede reemplazar; al terminar se vuelve al registro. Merkaly pasa esos datos al proveedor sin guardarlos. No hay registro alternativo del proveedor: el formulario es el único camino. Ver [Cuenta de pago de la tienda](/ciclos/payment-account) y el flujo [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago).
 
 | Estado | Qué significa |
 | --- | --- |

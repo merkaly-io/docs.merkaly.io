@@ -1,6 +1,6 @@
 title: Cuenta de pago de la tienda
 domain: pagos
-summary: 'El estado de la cuenta de la tienda en el proveedor de pagos, registrada por el comerciante en el formulario propio del admin (con la prueba de vida en una ventana del proveedor). Junto al estado viaja la lista de requisitos pendientes y dos respuestas: si puede recibir liberaciones y si sus transferencias al banco pueden salir.'
+summary: 'El estado de la cuenta de la tienda en el proveedor de pagos, registrada por el comerciante en el formulario propio del admin (con la prueba de vida en una página segura alojada por el proveedor). Junto al estado viaja la lista de requisitos pendientes y dos respuestas: si puede recibir liberaciones y si sus transferencias al banco pueden salir.'
 term: payment-account-readiness
 order: 7
 flags:

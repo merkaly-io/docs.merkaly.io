@@ -6,7 +6,7 @@ order: 3
 states:
   - { id: PENDING, col: 0, row: 1, initial: true, summary: 'Hay número de seguimiento pero sin movimiento. Se ignora para la venta si otro envío ya se mueve.' }
   - { id: IN_TRANSIT, col: 1, row: 1, summary: 'En camino: despachado, en tránsito, en aduana o en reparto.' }
-  - { id: DELIVERED, col: 2, row: 1, summary: 'Entregado. Lo reporta el proveedor, la transportadora, el comerciante o el comprador (receivedBy).' }
+  - { id: DELIVERED, col: 2, row: 1, summary: 'Entregado. Lo reporta el proveedor, la transportadora o el comprador (receivedBy). El comerciante nunca lo marca (No hay "marcar como entregado").' }
   - { id: EXCEPTION, col: 1, row: 2, summary: 'Devuelto, perdido o retenido. Nunca mueve la venta solo: el admin lo marca y el comerciante decide (reembolsar o volver a enviar).' }
 transitions:
   - { from: PENDING, to: IN_TRANSIT, trigger: 'Primer evento POSTED o IN_TRANSIT' }

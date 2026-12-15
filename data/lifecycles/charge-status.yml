@@ -63,7 +63,7 @@ transitions:
   - from: PENDING
     to: EXPIRED
     by: stripe
-    trigger: 'El boleto o el Pix vencen sin pagarse (payment.charge.expired): la venta se cancela'
+    trigger: 'El boleto o el Pix vencen sin pagarse (payment.charge.expired), o pasan las 24 horas de la tarjeta: la próxima lectura del api lo cancela en el proveedor y lo guarda EXPIRED (no CANCELLED). En todos los casos la venta se cancela'
   - from: PENDING
     to: CANCELLED
     by: api

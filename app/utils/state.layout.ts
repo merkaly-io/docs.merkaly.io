@@ -1,5 +1,6 @@
 import type { LifecyclesCollectionItem } from '@nuxt/content';
 import type { Point } from '~/utils/diagram.geometry';
+import type { DocsIndex } from '~/utils/docs.index';
 
 export type StateMachineView = Pick<LifecyclesCollectionItem, 'flags' | 'states' | 'transitions'>;
 
@@ -42,4 +43,28 @@ export const getTransitionShape = (from: MachineState, to: MachineState) => {
     arrow: `${head[0]},${head[1]} ${wing(1)} ${wing(-1)}`,
     path: `M${tail[0]},${tail[1]} Q${control[0]},${control[1]} ${head[0]},${head[1]}`,
   };
+};
+
+export const getLifecycleIssues = (lifecycle: LifecyclesCollectionItem, index: DocsIndex) => { // broken references, shown loudly on the page
+  const issues: string[] = [];
+  const stems = new Set(index.terms.map(term => term.stem));
+  const stateIds = lifecycle.states.map(state => state.id);
+  const flagIds = new Set((lifecycle.flags ?? []).map(flag => flag.id));
+
+  if (lifecycle.term && !stems.has(lifecycle.term)) issues.push(`el término "${lifecycle.term}" no existe en el glosario`);
+
+  stateIds.forEach((id, position) => {
+    if (stateIds.indexOf(id) !== position) issues.push(`estado repetido: ${id}`);
+  });
+
+  lifecycle.states.forEach((state) => {
+    if (state.term && !stems.has(state.term)) issues.push(`${state.id}: el término "${state.term}" no existe en el glosario`);
+
+    (state.flags ?? []).filter(flag => !flagIds.has(flag)).forEach(flag => issues.push(`${state.id}: el grupo "${flag}" no existe`));
+  });
+
+  lifecycle.transitions.forEach(transition => [transition.from, transition.to].filter(id => !stateIds.includes(id))
+    .forEach(id => issues.push(`${transition.from} → ${transition.to}: el estado "${id}" no existe`)));
+
+  return issues;
 };

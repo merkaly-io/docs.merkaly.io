@@ -1,7 +1,7 @@
 name: .retry
 type: queue
 domain: plataforma
-summary: 'Cola auxiliar de cada cola de trabajo. Sin consumidores: el mensaje espera 30 s y vuelve a su cola. Hasta 5 intentos.'
+summary: 'Cola auxiliar de cada cola de trabajo. Sin consumidores: el mensaje espera 30 s y vuelve a su cola. Hasta 5 intentos por defecto; algunas colas suben el máximo (720, unas 6 h, o 10).'
 relations:
   - dead-letter-queue
   - merkaly-payments-charges

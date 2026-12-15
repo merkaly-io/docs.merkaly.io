@@ -6,17 +6,17 @@ order: 1
 flags:
   - id: action
     label: acción
-    description: 'TO_PAY y PROVIDER_CANCELLED esperan algo del comerciante: pagar al proveedor, o cancelar y reembolsar o volver a pedir.'
+    description: 'PROVIDER_CANCELLED espera algo del comerciante: cancelar y reembolsar, o volver a pedir.'
   - id: cancellable
     label: cancelable
     description: 'AWAITING_PAYMENT, TO_ORDER, TO_PAY, ORDERED y PROVIDER_CANCELLED, mientras ninguna compra viva esté pagada en el proveedor.'
 states:
   - { id: AWAITING_PAYMENT, col: 0, row: 1, initial: true, flags: [cancellable], term: sale-status-awaiting-payment, summary: 'El pago todavía no está pagado.' }
   - { id: TO_ORDER, col: 1, row: 1, flags: [cancellable], term: sale-status-to-order, summary: 'Pagada; todavía no hay compra hecha en el proveedor.' }
-  - { id: TO_PAY, col: 2, row: 0, flags: [action, cancellable], term: sale-status-to-pay, summary: 'El pedido está creado en el proveedor pero sin pagar: el comerciante lo paga en su cuenta.' }
+  - { id: TO_PAY, col: 2, row: 0, flags: [cancellable], term: sale-status-to-pay, summary: 'El pedido está creado en el proveedor pero sin pagar: lo paga Merkaly en la cuenta del pool que lo creó; el comerciante no tiene nada que hacer.' }
   - { id: ORDERED, col: 2, row: 1, flags: [cancellable], term: sale-status-ordered, summary: 'Pedida y pagada en el proveedor, esperando el despacho.' }
   - { id: SHIPPED, col: 3, row: 1, term: sale-status-shipped, summary: 'Todas las compras vivas salieron del proveedor y cada envío está en tránsito o entregado.' }
-  - { id: DELIVERED, col: 4, row: 1, term: sale-status-delivered, summary: 'El proveedor informa recibidas todas las compras vivas, o todas salieron del proveedor y cada envío con seguimiento está entregado (por el tracking o por el comerciante). La ganancia ya se liberó; el comprador todavía puede confirmar. Para arrepentirse contacta a la tienda y se atiende a mano (la solicitud de reembolso está en pausa).' }
+  - { id: DELIVERED, col: 4, row: 1, term: sale-status-delivered, summary: 'El proveedor informa recibidas todas las compras vivas, o todas salieron del proveedor y cada envío con seguimiento está entregado por el tracking (el comerciante nunca marca entregas). La ganancia ya se liberó; el comprador todavía puede confirmar. Para arrepentirse contacta a la tienda y se atiende a mano (la solicitud de reembolso está en pausa).' }
   - { id: COMPLETED, col: 5, row: 1, term: sale-status-completed, summary: 'Final: cada paquete está confirmado, por el comprador o porque pasaron 7 días desde su entrega, con el pago pagado. Cierra el reembolso del comprador y cuenta para el plan Variable.' }
   - { id: REFUNDED, col: 5, row: 2, term: sale-status-refunded, summary: 'En pausa con la solicitud de reembolso desde el 2026-12-12: hoy ninguna venta llega acá. Final: el comerciante aprobó la solicitud de reembolso, con la devolución del proveedor de productos ya registrada, y el comprador recibió todo lo que pagó. Se ve como "Reembolsado", no como cancelada.' }
   - { id: PROVIDER_CANCELLED, col: 2, row: 2, flags: [action, cancellable], term: sale-status-supplier-cancelled, summary: 'El proveedor canceló y la cancelación automática de la venta falló.' }
@@ -27,7 +27,7 @@ transitions:
   - { from: AWAITING_PAYMENT, to: CANCELLED, trigger: 'El comerciante o el comprador cancela, el pago se cancela, o vence su cobro sin pagarse: la tarjeta a las 24 horas, el Pix o el boleto en su fecha (limpieza silenciosa, cancelledBy EXPIRY). También si su cobro se reembolsa en el proveedor de pagos antes de confirmar el pago (cancelledBy CHARGE_REFUNDED, sin compra ni reembolso de nuestro lado)' }
   - { from: TO_ORDER, to: TO_PAY, by: aliexpress, trigger: 'El pedido se crea sin pagar en el proveedor' }
   - { from: TO_ORDER, to: ORDERED, by: aliexpress, trigger: 'El pedido queda creado y pagado (o con el pago sin confirmar)' }
-  - { from: TO_PAY, to: ORDERED, by: aliexpress, trigger: 'El comerciante paga en su cuenta del proveedor' }
+  - { from: TO_PAY, to: ORDERED, by: aliexpress, trigger: 'Merkaly paga en la cuenta del pool que creó el pedido' }
   - { from: ORDERED, to: SHIPPED, by: aliexpress, trigger: 'Todas las compras vivas salieron del proveedor' }
   - { from: SHIPPED, to: DELIVERED, trigger: 'Todos los envíos entregados por el tracking, o el proveedor informa recibidas todas las compras vivas' }
   - { from: SHIPPED, to: COMPLETED, by: comprador, trigger: 'El comprador confirma el último paquete que faltaba y todos los demás ya estaban confirmados: la venta queda entregada y concluida a la vez (el historial guarda las dos)' }

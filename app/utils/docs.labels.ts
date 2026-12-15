@@ -62,6 +62,11 @@ export const DOMAIN_ICONS: Record<Domain, string> = {
   tienda: 'i-lucide-store',
 };
 
+export const ISSUE_LABELS = {
+  flow: 'El flujo tiene referencias rotas',
+  lifecycle: 'El ciclo de vida tiene referencias rotas',
+};
+
 export const TOPOLOGY_LABELS = {
   all: 'Ver todo',
   boundTo: 'Ligada a',

@@ -67,6 +67,18 @@ export default defineNuxtConfig({
     '/decisiones/webhooks-puerta-sin-exchange': { redirect: { statusCode: 301, to: '/plataforma/decisiones/webhooks-puerta-sin-exchange' } },
     '/glosario/catalog-account': { redirect: { statusCode: 301, to: '/glosario/account-pool' } }, // pool of Merkaly accounts, no catalog account (2026-12-04)
     '/ciclos/supplier-connection': { redirect: { statusCode: 301, to: '/ciclos/supplier-account' } }, // no per-store connection readiness: pool account status
+    '/glosario/merkaly-api-identity': { redirect: { statusCode: 301, to: '/glosario/merkaly-auth-identity' } }, // one queue per topic, named by the owner of the messages
+    '/glosario/merkaly-api-payments': { redirect: { statusCode: 301, to: '/glosario/merkaly-payments-charges' } },
+    '/glosario/merkaly-api-provider': { redirect: { statusCode: 301, to: '/glosario/merkaly-providers-orders' } },
+    '/glosario/merkaly-api-invokes': { redirect: { statusCode: 301, to: '/tecnico/payments/contract' } }, // no invokes: HTTP to payments
+    '/glosario/brand': { redirect: { statusCode: 301, to: '/catalogo/decisiones/sin-marcas' } }, // no product brands
+    '/glosario/charge-reference': { redirect: { statusCode: 301, to: '/tecnico/payments/contract' } }, // the api idempotencyKey
+    '/glosario/payment-account-session-create': { redirect: { statusCode: 301, to: '/glosario/payment-account-create' } }, // no provider-hosted registration
+    '/glosario/payment-account-verification-create': { redirect: { statusCode: 301, to: '/glosario/payment-account-link-create' } }, // liveness on the hosted account link
+    '/glosario/provider-order-index': { redirect: { statusCode: 301, to: '/glosario/provider-order-charge-key' } }, // provider orders found through the sale charge
+    '/flujos/importar-pedido-externo': { redirect: { statusCode: 301, to: '/pedidos/decisiones/sin-ventas-importadas' } },
+    '/flujos/cola-compartida': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } }, // one vhost per environment
+    '/tecnico/webhooks/asaas': { redirect: { statusCode: 301, to: '/tecnico/webhooks/stripe' } }, // Stripe replaced Asaas
     '/**': {
       headers: {
         'referrer-policy': 'strict-origin-when-cross-origin',

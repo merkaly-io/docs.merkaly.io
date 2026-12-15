@@ -36,7 +36,7 @@ La primera regla que se cumple gana.
 | `CANCELLED` | La venta fue cancelada, el pago está cancelado, o está reembolsado o contracargado sin compra viva pagada en el proveedor. |
 | `CHARGED_BACK` | El pago está contracargado (disputa perdida) y hay una compra viva pagada en el proveedor: el pedido sigue, pero el dinero volvió al comprador. Final, también después de la entrega o de concluir. No cuenta como ingreso ([decisión](/pedidos/decisiones/venta-contracargada)). |
 | `AWAITING_PAYMENT` | El pago no está pagado (ni en disputa). |
-| `DELIVERED` | Sin compras vivas y todos los envíos del comerciante entregados. |
+| `DELIVERED` | Sin compras vivas y todos los envíos sin compra del proveedor entregados por el seguimiento. El comerciante nunca marca entregas ([decisión](/pedidos/decisiones/sin-entregado-manual)) y hoy ninguna ruta crea envíos sin compra. |
 | `PROVIDER_CANCELLED` | Sin compras vivas y una compra ya pedida fue cancelada por el proveedor. |
 | `TO_ORDER` | Pagada, sin compra viva pedida todavía (ninguna, o todas `TO_PLACE` o `FAILED`). Si el cobro llegó con un contracargo antes de confirmar el pago, queda retenida en `TO_ORDER` hasta resolver la disputa. Con cualquier contestación abierta no se le pide al proveedor ([decisión](/pagos/decisiones/cobro-disputado-retiene-la-venta)). |
 | `DELIVERED` | El proveedor informa recibidas todas las compras vivas (`DELIVERED`), o todas salieron del proveedor (`SHIPPED` o `DELIVERED`) y cada envío con seguimiento está entregado. |

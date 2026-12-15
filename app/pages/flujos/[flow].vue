@@ -14,6 +14,11 @@ const map = computed(() => data.value?.maps.find(item => item.stem === flow.valu
 if (!flow.value || !map.value) throw createError({ fatal: true, statusCode: 404, message: 'Flujo no encontrado' });
 
 const view = computed(() => buildFlowView(flow.value!, map.value!));
+const issues = computed(() => getFlowIssues(flow.value!, data.value!));
+
+if (import.meta.prerender && issues.value.length) { // a broken reference fails the build; at runtime the alert below shows it
+  throw createError({ fatal: true, message: `data/flows/${flow.value.stem}.yml: ${issues.value.join('; ')}`, statusCode: 500 });
+}
 const terms = computed(() => {
   const stems = getFlowTermStems(flow.value!, data.value!);
 
@@ -31,6 +36,8 @@ useSeoMeta({
     <UPageHeader :title="flow.title" :description="flow.summary" :headline="`Flujos · ${DOMAIN_LABELS[flow.domain]}`" />
 
     <UPageBody>
+      <UAlert v-if="issues.length" color="warning" icon="i-lucide-triangle-alert" :title="ISSUE_LABELS.flow" :description="issues.join(' · ')" />
+
       <FlowPlayer :model-value="view" autoplay />
 
       <FlowLegend />

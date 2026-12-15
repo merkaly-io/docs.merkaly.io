@@ -13,6 +13,11 @@ const lifecycle = computed(() => data.value?.lifecycles.find(item => item.stem =
 if (!lifecycle.value) throw createError({ fatal: true, statusCode: 404, message: 'Ciclo de vida no encontrado' });
 
 const entity = computed(() => findTerm(lifecycle.value?.term, data.value!));
+const issues = computed(() => getLifecycleIssues(lifecycle.value!, data.value!));
+
+if (import.meta.prerender && issues.value.length) { // a broken reference fails the build; at runtime the alert below shows it
+  throw createError({ fatal: true, message: `data/lifecycles/${lifecycle.value.stem}.yml: ${issues.value.join('; ')}`, statusCode: 500 });
+}
 
 useSeoMeta({
   description: () => lifecycle.value?.summary,
@@ -32,6 +37,8 @@ useSeoMeta({
       </div>
 
       <p class="docs-lifecycle__hint" v-text="'Toca un estado para ver a dónde puede ir, desde dónde llega y quién lo dispara.'" />
+
+      <UAlert v-if="issues.length" color="warning" icon="i-lucide-triangle-alert" :title="ISSUE_LABELS.lifecycle" :description="issues.join(' · ')" />
 
       <StateMachine :model-value="lifecycle" />
 

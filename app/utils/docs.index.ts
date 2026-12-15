@@ -30,6 +30,28 @@ export const getFlowTermStems = (flow: FlowsCollectionItem, index: DocsIndex) =>
   return new Set([...nodeTerms, ...flow.steps.map(step => step.term)].filter(Boolean));
 };
 
+export const getFlowIssues = (flow: FlowsCollectionItem, index: DocsIndex) => { // broken references, shown loudly on the page
+  const map = index.maps.find(item => item.stem === flow.map);
+
+  if (!map) return [`el mapa "${flow.map}" no existe`];
+
+  const issues: string[] = [];
+  const stems = new Set(index.terms.map(term => term.stem));
+  const nodeIds = new Set(map.nodes.map(node => node.id));
+
+  map.nodes.filter(node => node.term && !stems.has(node.term)).forEach(node => issues.push(`nodo "${node.id}": el término "${node.term}" no existe en el glosario`));
+
+  flow.steps.forEach((step, position) => {
+    const where = `paso ${position + 1}`;
+
+    [step.from, step.to, step.node].filter(id => id && !nodeIds.has(id)).forEach(id => issues.push(`${where}: el nodo "${id}" no existe en el mapa "${flow.map}"`));
+
+    if (step.term && !stems.has(step.term)) issues.push(`${where}: el término "${step.term}" no existe en el glosario`);
+  });
+
+  return issues;
+};
+
 export const getTermAppearances = (stem: string, index: DocsIndex) => ({
   flows: index.flows.filter(flow => getFlowTermStems(flow, index).has(stem)),
   lifecycles: index.lifecycles.filter(lifecycle => lifecycle.term === stem

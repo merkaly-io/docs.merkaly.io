@@ -1,6 +1,6 @@
 title: Estado de la deuda
 domain: pagos
-summary: 'Lo que la tienda le debe a Merkaly (finance.debts): lo liberado que no se recuperó en un reembolso, la tarifa del proveedor de pagos de un cobro reembolsado o un contracargo perdido. Lo que cobró el proveedor de productos no es deuda: la venta solo se reembolsa en la plataforma antes de pagarle al proveedor, y después el caso se atiende a mano. Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.'
+summary: 'Lo que la tienda le debe a Merkaly (finance.debts): lo liberado que no se recuperó en un reembolso, la tarifa del proveedor de pagos de un cobro reembolsado, o un contracargo perdido (las tarifas del cobro y de la disputa, las compras pagadas al proveedor de productos que no volvieron y lo liberado que no se recuperó; nunca la comisión de Merkaly). Fuera del contracargo perdido, lo que cobró el proveedor de productos no es deuda: la venta solo se reembolsa en la plataforma antes de pagarle al proveedor, y después el caso se atiende a mano. Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.'
 term: debt
 order: 5
 states:

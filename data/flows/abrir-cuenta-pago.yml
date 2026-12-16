@@ -123,5 +123,5 @@ steps:
     kind: reply
     label: ACTIVE
     title: La cuenta queda activa
-    description: Recibe liberaciones y sus transferencias al banco pueden salir. Si falta algo queda PENDING o RESTRICTED; si el proveedor la rechaza, REJECTED.
+    description: Recibe liberaciones y sus transferencias al banco pueden salir. Si falta algo queda PENDING o RESTRICTED; si funciona pero tiene algo pendiente con fecha límite, RESTRICTED_SOON; si el proveedor la rechaza, REJECTED.
     term: payment-account-readiness

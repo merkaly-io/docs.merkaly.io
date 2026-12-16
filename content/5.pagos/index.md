@@ -106,10 +106,11 @@ El comerciante la registra en el admin, en un formulario propio de Merkaly que p
 | --- | --- |
 | `PENDING` | Abierta, con requisitos pendientes |
 | `ACTIVE` | Recibe liberaciones y sus transferencias al banco salen |
+| `RESTRICTED_SOON` | Todavía funciona, pero tiene algo pendiente con fecha límite: si no se completa a tiempo, pasa a `RESTRICTED` |
 | `RESTRICTED` | Puede solo una de las dos cosas, o el proveedor la tiene retenida |
 | `REJECTED` | El proveedor la rechazó |
 
-Junto al estado viaja la lista de requisitos pendientes: qué falta (un dato del titular, la prueba de vida, un documento, la cuenta bancaria, la aceptación) y con qué urgencia. El admin la muestra y ofrece continuar el registro en el formulario, que pide solo lo que falta.
+Junto al estado viaja la lista de requisitos pendientes: qué falta (un dato del titular, la prueba de vida, un documento, la cuenta bancaria, la aceptación) y con qué urgencia, y la fecha límite (`deadline`) del más urgente. El admin la muestra y ofrece continuar el registro en el formulario, que pide solo lo que falta.
 
 ## Lo que la tienda paga a Merkaly
 

@@ -1,7 +1,7 @@
 name: receita Merkaly
 type: concept
 domain: pagos
-summary: 'Lo que gana Merkaly en un período: la receita transaccional (tarifa de servicio de los pedidos del plan Free, más la comisión cuando se defina) y la receita recurrente (facturas pagadas de los planes de la tienda).'
+summary: 'Lo que gana Merkaly en un período: la receita transaccional (tarifa de servicio de los pedidos del plan Free, más la comisión cuando se defina) y la receita recurrente (facturas pagadas de los planes de la tienda). Desde el 2026-12-16 el Overview del dashboard la muestra como Profit (realizada, a realizar y recurrente), con su gráfico por día en el período elegido.'
 owner: api
 relations: [service-fee, commission, billing-invoice, store-plan, realized-revenue, pending-revenue, lost-revenue, processed-volume]
 details: 'La transaccional sale de las ventas pagadas en el período y se divide en realizada, a realizar y perdida; la receita Merkaly suma solo realizada y a realizar. La recurrente son las facturas del plan pagadas en el período: Variable (R$ 10 por producto único vendido, cobrado por el medidor) y, cuando exista, Fijo (R$ 500 por mes; hoy no está en el api y vale 0). Las deudas de las tiendas no se restan: son riesgo. Para comparar, la ventana anterior se calcula con la misma regla y las etapas como están hoy.'

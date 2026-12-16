@@ -19,9 +19,11 @@ entities:
       - name: bank
         note: nombre del banco y últimos 4 dígitos de la cuenta a la que van las transferencias
       - name: status
-        note: PENDING, ACTIVE, RESTRICTED o REJECTED
+        note: PENDING, ACTIVE, RESTRICTED_SOON, RESTRICTED o REJECTED
       - name: requirements
         note: lo que falta completar, con su urgencia
+      - name: deadline
+        note: el momento más próximo en que un requisito pendiente restringe la cuenta, vacío si no hay
   - id: withdrawal
     label: Transferencia al banco
     caption: finance.withdrawals

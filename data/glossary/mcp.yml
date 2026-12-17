@@ -3,5 +3,5 @@ type: concept
 domain: identidad
 summary: 'Servidor que deja que un LLM (Claude u otro cliente MCP) lea una tienda en nombre del usuario. Login individual, sin organización: la tienda se elige en cada consulta y el api la valida.'
 relations: [surface, role, membership]
-details: 'El usuario pega https://mcp.merkaly.io/mcp en su cliente; el MCP hace el login con Auth0 y guarda el secreto de la app. Staff (MK_*) puede leer cualquier tienda; un comerciante solo las tiendas de las que es miembro (se rechequea cada 60 s como máximo). Por ahora solo lectura: nadie escribe ni borra desde el MCP. Las consultas cuentan como del usuario, igual que en el admin.'
+details: 'El usuario pega https://mcp.merkaly.io/mcp en su cliente; aprueba el cliente en una pantalla de Merkaly y el MCP hace el login con Auth0, guardando el secreto de la app. Staff (MK_*) puede leer cualquier tienda; un comerciante solo las tiendas de las que es miembro (se rechequea cada 60 s como máximo). Por ahora solo lectura: nadie escribe ni borra desde el MCP. Las consultas cuentan como del usuario, igual que en el admin.'
 source: mcp.merkaly.io src/oauth, api.merkaly.io src/application/admin/admin.guard.ts

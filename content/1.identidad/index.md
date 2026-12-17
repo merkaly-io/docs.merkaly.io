@@ -23,8 +23,9 @@ Quién es quién en Merkaly, y qué puede abrir cada uno.
 | dashboard | solo staff (`MK_*`), solo lectura | ninguna: trabaja sobre todas | Action [Enforce surface access](/glosario/enforce-surface-access) y el api |
 | www | cualquiera; el login es opcional | ninguna: el registro pasa antes de tener tienda | nadie |
 | store | compradores; el login es opcional | permitida, sin pedirla | la tienda sale del host, nunca del cliente |
+| [mcp](/glosario/mcp) (Claude u otro cliente MCP) | staff (`MK_*`) cualquier tienda; comerciantes solo sus tiendas; solo lectura | ninguna: la tienda se elige en cada consulta | el api, en cada pedido (rol y membresía) |
 
-Además, cada app solo puede llamar a sus rutas del api y a `/auth/*` ([superficie](/glosario/surface)).
+Además, cada app solo puede llamar a sus rutas del api y a `/auth/*` ([superficie](/glosario/surface)); mcp llama a `/admin/*` y `/dashboard/*`.
 
 ## Entidades
 

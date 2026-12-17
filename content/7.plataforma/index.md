@@ -56,6 +56,7 @@ Cómo se hablan los servicios de Merkaly. Cada servicio hace una sola cosa y los
 - [Un remitente de email por superficie](/plataforma/decisiones/remitentes-por-superficie)
 - [Toda operación se hace en Merkaly](/plataforma/decisiones/operaciones-solo-en-merkaly) (nunca en el panel de Stripe ni de otro tercero)
 - [Las solicitudes de demo se guardan en la base de plataforma](/plataforma/decisiones/solicitudes-de-demo-en-plataforma)
+- [Los teléfonos van en E.164, de cualquier país](/plataforma/decisiones/telefonos-en-e164)
 
 ## En el código
 

@@ -6,4 +6,4 @@ relations:
   - deliver
   - command
   - exchange
-source: '@merkaly/nest src/rabbit/events.publisher.ts'
+source: '@merkaly-io/nest src/rabbit/events.publisher.ts'

@@ -6,4 +6,4 @@ relations:
   - retry-queue
   - operator-policy
 details: Cada mensaje que entra deja una línea ERROR [DLQ] en el log del servicio. Para reprocesar, se corrige la causa y se mueven los mensajes a la cola original con la shovel.
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

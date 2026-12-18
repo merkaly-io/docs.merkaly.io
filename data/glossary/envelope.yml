@@ -5,4 +5,4 @@ summary: 'Forma común de todo mensaje: id (clave de idempotencia), type, versio
 relations:
   - deliver
   - mandatory
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

@@ -6,5 +6,5 @@ relations:
   - command
   - emit
   - payments
-details: 'Quien preguntaba publicaba en la cola -invokes del otro servicio y esperaba la respuesta por amq.rabbitmq.reply-to, con un tiempo límite. El api le preguntaba así a payments; hoy lo llama por HTTP en la red privada de Railway (ver el contrato de payments). @merkaly/nest todavía trae invoke() y @HandleInvoke, sin uso.'
-source: '@merkaly/nest src/rabbit/events.publisher.ts'
+details: 'Quien preguntaba publicaba en la cola -invokes del otro servicio y esperaba la respuesta por amq.rabbitmq.reply-to, con un tiempo límite. El api le preguntaba así a payments; hoy lo llama por HTTP en la red privada de Railway (ver el contrato de payments). @merkaly-io/nest todavía trae invoke() y @HandleInvoke, sin uso.'
+source: '@merkaly-io/nest src/rabbit/events.publisher.ts'

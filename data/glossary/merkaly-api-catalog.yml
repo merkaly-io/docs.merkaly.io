@@ -11,4 +11,4 @@ relations:
   - retry-queue
   - dead-letter-queue
 details: 'Una falla pasajera (límite de AliExpress, proveedor caído, red) vuelve por la .retry cada 30 segundos, hasta 5 veces, y termina en la .dlq. Un rechazo definitivo se confirma sin reintento: el producto no existe en el catálogo, no fue importado o el proveedor ya no lo tiene (queda UNAVAILABLE); al importar, ya estaba importado o el link no es un producto.'
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

@@ -1,5 +1,5 @@
 ---
-title: '@merkaly/nest'
+title: '@merkaly-io/nest'
 description: Mensajería entre servicios y la propuesta del paquete.
 navigation:
   title: Resumen
@@ -9,4 +9,4 @@ navigation:
 La biblioteca de infraestructura de los servicios Nest de Merkaly. Código: [merkaly-io/nest](https://github.com/merkaly-io/nest).
 
 - [Mensajería entre servicios (RabbitMQ)](/tecnico/nest/events)
-- [Proposta: @merkaly/nest como biblioteca de infraestrutura](/tecnico/nest/proposal)
+- [Proposta: @merkaly-io/nest como biblioteca de infraestrutura](/tecnico/nest/proposal)

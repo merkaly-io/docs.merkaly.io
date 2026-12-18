@@ -10,4 +10,4 @@ relations:
   - retry-queue
   - dead-letter-queue
 details: 'Antes compartía cola con los avisos de Auth0. Como una cola se liga a un solo exchange, lo que el api publica en merkaly.api tiene su propia cola.'
-source: '@merkaly/nest src/rabbit/rabbit.names.ts'
+source: '@merkaly-io/nest src/rabbit/rabbit.names.ts'

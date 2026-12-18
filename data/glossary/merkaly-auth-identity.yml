@@ -9,4 +9,4 @@ relations:
   - retry-queue
   - dead-letter-queue
 details: 'Lleva el nombre del dueño de los mensajes (auth) y su tema, no el de quien consume. No hay un servicio auth corriendo: el api la declara con from: "auth".'
-source: '@merkaly/nest src/rabbit/rabbit.names.ts'
+source: '@merkaly-io/nest src/rabbit/rabbit.names.ts'

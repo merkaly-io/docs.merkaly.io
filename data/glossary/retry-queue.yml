@@ -6,4 +6,4 @@ relations:
   - dead-letter-queue
   - merkaly-payments-charges
 details: 'El original solo se confirma cuando el broker confirmó la copia en .retry: no hay ventana de pérdida. El número de intento viaja en el header x-merkaly-retries.'
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

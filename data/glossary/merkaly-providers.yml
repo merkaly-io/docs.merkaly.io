@@ -4,4 +4,4 @@ domain: proveedores
 summary: 'Exchange del dominio proveedores. Recibe los avisos crudos del proveedor de productos (vía webhooks) y los eventos provider.* que emite providers.'
 owner: providers
 relations: [merkaly-providers-notifications, merkaly-providers-orders, merkaly-providers-products, providers]
-source: '@merkaly/nest'
+source: '@merkaly-io/nest'

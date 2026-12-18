@@ -9,4 +9,4 @@ relations:
   - provider-notification-received
   - merkaly-providers-products
 details: 'De AliExpress salen el mensaje 61 (producto cambiado) y el 15 (producto borrado, con DELETED). Con DELETED el api marca no disponible (nunca borra) el producto importado en la organización del aviso o, si no la nombra, en todas las que lo importaron. La resincronización por otros cambios está pendiente (ENG-16).'
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

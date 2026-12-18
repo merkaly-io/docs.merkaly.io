@@ -2,9 +2,9 @@ name: identity.signup.requested
 type: event
 domain: identidad
 summary: 'Legado, sin uso: lo publicaba la Action de registro, hoy desligada. El registro actual es www /create (POST /www/onboarding).'
-details: 'Ni webhooks lo publica ni el api lo escucha. Solo queda el tipo exportado en @merkaly/nest, que se borra junto con la Action y su Form.'
+details: 'Ni webhooks lo publica ni el api lo escucha. Solo queda el tipo exportado en @merkaly-io/nest, que se borra junto con la Action y su Form.'
 relations:
   - auth0
   - merkaly-auth
   - www-onboarding
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

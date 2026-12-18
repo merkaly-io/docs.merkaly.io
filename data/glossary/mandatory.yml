@@ -5,4 +5,4 @@ summary: 'Todo publish exige que alguna cola reciba el mensaje. Si nadie escucha
 relations:
   - deliver
   - webhooks
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

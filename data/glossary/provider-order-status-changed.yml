@@ -10,4 +10,4 @@ relations:
   - merkaly-providers-orders
   - provider-order-charge-key
 details: 'webhooks solo reenvía el aviso crudo (provider.notification.received); providers lo traduce (AliExpress, mensaje 53) y lo publica en merkaly.providers. Hasta la migración a providers lo publicaba webhooks en merkaly.api.'
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

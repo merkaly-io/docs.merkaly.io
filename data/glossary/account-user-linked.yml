@@ -5,4 +5,4 @@ summary: Se vinculó una identidad existente a otra. El api reasigna las referen
 owner: api
 relations:
   - merkaly-api-account
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

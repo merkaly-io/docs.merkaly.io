@@ -5,4 +5,4 @@ summary: Pide enviar un email. Lo consume signals; hoy lo publica el api para lo
 owner: signals
 relations:
   - merkaly-signals-emails
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

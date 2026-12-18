@@ -5,4 +5,4 @@ summary: Exchange del dominio identidad. Recibe los avisos de Auth0, aunque no h
 relations:
   - auth0
   - merkaly-auth-identity
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

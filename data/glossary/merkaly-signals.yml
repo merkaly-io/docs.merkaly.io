@@ -6,4 +6,4 @@ owner: signals
 relations:
   - merkaly-signals-emails
   - email-send
-source: '@merkaly/nest docs/events.md'
+source: '@merkaly-io/nest docs/events.md'

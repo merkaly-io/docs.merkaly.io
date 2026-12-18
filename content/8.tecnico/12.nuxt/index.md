@@ -1,5 +1,5 @@
 ---
-title: '@merkaly/nuxt'
+title: '@merkaly-io/nuxt'
 description: El módulo Nuxt que comparten admin, store, www y dashboard.
 navigation:
   title: Resumen

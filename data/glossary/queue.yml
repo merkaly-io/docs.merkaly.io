@@ -8,4 +8,4 @@ relations:
   - retry-queue
   - dead-letter-queue
 details: 'El dueño es el exchange al que la cola está ligada, y una cola se liga a un solo exchange, con una o más claves exactas. Quien consume del exchange de otro dueño la declara con from (el api declara merkaly.payments-charges con from: "payments"). Cada cola tiene su .retry y su .dlq. Un mensaje de la cola lo toma un solo consumidor: si hay dos procesos conectados, se lo reparten. Por eso, si un segundo servicio necesita el mismo aviso, no puede colgarse de la misma cola: necesita otra cola, con otro tema.'
-source: '@merkaly/nest src/rabbit/rabbit.server.ts'
+source: '@merkaly-io/nest src/rabbit/rabbit.server.ts'

@@ -112,7 +112,7 @@ steps:
     kind: event
     label: TO_PAY
     title: La venta queda por pagar al proveedor
-    description: Solo si AliExpress no pudo cobrar al crear: la compra queda AWAITING_PAYMENT y entra en la cola de pago del dashboard. Si cobró, la sincronización la lee pagada.
+    description: Solo si AliExpress no pudo cobrar al crear, la compra queda AWAITING_PAYMENT y entra en la cola de pago del dashboard. Si cobró, la sincronización la lee pagada.
     term: sale-status-to-pay
   - from: api
     to: providers

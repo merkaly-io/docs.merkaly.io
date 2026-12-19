@@ -71,6 +71,7 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 - [El proveedor no es una integración](/proveedores/decisiones/proveedor-no-es-integracion)
 - [Pool de cuentas de AliExpress](/proveedores/decisiones/pool-de-cuentas)
 - [Pedido del proveedor por la cobranza](/proveedores/decisiones/pedido-por-la-cobranza)
+- [Control de costo antes de pagar al proveedor](/proveedores/decisiones/control-de-costo-antes-de-pagar)
 - [Una cuenta de AliExpress por organización](/proveedores/decisiones/cuenta-por-organizacion) (reemplazada)
 - [Cuenta de catálogo de Merkaly](/proveedores/decisiones/cuenta-de-catalogo) (reemplazada)
 - [Servicio de proveedores separado y sin estado](/proveedores/decisiones/servicio-de-proveedores)

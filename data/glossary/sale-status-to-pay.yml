@@ -1,7 +1,7 @@
 name: TO_PAY
 type: status
 domain: pedidos
-summary: 'El pedido existe en el proveedor pero sin pagar. Lo paga Merkaly en la cuenta del pool que lo creó; el comerciante no tiene nada que hacer.'
+summary: 'El pedido existe en el proveedor pero sin pagar. Lo paga Merkaly en la cuenta del pool que lo creó; el comerciante no tiene nada que hacer. En el admin el comerciante lo ve en azul como "Processando no fornecedor" (es: "Procesando con el proveedor"), sin alerta: nunca como un pago pendiente suyo.'
 owner: api
 relations: [sale]
 source: api.merkaly.io src/tenant/order/enums/sale.enum.ts

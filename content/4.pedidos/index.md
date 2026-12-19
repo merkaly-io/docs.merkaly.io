@@ -93,6 +93,7 @@ La compra automática, paso a paso:
 - [Los descuentos del proveedor son de Merkaly](/pedidos/decisiones/descuentos-del-proveedor)
 - [El carrito del comprador con sesión se guarda en el api](/pedidos/decisiones/carrito-guardado)
 - [El comprador elige la opción de envío](/pedidos/decisiones/comprador-elige-el-envio)
+- [Nunca flete gratis, con un flete mínimo de reserva](/pedidos/decisiones/flete-minimo-sin-frete-gratis)
 - [El lucro de la tienda se fija en el checkout](/pedidos/decisiones/lucro-fijo-en-el-checkout)
 - [Checkout en un paso](/pedidos/decisiones/checkout-en-un-paso)
 - [La venta se concluye después de la entrega](/pedidos/decisiones/venta-concluida)

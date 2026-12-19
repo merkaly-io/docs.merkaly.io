@@ -10,7 +10,7 @@ flags:
 states:
   - { id: TO_PLACE, col: 0, row: 1, initial: true, flags: [live], summary: 'Creada por la compra automática o manual; todavía no se pidió.' }
   - { id: PLACED, col: 1, row: 0, flags: [live], summary: 'Creada en el proveedor; no se sabe si está pagada.' }
-  - { id: AWAITING_PAYMENT, col: 1, row: 1, flags: [live], summary: 'Creada sin pagar: Merkaly la paga en la cuenta del pool que creó el pedido.' }
+  - { id: AWAITING_PAYMENT, col: 1, row: 1, flags: [live], summary: 'Creada sin pagar (AliExpress no pudo cobrarla al crearla): Merkaly la paga en la cuenta del pool que creó el pedido.' }
   - { id: PAID, col: 2, row: 1, flags: [live], summary: 'Pagada en el proveedor, sin despachar.' }
   - { id: SHIPPED, col: 3, row: 1, flags: [live], summary: 'Salió del depósito del proveedor rumbo al destino (también en parte); desde acá cuentan los envíos.' }
   - { id: DELIVERED, col: 4, row: 1, flags: [live], summary: 'El proveedor informa que el comprador la recibió. Es final: la sincronización de la venta la saltea, pero un aviso del proveedor la sigue sincronizando (un reembolso tardío).' }

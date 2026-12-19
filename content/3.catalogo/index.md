@@ -20,7 +20,9 @@ Lo que la tienda vende y cómo lo muestra.
 
 | Dato | Lo escribe |
 | --- | --- |
-| Nombre, descripción, categoría, póster, activo | el comerciante (admin) |
+| Nombre, descripción, póster, activo | el comerciante (admin) |
+| Categoría del producto | el proveedor (importación; la sincronización solo la pone si falta) |
+| Nombre, descripción, ícono y póster de la categoría | el comerciante (admin) |
 | Precio de venta | el comerciante; se guarda el margen que implica |
 | Costo, imágenes, opciones, origen, atributos, rating y vendidos | el proveedor (importación y sincronización) |
 | Stock de la variante | el proveedor (importación, sincronización, cotización y checkout) |

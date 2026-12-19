@@ -1,6 +1,6 @@
 title: Compra automática al proveedor
 domain: pedidos
-summary: Con el pago online confirmado, el api compra al proveedor solo, en dos pasos en cola (armar las compras y pedir cada una), con una cuenta activa del pool de AliExpress de Merkaly. El api le pide cada compra a providers, que arma los pedidos y los crea en AliExpress. Los pedidos se crean sin pagar, porque AliExpress todavía no permite pagarlos por api. Mientras el pago tiene una contestación abierta (también si el cobro llegó con un contracargo antes de confirmar el pago), no se le pide nada al proveedor, ni automático ni a mano. La compra espera a que la disputa se gane. Solo se le pide al proveedor una venta pagada y no cancelada, automático o a mano. Pedir a mano una venta que espera el pago o está cancelada responde 409 sin crear compras.
+summary: Con el pago online confirmado, el api compra al proveedor solo, en dos pasos en cola (armar las compras y pedir cada una), con una cuenta activa del pool de AliExpress de Merkaly. El api le pide cada compra a providers, que arma los pedidos y los crea en AliExpress. Al crear cada pedido, AliExpress intenta cobrarlo con el medio de pago de la cuenta del pool (try_to_pay). Si no puede, el pedido queda sin pagar y Merkaly lo paga desde la cola del dashboard. Mientras el pago tiene una contestación abierta (también si el cobro llegó con un contracargo antes de confirmar el pago), no se le pide nada al proveedor, ni automático ni a mano. La compra espera a que la disputa se gane. Solo se le pide al proveedor una venta pagada y no cancelada, automático o a mano. Pedir a mano una venta que espera el pago o está cancelada responde 409 sin crear compras.
 order: 2
 map: orders
 steps:
@@ -58,7 +58,7 @@ steps:
     kind: http
     label: ds.order.create
     title: providers pide a AliExpress
-    description: Una solicitud por grupo, sin pagar (try_to_pay false) y una después de la otra.
+    description: Una solicitud por grupo, una después de la otra, pidiendo que AliExpress la cobre al crearla (try_to_pay true; providers lo apaga con ALIEXPRESS_TRY_TO_PAY=false).
   - node: api
     kind: error
     label: FAILED con pedidos creados
@@ -112,14 +112,14 @@ steps:
     kind: event
     label: TO_PAY
     title: La venta queda por pagar al proveedor
-    description: La compra queda AWAITING_PAYMENT.
+    description: Solo si AliExpress no pudo cobrar al crear: la compra queda AWAITING_PAYMENT y entra en la cola de pago del dashboard. Si cobró, la sincronización la lee pagada.
     term: sale-status-to-pay
   - from: api
     to: providers
     kind: http
     label: POST .../orders/:order/payments
     title: Merkaly paga el pedido
-    description: En la cuenta del pool que creó el pedido. Hoy AliExpress no permite pagar por api (las capacidades de providers lo dicen y la llamada responde UNSUPPORTED), así que el pedido queda creado esperando el pago.
+    description: Reintento a mano desde el dashboard ("Pagar en AliExpress"), en la cuenta del pool que creó el pedido, con ds.order.afterpay. Hoy AliExpress responde NO_AUTHORIZATION a esa llamada (la app no tiene ese permiso), así que el reintento se hace en el sitio de AliExpress con esa cuenta.
   - from: aliexpress
     to: webhooks
     kind: http

@@ -1,0 +1,10 @@
+name: lista de deseos
+type: entity
+domain: pedidos
+summary: 'Los productos favoritos de un comprador en una tienda. Solo para compradores con sesión: el api la guarda (account.wishlists) y la tienda la lee al cargar.'
+owner: api
+relations:
+  - product
+  - cart
+details: 'Hay una lista por comprador y tienda, como el carrito. Guarda el producto (no la variante) y cuándo se agregó; nunca precios: cada lectura trae el producto como está en el catálogo y deja fuera lo que ya no está a la venta. Agregar o quitar un producto dos veces no cambia nada. Varias listas por comprador o compartirlas quedan para más adelante.'
+source: api.merkaly.io src/tenant/account/entities/wishlist.entity.ts

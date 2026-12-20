@@ -37,7 +37,7 @@ entities:
     term: debt
     col: 3
     row: 0
-    summary: 'Lo que la tienda le debe a Merkaly. Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.'
+    summary: 'Lo que la tienda le debe a Merkaly. Se cobra de la cuenta de la tienda revirtiendo sus transferencias; lo que no alcanza sigue abierto.'
   - id: sale
     label: Venta
     caption: pedidos

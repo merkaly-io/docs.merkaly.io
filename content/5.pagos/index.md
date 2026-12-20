@@ -6,7 +6,7 @@ navigation:
   icon: i-lucide-layers
 ---
 
-> **Estado (2026-12-01):** este modelo está decidido. Desde el 2026-12-01 las transferencias al banco son automáticas y las deudas solo se anotan. Está desplegado en producción (payments, webhooks, api y frontends) con el proveedor en modo de prueba; el proveedor anterior (Asaas) ya no se usa. Ver [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera).
+> **Estado (2026-12-01):** este modelo está decidido. Desde el 2026-12-01 las transferencias al banco son automáticas; desde el 2026-12-19 las deudas se cobran de la cuenta de la tienda. Está desplegado en producción (payments, webhooks, api y frontends) con el proveedor en modo de prueba; el proveedor anterior (Asaas) ya no se usa. Ver [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera).
 
 ## Qué es
 
@@ -19,7 +19,7 @@ Cómo se cobra una venta, cuándo llega la ganancia a la tienda, cómo se devuel
 - El comprador paga con [tarjeta](/glosario/charge-method-card) (una sola cuota), con [boleto](/glosario/charge-method-boleto) o con [Pix](/glosario/charge-method-pix). La tienda ofrece solo los métodos que tiene habilitados y que además están activos en su cuenta de pago.
 - En el extracto del comprador la vendedora es la tienda: aparece su nombre, no el de Merkaly. El dinero entra a la cuenta de la plataforma y la ganancia de la tienda sale a su cuenta apenas se paga.
 - Los [reembolsos](/glosario/refund) los emite la plataforma en el momento. Los [contracargos](/glosario/chargeback) golpean a la plataforma.
-- Lo que la tienda queda debiendo es una [deuda](/glosario/debt). Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.
+- Lo que la tienda queda debiendo es una [deuda](/glosario/debt). Se cobra de la cuenta de la tienda revirtiendo sus transferencias; lo que no alcanza sigue abierto ([decisión](/pagos/decisiones/deudas-se-cobran-de-la-cuenta)).
 - El dinero de la cuenta de pago se [transfiere solo](/glosario/withdrawal) a la cuenta bancaria registrada de la tienda. La tienda nunca lo pide: en Brasil el proveedor no permite transferencias a pedido.
 - El [api](/glosario/api) guarda todos los registros y las reglas. Solo [payments](/glosario/payments) habla con el proveedor, y no guarda estado.
 - El comprador nunca ve el nombre del proveedor de pagos. El comerciante lo ve solo en la página segura de prueba de vida del proveedor y en los enlaces a sus términos que muestra el formulario; los textos propios de Merkaly no lo nombran. Donde hay que nombrarlo, es [Stripe](/glosario/stripe).
@@ -70,7 +70,7 @@ El admin no muestra un monto "retirable". Muestra estas cifras del [saldo de la 
 | En tránsito (`inTransit`) | Las transferencias anunciadas que todavía no llegaron al banco |
 | En la cuenta (`inAccount`) | Liberado menos transferido menos en tránsito, nunca menos de 0: lo que el proveedor todavía tiene antes de mandarlo |
 | Retenido (`retained`) | La ganancia de ventas pagadas que todavía no se entregaron |
-| Deudas (`debts`) | La suma de las deudas abiertas, solo informativa |
+| Deudas (`debts`) | Lo que todavía se debe de las deudas abiertas (lo cobrado ya salió de lo liberado) |
 
 Cada transferencia tiene su [estado](/ciclos/withdrawal-status) y aparece en los movimientos cuando el api la anota.
 
@@ -88,7 +88,7 @@ La plataforma devuelve el dinero al comprador en el momento cuando se cancela un
 | Contracargo perdido | Deuda de la tienda: las tarifas del cobro y de la disputa, las compras pagadas al proveedor y lo liberado que no se recuperó; nunca la comisión de Merkaly ([decisión](/pagos/decisiones/deuda-del-contracargo-perdido)). Un contracargo abierto o ganado no le cuesta nada. |
 | Reembolso de un boleto | El proveedor no puede reembolsarlo. El proceso está por definir. |
 
-La deuda por ahora solo se anota y se muestra. No se cobra, no bloquea nada y no se resta de ningún saldo: la tienda sigue vendiendo y sus transferencias al banco siguen saliendo. Cómo se cobra es una decisión posterior.
+La deuda se cobra de la cuenta de la tienda: Merkaly revierte sus transferencias, la más vieja primero, hasta lo que se debe. Si la cuenta no alcanza, toma lo que hay y el resto sigue abierto hasta la próxima liberación. No bloquea nada: la tienda sigue vendiendo ([decisión](/pagos/decisiones/deudas-se-cobran-de-la-cuenta)).
 
 ## Métodos de pago
 
@@ -171,6 +171,7 @@ El reembolso de una venta pagada:
 - [Los intentos de pago fallidos quedan en el historial de la venta](/pagos/decisiones/intentos-fallidos-en-el-historial) (la tarjeta rechazada o la autenticación fallida, sin datos de la tarjeta)
 - [La deuda de un contracargo perdido es lo que la plataforma perdió de verdad](/pagos/decisiones/deuda-del-contracargo-perdido) (tarifas, compras pagadas y lo liberado no recuperado; nunca la comisión)
 - [Un reconciliador recupera los avisos perdidos](/pagos/decisiones/reconciliador) (cada 30 minutos, solo con RECONCILER_ENABLED=true)
+- [Las deudas de la tienda se cobran de su cuenta](/pagos/decisiones/deudas-se-cobran-de-la-cuenta) (revirtiendo sus transferencias; lo que no alcanza sigue abierto)
 
 Reemplazadas, se conservan como historia:
 
@@ -185,7 +186,6 @@ Reemplazadas, se conservan como historia:
 ## Por definir
 
 - La fórmula de la comisión de Merkaly.
-- Cómo se cobra la deuda de una tienda. Hoy nada la cobra.
 - El proceso para reembolsar un boleto, y confirmar que un Pix se reembolsa por el proveedor.
 - Si la tarifa del proveedor de pagos se le suma al comprador en el checkout.
 - La validación del modelo con el abogado y con el contador.

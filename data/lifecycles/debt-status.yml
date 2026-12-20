@@ -1,10 +1,10 @@
 title: Estado de la deuda
 domain: pagos
-summary: 'Lo que la tienda le debe a Merkaly (finance.debts): lo liberado que no se recuperó en un reembolso, la tarifa del proveedor de pagos de un cobro reembolsado, o un contracargo perdido (las tarifas del cobro y de la disputa, las compras pagadas al proveedor de productos que no volvieron y lo liberado que no se recuperó; nunca la comisión de Merkaly). Fuera del contracargo perdido, lo que cobró el proveedor de productos no es deuda: la venta solo se reembolsa en la plataforma antes de pagarle al proveedor, y después el caso se atiende a mano. Por ahora solo se anota y se muestra: no se cobra, no bloquea nada y no se resta de ningún saldo.'
+summary: 'Lo que la tienda le debe a Merkaly (finance.debts): lo liberado que no se recuperó en un reembolso, la tarifa del proveedor de pagos de un cobro reembolsado, o un contracargo perdido (las tarifas del cobro y de la disputa, las compras pagadas al proveedor de productos que no volvieron y lo liberado que no se recuperó; nunca la comisión de Merkaly). Fuera del contracargo perdido, lo que cobró el proveedor de productos no es deuda: la venta solo se reembolsa en la plataforma antes de pagarle al proveedor, y después el caso se atiende a mano. Se cobra de la cuenta de la tienda: Merkaly revierte sus transferencias (liberaciones) hasta lo que se debe; si la cuenta no alcanza, toma lo que hay y el resto sigue abierto hasta la próxima liberación.'
 term: debt
 order: 5
 states:
-  - { id: OPEN, col: 0, row: 0, initial: true, summary: 'Abierta: anotada y visible para la tienda, solo como información.' }
-  - { id: SETTLED, col: 1, row: 0, summary: 'Saldada: la tienda ya no la debe.' }
+  - { id: OPEN, col: 0, row: 0, initial: true, summary: 'Abierta: todavía se debe algo. Lo cobrado en parte queda anotado en la deuda.' }
+  - { id: SETTLED, col: 1, row: 0, summary: 'Saldada: se cobró completa de la cuenta de la tienda.' }
 transitions:
-  - { from: OPEN, to: SETTLED, trigger: 'La deuda se cobra (cómo: por definir; hoy nada la cobra)' }
+  - { from: OPEN, to: SETTLED, trigger: 'Se revirtió de las transferencias de la tienda todo lo que se debía' }

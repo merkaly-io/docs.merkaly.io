@@ -23,7 +23,7 @@ Lo que la tienda vende y cómo lo muestra.
 | Nombre, descripción, póster, activo | el comerciante (admin) |
 | Categoría del producto | el proveedor (importación; la sincronización solo la pone si falta) |
 | Nombre, descripción, ícono y póster de la categoría | el comerciante (admin) |
-| Precio de venta | el comerciante; se guarda el margen que implica |
+| Margen del producto | el comerciante; el precio de venta de cada variante sale de él |
 | Costo, imágenes, opciones, origen, atributos, rating y vendidos | el proveedor (importación y sincronización) |
 | Stock de la variante | el proveedor (importación, sincronización, cotización y checkout) |
 | Salud del producto (provider.state) | el proveedor |
@@ -32,9 +32,11 @@ Lo que la tienda vende y cómo lo muestra.
 
 | Pieza | Regla |
 | --- | --- |
-| Margen al importar | sin definir: el precio de venta es el costo hasta que el comerciante elige un margen (de 0 a 1000 %). El admin muestra "Defina sua margem" mientras tanto |
-| Precio de venta | costo más el margen, redondeado, en centavos |
-| Costo nuevo del proveedor | recalcula el precio de venta con el mismo margen, o al costo si el margen sigue sin definir (sincronización, cotización y checkout). No es un estado del producto: se aplica y listo |
+| Margen | uno por producto, igual para todas sus variantes (de 0 a 1000 %). No se edita el precio de una variante suelta |
+| Margen al importar | sin definir: el precio de venta es el costo hasta que el comerciante elige un margen. El admin muestra "Defina sua margem" mientras tanto |
+| Publicar | exige un margen elegido (0 % vale). Sin eso el producto sigue pendiente de configurar |
+| Precio de venta | costo de la variante más el margen del producto, redondeado, en centavos |
+| Costo nuevo del proveedor | recalcula el precio de venta con el margen del producto, o al costo si sigue sin definir (sincronización, cotización y checkout). No es un estado del producto: se aplica y listo |
 | Ventas ya hechas | guardan su precio; un cambio del catálogo no las toca |
 
 ## Páginas de la tienda

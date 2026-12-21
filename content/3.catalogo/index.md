@@ -24,9 +24,20 @@ Lo que la tienda vende y cómo lo muestra.
 | Categoría del producto | el proveedor (importación; la sincronización solo la pone si falta) |
 | Nombre, descripción, ícono y póster de la categoría | el comerciante (admin) |
 | Margen del producto | el comerciante; el precio de venta de cada variante sale de él |
+| Variante principal | la importación elige la más barata con stock; después, el comerciante (Configurar o edición del producto) |
 | Costo, imágenes, opciones, origen, atributos, rating y vendidos | el proveedor (importación y sincronización) |
 | Stock de la variante | el proveedor (importación, sincronización, cotización y checkout) |
 | Salud del producto (provider.state) | el proveedor |
+
+## Variante principal
+
+Es la que la tienda muestra primero: su precio es el del card del producto y su imagen es la imagen principal automática (si el comerciante no eligió otra a mano).
+
+| Pieza | Regla |
+| --- | --- |
+| Al importar | la variante más barata con stock (si ninguna tiene, la más barata; en empate, la primera del proveedor) |
+| Cambiarla | el comerciante la marca en la tabla de variantes, en Configurar o en la edición del producto |
+| Variante apagada | no puede ser la principal; si se apaga, pasa a la primera que sigue a la venta |
 
 ## Precio
 

@@ -16,7 +16,7 @@ Cada repositorio conserva solo sus README de carpeta, junto al código que expli
 
 | Repositorio | Qué documenta |
 | --- | --- |
-| [api](/tecnico/api) | Arquitectura (aplicaciones, dominios, tenants, ciclo del pedido), convenciones, runbooks y datos de prueba. |
+| [api](/tecnico/api) | Arquitectura (aplicaciones, dominios, tenants, ciclo del pedido), convenciones y runbooks. |
 | [auth](/tecnico/auth) | Configuración del tenant de Auth0 y checklists de tenant y app nuevos. |
 | [payments](/tecnico/payments) | Contrato entre api, webhooks y payments: rutas HTTP del api a payments y eventos por RabbitMQ. |
 | [providers](/tecnico/providers) | Contrato entre api, webhooks y providers: rutas HTTP del api a providers, estados normalizados de la compra, eventos y errores. |

@@ -46,7 +46,7 @@ flowchart LR
 | El pedido (ítems, flete, impuestos) | el comprador, a la plataforma |
 | El costo de la compra al proveedor de productos | Merkaly, de su parte del cobro |
 | La [comisión de Merkaly](/glosario/commission) | la tienda, al liberar. Fórmula por definir (hoy 0). Se devuelve si hay reembolso |
-| La [tarifa del proveedor de pagos](/glosario/provider-fee) | el proveedor la descuenta de cada cobro. Si el cobro se reembolsa, la paga la tienda (deuda). Si en una venta normal se le suma al comprador: por definir |
+| La [tarifa del proveedor de pagos](/glosario/provider-fee) | el proveedor la descuenta de cada cobro. Si el cobro se reembolsa, la paga quien canceló ([decisión](/pagos/decisiones/quien-cancela-paga-las-tarifas)). Si en una venta normal se le suma al comprador: por definir |
 | Un reembolso | la plataforma. Primero recupera lo liberado revirtiendo la liberación y después reembolsa; lo que no recupera lo absorbe y es deuda de la tienda |
 | Un contracargo | la plataforma. Es deuda de la tienda solo si la disputa se pierde |
 
@@ -83,7 +83,7 @@ La plataforma devuelve el dinero al comprador en el momento cuando se cancela un
 | La ganancia todavía no se liberó (la liberación falló) | Nada: el dinero estaba en la plataforma. |
 | La ganancia sigue en su cuenta (dentro de los 30 días) | Se recupera revirtiendo la liberación, antes de reembolsar. |
 | La ganancia ya se transfirió a su banco | Igual se reembolsa: la plataforma absorbe lo que no se recupera y queda como deuda. |
-| La tarifa del proveedor de pagos del cobro reembolsado | Deuda de la tienda. |
+| Las tarifas del proveedor de pagos de una venta cancelada (la del cobro y la del reembolso) | Las paga quien canceló: deuda de la tienda si cancela el comerciante o el vendedor del proveedor; descontadas del reembolso si cancela el comprador; Merkaly si la causa es de la plataforma ([decisión](/pagos/decisiones/quien-cancela-paga-las-tarifas)). |
 | Arrepentimiento dentro de los 7 días de la entrega | Se atiende a mano: el comprador contacta a la tienda ([decisión](/pedidos/decisiones/reembolso-tras-la-entrega-a-mano)). La solicitud con aprobación, en la que el costo del proveedor ya no es deuda de la tienda, está en pausa ([decisión](/pedidos/decisiones/reembolso-con-aprobacion)). |
 | Contracargo perdido | Deuda de la tienda: las tarifas del cobro y de la disputa, las compras pagadas al proveedor y lo liberado que no se recuperó; nunca la comisión de Merkaly ([decisión](/pagos/decisiones/deuda-del-contracargo-perdido)). Un contracargo abierto o ganado no le cuesta nada. |
 | Reembolso de un boleto | El proveedor no puede reembolsarlo. El proceso está por definir. |
@@ -172,6 +172,7 @@ El reembolso de una venta pagada:
 - [La deuda de un contracargo perdido es lo que la plataforma perdió de verdad](/pagos/decisiones/deuda-del-contracargo-perdido) (tarifas, compras pagadas y lo liberado no recuperado; nunca la comisión)
 - [Un reconciliador recupera los avisos perdidos](/pagos/decisiones/reconciliador) (cada 30 minutos, solo con RECONCILER_ENABLED=true)
 - [Las deudas de la tienda se cobran de su cuenta](/pagos/decisiones/deudas-se-cobran-de-la-cuenta) (revirtiendo sus transferencias; lo que no alcanza sigue abierto)
+- [Quien cancela paga las tarifas de una venta cancelada](/pagos/decisiones/quien-cancela-paga-las-tarifas) (comprador: descontadas del reembolso; tienda; o Merkaly)
 
 Reemplazadas, se conservan como historia:
 

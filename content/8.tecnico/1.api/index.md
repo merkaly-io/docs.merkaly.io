@@ -1,6 +1,6 @@
 ---
 title: api.merkaly.io
-description: Arquitectura, convenciones, runbooks y datos de prueba del api.
+description: Arquitectura, convenciones y runbooks del api.
 navigation:
   title: Resumen
   icon: i-lucide-layers
@@ -31,10 +31,6 @@ Los datos viven en dos capas, en la misma instancia de Mongo: `src/tenant` es la
 ## Runbooks
 
 - [Asaas main account setup](/tecnico/api/runbooks/asaas-account-setup)
-
-## Desarrollo
-
-- [Test data seeding: order fixtures](/tecnico/api/test-data-seeding)
 
 ## Conexiones
 

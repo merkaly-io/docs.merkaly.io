@@ -32,9 +32,9 @@ Lo que la tienda vende y cómo lo muestra.
 
 | Pieza | Regla |
 | --- | --- |
-| Margen por defecto | 10 % al importar (se puede elegir de 0 a 1000 %) |
+| Margen al importar | sin definir: el precio de venta es el costo hasta que el comerciante elige un margen (de 0 a 1000 %). El admin muestra "Defina sua margem" mientras tanto |
 | Precio de venta | costo más el margen, redondeado, en centavos |
-| Costo nuevo del proveedor | recalcula el precio de venta con el mismo margen (sincronización, cotización y checkout). No es un estado del producto: se aplica y listo |
+| Costo nuevo del proveedor | recalcula el precio de venta con el mismo margen, o al costo si el margen sigue sin definir (sincronización, cotización y checkout). No es un estado del producto: se aplica y listo |
 | Ventas ya hechas | guardan su precio; un cambio del catálogo no las toca |
 
 ## Páginas de la tienda

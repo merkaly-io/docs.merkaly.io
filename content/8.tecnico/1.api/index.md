@@ -48,3 +48,12 @@ Las conexiones del api se configuran con una URL cada una. En Railway, las que a
 | `PAYMENTS_URL` | `http://${{"payments.merkaly.io".RAILWAY_PRIVATE_DOMAIN}}:${{"payments.merkaly.io".PORT}}` | `http://localhost:6510` |
 
 Los nombres de nuestros servicios llevan puntos: la referencia necesita el nombre entre comillas, si no Railway la resuelve vacía (`http://:`). La red privada va por `http`, sin TLS.
+
+## PostHog
+
+El inicio del admin muestra las visitas de la tienda (`GET /admin/analytics/traffic`). El api las lee en la [Query API](https://posthog.com/docs/api/queries) de PostHog con HogQL, sobre el proyecto del store (id 715159, fijo en `AppConfig.POSTHOG`), filtradas por `organization_id` y sin el staff (`internal`). La respuesta queda 15 minutos en memoria por tienda y rango. Sin la key, o si PostHog falla, ese endpoint responde 503 y el resto del inicio funciona.
+
+| Variable | Valor |
+| --- | --- |
+| `POSTHOG_PERSONAL_API_KEY` | Personal API key con el permiso Query Read, limitada al proyecto del store |
+| `POSTHOG_HOST` | Opcional, por defecto `https://us.posthog.com` |

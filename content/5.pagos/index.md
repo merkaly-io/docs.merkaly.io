@@ -170,7 +170,6 @@ El reembolso de una venta pagada:
 - [Toda operación se hace en Merkaly](/plataforma/decisiones/operaciones-solo-en-merkaly) (un reembolso en el panel de Stripe no se aplica a la venta)
 - [Los intentos de pago fallidos quedan en el historial de la venta](/pagos/decisiones/intentos-fallidos-en-el-historial) (la tarjeta rechazada o la autenticación fallida, sin datos de la tarjeta)
 - [La deuda de un contracargo perdido es lo que la plataforma perdió de verdad](/pagos/decisiones/deuda-del-contracargo-perdido) (tarifas, compras pagadas y lo liberado no recuperado; nunca la comisión)
-- [Un reconciliador recupera los avisos perdidos](/pagos/decisiones/reconciliador) (cada 30 minutos, solo con RECONCILER_ENABLED=true)
 - [Las deudas de la tienda se cobran de su cuenta](/pagos/decisiones/deudas-se-cobran-de-la-cuenta) (revirtiendo sus transferencias; lo que no alcanza sigue abierto)
 - [Quien cancela paga las tarifas de una venta cancelada](/pagos/decisiones/quien-cancela-paga-las-tarifas) (comprador: descontadas del reembolso; tienda; o Merkaly)
 
@@ -183,6 +182,7 @@ Reemplazadas, se conservan como historia:
 - [El split manda a la tienda solo su lucro](/pagos/decisiones/split-solo-el-lucro)
 - [Quién absorbe la tarifa del Pix en un reembolso](/pagos/decisiones/tarifa-en-reembolsos)
 - [El plan actual de la tienda vive en Auth0](/pagos/decisiones/plan-en-auth0)
+- [Un reconciliador recupera los avisos perdidos](/pagos/decisiones/reconciliador) (retirada)
 
 ## Por definir
 

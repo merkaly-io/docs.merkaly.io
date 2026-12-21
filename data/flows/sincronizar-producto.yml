@@ -1,6 +1,6 @@
 title: Sincronizar un producto con el proveedor
 domain: catalogo
-summary: Un producto importado se relee en el proveedor cuando un comprador lo agrega al carrito o cuando el comerciante lo pide. El api lo encola, responde al instante y actualiza en segundo plano solo lo que es del proveedor, manteniendo el margen.
+summary: Un producto importado se relee en el proveedor cuando un comprador lo agrega al carrito, cuando el comerciante lo pide o cada cierto tiempo. El api lo encola, responde al instante y actualiza en segundo plano solo lo que es del proveedor, manteniendo el margen.
 order: 2
 map: catalog
 steps:
@@ -28,6 +28,12 @@ steps:
     title: El api encola el producto
     description: Publica el comando en su cola merkaly.api-catalog. Si el broker no responde, sincroniza en el mismo proceso para no perder el pedido.
     term: settings-provider-product-sync
+  - node: api
+    kind: command
+    label: settings.provider.product.refresh
+    title: O el api lo pide solo cada cierto tiempo
+    description: 'Tienda por tienda, hasta 50 productos: publicados con más de 6 horas sin pedirse, o 24 horas si no están publicados o están UNAVAILABLE. Van por su propia cola, merkaly.api-refresh, de a uno. Si el broker no responde, espera a la vuelta siguiente.'
+    term: settings-provider-product-refresh
   - from: api
     to: providers
     kind: http

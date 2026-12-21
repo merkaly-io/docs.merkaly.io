@@ -7,5 +7,6 @@ relations:
   - merkaly-api-account
   - merkaly-api-procurement
   - merkaly-api-catalog
+  - merkaly-api-refresh
   - merkaly-providers
 source: '@merkaly-io/nest docs/events.md'

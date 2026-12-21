@@ -1,0 +1,13 @@
+name: merkaly.api-refresh
+type: queue
+domain: catalogo
+summary: 'Cola del api para la sincronización periódica: un comando por cada producto que lleva tiempo sin pedirse al proveedor.'
+owner: api
+relations:
+  - merkaly-api
+  - settings-provider-product-refresh
+  - merkaly-api-catalog
+  - retry-queue
+  - dead-letter-queue
+details: 'Se lee de a un mensaje, para no saturar al proveedor. Está aparte de merkaly.api-catalog para que las importaciones y los carritos nunca esperen detrás de ella. Una falla pasajera vuelve por la .retry cada 30 segundos, hasta 5 veces, y termina en la .dlq; un rechazo definitivo se confirma sin reintento.'
+source: api.merkaly.io src/infrastructure/controllers/broker.controller.ts

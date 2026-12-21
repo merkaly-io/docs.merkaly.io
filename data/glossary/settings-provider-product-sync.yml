@@ -5,6 +5,7 @@ summary: Pide sincronizar con el proveedor un producto importado. El api manda u
 owner: api
 relations:
   - merkaly-api-catalog
+  - settings-provider-product-refresh
   - product-supplier-state
   - variant-price
 details: 'Quien lo pide recibe la respuesta al instante; la lectura del proveedor ocurre después. Desde la tienda no se publica si el producto ya se leyó en los últimos 10 minutos; desde el admin se publica siempre. Repetir el mensaje no hace daño: la sincronización vuelve a dejar el producto igual al proveedor.'

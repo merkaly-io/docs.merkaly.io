@@ -70,6 +70,14 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
       - exchange: merkaly.api
         keys: [settings.provider.product.sync]
         publishers: [api]
+  - name: merkaly.api-refresh
+    consumer: api
+    retry: true
+    term: merkaly-api-refresh
+    bindings:
+      - exchange: merkaly.api
+        keys: [settings.provider.product.refresh]
+        publishers: [api]
   - name: merkaly.api-billing
     consumer: api
     retry: true
@@ -198,9 +206,10 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
       - { publisher: providers, exchange: merkaly.providers, queue: merkaly.providers-orders, message: provider.order.status_changed }
   - id: producto
     title: Sincronizar un producto
-    summary: Cuando un producto entra a un carrito o el comerciante lo pide, el api se manda una orden y la procesa en segundo plano.
+    summary: Cuando un producto entra a un carrito, el comerciante lo pide o lleva tiempo sin pedirse, el api se manda una orden y la procesa en segundo plano.
     hops:
       - { publisher: api, exchange: merkaly.api, queue: merkaly.api-catalog, message: settings.provider.product.sync }
+      - { publisher: api, exchange: merkaly.api, queue: merkaly.api-refresh, message: settings.provider.product.refresh }
   - id: identidad
     title: Cambios de equipo en Auth0
     summary: Auth0 avisa por webhooks y el api actualiza los miembros y las organizaciones.

@@ -35,7 +35,7 @@ states:
     term: charge-status-expired
     col: 1
     row: 2
-    summary: 'Venció sin pagarse: el boleto en su fecha (3 días), el Pix a las 4 horas, la tarjeta a las 24 horas. En todos los casos la venta que lo esperaba se cancela.'
+    summary: 'Venció sin pagarse: el boleto cuando el proveedor lo da por vencido después de su fecha (3 días), el Pix a las 4 horas, la tarjeta a las 24 horas. En todos los casos la venta que lo esperaba se cancela.'
   - id: CANCELLED
     term: charge-status-cancelled
     col: 1

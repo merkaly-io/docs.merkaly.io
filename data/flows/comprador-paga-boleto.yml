@@ -1,6 +1,6 @@
 title: El comprador paga con boleto
 domain: pagos
-summary: El comprador elige boleto en el checkout; al confirmar, el api crea la venta y el cobro con boleto y el store muestra el link y el código en un modal. El pago se confirma en hasta 3 días hábiles. Si el boleto vence sin pagarse, la venta se cancela.
+summary: El comprador elige boleto en el checkout; al confirmar, el api crea la venta y el cobro con boleto y el store muestra el link y el código en un modal. El pago se confirma en hasta 3 días hábiles. Si el boleto vence y el proveedor de pagos confirma que nadie lo pagó, la venta se cancela.
 order: 3
 map: money
 steps:
@@ -63,7 +63,7 @@ steps:
     kind: error
     label: EXPIRED
     title: ¿Y si no lo paga?
-    description: El boleto vence, llega payment.charge.expired, el cobro queda EXPIRED y la venta se cancela sola (cancelledBy EXPIRY).
+    description: 'El proveedor de pagos lo da por vencido y llega payment.charge.expired: el cobro queda EXPIRED y la venta se cancela sola (cancelledBy EXPIRY). La fecha de vencimiento sola no cancela nada: pagado ese mismo día, puede tardar hasta 3 días hábiles en acreditarse. Mientras tanto el cobro sigue PENDING, el store avisa que espera la confirmación y no ofrece otro boleto.'
     term: charge-status-expired
   - node: api
     kind: error

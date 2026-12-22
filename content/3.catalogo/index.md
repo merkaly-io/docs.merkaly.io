@@ -23,7 +23,8 @@ Lo que la tienda vende y cómo lo muestra.
 | Nombre, descripción, póster, activo | el comerciante (admin) |
 | Categoría del producto | el proveedor (importación; la sincronización solo la pone si falta) |
 | Nombre, descripción, ícono y póster de la categoría | el comerciante (admin) |
-| Margen del producto | el comerciante; el precio de venta de cada variante sale de él |
+| Margen del producto | el comerciante; se aplica a todas sus variantes |
+| Precio propio de una variante | el comerciante; reemplaza en esa variante el que sale del margen del producto |
 | Variante principal | la importación elige la más barata con stock; después, el comerciante (Configurar o edición del producto) |
 | Costo, imágenes, opciones, origen, atributos, rating y vendidos | el proveedor (importación y sincronización) |
 | Stock de la variante | el proveedor (importación, sincronización, cotización y checkout) |
@@ -43,11 +44,12 @@ Es la que la tienda muestra primero: su precio es el del card del producto y su 
 
 | Pieza | Regla |
 | --- | --- |
-| Margen | uno por producto, igual para todas sus variantes (de 0 a 1000 %). No se edita el precio de una variante suelta |
+| Margen | se elige en el producto (de 0 a 1000 %) y se aplica a todas sus variantes. Cambiarlo recalcula todas, también las que tenían precio propio |
+| Precio propio | el comerciante puede fijar el precio de una sola variante, por ejemplo para redondearlo. La variante guarda el margen que ese precio implica |
 | Margen al importar | sin definir: el precio de venta es el costo hasta que el comerciante elige un margen. El admin muestra "Defina sua margem" mientras tanto |
 | Publicar | exige un margen elegido (0 % vale). Sin eso el producto sigue pendiente de configurar |
-| Precio de venta | costo de la variante más el margen del producto, redondeado, en centavos |
-| Costo nuevo del proveedor | recalcula el precio de venta con el margen del producto, o al costo si sigue sin definir (sincronización, cotización y checkout). No es un estado del producto: se aplica y listo |
+| Precio de venta | costo de la variante más su margen, redondeado, en centavos |
+| Costo nuevo del proveedor | recalcula el precio de venta con el margen de la variante (un precio propio puede dejar de ser redondo), o al costo si sigue sin definir (sincronización, cotización y checkout). No es un estado del producto: se aplica y listo |
 | Ventas ya hechas | guardan su precio; un cambio del catálogo no las toca |
 
 ## Páginas de la tienda

@@ -106,6 +106,7 @@ La compra automática, paso a paso:
 - [Correos del pedido al comprador](/pedidos/decisiones/correos-al-comprador)
 - [Una venta con el contracargo perdido termina en CHARGED_BACK](/pedidos/decisiones/venta-contracargada) (fuera de las métricas de ingreso)
 - [Al vencer la corrección con otra compra pagada se cancela solo la compra rechazada](/pedidos/decisiones/vencer-correccion-cancela-la-compra) (reembolso de sus ítems)
+- [Los pedidos abiertos se releen solos](/pedidos/decisiones/relectura-de-pedidos-abiertos) (respaldo de los avisos perdidos)
 
 ## En el código
 

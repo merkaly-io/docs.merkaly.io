@@ -1,0 +1,7 @@
+name: apariencia de clasificados
+type: concept
+domain: tienda
+summary: 'Apariencia opcional del store, práctica y pensada primero para el teléfono: buscador arriba, categorías agrupadas y productos en filas compactas. Apagada para todas las tiendas, salvo las que Merkaly active.'
+relations: [store-profile, store-page, organization]
+details: 'La activa Merkaly por tienda, con la variable APP_CLASSIFIEDS_STORES del store (ids de organización separados por comas; vacía, ninguna); el comerciante no ve un interruptor. Cambia el encabezado, la portada y los resultados de búsqueda; el resto del store queda igual. El color de fondo es el color principal de la tienda, con un acento amarillo fijo. La portada usa el contenido que el comerciante edita en la página de la tienda, menos los bloques de tendencias y las categorías destacadas: muestra hasta 12 categorías con sus subcategorías y los 24 productos más recientes. La búsqueda trae 24 productos por página en vez de 12. En la primera visita la tienda abre en español; si el comprador elige otro idioma, se respeta.'
+source: store.merkaly.io app/composables/useClassifieds.ts

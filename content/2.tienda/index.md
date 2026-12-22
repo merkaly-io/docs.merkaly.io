@@ -12,6 +12,7 @@ La [organización](/glosario/organization) vista como tienda.
 
 - Cada tienda tiene su propia base de datos y su [configuración](/glosario/organization-settings): perfil, marca, contacto, mercado y numeración.
 - Se ve en `<nombre>.merkaly.store` (o un dominio propio). El host dice qué tienda es; nunca el cliente.
+- Todas comparten el mismo diseño, con su logo, su color y sus textos. Merkaly puede activar en una tienda la [apariencia de clasificados](/glosario/store-classifieds-look).
 - Vende en un solo [mercado](/glosario/market) (hoy Brasil, BRL, pt).
 - Está lista para vender cuando tiene productos activos y su [cuenta de pago](/glosario/payment-account) está en condiciones ([readiness](/glosario/store-readiness)). La plataforma cobra por ella y le libera su ganancia cuando se entrega cada paquete: ver [Pagos](/pagos).
 - Paga a Merkaly según su plan: Free (el comprador paga una tarifa de servicio de R$ 1 por pedido) o Variable (R$ 10 por producto único vendido al mes, con tarjeta guardada) ([Planes](/tienda/planes)).

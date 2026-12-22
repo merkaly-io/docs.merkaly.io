@@ -24,7 +24,7 @@ states:
   - { id: CANCELLED, col: 1, row: 3, term: sale-status-cancelled, summary: 'Cancelada por el comerciante, el comprador, el proveedor o al vencer un plazo (cobro sin pagar, entrega sin corregir), o porque su cobro se reembolsó antes de confirmar el pago; o reembolsada o contracargada sin compra pagada en el proveedor.' }
 transitions:
   - { from: AWAITING_PAYMENT, to: TO_ORDER, by: payments, trigger: 'Se confirma el pago online' }
-  - { from: AWAITING_PAYMENT, to: CANCELLED, trigger: 'El comerciante o el comprador cancela, el pago se cancela, o vence su cobro sin pagarse: la tarjeta a las 24 horas, el Pix o el boleto en su fecha (limpieza silenciosa, cancelledBy EXPIRY). También si su cobro se reembolsa en el proveedor de pagos antes de confirmar el pago (cancelledBy CHARGE_REFUNDED, sin compra ni reembolso de nuestro lado)' }
+  - { from: AWAITING_PAYMENT, to: CANCELLED, trigger: 'El comerciante o el comprador cancela, el pago se cancela, o vence su cobro sin pagarse: la tarjeta a las 24 horas, el Pix en su fecha, el boleto cuando el proveedor de pagos lo da por vencido (limpieza silenciosa, cancelledBy EXPIRY). También si su cobro se reembolsa en el proveedor de pagos antes de confirmar el pago (cancelledBy CHARGE_REFUNDED, sin compra ni reembolso de nuestro lado)' }
   - { from: TO_ORDER, to: TO_PAY, by: aliexpress, trigger: 'El pedido se crea sin pagar en el proveedor' }
   - { from: TO_ORDER, to: ORDERED, by: aliexpress, trigger: 'El pedido queda creado y pagado (o con el pago sin confirmar)' }
   - { from: TO_PAY, to: ORDERED, by: aliexpress, trigger: 'Merkaly paga en la cuenta del pool que creó el pedido' }

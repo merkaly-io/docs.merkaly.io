@@ -3,5 +3,5 @@ type: concept
 domain: pagos
 summary: 'Método de cobro con boleto. El comprador recibe el boleto y el pago se confirma en hasta 3 días hábiles. No se puede reembolsar por el proveedor.'
 relations: [payment-charge, charge-method-card, charge-method-pix, charge-status-expired, refund]
-details: 'Necesita el CPF o CNPJ y la dirección de quien paga. El cobro nace PENDING con el link y el código del boleto; si vence sin pagarse queda EXPIRED. Mientras espera su pago no se puede cancelar. Cómo se devuelve un boleto está por definir: se decide cuando llegue el primer pedido.'
+details: 'Necesita el CPF o CNPJ y la dirección de quien paga. El cobro nace PENDING con el link y el código del boleto; queda EXPIRED cuando el proveedor de pagos lo da por vencido, no apenas pasa su fecha: pagado ese mismo día, puede acreditarse hasta 3 días hábiles después. Mientras espera su pago no se puede cancelar. Cómo se devuelve un boleto está por definir: se decide cuando llegue el primer pedido.'
 source: payments.merkaly.io src/contract

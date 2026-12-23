@@ -1,6 +1,6 @@
 title: Reembolsar un pago
 domain: pagos
-summary: La plataforma le devuelve el dinero al comprador cuando se cancela la venta, antes de pagarle al proveedor de productos. Después de eso, y también tras la entrega, el reembolso se atiende a mano fuera de la plataforma (Reembolso tras la entrega, solo a mano por ahora); la solicitud que aprueba el comerciante está en pausa. La venta deja de contar para el comerciante; si ya se le pagó, lo que recibió queda como deuda y se descuenta de su próximo pago. Las tarifas las paga quien canceló (decisión del 2026-12-23, todavía sin publicar).
+summary: La plataforma le devuelve el dinero al comprador cuando se cancela la venta, antes de pagarle al proveedor de productos. Después de eso, y también tras la entrega, el reembolso se atiende a mano fuera de la plataforma (Reembolso tras la entrega, solo a mano por ahora); la solicitud que aprueba el comerciante está en pausa. La venta deja de contar para el comerciante; si ya se le pagó, lo que recibió queda como deuda y se descuenta de su próximo pago. Las tarifas las paga quien canceló (decisión del 2026-12-23).
 order: 6
 map: money
 steps:

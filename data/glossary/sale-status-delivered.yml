@@ -1,7 +1,7 @@
 name: DELIVERED
 type: status
 domain: pedidos
-summary: 'El proveedor informa recibidas todas las compras vivas, o todas salieron del proveedor y cada envío con seguimiento está entregado. Desde la entrega corren 7 días para que el comprador confirme que recibió; al terminar, o cuando confirma, la venta pasa a COMPLETED. Para arrepentirse en esos 7 días contacta a la tienda y el caso se atiende a mano (la solicitud de reembolso está en pausa desde el 2026-12-12). La ganancia de la tienda cuenta para el pago mensual desde la entrega, sin esperar esos 7 días (decisión del 2026-12-23, todavía sin publicar).'
+summary: 'El proveedor informa recibidas todas las compras vivas, o todas salieron del proveedor y cada envío con seguimiento está entregado. Desde la entrega corren 7 días para que el comprador confirme que recibió; al terminar, o cuando confirma, la venta pasa a COMPLETED. Para arrepentirse en esos 7 días contacta a la tienda y el caso se atiende a mano (la solicitud de reembolso está en pausa desde el 2026-12-12). La ganancia de la tienda cuenta para el pago mensual desde la entrega, sin esperar esos 7 días (decisión del 2026-12-23).'
 owner: api
 relations: [sale, sale-status-completed, refund-request, sale-status-refunded, withdrawal]
 source: api.merkaly.io src/tenant/order/enums/sale.enum.ts

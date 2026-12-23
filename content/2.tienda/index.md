@@ -14,7 +14,7 @@ La [organización](/glosario/organization) vista como tienda.
 - El comerciante elige su [apariencia](/glosario/store-appearance) desde el admin: color secundario, encabezado, productos, categorías e idioma inicial.
 - Se ve en `<nombre>.merkaly.store` (o un dominio propio). El host dice qué tienda es; nunca el cliente.
 - Vende en un solo [mercado](/glosario/market) (hoy Brasil, BRL, pt).
-- Está lista para vender cuando tiene productos activos y puede cotizar ([readiness](/glosario/store-readiness)). Merkaly cobra por ella y le paga su ganancia el día 1 de cada mes: ver [Pagos](/pagos). La cuenta de pago deja de hacer falta con la [decisión del 2026-12-23](/pagos/decisiones/merkaly-cobra-y-paga-cada-mes), todavía sin publicar.
+- Está lista para vender cuando tiene productos activos y puede cotizar ([readiness](/glosario/store-readiness)). Merkaly cobra por ella y le paga su ganancia el día 1 de cada mes: ver [Pagos](/pagos). La cuenta de pago ya no hace falta desde la [decisión del 2026-12-23](/pagos/decisiones/merkaly-cobra-y-paga-cada-mes).
 - Merkaly se queda con una parte de su ganancia según el plan: el 20 % en Free, o los primeros R$ 10 de cada producto en el mes en Variable ([Planes](/tienda/planes)).
 
 ## Las apps

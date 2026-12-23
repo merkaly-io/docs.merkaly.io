@@ -1,6 +1,6 @@
 title: Contracargo
 domain: pagos
-summary: El comprador disputa un cobro ante su banco. Lo asume Merkaly, no la tienda. Se mandan las pruebas una sola vez. Si se pierde antes de pagarle al comerciante, esa venta no se le paga (decisión del 2026-12-23, todavía sin publicar).
+summary: El comprador disputa un cobro ante su banco. Lo asume Merkaly, no la tienda. Se mandan las pruebas una sola vez. Si se pierde antes de pagarle al comerciante, esa venta no se le paga (decisión del 2026-12-23).
 order: 7
 map: money
 steps:

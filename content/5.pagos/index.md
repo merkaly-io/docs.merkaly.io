@@ -6,8 +6,6 @@ navigation:
   icon: i-lucide-layers
 ---
 
-> **Estado (2026-12-23):** esta página describe el modelo decidido el 2026-12-23, que todavía no se publicó. Hasta entonces sigue funcionando el anterior: cuenta de pago por tienda, tarifa de servicio en Free y factura en Variable. Ver [Merkaly cobra todas las ventas y le paga al comerciante cada mes](/pagos/decisiones/merkaly-cobra-y-paga-cada-mes).
-
 ## Qué es
 
 Cómo se cobra una venta, cuánto se queda Merkaly, cuándo le paga al comerciante y cómo se devuelve el dinero.

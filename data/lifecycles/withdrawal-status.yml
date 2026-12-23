@@ -1,6 +1,6 @@
 title: Estado del pago mensual al comerciante
 domain: pagos
-summary: 'Cada pago mensual (finance.withdrawals) nace calculado y el equipo de Merkaly lo mueve a mano: hace el Pix, lo marca enviado y lo confirma. El historial guarda la fecha y quién marcó cada paso; el comerciante no ve quién. Decidido el 2026-12-23, todavía sin publicar.'
+summary: 'Cada pago mensual (finance.withdrawals) nace calculado y el equipo de Merkaly lo mueve a mano: hace el Pix, lo marca enviado y lo confirma. El historial guarda la fecha y quién marcó cada paso; el comerciante no ve quién.'
 term: withdrawal
 order: 4
 flags:

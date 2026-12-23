@@ -1,6 +1,6 @@
 title: Pagarle al comerciante
 domain: pagos
-summary: 'El día 1 de cada mes Merkaly le paga por Pix a cada comerciante la ganancia de sus ventas entregadas, menos la comisión y sus deudas. El api lo calcula, una persona del equipo hace el Pix. Decidido el 2026-12-23, todavía sin publicar.'
+summary: 'El día 1 de cada mes Merkaly le paga por Pix a cada comerciante la ganancia de sus ventas entregadas, menos la comisión y sus deudas. El api lo calcula, una persona del equipo hace el Pix.'
 order: 5
 map: money
 steps:

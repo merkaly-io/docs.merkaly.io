@@ -1,6 +1,6 @@
 name: onboarding
 type: concept
 domain: tienda
-summary: 'El asistente "Do zero à primeira venda" del inicio del admin: primer producto, personalizar la tienda y primera venta. El paso de la cuenta de pago se retira con la decisión del 2026-12-23, todavía sin publicar.'
+summary: 'El asistente "Do zero à primeira venda" del inicio del admin: primer producto, personalizar la tienda y primera venta. El paso de la cuenta de pago se retiró con la decisión del 2026-12-23.'
 relations: [product, store-readiness, pix-key]
 details: 'El primer producto es obligatorio: mientras falte, el inicio abre el asistente (se puede saltar y vuelve desde la tarjeta del inicio). Personalizar y primera venta son opcionales. El primer producto cuenta como hecho solo cuando hay un producto publicado. Con un producto importado (borrador) y ninguno publicado, el paso queda pendiente: "Produto importado: falta publicar", con "Revisar e publicar" (abre el mismo Configurar del catálogo) e importar como acción secundaria; después de importar, el paso consulta el resumen del catálogo hasta que aparece el borrador. El asistente no tiene botones de anterior y siguiente: se recorre con la lista de pasos.'

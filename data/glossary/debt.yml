@@ -4,5 +4,5 @@ domain: pagos
 summary: 'Lo que el comerciante le debe a Merkaly (finance.debts): las tarifas del proveedor de pagos de una venta cancelada que le toca pagar. Se descuenta de su próximo pago. Decidido el 2026-12-23, todavía sin publicar.'
 owner: api
 relations: [refund, merchant-payment, provider-fee, release, merkaly-main-account]
-details: 'Nace solo cuando cancela el comerciante, o el proveedor por causa del vendedor (Quien cancela paga las tarifas, 2026-12-20). Un contracargo perdido o un reembolso posterior al pago ya no generan deuda: los asume Merkaly. Una tienda con deuda sigue vendiendo. Qué pasa si la deuda supera el próximo pago está por definir. Hasta esta decisión se cobraba revirtiendo transferencias de la subcuenta.'
+details: 'Nace solo cuando cancela el comerciante, o el proveedor por causa del vendedor (Quien cancela paga las tarifas, 2026-12-20). Un contracargo perdido o un reembolso posterior al pago ya no generan deuda: los asume Merkaly. Una tienda con deuda sigue vendiendo. Si la deuda supera el próximo pago, el resto pasa al siguiente. Hasta esta decisión se cobraba revirtiendo transferencias de la subcuenta.'
 source: api.merkaly.io src/tenant/finance/entities/debt.entity.ts

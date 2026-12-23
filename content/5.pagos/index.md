@@ -155,7 +155,6 @@ Reemplazadas, se conservan como historia:
 
 ## Por definir
 
-- Qué plan usa una venta cuando la tienda cambia de plan a mitad de mes, cómo se redondea el 20 % y qué pasa si las tarifas del comerciante superan su próximo pago.
 - El proceso para reembolsar un boleto, y confirmar que un Pix se reembolsa por el proveedor.
 - La validación del modelo con el abogado y con el contador.
 - Tres preguntas abiertas con Stripe: usar el saldo antes de los 30 días, emisión de tarjetas en Brasil y el plazo máximo de retención.

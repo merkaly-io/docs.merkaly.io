@@ -200,7 +200,7 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
       - { publisher: api, exchange: merkaly.api, queue: merkaly.api-procurement, message: order.purchase.place }
   - id: entrega
     title: AliExpress avisa un cambio
-    summary: 'El aviso entra crudo por webhooks al exchange de providers, que lo traduce y le avisa al api. El api relee el pedido en providers por HTTP y, con la entrega, libera la ganancia de ese paquete en payments por HTTP (POST /releases, fuera del broker).'
+    summary: 'El aviso entra crudo por webhooks al exchange de providers, que lo traduce y le avisa al api. El api relee el pedido en providers por HTTP y vuelve a calcular la ganancia de la venta en finance.releases.'
     hops:
       - { publisher: webhooks, exchange: merkaly.providers, queue: merkaly.providers-notifications, message: provider.notification.received }
       - { publisher: providers, exchange: merkaly.providers, queue: merkaly.providers-orders, message: provider.order.status_changed }

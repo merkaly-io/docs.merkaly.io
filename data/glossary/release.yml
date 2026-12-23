@@ -1,7 +1,7 @@
 name: 'liberación'
 type: entity
 domain: pagos
-summary: 'El registro, por venta, de la ganancia que le toca al comerciante (finance.releases). Se anota cuando la venta se concluye, con la comisión de Merkaly ya descontada, y se le paga el día 1 del mes siguiente. No mueve dinero. Decidido el 2026-12-23, todavía sin publicar.'
+summary: 'El registro, por venta, de la ganancia que le toca al comerciante (finance.releases). Se anota pendiente cuando se paga el cobro, la comisión de Merkaly se calcula cuando la venta se concluye, y se le paga el día 1 del mes siguiente. No mueve dinero. Decidido el 2026-12-23, todavía sin publicar.'
 owner: api
 relations: [merchant-payment, commission, split, sale-status-completed, refund, charge-split, payment-account, payment-release-create, payment-release-reverse]
 details: 'Hasta esta decisión era una transferencia de la cuenta de la plataforma a la subcuenta de la tienda, apenas se pagaba el cobro, y un reembolso la revertía. Se reutiliza el mismo registro, sin un libro de movimientos nuevo. Las rutas de payments que transfieren y revierten se conservan para la fase futura de subcuentas.'

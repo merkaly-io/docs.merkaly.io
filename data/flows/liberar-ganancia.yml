@@ -15,13 +15,13 @@ steps:
     kind: command
     label: precio − costo del proveedor
     title: El api toma la ganancia de la venta
-    description: La que se fijó en el checkout, línea por línea, sin el envío y sin los productos reembolsados.
+    description: La que se fijó en el checkout y quedó anotada como pendiente al pagarse el cobro, línea por línea, sin el envío y sin los productos reembolsados.
     term: split
   - node: api
     kind: command
     label: Free, 20 %
     title: La comisión en Free
-    description: Merkaly se queda con el 20 % de la ganancia.
+    description: Merkaly se queda con el 20 % de la ganancia, redondeado hacia abajo. Cuenta el plan que la tienda tenía en el checkout.
     term: commission
   - node: api
     kind: command
@@ -32,8 +32,8 @@ steps:
   - node: api
     kind: event
     label: finance.releases
-    title: Anota lo que le toca al comerciante
-    description: En el registro por venta que ya existía. Ya no hay una transferencia en el proveedor de pagos.
+    title: Deja lista la ganancia del comerciante
+    description: En el mismo registro de la venta, ya sin la comisión. Ya no hay una transferencia en el proveedor de pagos.
     term: release
   - node: api
     kind: error

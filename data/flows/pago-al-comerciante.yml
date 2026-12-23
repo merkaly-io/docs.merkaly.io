@@ -20,7 +20,7 @@ steps:
     kind: command
     label: tarifas a su cargo
     title: Descuenta las tarifas de cancelación
-    description: Solo las de las ventas que canceló el comerciante o el vendedor del proveedor.
+    description: Solo las de las ventas que canceló el comerciante o el vendedor del proveedor. Si superan el pago, el resto pasa al siguiente.
     term: debt
   - node: api
     kind: event

@@ -1,8 +1,8 @@
 name: contracargo
 type: entity
 domain: pagos
-summary: 'El comprador disputa un cobro ante su banco (en el contrato, una disputa). Golpea a la plataforma; es deuda de la tienda solo si la disputa se pierde.'
+summary: 'El comprador disputa un cobro ante su banco (en el contrato, una disputa). Lo asume Merkaly; al comerciante solo le quita la ganancia de esa venta si todavía no se le pagó.'
 owner: api
-relations: [finance-payment, charge-status-disputed, debt, payment-dispute-opened, payment-dispute-closed, merkaly-main-account]
-details: 'Cada disputa tiene su motivo, su monto y una fecha límite para responder. Las pruebas se mandan una sola vez. La regla vale también si el contracargo llega antes de la entrega. Si llega antes de confirmar el pago, la venta se confirma pagada y en disputa, pero queda retenida: sin compra al proveedor ni liberación hasta resolverla; si se gana sigue normal, si se pierde se cancela. Nunca es un reembolso.'
+relations: [finance-payment, charge-status-disputed, withdrawal, payment-dispute-opened, payment-dispute-closed, merkaly-main-account]
+details: 'Cada disputa tiene su motivo, su monto y una fecha límite para responder. Las pruebas se mandan una sola vez. La regla vale también si el contracargo llega antes de la entrega. Si llega antes de confirmar el pago, la venta se confirma pagada y en disputa, pero queda retenida: sin compra al proveedor hasta resolverla; si se gana sigue normal, si se pierde se cancela. Nunca es un reembolso. Hasta la decisión del 2026-12-23 (todavía sin publicar) una disputa perdida dejaba una deuda de la tienda.'
 source: api.merkaly.io src/tenant/finance/entities/chargeback.entity.ts

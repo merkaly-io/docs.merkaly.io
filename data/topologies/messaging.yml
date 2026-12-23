@@ -78,14 +78,6 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
       - exchange: merkaly.api
         keys: [settings.provider.product.refresh]
         publishers: [api]
-  - name: merkaly.api-billing
-    consumer: api
-    retry: true
-    term: merkaly-api-billing
-    bindings:
-      - exchange: merkaly.api
-        keys: [order.sale.completed]
-        publishers: [api]
   - name: merkaly.payments-charges
     consumer: api
     retry: true
@@ -111,33 +103,6 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
     bindings:
       - exchange: merkaly.payments
         keys: [payment.dispute.opened, payment.dispute.updated, payment.dispute.closed]
-        publishers: [payments]
-        origin: avisos ya traducidos
-  - name: merkaly.payments-accounts
-    consumer: api
-    retry: true
-    term: merkaly-payments-accounts
-    bindings:
-      - exchange: merkaly.payments
-        keys: [payment.account.updated, payment.account.removed]
-        publishers: [payments]
-        origin: avisos ya traducidos
-  - name: merkaly.payments-payouts
-    consumer: api
-    retry: true
-    term: merkaly-payments-payouts
-    bindings:
-      - exchange: merkaly.payments
-        keys: [payment.payout.created, payment.payout.paid, payment.payout.failed]
-        publishers: [payments]
-        origin: avisos ya traducidos
-  - name: merkaly.payments-billing
-    consumer: api
-    retry: true
-    term: merkaly-payments-billing
-    bindings:
-      - exchange: merkaly.payments
-        keys: [payment.card.saved, payment.subscription.updated, payment.subscription.cancelled, payment.invoice.paid, payment.invoice.failed]
         publishers: [payments]
         origin: avisos ya traducidos
   - name: merkaly.payments-notifications
@@ -200,7 +165,7 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
       - { publisher: api, exchange: merkaly.api, queue: merkaly.api-procurement, message: order.purchase.place }
   - id: entrega
     title: AliExpress avisa un cambio
-    summary: 'El aviso entra crudo por webhooks al exchange de providers, que lo traduce y le avisa al api. El api relee el pedido en providers por HTTP y, con la entrega, libera la ganancia de ese paquete en payments por HTTP (POST /releases, fuera del broker).'
+    summary: 'El aviso entra crudo por webhooks al exchange de providers, que lo traduce y le avisa al api. El api relee el pedido en providers por HTTP y actualiza la venta. Desde la entrega, su ganancia cuenta para el pago mensual al comerciante.'
     hops:
       - { publisher: webhooks, exchange: merkaly.providers, queue: merkaly.providers-notifications, message: provider.notification.received }
       - { publisher: providers, exchange: merkaly.providers, queue: merkaly.providers-orders, message: provider.order.status_changed }
@@ -220,10 +185,3 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
     summary: El api le ordena a signals enviar el email.
     hops:
       - { publisher: api, exchange: merkaly.signals, queue: merkaly.signals-emails, message: email.send }
-  - id: plan
-    title: El plan de la tienda
-    summary: 'Cada venta concluida de una tienda en VARIABLE avisa al medidor sus productos nuevos del mes (POST /billing/usage, fuera del broker). Al cierre del período Stripe cobra la factura, payments traduce el aviso y el api la guarda.'
-    hops:
-      - { publisher: api, exchange: merkaly.api, queue: merkaly.api-billing, message: order.sale.completed }
-      - { publisher: webhooks, exchange: merkaly.payments, queue: merkaly.payments-notifications, message: payment.notification.received }
-      - { publisher: payments, exchange: merkaly.payments, queue: merkaly.payments-billing, message: payment.invoice.paid }

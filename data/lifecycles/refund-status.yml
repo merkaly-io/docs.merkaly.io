@@ -5,7 +5,7 @@ term: refund
 order: 3
 states:
   - { id: PENDING, col: 0, row: 1, initial: true, summary: 'Pedido al proveedor de pagos; el dinero todavía no volvió al comprador.' }
-  - { id: SUCCEEDED, col: 1, row: 0, summary: 'El dinero volvió al comprador. Lo liberado que no se recuperó y la tarifa del proveedor de pagos quedan como deuda de la tienda.' }
+  - { id: SUCCEEDED, col: 1, row: 0, summary: 'El dinero volvió al comprador. Las tarifas del proveedor de pagos las paga quien canceló.' }
   - { id: FAILED, col: 1, row: 2, summary: 'El proveedor de pagos no lo pudo completar. Sigue debido al comprador.' }
 transitions:
   - { from: PENDING, to: SUCCEEDED, by: stripe, trigger: 'El reembolso llega (payment.refund.succeeded)' }

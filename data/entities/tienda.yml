@@ -27,6 +27,8 @@ entities:
         note: el perfil público de la tienda
       - name: localization
         note: el mercado (país, moneda, idioma)
+      - name: pix.key
+        note: a dónde le paga Merkaly, privada
       - name: sequence
         note: numeración de ventas y compras
   - id: profile
@@ -50,7 +52,7 @@ entities:
     col: 2
     row: 2
     term: payment-account
-    summary: Si está lista, la tienda puede cobrar.
+    summary: 'Ya no hace falta para vender: las ventas se cobran en la cuenta de Merkaly. Queda para una fase futura.'
   - id: page
     label: Página de la tienda
     caption: catálogo

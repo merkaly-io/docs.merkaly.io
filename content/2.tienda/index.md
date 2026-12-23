@@ -14,8 +14,8 @@ La [organización](/glosario/organization) vista como tienda.
 - El comerciante elige su [apariencia](/glosario/store-appearance) desde el admin: color secundario, encabezado, productos, categorías e idioma inicial.
 - Se ve en `<nombre>.merkaly.store` (o un dominio propio). El host dice qué tienda es; nunca el cliente.
 - Vende en un solo [mercado](/glosario/market) (hoy Brasil, BRL, pt).
-- Está lista para vender cuando tiene productos activos y su [cuenta de pago](/glosario/payment-account) está en condiciones ([readiness](/glosario/store-readiness)). La plataforma cobra por ella y le libera su ganancia cuando se entrega cada paquete: ver [Pagos](/pagos).
-- Paga a Merkaly según su plan: Free (el comprador paga una tarifa de servicio de R$ 1 por pedido) o Variable (R$ 10 por producto único vendido al mes, con tarjeta guardada) ([Planes](/tienda/planes)).
+- Está lista para vender cuando tiene productos activos y puede cotizar ([readiness](/glosario/store-readiness)). Merkaly cobra por ella y le paga su ganancia el día 1 de cada mes: ver [Pagos](/pagos). La cuenta de pago deja de hacer falta con la [decisión del 2026-12-23](/pagos/decisiones/merkaly-cobra-y-paga-cada-mes), todavía sin publicar.
+- Merkaly se queda con una parte de su ganancia según el plan: el 20 % en Free, o los primeros R$ 10 de cada producto en el mes en Variable ([Planes](/tienda/planes)).
 
 ## Las apps
 
@@ -33,11 +33,10 @@ Quién entra a cada una está en [Identidad](/identidad).
 | Pieza | De dónde sale |
 | --- | --- |
 | productos | cantidad de productos activos |
-| pagos | la [cuenta de pago](/glosario/payment-account) de la tienda está en condiciones ([su estado](/ciclos/payment-account)). La regla exacta con el modelo de pagos del 2026-11-30 está por definir en el api |
-| lista | productos > 0 y pagos |
-| proveedor (el admin no lo usa) | alguna cuenta del [pool de cuentas](/glosario/account-pool) de Merkaly puede cotizar; el pool lo gestiona Merkaly desde el dashboard |
+| proveedor | alguna cuenta del [pool de cuentas](/glosario/account-pool) de Merkaly puede cotizar; el pool lo gestiona Merkaly desde el dashboard |
+| lista | productos > 0 y proveedor |
 
-Todo sale de datos guardados, sin llamar a ningún proveedor. Sin pagos, el store muestra el checkout como no disponible, sin decir por qué.
+Todo sale de datos guardados, sin llamar a ningún proveedor. Si no puede cotizar, el store muestra el checkout como no disponible, sin decir por qué.
 
 ## Entidades
 

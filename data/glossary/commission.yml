@@ -1,6 +1,8 @@
 name: comisión de Merkaly
 type: concept
 domain: pagos
-summary: 'La parte de Merkaly en la ganancia liberada de un pago. Se descuenta al liberar y se devuelve si hay reembolso. Todavía no hay fórmula: está por definir y hoy vale 0.'
-relations: [release, refund]
-details: 'El precio de Merkaly hoy es por plan, mensual. La comisión por liberación ya tiene su lugar en el modelo para cuando se defina.'
+summary: 'La parte de Merkaly en la ganancia de una venta entregada. En Free es el 20 %; en Variable, los primeros R$ 10 de ganancia de cada producto en el mes. Decidido el 2026-12-23, todavía sin publicar.'
+owner: api
+relations: [withdrawal, store-plan, sale-status-delivered, split, debt, refund, product]
+details: 'La base es la ganancia de la venta: precio de venta menos costo del proveedor, sin el envío. No se guarda por venta: se calcula el día 1, al armar el pago mensual, y hasta entonces el admin muestra una estimación. Cada venta conserva el plan y los valores que tenía la tienda en el checkout. En Free se calcula producto por producto y se redondea hacia abajo, al centavo, a favor del comerciante. En Variable, el mes es el de la entrega (mes calendario de São Paulo) y las variantes de un producto suman juntas. Con un tope de R$ 10, tres ventas del mismo producto que ganan R$ 6, R$ 8 y R$ 5 dejan R$ 6, R$ 4 y R$ 0 de comisión. Si el producto gana menos de R$ 10 en el mes, Merkaly se queda con lo que ganó y el resto no se cobra ni pasa al mes siguiente. Una venta que entra tarde a un pago comparte el tope con las de su mes de entrega. Nunca supera la ganancia de la venta. Es lo único que Merkaly le cobra a la tienda: no hay suscripción, factura ni tarifa de servicio al comprador.'
+source: api.merkaly.io src/tenant/finance/utils/store.earnings.ts

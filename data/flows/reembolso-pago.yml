@@ -1,6 +1,6 @@
 title: Reembolsar un pago
 domain: pagos
-summary: La plataforma le devuelve el dinero al comprador cuando se cancela la venta, antes de pagarle al proveedor de productos. Después de eso, y también tras la entrega, el reembolso se atiende a mano fuera de la plataforma (Reembolso tras la entrega, solo a mano por ahora); la solicitud que aprueba el comerciante está en pausa. Primero recupera la ganancia de la tienda revirtiendo la liberación y después reembolsa. Lo que no se puede recuperar (la plataforma lo absorbe) y la tarifa del proveedor de pagos quedan como deuda de la tienda.
+summary: La plataforma le devuelve el dinero al comprador cuando se cancela la venta, antes de pagarle al proveedor de productos. Después de eso, y también tras la entrega, el reembolso se atiende a mano fuera de la plataforma (Reembolso tras la entrega, solo a mano por ahora); la solicitud que aprueba el comerciante está en pausa. La venta deja de contar para el comerciante; si ya se le pagó, lo que recibió queda como deuda y se descuenta de su próximo pago. Las tarifas las paga quien canceló (decisión del 2026-12-23, todavía sin publicar).
 order: 6
 map: money
 steps:
@@ -20,21 +20,8 @@ steps:
   - from: api
     to: payments
     kind: http
-    label: POST /releases/:release/reversals
-    title: Primero recupera lo liberado
-    description: La ganancia de la tienda se liberó al pagar, así que antes de reembolsar el api revierte la liberación (entera en un reembolso total o una cancelación, la parte de los ítems en uno parcial). La comisión de Merkaly de esa liberación se devuelve. Repetirlo no revierte dos veces.
-    term: payment-release-reverse
-  - node: api
-    kind: error
-    label: la plataforma absorbe
-    title: ¿Y si ya se transfirió al banco de la tienda?
-    description: 'La reversa falla por falta de saldo (pasaron los 30 días de retención). Igual se reembolsa al comprador: la plataforma pone la diferencia, que queda como deuda de la tienda, y el api lo registra como error. Si la reversa falla por otro motivo, el reembolso queda debido y se reintenta.'
-    term: debt
-  - from: api
-    to: payments
-    kind: http
     label: POST /refunds
-    title: Después pide el reembolso
+    title: Pide el reembolso
     description: En el momento de la cancelación. Si queda debido, el comerciante lo vuelve a pedir desde el admin (POST /admin/orders/sales/:id/refunds), que solo reintenta un reembolso debido y nunca crea uno nuevo.
     term: payment-refund-create
   - from: payments
@@ -46,9 +33,9 @@ steps:
     term: merkaly-main-account
   - node: api
     kind: command
-    label: deuda por la tarifa
+    label: quién paga las tarifas
     title: Anota la tarifa del proveedor de pagos
-    description: El proveedor no devuelve su tarifa. La del cobro reembolsado es deuda de la tienda.
+    description: El proveedor no devuelve su tarifa. La paga quien causó la cancelación; la que le toca al comerciante se descuenta de su próximo pago.
     term: provider-fee
   - from: payments
     to: api
@@ -58,16 +45,22 @@ steps:
     description: El pago pasa a reembolsado. Si el proveedor no lo puede completar llega payment.refund.failed y el reembolso sigue debido.
     term: payment-refund-succeeded
   - node: api
+    kind: command
+    label: REFUND_AFTER_WITHDRAWAL
+    title: ¿Y si la venta ya se le pagó al comerciante?
+    description: 'El pago mensual no cambia. Lo que la tienda recibió por lo devuelto queda como deuda, una sola vez por reembolso, y se descuenta de su próximo pago. En Free, una ganancia de R$ 19,99 con R$ 3,99 de comisión deja una deuda de R$ 16,00.'
+    term: debt
+  - node: api
     kind: error
     label: pago tardío o doble
     title: ¿Y si el comprador paga tarde o paga dos veces?
-    description: 'Un cobro pagado con la venta ya cancelada (un boleto pagado tarde) se reembolsa entero solo, una vez. Un segundo cobro pagado cuando el pago ya quedó pagado por otro (un boleto pagado dos veces, Pix y boleto) también: el pago se queda con el primero y el segundo vuelve entero, un reembolso por cobro, así que un aviso repetido no lo pide dos veces. Ese dinero no es de la venta: no cuenta en el tope del pago, no revierte la liberación, no deja deuda de la tienda y no frena la conclusión de la venta. Con tarjeta o Pix lo hace el proveedor de pagos; un boleto queda debido y aparece en el dashboard /finance (Boletos a reembolsar) y en la ficha del pedido, para devolverlo a mano. Si el segundo cobro llega disputado, sigue el contracargo.'
+    description: 'Un cobro pagado con la venta ya cancelada (un boleto pagado tarde) se reembolsa entero solo, una vez. Un segundo cobro pagado cuando el pago ya quedó pagado por otro (un boleto pagado dos veces, Pix y boleto) también: el pago se queda con el primero y el segundo vuelve entero, un reembolso por cobro, así que un aviso repetido no lo pide dos veces. Ese dinero no es de la venta: no cuenta en el tope del pago, no toca la ganancia de la tienda y no frena la conclusión de la venta. Con tarjeta o Pix lo hace el proveedor de pagos; un boleto queda debido y aparece en el dashboard /finance (Boletos a reembolsar) y en la ficha del pedido, para devolverlo a mano. Si el segundo cobro llega disputado, sigue el contracargo.'
     term: refund
   - node: api
     kind: error
     label: arrepentimiento
     title: Arrepentimiento después de la entrega
-    description: 'Hoy se atiende a mano: el comprador contacta a la tienda (Reembolso tras la entrega, solo a mano por ahora, 2026-12-12). Lo que sigue está en pausa. El comprador solicita el reembolso dentro de los 7 días de la entrega y nada se reembolsa hasta que el comerciante lo aprueba, con la devolución del proveedor de productos ya registrada. La ganancia se revierte como en cualquier reembolso (movimiento "Venta revertida"); el costo del proveedor no es deuda de la tienda porque el proveedor ya lo devolvió. La tarifa del proveedor de pagos del reembolso sí es deuda de la tienda. Si el proveedor niega la devolución, Merkaly niega la solicitud con el mismo motivo y no se reembolsa nada.'
+    description: 'Hoy se atiende a mano: el comprador contacta a la tienda (Reembolso tras la entrega, solo a mano por ahora, 2026-12-12). Lo que sigue está en pausa. El comprador solicita el reembolso dentro de los 7 días de la entrega y nada se reembolsa hasta que el comerciante lo aprueba, con la devolución del proveedor de productos ya registrada. La venta deja de contar para el comerciante, como en cualquier reembolso; si ya se le pagó, queda la deuda. Si el proveedor niega la devolución, Merkaly niega la solicitud con el mismo motivo y no se reembolsa nada.'
     term: debt
   - node: api
     kind: error

@@ -1,6 +1,6 @@
 title: La cuenta de pago de la tienda se desconecta
 domain: pagos
-summary: 'La cuenta de la tienda ya no existe en el proveedor (se borró o se desconectó). Apenas payments responde cuenta no encontrada, el api la marca como desconectada: la tienda deja de cobrar online, el comprador ve un aviso claro y el admin alerta al comerciante para que la registre de nuevo.'
+summary: 'La cuenta de la tienda ya no existe en el proveedor (se borró o se desconectó). Apenas payments responde cuenta no encontrada, el api la marca como desconectada: la tienda deja de cobrar online, el comprador ve un aviso claro y el admin alerta al comerciante para que la registre de nuevo. Solo para subcuentas. Desde la decisión del 2026-12-23 no se abren nuevas: el api conserva lo guardado de las que existen, pero no las consulta, no las cambia ni las borra. Lo demás que se describe aquí queda para una fase futura.'
 order: 9
 map: money
 steps:

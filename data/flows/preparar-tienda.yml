@@ -1,59 +1,42 @@
 title: Preparar la tienda para vender
 domain: tienda
-summary: Después del registro, el admin abre un onboarding obligatorio que crea la cuenta de pago de la tienda con los datos del titular, el nombre del negocio y la dirección de la tienda. Pide poco (tipo de titular y CPF o CNPJ) y el resto se confirma, porque sale del perfil y de la consulta del CNPJ. Al confirmar la cuenta queda creada, todavía restringida; el banco, los documentos y la prueba de vida se completan después en Pagos. La tienda está lista cuando tiene productos activos y puede cobrar.
+summary: El comerciante da sus datos básicos y su clave Pix, le pone nombre y dirección a la tienda y publica un producto. No hay cuenta de pago que abrir, ni documentos, ni verificación (decisión del 2026-12-23, todavía sin publicar). La tienda está lista cuando tiene productos activos y puede cotizar.
 order: 1
 map: store
 steps:
   - from: merchant
     to: admin
     kind: http
-    label: /onboarding
-    title: El comerciante llega al onboarding
-    description: www lo manda a /onboarding después de crear la tienda. Mientras la organización no tenga cuenta de pago, al abrir el admin el dueño o un admin entra al onboarding; se revisa una vez por carga de página, no en cada navegación. Es una página propia, con el encabezado del admin y sin el menú lateral. Si la cuenta quedó desconectada o rechazada no vuelve a aparecer, porque el tipo de titular no se puede cambiar; eso se corrige en Pagos.
+    label: datos básicos
+    title: El comerciante da sus datos
+    description: Nombre, CPF o CNPJ y teléfono. Sin documentos ni prueba de vida.
   - from: merchant
     to: admin
     kind: http
-    label: tipo de titular y documento
-    title: Paso 1, cómo va a vender
-    description: Persona física (CPF) o jurídica (CNPJ). Después no se puede cambiar. Debajo se escribe el CPF, prellenado con el del perfil, o el CNPJ.
-  - from: admin
-    to: api
-    kind: http
-    label: consultar el CNPJ
-    title: Paso 2, revisar los datos
-    description: 'Solo para revisar: la empresa sale de la consulta del CNPJ, y el titular o el representante, del perfil. Cada bloque se puede editar, y solo se piden como campo los datos que faltan. El cargo del representante no se pide.'
+    label: clave Pix
+    title: Dice dónde quiere cobrar
+    description: La clave Pix a la que Merkaly le paga el día 1 de cada mes.
+    term: pix-key
   - from: merchant
     to: admin
     kind: http
     label: nombre y dirección
-    title: Paso 3, la tienda
+    title: Le pone nombre a la tienda
     description: El nombre del negocio y la dirección de la tienda (<nombre>.merkaly.store), sugerida desde el nombre y verificada mientras se escribe.
-  - from: merchant
-    to: admin
-    kind: http
-    label: confirmar y aceptar los términos
-    title: Paso 4, confirmar
-    description: Un resumen de todo con los términos del proveedor de pagos, que se aceptan ahí mismo.
   - from: admin
     to: api
     kind: http
-    label: guardar la tienda y abrir la cuenta de pago
-    title: El admin crea todo de una vez
-    description: Guarda el nombre y la dirección de la tienda, abre la cuenta de pago, guarda el tipo de titular y sus datos, y registra la aceptación de los términos. Lo detalla el flujo "Abrir la cuenta de pago de la tienda". Lo que no estaba en el perfil se guarda ahí, para no pedirlo de nuevo.
-  - from: api
-    to: payments
-    kind: http
-    label: POST /accounts
-    title: payments registra la cuenta de pago
+    label: guardar la tienda
+    title: El admin guarda todo
   - node: api
     kind: event
     label: readiness
     title: El api calcula si está lista
-    description: 'Con datos guardados, sin llamar a nadie: productos activos, si puede cobrar, y lista = productos > 0 y puede cobrar.'
+    description: 'Con datos guardados, sin llamar a nadie: productos activos y alguna cuenta del pool de Merkaly que pueda cotizar.'
     term: store-readiness
   - from: api
     to: admin
     kind: reply
-    label: canSell, payments
+    label: canSell
     title: El admin abre el panel
-    description: Con la cuenta creada el onboarding no vuelve. El inicio ofrece importar un producto (lo detalla el flujo "Importar un producto") y los avisos del menú leen el mismo readiness para mostrar lo que falta en Pagos. El api también envía supplier, pero el admin no lo usa; si la cuenta del proveedor falla, el comerciante ve un mensaje neutro (Merkaly ya fue avisada).
+    description: El inicio ofrece importar un producto (lo detalla el flujo "Importar un producto").

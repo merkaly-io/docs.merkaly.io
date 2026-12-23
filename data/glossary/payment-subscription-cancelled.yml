@@ -1,8 +1,8 @@
 name: payment.subscription.cancelled
 type: event
 domain: pagos
-summary: 'La suscripción de una tienda terminó: la cancelaron desde el admin o el proveedor la dio de baja (por ejemplo, por facturas impagas).'
+summary: 'La suscripción de una tienda terminó: la cancelaron desde el admin o el proveedor la dio de baja (por ejemplo, por facturas impagas). El api deja de usarlo con la decisión del 2026-12-23: Variable ya no tiene suscripción.'
 owner: payments
-relations: [merkaly-payments-billing, billing-subscription, store-plan]
-details: 'Mismos datos que payment.subscription.updated, con status CANCELLED. Sale de customer.subscription.deleted. Si es la suscripción guardada, la tienda vuelve a FREE (con un aviso en el log).'
+relations: [merkaly-payments, billing-subscription, store-plan]
+details: 'Mismos datos que payment.subscription.updated, con status CANCELLED. Sale de customer.subscription.deleted. Desde la decisión del 2026-12-23 payments ya no lo emite: nadie lo consumía.'
 source: payments.merkaly.io src/contract/payment.events.ts

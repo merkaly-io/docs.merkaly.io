@@ -1,6 +1,6 @@
 title: Etapa de la receita transaccional
 domain: pagos
-summary: 'Dónde está la tarifa de servicio de una venta pagada para Merkaly. Se calcula al leer, con el estado de la venta y del cobro: no se guarda.'
+summary: 'Dónde está la comisión de Merkaly de una venta pagada. Se calcula al leer, con el estado de la venta y del cobro: no se guarda.'
 term: merkaly-revenue
 order: 10
 flags:
@@ -14,4 +14,4 @@ states:
 transitions:
   - { from: PENDING, to: REALIZED, by: api, trigger: 'Pasan 7 días desde la última entrega sin reembolso total (una disputa abierta no la frena)' }
   - { from: PENDING, to: LOST, by: api, trigger: 'La venta se cancela o el cobro vuelve entero al comprador' }
-  - { from: REALIZED, to: LOST, by: stripe, trigger: 'Un contracargo se pierde después de los 7 días' }
+  - { from: REALIZED, to: LOST, by: stripe, trigger: 'Un contracargo se pierde, o el cobro se reembolsa entero, después de los 7 días' }

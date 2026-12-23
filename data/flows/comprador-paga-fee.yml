@@ -1,6 +1,6 @@
 title: El comprador paga la Fee
 domain: pagos
-summary: En toda tienda el comprador paga encima del pedido la tarifa de procesamiento del método que elige, sumada a la tarifa de servicio de una tienda Free, en una sola línea Fee. El cobro se reparte en tres partes (proveedor, tienda y Merkaly) y la tarifa de procesamiento queda aparte, para el proveedor de pagos.
+summary: En toda tienda el comprador paga encima del pedido la tarifa de procesamiento del método que elige, en la línea Fee. La tarifa de servicio de una tienda Free se retira (decisión del 2026-12-23, todavía sin publicar).
 order: 11
 map: money
 steps:
@@ -14,20 +14,20 @@ steps:
     kind: http
     label: POST /store/checkout/quotes (method)
     title: El store pide la cotización
-    description: 'Manda el método que el comprador está mirando, si ya eligió uno. El api cotiza productos, flete e impuestos, suma la tarifa de servicio si la tienda está en Free y lee qué métodos ofrece la tienda (activos en la tienda y en su cuenta de pago).'
+    description: 'Manda el método que el comprador está mirando, si ya eligió uno. El api cotiza productos, flete e impuestos y lee qué métodos ofrece la tienda (habilitados en la tienda y activos en la cuenta de Merkaly).'
     term: fee
   - node: api
     kind: command
     label: total = (base + fijo) / (1 − %)
     title: Calcula la tarifa de procesamiento de cada método
-    description: 'Base = productos + flete + impuestos + tarifa de servicio. Con la tasa de cada método (tarjeta 3,99 % + R$ 0,39, Pix 1,19 %, boleto R$ 3,45) calcula el total redondeado hacia arriba que deja la base neta después de la comisión. Tarifa de procesamiento = total − base.'
+    description: 'Base = productos + flete + impuestos. Con la tasa de cada método (tarjeta 3,99 % + R$ 0,39, Pix 1,19 %, boleto R$ 3,45) calcula el total redondeado hacia arriba que deja la base neta después de la comisión. Tarifa de procesamiento = total − base.'
     term: processing-fee
   - from: api
     to: store
     kind: reply
     label: fee y total por método
     title: El comprador ve una sola línea Fee
-    description: 'La cotización trae, por cada método ofrecido, su fee (procesamiento + servicio) y su total, y arriba los del método pedido (o el primero). El store muestra cuatro líneas: Produtos, Frete, Impostos y Fee. Al cambiar de método cambia la Fee y el total, sin recotizar. Nunca aparece el nombre del proveedor de pagos.'
+    description: 'La cotización trae, por cada método ofrecido, su fee y su total, y arriba los del método pedido (o el primero). El store muestra cuatro líneas: Produtos, Frete, Impostos y Fee. Al cambiar de método cambia la Fee y el total, sin recotizar. Nunca aparece el nombre del proveedor de pagos.'
     term: fee
   - from: store
     to: api
@@ -38,9 +38,9 @@ steps:
     term: quoted-total
   - node: api
     kind: command
-    label: venta con serviceFee y processingFee
-    title: La venta guarda las tarifas por separado
-    description: 'serviceFee y processingFee quedan aparte en la venta y pricing.total las suma; el pago pendiente es por ese total. También guarda methodDiscount, lo que ahorra el método elegido frente al más caro, solo para mostrarlo en el pedido (no entra en el total). El split de la tienda se arma solo con la ganancia de los productos.'
+    label: venta con processingFee
+    title: La venta guarda la tarifa aparte
+    description: 'processingFee queda aparte en la venta y pricing.total la suma; el pago pendiente es por ese total. También guarda methodDiscount, lo que ahorra el método elegido frente al más caro, solo para mostrarlo en el pedido (no entra en el total). El split de la tienda se arma solo con la ganancia de los productos.'
     term: sale
   - node: api
     kind: command
@@ -53,7 +53,7 @@ steps:
     kind: http
     label: POST /charges (split_*)
     title: Se cobra el total con la Fee
-    description: 'Un solo cobro, solo con el método elegido. La metadata reparte el total en split_provider (costo en el proveedor, flete e impuestos), split_merchant (ganancia de la tienda), split_merkaly (tarifa de servicio) y split_processing (tarifa de procesamiento): las cuatro suman el monto.'
+    description: 'Un solo cobro, solo con el método elegido. La metadata reparte el total entre el costo del proveedor (con flete e impuestos), la ganancia de la venta y la tarifa de procesamiento. La comisión de Merkaly no va ahí: se calcula el día 1, al armar el pago mensual.'
     term: payment-charge-create
   - from: payments
     to: stripe
@@ -66,5 +66,5 @@ steps:
     kind: event
     label: reembolso
     title: Un reembolso total devuelve la Fee
-    description: 'Un reembolso total devuelve todo lo pagado, Fee incluida (Código de Defesa do Consumidor); uno parcial devuelve solo los productos. La tarifa del reembolso que paga la tienda como deuda no cambia.'
+    description: 'Un reembolso total devuelve todo lo pagado, Fee incluida (Código de Defesa do Consumidor); uno parcial devuelve solo los productos. En una cancelación, las tarifas las paga quien canceló.'
     term: refund

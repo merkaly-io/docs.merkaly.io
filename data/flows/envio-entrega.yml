@@ -72,7 +72,7 @@ steps:
     kind: event
     label: DELIVERED / COMPLETED
     title: El paquete queda entregado y la venta se recalcula
-    description: Los envíos abiertos del paquete pasan a DELIVERED y los ya entregados quedan recibidos por el comprador (si no tenía ninguno se crea uno con sus ítems). La venta pasa a DELIVERED cuando llegaron todos sus paquetes y a COMPLETED cuando cada uno está confirmado, por el comprador o por su plazo (en SHIPPED guarda antes DELIVERED en su historial). El tracking del proveedor o el proveedor al informar recibidas todas las compras la dejan solo DELIVERED. Cada envío guarda cuándo lo confirmó el comprador y el historial de la venta en el admin lo muestra ("Recebimento confirmado pelo comprador").
+    description: Los envíos abiertos del paquete pasan a DELIVERED y los ya entregados quedan recibidos por el comprador (si no tenía ninguno se crea uno con sus ítems). La venta pasa a DELIVERED cuando llegaron todos sus paquetes y a COMPLETED cuando cada uno está confirmado, por el comprador o por su plazo (en SHIPPED guarda antes DELIVERED en su historial). El tracking del proveedor o el proveedor al informar recibidas todas las compras la dejan solo DELIVERED: desde ahí corren 7 días para que el comprador confirme o se arrepienta (el arrepentimiento hoy se atiende a mano). Cada envío guarda cuándo lo confirmó el comprador y el historial de la venta en el admin lo muestra ("Recebimento confirmado pelo comprador").
     term: sale-status-completed
   - from: api
     to: providers
@@ -81,14 +81,8 @@ steps:
     title: Le avisa al proveedor
     description: Solo por los pedidos del proveedor de ese paquete, cuando el comprador lo confirmó antes de que se entregara, y solo si el proveedor puede confirmar la recepción (sus capacidades, GET /providers/aliexpress). AliExpress no puede (la llamada responde UNSUPPORTED); el pedido se cierra allá solo. Un fallo nunca deshace la confirmación.
   - node: api
-    kind: reply
-    label: liberación
-    title: La ganancia del paquete se libera
-    description: Cuando el proveedor avisa que un paquete se entregó, la ganancia de la tienda de ese paquete pasa a su cuenta de pago en el momento. Lo detalla el flujo "Liberar la ganancia de un paquete" de Pagos. Desde la entrega corren 7 días para que el comprador confirme o se arrepienta (el arrepentimiento hoy se atiende a mano).
-    term: release
-  - node: api
     kind: event
     label: order.sale.completion.due
     title: A los 7 días la venta se concluye sola
-    description: Al pasar a DELIVERED el api deja un aviso diferido en merkaly.api-completion.delay hasta el fin de la ventana, que cierra a los 7 días de la última entrega que el comprador no confirmó (si confirma un paquete, la ventana se acorta). Al llegar, la venta entregada y pagada pasa a COMPLETED; en disputa espera a que se resuelva. Lo concluido cuenta para el plan Variable. El historial de la venta en el admin muestra la conclusión y quién la cerró (el comprador, si confirmó todos los paquetes, o el plazo automático).
+    description: 'Al pasar a DELIVERED el api deja un aviso diferido en merkaly.api-completion.delay hasta el fin de la ventana, que cierra a los 7 días de la última entrega que el comprador no confirmó (si confirma un paquete, la ventana se acorta). Al llegar, la venta entregada y pagada pasa a COMPLETED; en disputa espera a que se resuelva. El historial de la venta en el admin muestra la conclusión y quién la cerró (el comprador, si confirmó todos los paquetes, o el plazo automático). Es solo para el comprador: la ganancia de la tienda ya cuenta desde la entrega.'
     term: order-sale-completion-due

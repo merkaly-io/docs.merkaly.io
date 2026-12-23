@@ -1,8 +1,8 @@
 name: transferencia de la plataforma
 type: concept
 domain: pagos
-summary: 'El dinero que sale de la cuenta de la plataforma al banco de Merkaly. Es automática, como la de las tiendas: la decide el proveedor de pagos.'
+summary: 'El dinero que sale de la cuenta de la plataforma al banco de Merkaly. Es automática: la decide el proveedor de pagos.'
 owner: payments
-relations: [merkaly-main-account, withdrawal, payments, stripe]
+relations: [merkaly-main-account, payments, stripe]
 details: 'payments la lee del proveedor sin guardarla (GET /payouts con un rango de fechas de llegada). El cockpit suma las que llegaron (PAID) en el período y en la ventana anterior, junto al saldo disponible y pendiente de la cuenta de la plataforma. Una por entorno de payments: no se separa por modo de tienda.'
 source: payments.merkaly.io src/providers/stripe/stripe.payout.gateway.ts

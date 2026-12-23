@@ -54,7 +54,15 @@ export default defineNuxtConfig({
     '/arquitectura/reintentos': { redirect: { statusCode: 301, to: '/plataforma/reintentos' } },
     '/arquitectura/servicios': { redirect: { statusCode: 301, to: '/plataforma/servicios' } },
     '/flujos/registro-auth0': { redirect: { statusCode: 301, to: '/flujos/auth0-avisa-cambio' } }, // signup moved to www /create
-    '/flujos/retirar-saldo': { redirect: { statusCode: 301, to: '/flujos/transferencia-al-banco' } }, // no on-demand withdrawal: transfers to the bank are automatic
+    '/flujos/retirar-saldo': { redirect: { statusCode: 301, to: '/flujos/pago-al-comerciante' } }, // Merkaly pays each store once a month
+    '/flujos/transferencia-al-banco': { redirect: { statusCode: 301, to: '/flujos/pago-al-comerciante' } },
+    '/flujos/liberar-ganancia': { redirect: { statusCode: 301, to: '/flujos/pago-al-comerciante' } }, // nothing moves per sale (2026-12-23)
+    '/glosario/release': { redirect: { statusCode: 301, to: '/glosario/withdrawal' } },
+    '/glosario/merkaly-api-billing': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } }, // queues and event with no consumer (2026-12-23)
+    '/glosario/merkaly-payments-accounts': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } },
+    '/glosario/merkaly-payments-billing': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } },
+    '/glosario/merkaly-payments-payouts': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } },
+    '/glosario/order-sale-completed': { redirect: { statusCode: 301, to: '/glosario/sale-status-completed' } },
     '/glosario/withdrawable-balance': { redirect: { statusCode: 301, to: '/glosario/store-balance' } },
     '/glosario/payment-payout-create': { redirect: { statusCode: 301, to: '/glosario/payment-payout-created' } },
     '/glosario/merkaly-payments-stripe': { redirect: { statusCode: 301, to: '/glosario/merkaly-payments-notifications' } }, // no queue or message names a provider
@@ -77,6 +85,11 @@ export default defineNuxtConfig({
     '/glosario/payment-account-verification-create': { redirect: { statusCode: 301, to: '/glosario/payment-account-link-create' } }, // liveness on the hosted account link
     '/glosario/provider-order-index': { redirect: { statusCode: 301, to: '/glosario/provider-order-charge-key' } }, // provider orders found through the sale charge
     '/flujos/importar-pedido-externo': { redirect: { statusCode: 301, to: '/pedidos/decisiones/sin-ventas-importadas' } },
+    '/flujos/comprador-paga-tarifa-servicio': { redirect: { statusCode: 301, to: '/flujos/comprador-paga-fee' } }, // no service fee, meter nor plan invoice (2026-12-23)
+    '/flujos/elegir-plan-variable': { redirect: { statusCode: 301, to: '/tienda/planes' } },
+    '/flujos/reportar-uso-medidor': { redirect: { statusCode: 301, to: '/flujos/pago-al-comerciante' } },
+    '/flujos/factura-del-plan': { redirect: { statusCode: 301, to: '/tienda/planes' } },
+    '/ciclos/billing-subscription-status': { redirect: { statusCode: 301, to: '/glosario/billing-subscription' } },
     '/flujos/cola-compartida': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } }, // one vhost per environment
     '/tecnico/api/test-data-seeding': { redirect: { statusCode: 301, to: '/tecnico/api' } }, // no seed commands
     '/tecnico/webhooks/asaas': { redirect: { statusCode: 301, to: '/tecnico/webhooks/stripe' } }, // Stripe replaced Asaas

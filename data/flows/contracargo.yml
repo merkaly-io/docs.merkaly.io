@@ -1,6 +1,6 @@
 title: Contracargo
 domain: pagos
-summary: El comprador disputa un cobro ante su banco. El contracargo golpea a la plataforma, no a la tienda. Se mandan las pruebas una sola vez y solo si la disputa se pierde queda una deuda de la tienda.
+summary: El comprador disputa un cobro ante su banco. Lo asume Merkaly, no la tienda. Se mandan las pruebas una sola vez. Si se pierde antes de pagarle al comerciante, esa venta no se le paga (decisión del 2026-12-23, todavía sin publicar).
 order: 7
 map: money
 steps:
@@ -26,12 +26,12 @@ steps:
     kind: event
     label: pago pendiente → retenida
     title: Si el pago todavía no estaba confirmado
-    description: 'El cobro llegó disputado antes de verse pagado. El api relee el cobro y confirma la venta igual, pero retenida: sin compra al proveedor ni liberación hasta resolver la disputa. Da lo mismo qué aviso llegue primero.'
+    description: 'El cobro llegó disputado antes de verse pagado. El api relee el cobro y confirma la venta igual, pero retenida: sin compra al proveedor hasta resolver la disputa. Da lo mismo qué aviso llegue primero.'
   - node: api
     kind: event
     label: DISPUTED + OPEN
     title: Pago en disputa, contracargo abierto
-    description: 'El dinero en disputa sale del saldo de la plataforma. La tienda todavía no debe nada. Mientras siga abierta no se le pide al proveedor, ni automático ni a mano (409); lo que ya se le pidió sigue.'
+    description: 'El dinero en disputa sale del saldo de la plataforma. Mientras siga abierta no se le pide al proveedor, ni automático ni a mano (409); lo que ya se le pidió sigue.'
     term: chargeback
   - from: api
     to: admin
@@ -56,10 +56,10 @@ steps:
     kind: reply
     label: WON → PAID
     title: Si gana
-    description: 'El pago vuelve a pagado. La tienda no debe nada. Una venta retenida recién ahora se pide al proveedor y libera la ganancia. Si quedó una compra sin pedir, el comerciante la pide desde el admin.'
+    description: 'El pago vuelve a pagado. Una venta retenida recién ahora se pide al proveedor. Si quedó una compra sin pedir, el comerciante la pide desde el admin.'
   - node: api
     kind: error
-    label: LOST → deuda
+    label: LOST
     title: Si pierde
-    description: 'El dinero volvió al comprador. La tienda debe lo que salió de la plataforma y no volvió: las tarifas del cobro y de la disputa, las compras pagadas al proveedor de productos y lo liberado que no se recuperó; nunca la comisión de Merkaly. Vale igual si el contracargo llegó antes de la entrega. Una venta retenida se cancela: no hubo compra al proveedor ni liberación, la deuda son solo las tarifas. Si ya se compró al proveedor de productos, el admin lo marca y el pedido sigue, pero la venta queda CHARGED_BACK: final, aunque ya esté entregada o concluida, y fuera de las métricas de ingreso.'
-    term: debt
+    description: 'El dinero volvió al comprador y Merkaly asume la pérdida: no queda deuda de la tienda. Si la venta todavía no se le pagó al comerciante, no se le paga. Una venta retenida se cancela. Si ya se compró al proveedor de productos, el admin lo marca y el pedido sigue, pero la venta queda CHARGED_BACK: final, aunque ya esté entregada o concluida, y fuera de las métricas de ingreso.'
+    term: chargeback

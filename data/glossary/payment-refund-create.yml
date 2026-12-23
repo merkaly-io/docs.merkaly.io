@@ -3,6 +3,6 @@ type: route
 domain: pagos
 summary: 'Reembolso total o parcial de un cobro pagado. Sale del saldo de la plataforma y nunca revierte una liberación por sí solo.'
 owner: payments
-relations: [payments, refund, payment-release-reverse]
+relations: [payments, refund, merkaly-main-account]
 details: 'Ruta HTTP de payments: el api la llama por la red privada de Railway. Hasta el 2026-12-01 era el invoke payment.refund.create por RabbitMQ.'
 source: payments.merkaly.io src/controllers/refund.controller.ts

@@ -97,7 +97,7 @@ El comprador sí paga la [tarifa de procesamiento](/glosario/processing-fee) del
 
 ## Subcuentas
 
-Quedan para una fase futura: hoy no se abren nuevas y ninguna tienda las necesita para vender. Las [cuentas de pago](/glosario/payment-account) que ya existen se conservan, pero no reciben más ventas. El contrato de payments las conserva, y sus recorridos siguen documentados: [Cuenta de pago de la tienda](/ciclos/payment-account) y [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago).
+Quedan para una fase futura: hoy no se abren nuevas y ninguna tienda las necesita para vender. Las [cuentas de pago](/glosario/payment-account) que ya existen se conservan como estaban, pero no reciben más ventas: el [api](/glosario/api) no las consulta, no las cambia ni las borra. El contrato de payments las conserva, y sus recorridos siguen documentados: [Cuenta de pago de la tienda](/ciclos/payment-account) y [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago).
 
 ## Lo que ve Merkaly
 

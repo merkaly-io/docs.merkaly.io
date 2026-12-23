@@ -59,6 +59,7 @@ export default defineNuxtConfig({
     '/flujos/liberar-ganancia': { redirect: { statusCode: 301, to: '/flujos/pago-al-comerciante' } }, // nothing moves per sale (2026-12-23)
     '/glosario/release': { redirect: { statusCode: 301, to: '/glosario/withdrawal' } },
     '/glosario/merkaly-api-billing': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } }, // queues and event with no consumer (2026-12-23)
+    '/glosario/merkaly-payments-accounts': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } },
     '/glosario/merkaly-payments-billing': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } },
     '/glosario/merkaly-payments-payouts': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } },
     '/glosario/order-sale-completed': { redirect: { statusCode: 301, to: '/glosario/sale-status-completed' } },

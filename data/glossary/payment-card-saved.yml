@@ -4,5 +4,5 @@ domain: pagos
 summary: 'La tienda guardó una tarjeta para pagar su plan. El api deja de usarlo con la decisión del 2026-12-23: Variable ya no tiene suscripción.'
 owner: payments
 relations: [merkaly-payments, card-on-file, billing-setup-intent-create]
-details: 'Datos: { account, metadata, setupIntent, card }, card = { id, brand, last4, expMonth, expYear }. Sale del aviso de Stripe setup_intent.succeeded. Desde la decisión del 2026-12-23 ningún servicio consume este evento.'
+details: 'Datos: { account, metadata, setupIntent, card }, card = { id, brand, last4, expMonth, expYear }. Sale del aviso de Stripe setup_intent.succeeded. Desde la decisión del 2026-12-23 payments ya no lo emite: nadie lo consumía.'
 source: payments.merkaly.io src/contract/payment.events.ts

@@ -4,5 +4,5 @@ domain: pagos
 summary: 'Cambió la cuenta de pago de una tienda: su estado, si puede recibir o si sus transferencias al banco pueden salir.'
 owner: payments
 relations: [merkaly-payments, payment-account, payment-account-readiness]
-details: 'Trae el estado completo que dice el aviso del proveedor (estado, tipo de titular, si puede recibir y transferir al banco, requisitos, banco) y cuándo pasó. Desde la decisión del 2026-12-23 ningún servicio consume este evento y el api no toca la cuenta guardada. Queda para la fase futura de subcuentas.'
+details: 'Trae el estado completo que dice el aviso del proveedor (estado, tipo de titular, si puede recibir y transferir al banco, requisitos, banco) y cuándo pasó. Desde la decisión del 2026-12-23 payments ya no lo emite y el api no toca la cuenta guardada. Queda para la fase futura de subcuentas.'
 source: payments.merkaly.io src/contract

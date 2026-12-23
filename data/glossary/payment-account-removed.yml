@@ -4,5 +4,5 @@ domain: pagos
 summary: 'La cuenta de pago de una tienda se borró, se cerró o se desconectó en el proveedor.'
 owner: payments
 relations: [merkaly-payments, payment-account, payment-account-readiness, payment-account-create]
-details: 'Sale del aviso del proveedor de que la plataforma perdió el acceso a la cuenta o de que la cuenta se cerró. Trae solo el id de la cuenta: ya no se puede leer nada de ella y payments no tiene estado, así que no lleva organización. Desde la decisión del 2026-12-23 ningún servicio consume este evento y el api no toca la cuenta guardada. Queda para la fase futura de subcuentas.'
+details: 'Sale del aviso del proveedor de que la plataforma perdió el acceso a la cuenta o de que la cuenta se cerró. Trae solo el id de la cuenta: ya no se puede leer nada de ella y payments no tiene estado, así que no lleva organización. Desde la decisión del 2026-12-23 payments ya no lo emite y el api no toca la cuenta guardada. Queda para la fase futura de subcuentas.'
 source: payments.merkaly.io src/contract

@@ -4,5 +4,5 @@ domain: pagos
 summary: 'Se creó o cambió la suscripción de una tienda (estado o período). El api deja de usarlo con la decisión del 2026-12-23: Variable ya no tiene suscripción.'
 owner: payments
 relations: [merkaly-payments, billing-subscription, payment-subscription-cancelled]
-details: 'Datos: { subscription, account, metadata, plan, status, currentPeriodStart, currentPeriodEnd, cancelledAt }. Sale de customer.subscription.created y customer.subscription.updated. Desde la decisión del 2026-12-23 ningún servicio consume este evento.'
+details: 'Datos: { subscription, account, metadata, plan, status, currentPeriodStart, currentPeriodEnd, cancelledAt }. Sale de customer.subscription.created y customer.subscription.updated. Desde la decisión del 2026-12-23 payments ya no lo emite: nadie lo consumía.'
 source: payments.merkaly.io src/contract/payment.events.ts

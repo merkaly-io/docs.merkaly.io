@@ -1,8 +1,8 @@
 name: receita realizada
 type: concept
 domain: pagos
-summary: 'La comisión de Merkaly de una venta concluida: el comprador confirmó que recibió, o pasaron 7 días desde la entrega. Decidido el 2026-12-23, todavía sin publicar.'
+summary: 'La comisión de Merkaly de una venta con todos sus paquetes entregados hace 7 días o más, sin reembolso total.'
 owner: api
-relations: [merkaly-revenue, pending-revenue, lost-revenue, commission, sale-status-completed, refund, chargeback]
-details: 'Se realiza en el mismo momento en que la venta cuenta para la comisión. Antes se realizaba a los 7 días de la última entrega, aunque el comprador confirmara antes. Un contracargo abierto se muestra aparte, en Em risco; si se pierde, la venta pasa a perdida.'
+relations: [merkaly-revenue, pending-revenue, lost-revenue, commission, sale-status-delivered, refund, chargeback]
+details: 'Los 7 días son el arrepentimiento del comprador (CDC) y son una sola constante en el api. El comprador que confirma la recepción antes no adelanta la receita realizada. No es el momento en que la venta entra al pago del comerciante, que es la entrega. Un contracargo abierto se muestra aparte, en Em risco; si se pierde, la venta pasa a perdida.'
 source: api.merkaly.io src/application/dashboard/enums/finance.enum.ts

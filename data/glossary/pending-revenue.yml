@@ -1,8 +1,8 @@
 name: receita a realizar
 type: concept
 domain: pagos
-summary: 'La comisión estimada de una venta pagada que todavía no se concluyó. Decidido el 2026-12-23, todavía sin publicar.'
+summary: 'La comisión de una venta pagada que todavía no se entregó, o cuya última entrega tiene menos de 7 días.'
 owner: api
 relations: [merkaly-revenue, realized-revenue, lost-revenue, commission]
-details: 'Cuenta en la receita Merkaly. Es una estimación: en Variable depende de cuánto haya ganado ya cada producto en el mes en que se concluya. Pasa a realizada cuando la venta se concluye, o a perdida si se cancela o el cobro vuelve entero al comprador.'
+details: 'Cuenta en la receita Merkaly. Es una estimación: en Variable depende de cuánto haya ganado cada producto en el mes de la entrega. Pasa a realizada a los 7 días de la última entrega, o a perdida si la venta se cancela o el cobro vuelve entero al comprador. El plazo es de la cifra, no del pago al comerciante, que cuenta desde la entrega.'
 source: api.merkaly.io src/application/dashboard/services/finance.period.service.ts

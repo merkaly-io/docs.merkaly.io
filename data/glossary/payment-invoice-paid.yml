@@ -3,6 +3,6 @@ type: event
 domain: pagos
 summary: 'Se cobró una factura del plan a la tarjeta guardada. El api deja de usarlo con la decisión del 2026-12-23: Variable ya no tiene suscripción.'
 owner: payments
-relations: [merkaly-payments-billing, billing-invoice, payment-invoice-failed]
-details: 'Datos: { invoice, account, subscription, metadata, amount, paid, status, periodStart, periodEnd, paidAt, url }. metadata es la de la suscripción (organization_id). Sale de invoice.paid. Una factura que no es de una suscripción de Merkaly (sin organization_id) se descarta.'
+relations: [merkaly-payments, billing-invoice, payment-invoice-failed]
+details: 'Datos: { invoice, account, subscription, metadata, amount, paid, status, periodStart, periodEnd, paidAt, url }. metadata es la de la suscripción (organization_id). Sale de invoice.paid. Una factura que no es de una suscripción de Merkaly (sin organization_id) se descarta. Desde la decisión del 2026-12-23 ningún servicio consume este evento.'
 source: payments.merkaly.io src/contract/payment.events.ts

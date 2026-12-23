@@ -1,7 +1,7 @@
 name: saldo de la tienda
 type: concept
 domain: pagos
-summary: 'Las cifras del dinero de la tienda que muestra el admin: lo que Merkaly le pagaría hoy, lo que todavía espera, sus deudas y la fecha del próximo pago. La tienda no retira: cobra por Pix el día 1. Decidido el 2026-12-23, todavía sin publicar.'
+summary: 'Las cifras del dinero de la tienda que muestra el admin: lo que Merkaly le pagaría hoy, lo que todavía espera, sus deudas y la fecha del próximo pago. La tienda no retira: cobra por Pix el día 1.'
 relations: [withdrawal, debt, commission, sale-status-delivered, provider-due]
 details: 'Por pagar (payable): la ganancia de las ventas entregadas que todavía no se pagaron, menos la comisión y las deudas, con cuántas ventas son. Es una estimación hasta el día 1. Pendiente (pending): la ganancia de las otras ventas pagadas (sin entregar, en disputa o con un reembolso abierto), antes de la comisión. Deudas (debts): todo lo que se debe; lo que no cubre el próximo pago pasa al siguiente. Próximo pago (nextWithdrawalAt): el día 1 que viene. El api calcula todo en cada lectura con sus propios registros, sin guardar nada ni preguntarle al proveedor de pagos. El resto del dinero de la venta es de la plataforma y nunca cuenta.'
 source: api.merkaly.io GET /admin/finance/balance

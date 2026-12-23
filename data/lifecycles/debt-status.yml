@@ -1,6 +1,6 @@
 title: Estado de la deuda
 domain: pagos
-summary: 'Lo que el comerciante le debe a Merkaly (finance.debts): las tarifas del proveedor de pagos que le tocan en un reembolso, y lo que recibió por una venta que se reembolsó después de pagársela. Se descuenta de su próximo pago. Desde la decisión del 2026-12-23 (todavía sin publicar) un contracargo perdido no deja deuda.'
+summary: 'Lo que el comerciante le debe a Merkaly (finance.debts): las tarifas del proveedor de pagos que le tocan en un reembolso, y lo que recibió por una venta que se reembolsó después de pagársela. Se descuenta de su próximo pago. Desde la decisión del 2026-12-23 un contracargo perdido no deja deuda.'
 term: debt
 order: 5
 states:

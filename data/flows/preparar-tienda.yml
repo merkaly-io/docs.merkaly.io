@@ -1,6 +1,6 @@
 title: Preparar la tienda para vender
 domain: tienda
-summary: El comerciante da sus datos básicos y su clave Pix, le pone nombre y dirección a la tienda y publica un producto. No hay cuenta de pago que abrir, ni documentos, ni verificación (decisión del 2026-12-23, todavía sin publicar). La tienda está lista cuando tiene productos activos y puede cotizar.
+summary: El comerciante da sus datos básicos y su clave Pix, le pone nombre y dirección a la tienda y publica un producto. No hay cuenta de pago que abrir, ni documentos, ni verificación (decisión del 2026-12-23). La tienda está lista cuando tiene productos activos y puede cotizar.
 order: 1
 map: store
 steps:

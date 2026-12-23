@@ -1,6 +1,6 @@
 title: Estado de la transferencia al banco
 domain: pagos
-summary: 'Cada transferencia lleva saldo de la cuenta de la tienda a su cuenta bancaria registrada (en el contrato, un payout). Es automática: la crea el proveedor de pagos y la tienda nunca la pide. El api la anota y la actualiza solo con los eventos de payments.'
+summary: 'Cada transferencia lleva saldo de la cuenta de la tienda a su cuenta bancaria registrada (en el contrato, un payout). Es automática: la crea el proveedor de pagos y la tienda nunca la pide. El api la anota y la actualiza solo con los eventos de payments. Solo para subcuentas: desde la decisión del 2026-12-23 no se abren nuevas y quedan para una fase futura.'
 term: withdrawal
 order: 4
 flags:

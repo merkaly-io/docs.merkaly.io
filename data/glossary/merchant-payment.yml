@@ -1,0 +1,6 @@
+name: pago al comerciante
+type: concept
+domain: pagos
+summary: 'Lo que Merkaly le paga a cada comerciante el día 1 de cada mes: la ganancia de sus ventas concluidas, menos la comisión de Merkaly y las tarifas de cancelación a su cargo. Decidido el 2026-12-23, todavía sin publicar.'
+relations: [release, commission, sale-status-completed, debt, merkaly-main-account]
+details: 'Se paga por Pix, a mano, a la clave que el comerciante cargó en el admin, y queda un registro mensual por comerciante. Sale aunque el proveedor de pagos no haya depositado todavía el dinero de las tarjetas. Los contracargos y los reembolsos que lleguen después del pago los asume Merkaly: no se le descuentan al comerciante.'

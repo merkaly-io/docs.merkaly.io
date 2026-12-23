@@ -1,8 +1,8 @@
-name: liberación
+name: 'liberación'
 type: entity
 domain: pagos
-summary: 'El paso de la ganancia de la tienda (la parte tienda del reparto del cobro) del saldo de la plataforma a la cuenta de la tienda. Ocurre en cuanto el cobro se paga, una sola vez por pago.'
+summary: 'El registro, por venta, de la ganancia que le toca al comerciante (finance.releases). Se anota cuando la venta se concluye, con la comisión de Merkaly ya descontada, y se le paga el día 1 del mes siguiente. No mueve dinero. Decidido el 2026-12-23, todavía sin publicar.'
 owner: api
-relations: [payment-charge, payment-account, charge-split, commission, debt, payment-release-create, payment-release-reverse, split, refund]
-details: 'Desde el 2026-12-04 no espera la entrega: el api la pide apenas el pago queda pagado, atada al cobro, así que con Pix o boleto se completa cuando el dinero del cobro está disponible. El dinero queda retenido en la cuenta de la tienda hasta 30 días (el plazo máximo del proveedor en Brasil) antes de su transferencia automática al banco; en la cuenta de la plataforma quedan solo el costo del proveedor y el ingreso de Merkaly, que se transfieren al banco de Merkaly todos los días. El monto es la parte tienda del reparto del cobro, menos lo de los ítems ya cancelados; si es 0 o menos no se libera nada. A la cuenta llega ese monto menos la comisión de Merkaly. Si después hay un reembolso o la venta se cancela, primero se revierte la liberación (entera, o la parte de los ítems reembolsados) y después se le devuelve al comprador. Si la reversa falla porque el dinero ya se transfirió al banco de la tienda, igual se le devuelve al comprador: la plataforma absorbe la diferencia y queda como deuda de la tienda. Una liberación que falla se reintenta con el siguiente aviso del cobro o la siguiente sincronización del pedido.'
+relations: [merchant-payment, commission, split, sale-status-completed, refund, charge-split, payment-account, payment-release-create, payment-release-reverse]
+details: 'Hasta esta decisión era una transferencia de la cuenta de la plataforma a la subcuenta de la tienda, apenas se pagaba el cobro, y un reembolso la revertía. Se reutiliza el mismo registro, sin un libro de movimientos nuevo. Las rutas de payments que transfieren y revierten se conservan para la fase futura de subcuentas.'
 source: payments.merkaly.io src/contract

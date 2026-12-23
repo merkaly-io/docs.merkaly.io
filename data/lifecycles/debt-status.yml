@@ -1,10 +1,10 @@
 title: Estado de la deuda
 domain: pagos
-summary: 'Lo que la tienda le debe a Merkaly (finance.debts): lo liberado que no se recuperó en un reembolso, la tarifa del proveedor de pagos de un cobro reembolsado, o un contracargo perdido (las tarifas del cobro y de la disputa, las compras pagadas al proveedor de productos que no volvieron y lo liberado que no se recuperó; nunca la comisión de Merkaly). Fuera del contracargo perdido, lo que cobró el proveedor de productos no es deuda: la venta solo se reembolsa en la plataforma antes de pagarle al proveedor, y después el caso se atiende a mano. Se cobra de la cuenta de la tienda: Merkaly revierte sus transferencias (liberaciones) hasta lo que se debe; si la cuenta no alcanza, toma lo que hay y el resto sigue abierto hasta la próxima liberación.'
+summary: 'Lo que el comerciante le debe a Merkaly (finance.debts): las tarifas del proveedor de pagos de una venta que se canceló por su causa. Se descuenta de su próximo pago. Desde la decisión del 2026-12-23 (todavía sin publicar) un contracargo perdido o un reembolso posterior al pago no dejan deuda.'
 term: debt
 order: 5
 states:
-  - { id: OPEN, col: 0, row: 0, initial: true, summary: 'Abierta: todavía se debe algo. Lo cobrado en parte queda anotado en la deuda.' }
-  - { id: SETTLED, col: 1, row: 0, summary: 'Saldada: se cobró completa de la cuenta de la tienda.' }
+  - { id: OPEN, col: 0, row: 0, initial: true, summary: 'Abierta: todavía se debe algo. Espera el próximo pago al comerciante.' }
+  - { id: SETTLED, col: 1, row: 0, summary: 'Saldada: se descontó completa.' }
 transitions:
-  - { from: OPEN, to: SETTLED, trigger: 'Se revirtió de las transferencias de la tienda todo lo que se debía' }
+  - { from: OPEN, to: SETTLED, trigger: 'Se descuenta del pago mensual al comerciante' }

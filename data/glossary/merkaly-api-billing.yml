@@ -1,7 +1,7 @@
 name: merkaly.api-billing
 type: queue
 domain: pagos
-summary: 'Cola del api que reporta el uso del plan VARIABLE: cada venta concluida (order.sale.completed) avisa al medidor sus productos nuevos del mes.'
+summary: 'Cola del api que recibe cada venta concluida (order.sale.completed). Hoy avisa al medidor los productos nuevos del mes del plan VARIABLE; ese aviso se retira con la decisión del 2026-12-23.'
 owner: api
 relations: [merkaly-api, order-sale-completed, unique-product-sold, billing-usage-create, retry-queue, dead-letter-queue]
 details: 'Un aviso al medidor que falla queda anotado con su error y el mensaje vuelve por la .retry: el identificador <organización>:<producto>:<AAAA-MM> evita contarlo dos veces.'

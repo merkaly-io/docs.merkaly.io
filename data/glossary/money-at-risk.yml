@@ -1,8 +1,8 @@
 name: dinero en riesgo
 type: concept
 domain: pagos
-summary: 'Lo que todavía le puede costar a la plataforma, abierto hoy: las deudas abiertas de las tiendas, las disputas abiertas y los reembolsos de boleto sin terminar. En el cockpit es "Em risco".'
+summary: 'Lo que todavía le puede costar a Merkaly, abierto hoy: las disputas abiertas, los reembolsos de boleto sin terminar y las tarifas que deben los comerciantes. En el cockpit es "Em risco".'
 owner: api
 relations: [debt, chargeback, refund, charge-method-boleto, merkaly-revenue]
-details: 'No depende del período: es lo abierto en el momento. Las deudas van por motivo (ganancia no recuperada, tarifa del proveedor de pagos, disputa perdida) y nunca se restan de la receita. Las disputas van con su plazo para mandar evidencia. Los boletos van aparte porque el proveedor de pagos no puede reembolsarlos y el proceso está por definir.'
+details: 'No depende del período: es lo abierto en el momento. Las deudas son las tarifas de cancelación que se descuentan del próximo pago al comerciante y nunca se restan de la receita. Desde la decisión del 2026-12-23 (todavía sin publicar) Merkaly asume los contracargos y los reembolsos posteriores al pago. Las disputas van con su plazo para mandar evidencia. Los boletos van aparte porque el proveedor de pagos no puede reembolsarlos y el proceso está por definir.'
 source: api.merkaly.io src/application/dashboard/services/finance.risk.service.ts

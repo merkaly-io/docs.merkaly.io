@@ -1,7 +1,7 @@
 name: payment.dispute.closed
 type: event
 domain: pagos
-summary: 'La disputa terminó: ganada o perdida. Si se perdió, queda como deuda de la tienda.'
+summary: 'La disputa terminó: ganada o perdida. Si se perdió, lo asume Merkaly.'
 owner: payments
 relations: [merkaly-payments-disputes, chargeback, debt]
 source: payments.merkaly.io src/contract

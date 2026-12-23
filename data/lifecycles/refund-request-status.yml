@@ -9,7 +9,7 @@ flags:
     description: 'Suspende la ventana de 7 días hacia COMPLETED. El comprador ve "Reembolso solicitado" y el admin marca la venta con la atención REFUND_REQUESTED.'
 states:
   - { id: REQUESTED, col: 0, row: 1, initial: true, flags: [open], summary: 'Solicitada por el comprador. Merkaly gestiona la devolución con el proveedor de productos. "Aprobar reembolso" se habilita cuando el sistema registra que el proveedor reembolsó las compras de la venta (la confirmación entra sola: si AliExpress manda un aviso (push) que la indique, se usa ese; si no, providers la detecta al sincronizar el pedido del proveedor (el sandbox la simula)).' }
-  - { id: APPROVED, col: 1, row: 0, summary: 'Aprobada por el comerciante: reembolso total al comprador y la venta pasa a REFUNDED. El costo del proveedor no es deuda de la tienda; la ganancia liberada se revierte y la tarifa del proveedor de pagos del reembolso es deuda de la tienda.' }
+  - { id: APPROVED, col: 1, row: 0, summary: 'Aprobada por el comerciante: reembolso total al comprador y la venta pasa a REFUNDED. La venta deja de contar para el comerciante.' }
   - { id: REJECTED, col: 1, row: 2, summary: 'Negada por Merkaly porque el proveedor de productos negó la devolución, con el mismo motivo. El comprador ve ese motivo, sin mención al proveedor. La venta sigue su curso: la ventana de 7 días hacia COMPLETED se reanuda (si ya pasaron, se concluye en ese momento).' }
 transitions:
   - { from: REQUESTED, to: APPROVED, by: comerciante, trigger: 'Aprueba en el admin, con la devolución del proveedor de productos ya registrada' }

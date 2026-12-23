@@ -1,6 +1,6 @@
 name: comisión de Merkaly
 type: concept
 domain: pagos
-summary: 'La parte de Merkaly en la ganancia liberada de un pago. Se descuenta al liberar y se devuelve si hay reembolso. Todavía no hay fórmula: está por definir y hoy vale 0.'
-relations: [release, refund]
-details: 'El precio de Merkaly hoy es por plan, mensual. La comisión por liberación ya tiene su lugar en el modelo para cuando se defina.'
+summary: 'La parte de Merkaly en la ganancia de una venta concluida. En Free es el 20 %; en Variable, los primeros R$ 10 de ganancia de cada producto en el mes. Decidido el 2026-12-23, todavía sin publicar.'
+relations: [release, merchant-payment, product-commission-counter, store-plan, sale-status-completed, split, refund]
+details: 'La base es la ganancia de la venta: precio de venta menos costo del proveedor, sin el envío. Solo cuentan las ventas concluidas. En Variable, si el producto gana menos de R$ 10 en el mes, Merkaly se queda con lo que ganó y el resto no se cobra ni pasa al mes siguiente. Un reembolso o una cancelación la descuenta. Es lo único que Merkaly le cobra a la tienda: no hay suscripción, factura ni tarifa de servicio al comprador.'

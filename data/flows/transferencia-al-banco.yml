@@ -1,7 +1,7 @@
 title: Transferencia automática al banco
 domain: pagos
-summary: El proveedor de pagos transfiere por sí solo el saldo de la cuenta de la tienda a su cuenta bancaria registrada. La tienda nunca lo pide. Merkaly anota cada transferencia cuando el proveedor la avisa.
-order: 8
+summary: 'El proveedor de pagos transfiere por sí solo el saldo de la cuenta de la tienda a su cuenta bancaria registrada. La tienda nunca lo pide. Merkaly anota cada transferencia cuando el proveedor la avisa. Solo para subcuentas: desde la decisión del 2026-12-23 no se abren nuevas y quedan para una fase futura.'
+order: 15
 map: money
 steps:
   - node: stripe

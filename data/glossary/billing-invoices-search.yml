@@ -1,7 +1,7 @@
 name: 'GET /billing/invoices'
 type: route
 domain: pagos
-summary: 'Las facturas del plan de una tienda en el proveedor de pagos, las más nuevas primero.'
+summary: 'Las facturas del plan de una tienda en el proveedor de pagos, las más nuevas primero. El api deja de usarlo con la decisión del 2026-12-23: Variable ya no tiene suscripción.'
 owner: payments
 relations: [payments, billing-invoice]
 details: 'Query account y limit. Responde PaymentInvoice[]. La tarjeta por defecto se lee y se cambia con GET y PATCH /billing/customers/:account ({ card }).'

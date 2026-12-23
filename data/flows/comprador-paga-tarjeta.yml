@@ -34,7 +34,7 @@ steps:
     kind: http
     label: crear cobro
     title: payments crea el cobro en la cuenta de la plataforma
-    description: El dinero no va a la cuenta de la tienda. No hay reparto en el momento del cobro.
+    description: Merkaly es la vendedora. En el extracto aparece Merkaly con el nombre de la tienda.
     term: merkaly-main-account
   - from: payments
     to: api
@@ -72,7 +72,7 @@ steps:
     kind: event
     label: payment.charge.paid
     title: El pago se confirma
-    description: El api relee el cobro. El pago pasa a pagado y la venta avanza. El dinero queda en el saldo de la plataforma hasta que se libera.
+    description: El api relee el cobro. El pago pasa a pagado y la venta avanza. El dinero queda en la cuenta de Merkaly.
     term: payment-charge-paid
   - node: api
     kind: error

@@ -55,7 +55,7 @@ steps:
     kind: reply
     label: total = ítems + flete + impuestos + Fee
     title: El comprador ve el total y las opciones de envío
-    description: 'Cada opción muestra su velocidad (Econômico, Padrão, Expresso), su plazo y su precio. Nunca el nombre del transportista ni del proveedor. La Fee (tarifa de procesamiento más tarifa de servicio) es una sola línea y viene por cada método de pago ofrecido, con su total: lo detalla el flujo "El comprador paga la Fee".'
+    description: 'Cada opción muestra su velocidad (Econômico, Padrão, Expresso), su plazo y su precio. Nunca el nombre del transportista ni del proveedor. La Fee (tarifa de procesamiento) es una sola línea y viene por cada método de pago ofrecido, con su total: lo detalla el flujo "El comprador paga la Fee".'
     term: shipping-option
   - node: store
     kind: command
@@ -68,7 +68,7 @@ steps:
     kind: http
     label: POST /store/account/orders (idempotencyKey, quotedTotal, method, shippingOptions)
     title: El comprador elige cómo pagar y confirma
-    description: 'El método de pago se elige dentro del checkout, solo entre los que la tienda ofrece. Con tarjeta, los datos se cargan ahí mismo. El pedido lleva la llave de idempotencia del checkout (idempotencyKey, una por cada vez que el comprador lo abre), el total que vio, el método y las opciones de envío elegidas. Si esa llave ya creó una venta del comprador (un reintento tras un corte o un 504), el api responde esa venta con su cobro vigente y no crea otra ni recotiza. Si no, recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin cuenta de pagos lista o sin ninguna cuenta del pool de Merkaly que pueda cotizar), 503 STORE_NOT_SELLING antes de escribir nada. Un método que la tienda no ofrece, o un boleto sin la dirección completa, responde 422 y no crea nada.'
+    description: 'El método de pago se elige dentro del checkout, solo entre los que la tienda ofrece. Con tarjeta, los datos se cargan ahí mismo. El pedido lleva la llave de idempotencia del checkout (idempotencyKey, una por cada vez que el comprador lo abre), el total que vio, el método y las opciones de envío elegidas. Si esa llave ya creó una venta del comprador (un reintento tras un corte o un 504), el api responde esa venta con su cobro vigente y no crea otra ni recotiza. Si no, recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin ninguna cuenta del pool de Merkaly que pueda cotizar), 503 STORE_NOT_SELLING antes de escribir nada. Un método que la tienda no ofrece, o un boleto sin la dirección completa, responde 422 y no crea nada.'
   - node: api
     kind: error
     label: '409 si la opción ya no existe'

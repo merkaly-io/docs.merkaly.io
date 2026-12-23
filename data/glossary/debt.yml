@@ -1,8 +1,8 @@
 name: deuda de la tienda
 type: entity
 domain: pagos
-summary: 'Lo que la tienda le debe a Merkaly, anotado en el libro del api (finance.debts). Se cobra de la cuenta de la tienda revirtiendo sus transferencias; lo que la cuenta no alcanza a pagar sigue abierto.'
+summary: 'Lo que el comerciante le debe a Merkaly (finance.debts): las tarifas del proveedor de pagos de una venta cancelada que le toca pagar. Se descuenta de su próximo pago. Decidido el 2026-12-23, todavía sin publicar.'
 owner: api
-relations: [refund, release, chargeback, withdrawal, store-balance, provider-fee, merkaly-main-account]
-details: 'Nace de tres casos: lo liberado que no se pudo recuperar en un reembolso (si ya se transfirió al banco de la tienda), la tarifa del proveedor de pagos de un cobro reembolsado, y un contracargo perdido (las tarifas del cobro y de la disputa, las compras pagadas al proveedor y lo liberado que no se recuperó; nunca la comisión de Merkaly). Fuera del contracargo perdido, lo que cobró el proveedor de productos no es deuda: la venta solo se cancela y se reembolsa antes de pagarle al proveedor, y después de eso el reembolso se atiende a mano fuera de la plataforma (Reembolso tras la entrega, solo a mano por ahora, 2026-12-12). La regla de la solicitud con aprobación (el costo no es deuda porque el proveedor ya lo devolvió) está en pausa con ella. Una tienda con deuda sigue vendiendo. Se cobra de la cuenta de la tienda: Merkaly revierte sus transferencias (liberaciones) hasta lo que se debe; si la cuenta no alcanza, toma lo que hay y el resto sigue abierto hasta la próxima liberación. Se intenta al anotarse la deuda y después de cada liberación (Las deudas de la tienda se cobran de su cuenta, 2026-12-19).'
+relations: [refund, merchant-payment, provider-fee, release, merkaly-main-account]
+details: 'Nace solo cuando cancela el comerciante, o el proveedor por causa del vendedor (Quien cancela paga las tarifas, 2026-12-20). Un contracargo perdido o un reembolso posterior al pago ya no generan deuda: los asume Merkaly. Una tienda con deuda sigue vendiendo. Qué pasa si la deuda supera el próximo pago está por definir. Hasta esta decisión se cobraba revirtiendo transferencias de la subcuenta.'
 source: api.merkaly.io src/tenant/finance/entities/debt.entity.ts

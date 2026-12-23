@@ -50,7 +50,7 @@ entities:
     col: 2
     row: 2
     term: payment-account
-    summary: Si está lista, la tienda puede cobrar.
+    summary: Ya no hace falta para vender: las ventas se cobran en la cuenta de Merkaly. Queda para una fase futura.
   - id: page
     label: Página de la tienda
     caption: catálogo

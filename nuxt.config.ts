@@ -77,6 +77,11 @@ export default defineNuxtConfig({
     '/glosario/payment-account-verification-create': { redirect: { statusCode: 301, to: '/glosario/payment-account-link-create' } }, // liveness on the hosted account link
     '/glosario/provider-order-index': { redirect: { statusCode: 301, to: '/glosario/provider-order-charge-key' } }, // provider orders found through the sale charge
     '/flujos/importar-pedido-externo': { redirect: { statusCode: 301, to: '/pedidos/decisiones/sin-ventas-importadas' } },
+    '/flujos/comprador-paga-tarifa-servicio': { redirect: { statusCode: 301, to: '/flujos/comprador-paga-fee' } }, // no service fee, meter nor plan invoice (2026-12-23)
+    '/flujos/elegir-plan-variable': { redirect: { statusCode: 301, to: '/tienda/planes' } },
+    '/flujos/reportar-uso-medidor': { redirect: { statusCode: 301, to: '/flujos/liberar-ganancia' } },
+    '/flujos/factura-del-plan': { redirect: { statusCode: 301, to: '/tienda/planes' } },
+    '/ciclos/billing-subscription-status': { redirect: { statusCode: 301, to: '/glosario/billing-subscription' } },
     '/flujos/cola-compartida': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } }, // one vhost per environment
     '/tecnico/api/test-data-seeding': { redirect: { statusCode: 301, to: '/tecnico/api' } }, // no seed commands
     '/tecnico/webhooks/asaas': { redirect: { statusCode: 301, to: '/tecnico/webhooks/stripe' } }, // Stripe replaced Asaas

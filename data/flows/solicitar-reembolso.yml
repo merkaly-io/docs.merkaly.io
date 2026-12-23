@@ -51,7 +51,7 @@ steps:
     kind: http
     label: aprobación
     title: La solicitud queda aprobada
-    description: 'Solicitud APPROVED. El reembolso sigue el flujo "Reembolsar un pago" de Pagos: primero se revierte la ganancia liberada (movimiento "Venta revertida"; si ya se transfirió al banco, deuda de la tienda) y después se reembolsa todo. La tarifa del proveedor de pagos del reembolso también es deuda de la tienda. El costo del proveedor no.'
+    description: 'Solicitud APPROVED. El reembolso sigue el flujo "Reembolsar un pago" de Pagos: la venta deja de contar para el comerciante y se reembolsa todo.'
     term: refund
   - from: api
     to: payments

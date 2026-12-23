@@ -1,6 +1,6 @@
 title: Abrir la cuenta de pago de la tienda
 domain: pagos
-summary: La cuenta de pago se abre en el onboarding del admin, al confirmar la tienda, con el tipo de titular, sus datos y la aceptación de los términos; queda restringida. El resto (banco, documentos si los pide y prueba de vida) se completa después en Pagos, en un formulario propio de Merkaly que pide solo lo que falta. La prueba de vida (selfie y documento) se hace en una página segura alojada por el proveedor, en la misma pestaña, y después se vuelve al registro. No hay registro alternativo del proveedor, el formulario es el único camino. La cuenta queda activa cuando el proveedor aprueba todo.
+summary: 'La cuenta de pago se abre en el onboarding del admin, al confirmar la tienda, con el tipo de titular, sus datos y la aceptación de los términos; queda restringida. El resto (banco, documentos si los pide y prueba de vida) se completa después en Pagos, en un formulario propio de Merkaly que pide solo lo que falta. La prueba de vida (selfie y documento) se hace en una página segura alojada por el proveedor, en la misma pestaña, y después se vuelve al registro. No hay registro alternativo del proveedor, el formulario es el único camino. La cuenta queda activa cuando el proveedor aprueba todo. Solo para subcuentas: desde la decisión del 2026-12-23 no se abren nuevas y quedan para una fase futura.'
 order: 1
 map: money
 steps:

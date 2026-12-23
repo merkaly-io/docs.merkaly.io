@@ -5,14 +5,14 @@ entities:
     outside: true
     col: 0
     row: 0
-    summary: El comerciante. Recibe la ganancia de sus ventas en su propia cuenta de pago.
+    summary: El comerciante. Merkaly le paga la ganancia de sus ventas concluidas cada mes, por Pix.
   - id: account
-    label: Cuenta de pago
-    caption: en el proveedor de pagos
+    label: Subcuenta
+    caption: fase futura
     col: 1
     row: 0
     term: payment-account
-    summary: La cuenta de la tienda en el proveedor de pagos, registrada por el comerciante en el formulario propio del admin. Recibe las liberaciones y de ahí salen, solas, las transferencias a su banco.
+    summary: La cuenta de la tienda en el proveedor de pagos. Ya no se abren nuevas; quien ya tiene una ve su saldo, solo de lectura, hasta que llegue a cero.
     fields:
       - name: holder
         note: el email de quien abrió la cuenta; los datos del titular viven solo en el proveedor
@@ -30,14 +30,14 @@ entities:
     term: withdrawal
     col: 2
     row: 0
-    summary: El proveedor de pagos pasa solo el saldo de la cuenta de la tienda a su cuenta bancaria registrada. La tienda nunca lo pide; el api la anota cuando el proveedor la avisa.
+    summary: El proveedor de pagos pasa solo el saldo de una subcuenta al banco de la tienda. Solo para las tiendas que ya tienen una.
   - id: debt
     label: Deuda
     caption: finance.debts
     term: debt
     col: 3
     row: 0
-    summary: 'Lo que la tienda le debe a Merkaly. Se cobra de la cuenta de la tienda revirtiendo sus transferencias; lo que no alcanza sigue abierto.'
+    summary: 'Las tarifas de cancelación que le tocan al comerciante. Se descuentan de su próximo pago.'
   - id: sale
     label: Venta
     caption: pedidos
@@ -74,28 +74,35 @@ entities:
     col: 3
     row: 1
     term: merkaly-main-account
-    summary: Donde se cobra y donde queda el dinero hasta que se libera o se reembolsa. Los reembolsos y los contracargos salen de acá.
+    summary: Donde se cobran todas las ventas. De acá salen los reembolsos y los contracargos.
   - id: charge
     label: Cobro
     caption: en el proveedor, por payments
     col: 1
     row: 2
     term: payment-charge
-    summary: Lo que el comprador paga, con tarjeta o boleto. Se crea en la cuenta de la plataforma. Tiene un solo estado.
+    summary: Lo que el comprador paga, con tarjeta, boleto o Pix. Se crea en la cuenta de la plataforma. Tiene un solo estado.
   - id: chargeback
     label: Contracargo
     caption: finance.chargebacks
     term: chargeback
     col: 2
     row: 2
-    summary: El comprador disputa el cobro ante su banco. Golpea a la plataforma; es deuda de la tienda solo si se pierde.
+    summary: El comprador disputa el cobro ante su banco. Lo asume Merkaly.
   - id: release
     label: Liberación
-    caption: una por paquete entregado
+    caption: finance.releases
     term: release
     col: 3
     row: 2
-    summary: La ganancia de la tienda de un paquete pasa de la plataforma a su cuenta de pago cuando ese paquete se entrega.
+    summary: El registro de lo que le toca al comerciante por una venta concluida, con la comisión de Merkaly ya descontada. No mueve dinero.
+  - id: monthly
+    label: Pago al comerciante
+    caption: el día 1, por Pix
+    term: merchant-payment
+    col: 3
+    row: 3
+    summary: Lo que Merkaly le paga a cada comerciante por sus ventas concluidas del mes, menos las tarifas a su cargo.
 relations:
   - { from: organization, to: account, label: tiene }
   - { from: sale, to: payment, label: se paga con }
@@ -105,6 +112,6 @@ relations:
   - { from: payment, to: debt, label: genera, many: true }
   - { from: account, to: withdrawal, label: transfiere al banco, many: true }
   - { from: charge, to: merkaly, label: se crea en }
-  - { from: charge, to: release, label: libera por paquete, many: true }
-  - { from: release, to: account, label: llega a }
+  - { from: payment, to: release, label: al concluirse anota }
+  - { from: release, to: monthly, label: se paga en }
   - { from: merkaly, to: debt, label: anota }

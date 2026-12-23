@@ -1,6 +1,6 @@
 title: Etapa de la receita transaccional
 domain: pagos
-summary: 'Dónde está la tarifa de servicio de una venta pagada para Merkaly. Se calcula al leer, con el estado de la venta y del cobro: no se guarda.'
+summary: 'Dónde está la comisión de Merkaly de una venta pagada. Se calcula al leer, con el estado de la venta y del cobro: no se guarda. Desde la decisión del 2026-12-23 (todavía sin publicar) se realiza cuando la venta se concluye.'
 term: merkaly-revenue
 order: 10
 flags:
@@ -8,10 +8,10 @@ flags:
     label: suma en la receita
     description: 'PENDING y REALIZED suman en la receita Merkaly; LOST se muestra aparte.'
 states:
-  - { id: PENDING, col: 0, row: 1, initial: true, flags: [counted], term: pending-revenue, summary: 'A realizar: pagada, falta entregar o la entrega tiene menos de 7 días.' }
-  - { id: REALIZED, col: 1, row: 0, flags: [counted], term: realized-revenue, summary: 'Realizada: cada paquete se entregó hace 7 días o más, sin reembolso total.' }
+  - { id: PENDING, col: 0, row: 1, initial: true, flags: [counted], term: pending-revenue, summary: 'A realizar: pagada, todavía sin concluir. La comisión es una estimación.' }
+  - { id: REALIZED, col: 1, row: 0, flags: [counted], term: realized-revenue, summary: 'Realizada: la venta se concluyó y su comisión ya se calculó.' }
   - { id: LOST, col: 1, row: 2, term: lost-revenue, summary: 'Perdida: venta cancelada, reembolso total o contracargo perdido.' }
 transitions:
-  - { from: PENDING, to: REALIZED, by: api, trigger: 'Pasan 7 días desde la última entrega sin reembolso total (una disputa abierta no la frena)' }
+  - { from: PENDING, to: REALIZED, by: api, trigger: 'La venta se concluye: el comprador confirma o pasan 7 días desde la entrega' }
   - { from: PENDING, to: LOST, by: api, trigger: 'La venta se cancela o el cobro vuelve entero al comprador' }
-  - { from: REALIZED, to: LOST, by: stripe, trigger: 'Un contracargo se pierde después de los 7 días' }
+  - { from: REALIZED, to: LOST, by: stripe, trigger: 'Un contracargo se pierde, o el cobro se reembolsa entero, después de concluida' }

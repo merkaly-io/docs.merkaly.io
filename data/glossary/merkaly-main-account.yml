@@ -2,5 +2,5 @@ name: cuenta de la plataforma
 type: concept
 domain: pagos
 summary: 'La cuenta de Merkaly en el proveedor de pagos. Ahí se cobran todas las ventas, sin subcuentas por tienda, y de ahí salen los reembolsos y los contracargos.'
-relations: [payment-charge, release, refund, chargeback, payment-account, payment-customer]
+relations: [payment-charge, withdrawal, refund, chargeback, payment-account, payment-customer]
 details: 'Los reembolsos y los contracargos salen de este saldo. Merkaly le paga a AliExpress y, el día 1 de cada mes, a los comerciantes, aunque las tarjetas todavía no se hayan depositado. En el extracto de la tarjeta aparece Merkaly con el nombre de la tienda; en Pix y boleto, solo Merkaly. El dinero de una tarjeta brasileña queda disponible a los 30 días del cobro. El tratamiento legal y fiscal de que la plataforma retenga el dinero está por validar con el abogado y el contador.'

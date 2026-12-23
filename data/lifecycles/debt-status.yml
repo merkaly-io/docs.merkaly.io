@@ -1,10 +1,10 @@
 title: Estado de la deuda
 domain: pagos
-summary: 'Lo que el comerciante le debe a Merkaly (finance.debts): las tarifas del proveedor de pagos de una venta que se canceló por su causa. Se descuenta de su próximo pago. Desde la decisión del 2026-12-23 (todavía sin publicar) un contracargo perdido o un reembolso posterior al pago no dejan deuda.'
+summary: 'Lo que el comerciante le debe a Merkaly (finance.debts): las tarifas del proveedor de pagos que le tocan en un reembolso, y lo que recibió por una venta que se reembolsó después de pagársela. Se descuenta de su próximo pago. Desde la decisión del 2026-12-23 (todavía sin publicar) un contracargo perdido no deja deuda.'
 term: debt
 order: 5
 states:
-  - { id: OPEN, col: 0, row: 0, initial: true, summary: 'Abierta: todavía se debe algo. Espera el próximo pago al comerciante.' }
+  - { id: OPEN, col: 0, row: 0, initial: true, summary: 'Abierta: todavía se debe algo. Espera el próximo pago mensual con ventas. No bloquea nada.' }
   - { id: SETTLED, col: 1, row: 0, summary: 'Saldada: se descontó completa.' }
 transitions:
-  - { from: OPEN, to: SETTLED, trigger: 'Se descuenta del pago mensual al comerciante' }
+  - { from: OPEN, to: SETTLED, trigger: 'Se descuenta completa del pago mensual, la más vieja primero. Si el pago no alcanza, lo que falta sigue abierto para el mes siguiente' }

@@ -5,14 +5,14 @@ entities:
     outside: true
     col: 0
     row: 0
-    summary: El comerciante. Merkaly le paga la ganancia de sus ventas concluidas cada mes, por Pix.
+    summary: El comerciante. Merkaly le paga la ganancia de sus ventas entregadas cada mes, por Pix.
   - id: account
     label: Subcuenta
     caption: fase futura
     col: 1
     row: 0
     term: payment-account
-    summary: La cuenta de la tienda en el proveedor de pagos. Ya no se abren nuevas; quien ya tiene una ve su saldo, solo de lectura, hasta que llegue a cero.
+    summary: La cuenta de la tienda en el proveedor de pagos. Ya no se abren nuevas; las que existen se conservan para esa fase.
     fields:
       - name: holder
         note: el email de quien abrió la cuenta; los datos del titular viven solo en el proveedor
@@ -24,20 +24,13 @@ entities:
         note: lo que falta completar, con su urgencia
       - name: deadline
         note: el momento más próximo en que un requisito pendiente restringe la cuenta, vacío si no hay
-  - id: withdrawal
-    label: Transferencia al banco
-    caption: finance.withdrawals
-    term: withdrawal
-    col: 2
-    row: 0
-    summary: El proveedor de pagos pasa solo el saldo de una subcuenta al banco de la tienda. Solo para las tiendas que ya tienen una.
   - id: debt
     label: Deuda
     caption: finance.debts
     term: debt
     col: 3
     row: 0
-    summary: 'Las tarifas de cancelación que le tocan al comerciante. Se descuentan de su próximo pago.'
+    summary: 'Las tarifas de un reembolso que le tocan al comerciante y lo que recibió por una venta reembolsada después. Se descuentan de su próximo pago.'
   - id: sale
     label: Venta
     caption: pedidos
@@ -89,29 +82,29 @@ entities:
     col: 2
     row: 2
     summary: El comprador disputa el cobro ante su banco. Lo asume Merkaly.
-  - id: release
-    label: Liberación
-    caption: finance.releases
-    term: release
-    col: 3
-    row: 2
-    summary: El registro de lo que le toca al comerciante por una venta concluida, con la comisión de Merkaly ya descontada. No mueve dinero.
-  - id: monthly
-    label: Pago al comerciante
-    caption: el día 1, por Pix
-    term: merchant-payment
-    col: 3
-    row: 3
-    summary: Lo que Merkaly le paga a cada comerciante por sus ventas concluidas del mes, menos las tarifas a su cargo.
+  - id: withdrawal
+    label: Pago mensual
+    caption: finance.withdrawals
+    term: withdrawal
+    col: 2
+    row: 0
+    summary: 'Lo que Merkaly le paga al comerciante el día 1, por Pix: sus ventas entregadas, menos la comisión y sus deudas. Uno por mes.'
+    fields:
+      - name: period
+        note: el mes que paga
+      - name: status
+        note: READY, SENT, CONFIRMED o NOT_SENT
+      - name: sales, debts, amounts
+        note: la copia fija de lo que entró, no cambia nunca
+      - name: receipt
+        note: el comprobante del Pix, privado
 relations:
-  - { from: organization, to: account, label: tiene }
+  - { from: organization, to: account, label: tenía }
   - { from: sale, to: payment, label: se paga con }
   - { from: payment, to: charge, label: intenta, many: true }
   - { from: payment, to: refund, label: devuelve, many: true }
   - { from: payment, to: chargeback, label: recibe, many: true }
-  - { from: payment, to: debt, label: genera, many: true }
-  - { from: account, to: withdrawal, label: transfiere al banco, many: true }
+  - { from: payment, to: withdrawal, label: entregada entra en }
+  - { from: refund, to: debt, label: puede dejar, many: true }
+  - { from: debt, to: withdrawal, label: se descuenta de }
   - { from: charge, to: merkaly, label: se crea en }
-  - { from: payment, to: release, label: al concluirse anota }
-  - { from: release, to: monthly, label: se paga en }
-  - { from: merkaly, to: debt, label: anota }

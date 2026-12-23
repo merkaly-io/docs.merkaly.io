@@ -1,7 +1,0 @@
-name: contador del producto
-type: concept
-domain: pagos
-summary: 'En el plan Variable, cuánta ganancia de cada producto ya se quedó Merkaly en el mes. Llega hasta R$ 10 por producto; lo que gane después es todo del comerciante. Decidido el 2026-12-23, todavía sin publicar.'
-owner: api
-relations: [commission, store-plan, sale-status-completed, refund, product]
-details: 'Suma la ganancia de las ventas concluidas, en el mes en que se concluyen (mes calendario de São Paulo), y vuelve a cero el día 1. Si el producto ganó menos de R$ 10, Merkaly se queda con lo que ganó: el resto no se cobra ni pasa al mes siguiente. Un reembolso o una cancelación lo descuenta.'

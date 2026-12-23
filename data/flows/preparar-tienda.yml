@@ -16,7 +16,7 @@ steps:
     label: clave Pix
     title: Dice dónde quiere cobrar
     description: La clave Pix a la que Merkaly le paga el día 1 de cada mes.
-    term: merchant-payment
+    term: pix-key
   - from: merchant
     to: admin
     kind: http

@@ -1,23 +1,20 @@
-title: Estado de la transferencia al banco
+title: Estado del pago mensual al comerciante
 domain: pagos
-summary: 'Cada transferencia lleva saldo de la cuenta de la tienda a su cuenta bancaria registrada (en el contrato, un payout). Es automática: la crea el proveedor de pagos y la tienda nunca la pide. El api la anota y la actualiza solo con los eventos de payments. Solo para subcuentas: desde la decisión del 2026-12-23 no se abren nuevas y quedan para una fase futura.'
+summary: 'Cada pago mensual (finance.withdrawals) nace calculado y el equipo de Merkaly lo mueve a mano: hace el Pix, lo marca enviado y lo confirma. El historial guarda la fecha y quién marcó cada paso; el comerciante no ve quién. Decidido el 2026-12-23, todavía sin publicar.'
 term: withdrawal
 order: 4
 flags:
-  - id: closed
-    label: cerrado
-    description: 'PAID, FAILED o CANCELLED: la transferencia terminó. Una PAID todavía puede pasar a FAILED si el banco la devuelve.'
+  - id: receipt
+    label: con comprobante
+    description: 'SENT o CONFIRMED con un total mayor que 0: el equipo puede adjuntar el comprobante del Pix (PDF, PNG, JPEG o WebP, hasta 5 MB) y el comerciante lo abre en el admin.'
 states:
-  - { id: PENDING, col: 0, row: 1, initial: true, summary: 'Anunciada por el proveedor de pagos (payment.payout.created).' }
-  - { id: IN_TRANSIT, col: 1, row: 1, summary: 'En camino al banco, con fecha estimada de llegada.' }
-  - { id: PAID, col: 2, row: 0, flags: [closed], summary: 'Llegó a la cuenta bancaria de la tienda.' }
-  - { id: FAILED, col: 2, row: 1, flags: [closed], summary: 'Falló (por ejemplo, el banco la rechazó o la devolvió).' }
-  - { id: CANCELLED, col: 2, row: 2, flags: [closed], summary: 'Cancelada antes de salir.' }
+  - { id: READY, col: 0, row: 1, initial: true, summary: 'Listo: calculado el día 1, con su copia fija de ventas y deudas. Falta hacer el Pix.' }
+  - { id: SENT, col: 1, row: 0, flags: [receipt], summary: 'Enviado: el Pix salió. Guarda la clave Pix a la que se mandó y la referencia, si la hay.' }
+  - { id: CONFIRMED, col: 2, row: 0, flags: [receipt], summary: 'Confirmado: el comerciante lo recibió. Final. Un pago de total 0 nace acá.' }
+  - { id: NOT_SENT, col: 1, row: 2, summary: 'No enviado: el Pix no salió o volvió, con su motivo. Conserva las mismas ventas y se vuelve a mandar tal cual.' }
 transitions:
-  - { from: PENDING, to: IN_TRANSIT, by: stripe, trigger: 'El proveedor la manda al banco (payment.payout.created otra vez)' }
-  - { from: PENDING, to: PAID, by: stripe, trigger: 'Llega al banco (payment.payout.paid)' }
-  - { from: PENDING, to: CANCELLED, by: stripe, trigger: 'Se cancela antes de salir (payment.payout.failed)' }
-  - { from: PENDING, to: FAILED, by: stripe, trigger: 'Falla (payment.payout.failed)' }
-  - { from: IN_TRANSIT, to: PAID, by: stripe, trigger: 'Llega al banco (payment.payout.paid)' }
-  - { from: IN_TRANSIT, to: FAILED, by: stripe, trigger: 'El banco la rechaza (payment.payout.failed)' }
-  - { from: PAID, to: FAILED, by: stripe, trigger: 'El banco la devuelve después de pagada (payment.payout.failed)' }
+  - { from: READY, to: SENT, by: Merkaly, trigger: 'El equipo hace el Pix y lo marca enviado' }
+  - { from: READY, to: NOT_SENT, by: Merkaly, trigger: 'El Pix no se pudo hacer (por ejemplo, la clave no existe)' }
+  - { from: SENT, to: CONFIRMED, by: Merkaly, trigger: 'El Pix llegó' }
+  - { from: SENT, to: NOT_SENT, by: Merkaly, trigger: 'El Pix volvió' }
+  - { from: NOT_SENT, to: SENT, by: Merkaly, trigger: 'Se vuelve a mandar, a la clave Pix de ese momento. Borra el motivo y el comprobante anteriores' }

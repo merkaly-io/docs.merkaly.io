@@ -1,42 +1,80 @@
 title: Pagarle al comerciante
 domain: pagos
-summary: 'El día 1 de cada mes Merkaly le paga por Pix a cada comerciante la ganancia de sus ventas concluidas, a mano y con un registro mensual. Decidido el 2026-12-23, todavía sin publicar.'
-order: 8
+summary: 'El día 1 de cada mes Merkaly le paga por Pix a cada comerciante la ganancia de sus ventas entregadas, menos la comisión y sus deudas. El api lo calcula, una persona del equipo hace el Pix. Decidido el 2026-12-23, todavía sin publicar.'
+order: 5
 map: money
 steps:
   - from: merchant
     to: admin
     kind: http
-    label: datos básicos y clave Pix
+    label: clave Pix
     title: El comerciante carga dónde cobrar
-    description: Nombre, CPF o CNPJ, teléfono y su clave Pix. Sin documentos ni verificación.
+    description: Su clave Pix. Sin documentos ni verificación. Si falta, el admin avisa y el pago del mes espera.
+    term: pix-key
+  - node: api
+    kind: event
+    label: ventas entregadas
+    title: Una venta cuenta desde que se entrega
+    description: 'Con todos sus paquetes entregados y el pago al día. No espera los 7 días del arrepentimiento. Si tiene un reembolso o una disputa abiertos, espera a que se resuelvan y entra en un pago siguiente.'
+    term: sale-status-delivered
   - node: api
     kind: command
-    label: ventas concluidas
-    title: El api suma lo que le toca
-    description: La ganancia de todas las ventas concluidas, menos la comisión de Merkaly.
-    term: release
+    label: día 1
+    title: El api calcula el pago del mes
+    description: 'Tienda por tienda, con las ventas entregadas hasta el fin del mes anterior que todavía no se pagaron. Repetirlo no cambia un mes ya calculado. Con STORE_WITHDRAWALS_DISABLED el cálculo automático se apaga.'
+    term: withdrawal
   - node: api
     kind: command
-    label: tarifas a su cargo
-    title: Descuenta las tarifas de cancelación
-    description: Solo las de las ventas que canceló el comerciante o el vendedor del proveedor. Si superan el pago, el resto pasa al siguiente.
+    label: Free, 20 %
+    title: La comisión en Free
+    description: 'Merkaly se queda con el 20 % de la ganancia de cada producto, redondeado hacia abajo. Cuenta el plan que la tienda tenía en el checkout.'
+    term: commission
+  - node: api
+    kind: command
+    label: Variable, hasta R$ 10 por producto
+    title: La comisión en Variable
+    description: 'Merkaly se queda con los primeros R$ 10 de ganancia de cada producto en el mes en que se entregó. Lo que gane después es todo del comerciante.'
+    term: commission
+  - node: api
+    kind: command
+    label: deudas abiertas
+    title: Descuenta las deudas
+    description: 'La más vieja primero. Si superan el pago, el total es 0 y el resto pasa al mes siguiente.'
     term: debt
   - node: api
     kind: event
-    label: día 1
-    title: Merkaly paga por Pix
-    description: Una persona del equipo hace el Pix y queda el registro del mes. Se paga aunque el proveedor de pagos no haya depositado todavía las tarjetas.
-    term: merchant-payment
+    label: READY
+    title: Guarda una copia fija
+    description: 'Las ventas con su ganancia y su comisión, las deudas descontadas y los totales. No cambia más, aunque después se reembolse una venta. Sin ventas no hay pago. Con total 0 nace confirmado.'
+    term: withdrawal
+  - node: api
+    kind: event
+    label: SENT
+    title: El equipo de Merkaly hace el Pix
+    description: 'A mano, a la clave Pix del comerciante, y lo marca enviado. Se paga aunque el proveedor de pagos no haya depositado todavía las tarjetas. Si el Pix no sale o vuelve, queda como no enviado (NOT_SENT), con su motivo, y se manda otra vez con las mismas ventas.'
+    term: withdrawal
+  - node: api
+    kind: event
+    label: comprobante y CONFIRMED
+    title: Adjunta el comprobante y lo confirma
+    description: 'El comprobante es privado: se guarda en un espacio sin acceso público y solo se abre con la sesión de la tienda o del equipo de Merkaly.'
+    term: withdrawal
   - from: api
     to: admin
     kind: reply
-    label: registro del mes
+    label: pago del mes
     title: El comerciante ve el pago
-    term: merchant-payment
+    description: Cuánto ganó, la comisión, las deudas descontadas, las ventas que entraron, el estado y el comprobante.
+    term: withdrawal
   - node: api
     kind: error
-    label: después del pago
-    title: ¿Y si llega un reembolso o un contracargo?
-    description: Si la venta ya se le pagó, lo asume Merkaly. No se le descuenta al comerciante.
+    label: reembolso después
+    title: ¿Y si una venta ya pagada se reembolsa?
+    description: 'El pago hecho no cambia. Lo que el comerciante recibió por esa venta queda como deuda y se descuenta del próximo pago. La comisión de lo devuelto vuelve a su favor: con una ganancia de R$ 19,99 en Free recibió R$ 16,00 y debe R$ 16,00.'
+    term: debt
+  - node: api
+    kind: error
+    label: contracargo después
+    title: ¿Y si llega un contracargo?
+    description: Si se pierde después de pagarle al comerciante, lo asume Merkaly. No se le descuenta.
     term: chargeback

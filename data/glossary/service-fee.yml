@@ -3,6 +3,6 @@ type: concept
 domain: pedidos
 summary: 'Tarifa de R$ 1 por pedido que pagaba el comprador en una tienda FREE, dentro de la línea Fee. Se retira con la decisión del 2026-12-23 (Merkaly cobra todas las ventas y le paga al comerciante cada mes).'
 owner: api
-relations: [fee, processing-fee, store-plan, sale, quoted-total, store-profit, split, release, refund]
-details: 'Era de Merkaly: nunca entró en la ganancia de la tienda ni en sus liberaciones. La reemplaza la comisión sobre la ganancia. Queda como historia en las decisiones reemplazadas.'
+relations: [fee, processing-fee, store-plan, sale, quoted-total, store-profit, split, commission, refund]
+details: 'Era de Merkaly: nunca entró en la ganancia de la tienda. La reemplaza la comisión sobre la ganancia. Las ventas viejas la conservan en su total y un reembolso total la devuelve. Queda como historia en las decisiones reemplazadas.'
 source: api.merkaly.io src/tenant/order/types/checkout.ts

@@ -4,7 +4,7 @@ summary: 'El plan actual de una tienda. Define cómo se calcula la comisión de 
 term: store-plan
 order: 9
 states:
-  - { id: FREE, col: 0, row: 1, initial: true, summary: 'Toda tienda nueva (plan FREE al crearse su fila en el directorio, o sin valor). Merkaly se queda con el 20 % de la ganancia de las ventas concluidas.' }
+  - { id: FREE, col: 0, row: 1, initial: true, summary: 'Toda tienda nueva (plan FREE al crearse su fila en el directorio, o sin valor). Merkaly se queda con el 20 % de la ganancia de las ventas entregadas.' }
   - { id: VARIABLE, col: 1, row: 1, summary: 'Merkaly se queda con los primeros R$ 10 de ganancia de cada producto en el mes.' }
 transitions:
   - { from: FREE, to: VARIABLE, by: api, trigger: 'El comerciante elige Variable en el admin, sin tarjeta: el api escribe plan VARIABLE en el directorio' }

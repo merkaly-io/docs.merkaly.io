@@ -1,6 +1,6 @@
 name: split
 type: concept
 domain: pagos
-summary: 'La ganancia de la tienda en cada línea de la venta, guardada en el pago. Es la base de la comisión de Merkaly y de lo que se le paga al comerciante cuando la venta se concluye.'
-relations: [finance-payment, release, merkaly-main-account, processing-fee]
+summary: 'La ganancia de la tienda en cada línea de la venta, guardada en el pago. Es la base de la comisión de Merkaly y de lo que se le paga al comerciante desde que la venta se entrega.'
+relations: [finance-payment, withdrawal, commission, merkaly-main-account, processing-fee]
 details: 'Se calcula en el checkout: precio de venta menos costo del proveedor de los productos, sin flete, impuestos ni la Fee. Es el lucro de la tienda que muestra el admin en todas partes: si el flete, los impuestos o el precio reales del proveedor cambian, la diferencia es de Merkaly y el split no se mueve. En el modelo anterior era un reparto que el proveedor de pagos hacía en el momento del cobro; desde la decisión del 2026-12-23 se paga una vez al mes. Un reembolso parcial descuenta la ganancia de las líneas reembolsadas.'

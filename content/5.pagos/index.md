@@ -13,9 +13,9 @@ navigation:
 Cómo se cobra una venta, cuánto se queda Merkaly, cuándo le paga al comerciante y cómo se devuelve el dinero.
 
 - Todas las ventas se cobran en la [cuenta de Merkaly](/glosario/merkaly-main-account) en el [proveedor de pagos](/glosario/gateway). No hay subcuentas por tienda ni verificación del comerciante.
-- El comerciante da solo sus datos básicos (nombre, CPF o CNPJ y teléfono) y su clave Pix.
-- Merkaly se queda con una [comisión](/glosario/commission) de la ganancia de cada venta concluida: el 20 % en Free, o los primeros R$ 10 de cada producto en el mes en Variable.
-- El día 1 de cada mes Merkaly le [paga al comerciante](/glosario/merchant-payment) el resto, por Pix.
+- El comerciante da solo sus datos básicos (nombre, CPF o CNPJ y teléfono) y su [clave Pix](/glosario/pix-key).
+- Merkaly se queda con una [comisión](/glosario/commission) de la ganancia de cada venta entregada: el 20 % en Free, o los primeros R$ 10 de cada producto en el mes en Variable.
+- El día 1 de cada mes Merkaly le [paga al comerciante](/glosario/withdrawal) el resto, por Pix.
 - El comprador paga con [tarjeta](/glosario/charge-method-card) (una sola cuota), con [boleto](/glosario/charge-method-boleto) o con [Pix](/glosario/charge-method-pix). La tienda ofrece los métodos que tiene habilitados y que además están activos en la cuenta de Merkaly.
 - En el extracto de la tarjeta aparece Merkaly con el nombre de la tienda. En Pix y boleto aparece solo Merkaly.
 - Los [reembolsos](/glosario/refund) los emite Merkaly en el momento. Los [contracargos](/glosario/chargeback) también los asume Merkaly.
@@ -42,19 +42,26 @@ flowchart LR
 | El pedido (ítems, flete, impuestos) | el comprador, a Merkaly |
 | La [tarifa de procesamiento](/glosario/processing-fee) | el comprador, según el método que elige ([decisión](/pagos/decisiones/comprador-paga-la-fee)) |
 | El costo de la compra al proveedor de productos | Merkaly, con lo que pagó el comprador |
-| La [comisión de Merkaly](/glosario/commission) | el comerciante, de la ganancia de sus ventas concluidas |
-| Las tarifas de una venta cancelada | quien canceló. Las del comerciante se descuentan de su próximo pago ([decisión](/pagos/decisiones/quien-cancela-paga-las-tarifas)) |
-| Un reembolso o un contracargo después del pago al comerciante | Merkaly |
+| La [comisión de Merkaly](/glosario/commission) | el comerciante, de la ganancia de sus ventas entregadas |
+| Las tarifas de una venta cancelada | quien causó la cancelación. Las que le tocan al comerciante (también si el comprador no corrigió a tiempo la entrega) se descuentan de su próximo pago ([decisión](/pagos/decisiones/quien-cancela-paga-las-tarifas)) |
+| Un reembolso después del pago al comerciante | el comerciante: lo que recibió por esa venta se descuenta de su próximo pago |
+| Un contracargo perdido | Merkaly |
 
 ## Cuándo recibe el comerciante su dinero
 
 | Momento | Qué pasa |
 | --- | --- |
 | El comprador paga | El dinero entra a la cuenta de Merkaly. Todavía no se le debe nada al comerciante |
-| La venta se concluye | El comprador confirma que recibió, o pasan 7 días desde la entrega. Se calcula la comisión y se anota lo que le toca al comerciante ([liberación](/glosario/release)) |
-| El día 1 del mes siguiente | Merkaly paga por Pix todas sus ventas concluidas, aunque el proveedor de pagos no haya depositado todavía las tarjetas |
+| La venta se entrega | Llegaron todos sus paquetes. Su ganancia ya cuenta para el próximo pago, sin esperar los 7 días del arrepentimiento. Si tiene un reembolso o una disputa abiertos, espera a que se resuelvan |
+| El día 1 del mes siguiente | El api calcula la comisión y las deudas y arma el [pago del mes](/glosario/withdrawal), con una copia fija de sus ventas. El equipo de Merkaly hace el Pix, aunque el proveedor de pagos no haya depositado todavía las tarjetas |
+| El Pix llega | El pago queda confirmado, con su comprobante en el admin |
 
-La ganancia de cada línea se calcula en el checkout (precio de venta menos costo del proveedor) y se guarda en el pago ([split](/glosario/split)). Mira los recorridos en [Registrar la ganancia de una venta concluida](/flujos/liberar-ganancia) y [Pagarle al comerciante](/flujos/pago-al-comerciante).
+La ganancia de cada línea se calcula en el checkout (precio de venta menos costo del proveedor) y se guarda en el pago ([split](/glosario/split)). No se anota nada más por venta: la comisión se calcula al armar el pago. La conclusión de la venta (el comprador confirma o pasan 7 días) cierra su plazo para pedir el reembolso y no decide el pago.
+
+::content-state-machine{lifecycle="withdrawal-status"}
+::
+
+Mira el recorrido en [Pagarle al comerciante](/flujos/pago-al-comerciante).
 
 ## Reembolsos y contracargos
 
@@ -62,14 +69,14 @@ Merkaly le devuelve el dinero al comprador en el momento cuando se cancela una v
 
 | Caso | Qué pasa con el comerciante |
 | --- | --- |
-| La venta se cancela o se reembolsa antes de concluirse | Nunca llega a contar: no hay comisión ni pago |
-| Se reembolsa después de concluida, antes del pago | Sale de su próximo pago y se descuenta del [contador](/glosario/product-commission-counter) |
-| Se reembolsa después del pago | Nada: lo asume Merkaly |
+| La venta se cancela o se reembolsa antes de entrar en un pago | No cuenta: no hay comisión ni pago por lo reembolsado |
+| Hay un reembolso o una disputa abiertos el día 1 | La venta espera y entra en el pago siguiente a que se resuelva |
+| Se reembolsa después de entrar en un pago | El pago no cambia. Lo que recibió por lo devuelto queda como [deuda](/glosario/debt) y se descuenta del próximo |
 | Contracargo perdido antes del pago | Esa venta no se le paga. Lo demás que se haya perdido lo asume Merkaly |
 | Contracargo perdido después del pago | Nada: lo asume Merkaly |
-| Reembolso de un boleto | El proveedor no puede reembolsarlo. El proceso está por definir |
+| Reembolso de un boleto | El proveedor no puede reembolsarlo: queda pendiente hasta que se devuelve a mano. La venta espera si no se pagó; si ya se pagó, la deuda nace cuando se devuelve |
 
-Lo único que el comerciante puede [deber](/glosario/debt) son las tarifas de una venta que se canceló por su causa. No bloquea nada: la tienda sigue vendiendo.
+El comerciante puede [deber](/glosario/debt) dos cosas: las tarifas de un reembolso que le tocan y lo que recibió por una venta que se reembolsó después. Se descuentan de su próximo pago, la más vieja primero, y si lo superan el resto pasa al mes siguiente. No bloquea nada: la tienda sigue vendiendo.
 
 ## Métodos de pago
 
@@ -90,7 +97,7 @@ El comprador sí paga la [tarifa de procesamiento](/glosario/processing-fee) del
 
 ## Subcuentas
 
-Quedan para una fase futura: hoy no se abren nuevas y ninguna tienda las necesita para vender. Las tiendas que ya tienen una [cuenta de pago](/glosario/payment-account) ven su saldo, solo de lectura, hasta que llegue a cero. El contrato de payments las conserva, y sus recorridos siguen documentados: [Cuenta de pago de la tienda](/ciclos/payment-account), [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago) y [Transferencia automática al banco](/flujos/transferencia-al-banco).
+Quedan para una fase futura: hoy no se abren nuevas y ninguna tienda las necesita para vender. Las [cuentas de pago](/glosario/payment-account) que ya existen se conservan, pero no reciben más ventas. El contrato de payments las conserva, y sus recorridos siguen documentados: [Cuenta de pago de la tienda](/ciclos/payment-account) y [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago).
 
 ## Lo que ve Merkaly
 
@@ -167,7 +174,7 @@ Reemplazadas, se conservan como historia:
 | [Eventos de Stripe](/tecnico/webhooks/stripe) | Cómo entran los avisos del proveedor por webhooks |
 | [api.merkaly.io `src/tenant/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/settings) | Archivos `gateway.*`: los métodos de pago de la tienda y el cliente HTTP de payments |
 | [api.merkaly.io `src/application/dashboard`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/application/dashboard) | Los reportes del dashboard, entre ellos el cockpit financiero |
-| [api.merkaly.io `src/tenant/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/finance) | Registros: pagos, liberaciones, reembolsos, contracargos y deudas |
+| [api.merkaly.io `src/tenant/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/finance) | Registros: pagos, reembolsos, contracargos, deudas y pagos mensuales al comerciante, y la regla de la comisión |
 
 ## Glosario
 

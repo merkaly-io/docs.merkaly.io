@@ -2,5 +2,5 @@ name: readiness de la tienda
 type: concept
 domain: tienda
 summary: 'Si la tienda está lista: productos activos y el checkout disponible. El checkout está disponible con alguna cuenta del pool de Merkaly que pueda cotizar. La cuenta de pago deja de hacer falta con la decisión del 2026-12-23, todavía sin publicar.'
-relations: [account-pool, store-profile, merkaly-main-account]
+relations: [account-pool, store-profile, merkaly-main-account, pix-key]
 details: 'Sale solo de datos guardados, sin llamar al proveedor, porque corre en cada armado de página del store. El store nunca sabe qué falta: muestra un aviso neutro con el WhatsApp de la tienda. El admin la usa para sus avisos.'

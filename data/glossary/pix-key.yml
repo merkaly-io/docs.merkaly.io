@@ -1,0 +1,8 @@
+name: clave Pix
+type: concept
+domain: tienda
+summary: 'La clave a la que Merkaly le paga al comerciante cada mes. La carga en el admin: CPF, CNPJ, e-mail, teléfono o clave aleatoria. Decidido el 2026-12-23, todavía sin publicar.'
+owner: api
+relations: [withdrawal, organization-settings, store-readiness]
+details: 'Tipos CPF, CNPJ, EMAIL, PHONE y RANDOM. El api la valida y la guarda normalizada: CPF y CNPJ sin puntuación, teléfono celular con +55, e-mail en minúsculas y clave aleatoria como UUID. Es privada: solo la leen el admin de la tienda y el equipo de Merkaly, y nunca aparece en el store ni en el log. Si falta, el admin avisa; el pago del mes se calcula igual y espera la clave para mandarse. El pago guarda una copia de la clave a la que se mandó.'
+source: api.merkaly.io src/tenant/settings/utils/pix.key.ts

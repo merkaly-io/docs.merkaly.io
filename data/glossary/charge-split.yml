@@ -3,6 +3,6 @@ type: concept
 domain: pagos
 summary: 'Reparto del cobro: cómo se divide lo que paga el comprador entre el costo del proveedor, la ganancia de la venta y la tarifa de procesamiento.'
 owner: api
-relations: [split, commission, processing-fee, provider, store-profit, release, finance-payment, refund]
-details: 'Se calcula en el checkout con las líneas guardadas en el pago (split.lines) y viaja en la metadata del cobro, en centavos. Proveedor es el costo de los productos más flete e impuestos de importación: el dinero para pagar las compras. La ganancia es lo que resta. La tarifa de procesamiento la paga el comprador y se la queda el proveedor de pagos. Desde la decisión del 2026-12-23 (todavía sin publicar) no hay tarifa de servicio y todo el cobro queda en la cuenta de Merkaly: cuánto de la ganancia es comisión y cuánto del comerciante se sabe recién cuando la venta se concluye, no al cobrar.'
+relations: [split, commission, processing-fee, provider, store-profit, withdrawal, finance-payment, refund]
+details: 'Se calcula en el checkout con las líneas guardadas en el pago (split.lines) y viaja en la metadata del cobro, en centavos. Proveedor es el costo de los productos más flete e impuestos de importación: el dinero para pagar las compras. La ganancia es lo que resta. La tarifa de procesamiento la paga el comprador y se la queda el proveedor de pagos. Desde la decisión del 2026-12-23 (todavía sin publicar) no hay tarifa de servicio y todo el cobro queda en la cuenta de Merkaly: cuánto de la ganancia es comisión y cuánto del comerciante se sabe recién el día 1, al armar el pago mensual, no al cobrar.'
 source: api.merkaly.io src/tenant/order/utils/sale.profit.ts

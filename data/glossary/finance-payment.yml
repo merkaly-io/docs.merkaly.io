@@ -3,6 +3,6 @@ type: entity
 domain: pagos
 summary: 'El registro del dinero de una venta (finance.payments). Guarda el cobro vigente, todos los intentos y la ganancia de la tienda por línea.'
 owner: api
-relations: [payment-charge, refund, chargeback, debt, sale, split, release]
-details: 'Su estado lo mueven solo los flujos de la venta y los avisos del cobro: no hay estado manual. Se confirma cuando un cobro queda pagado.'
+relations: [payment-charge, refund, chargeback, debt, sale, split, withdrawal]
+details: 'Su estado lo mueven solo los flujos de la venta y los avisos del cobro: no hay estado manual. Se confirma cuando un cobro queda pagado. Cuando la venta entra en un pago mensual al comerciante, guarda cuál (withdrawal): una venta se paga una sola vez.'
 source: api.merkaly.io src/tenant/finance/entities/payment.entity.ts

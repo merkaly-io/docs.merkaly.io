@@ -82,7 +82,7 @@ entities:
     outside: true
     col: 0
     row: 2
-    summary: La cuenta de la tienda en el proveedor de pagos. Ya no se abren nuevas: quedan para una fase futura.
+    summary: 'La cuenta de la tienda en el proveedor de pagos. Ya no se abren nuevas: quedan para una fase futura.'
 relations:
   - { from: user, to: login, label: entra con, many: true }
   - { from: user, to: identity, label: tiene }

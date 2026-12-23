@@ -1,6 +1,6 @@
 title: Reembolsar un pago
 domain: pagos
-summary: La plataforma le devuelve el dinero al comprador cuando se cancela la venta, antes de pagarle al proveedor de productos. Después de eso, y también tras la entrega, el reembolso se atiende a mano fuera de la plataforma (Reembolso tras la entrega, solo a mano por ahora); la solicitud que aprueba el comerciante está en pausa. La venta deja de contar para el comerciante; si ya se le pagó, lo asume Merkaly. Las tarifas las paga quien canceló (decisión del 2026-12-23, todavía sin publicar).
+summary: La plataforma le devuelve el dinero al comprador cuando se cancela la venta, antes de pagarle al proveedor de productos. Después de eso, y también tras la entrega, el reembolso se atiende a mano fuera de la plataforma (Reembolso tras la entrega, solo a mano por ahora); la solicitud que aprueba el comerciante está en pausa. La venta deja de contar para el comerciante; si ya se le pagó, lo que recibió queda como deuda y se descuenta de su próximo pago. Las tarifas las paga quien canceló (decisión del 2026-12-23, todavía sin publicar).
 order: 6
 map: money
 steps:
@@ -45,6 +45,12 @@ steps:
     description: El pago pasa a reembolsado. Si el proveedor no lo puede completar llega payment.refund.failed y el reembolso sigue debido.
     term: payment-refund-succeeded
   - node: api
+    kind: command
+    label: REFUND_AFTER_WITHDRAWAL
+    title: ¿Y si la venta ya se le pagó al comerciante?
+    description: 'El pago mensual no cambia. Lo que la tienda recibió por lo devuelto queda como deuda, una sola vez por reembolso, y se descuenta de su próximo pago. En Free, una ganancia de R$ 19,99 con R$ 3,99 de comisión deja una deuda de R$ 16,00.'
+    term: debt
+  - node: api
     kind: error
     label: pago tardío o doble
     title: ¿Y si el comprador paga tarde o paga dos veces?
@@ -54,7 +60,7 @@ steps:
     kind: error
     label: arrepentimiento
     title: Arrepentimiento después de la entrega
-    description: 'Hoy se atiende a mano: el comprador contacta a la tienda (Reembolso tras la entrega, solo a mano por ahora, 2026-12-12). Lo que sigue está en pausa. El comprador solicita el reembolso dentro de los 7 días de la entrega y nada se reembolsa hasta que el comerciante lo aprueba, con la devolución del proveedor de productos ya registrada. La venta deja de contar para el comerciante, como en cualquier reembolso. Si el proveedor niega la devolución, Merkaly niega la solicitud con el mismo motivo y no se reembolsa nada.'
+    description: 'Hoy se atiende a mano: el comprador contacta a la tienda (Reembolso tras la entrega, solo a mano por ahora, 2026-12-12). Lo que sigue está en pausa. El comprador solicita el reembolso dentro de los 7 días de la entrega y nada se reembolsa hasta que el comerciante lo aprueba, con la devolución del proveedor de productos ya registrada. La venta deja de contar para el comerciante, como en cualquier reembolso; si ya se le pagó, queda la deuda. Si el proveedor niega la devolución, Merkaly niega la solicitud con el mismo motivo y no se reembolsa nada.'
     term: debt
   - node: api
     kind: error

@@ -1,8 +1,8 @@
 name: deuda de la tienda
 type: entity
 domain: pagos
-summary: 'Lo que el comerciante le debe a Merkaly (finance.debts): las tarifas del proveedor de pagos de una venta cancelada que le toca pagar. Se descuenta de su próximo pago. Decidido el 2026-12-23, todavía sin publicar.'
+summary: 'Lo que el comerciante le debe a Merkaly (finance.debts): las tarifas del proveedor de pagos que le tocan en un reembolso, y lo que recibió por una venta que se reembolsó después de pagársela. Se descuenta de su próximo pago. Decidido el 2026-12-23, todavía sin publicar.'
 owner: api
-relations: [refund, merchant-payment, provider-fee, release, merkaly-main-account]
-details: 'Nace solo cuando cancela el comerciante, o el proveedor por causa del vendedor (Quien cancela paga las tarifas, 2026-12-20). Un contracargo perdido o un reembolso posterior al pago ya no generan deuda: los asume Merkaly. Una tienda con deuda sigue vendiendo. Si la deuda supera el próximo pago, el resto pasa al siguiente. Hasta esta decisión se cobraba revirtiendo transferencias de la subcuenta.'
+relations: [refund, withdrawal, provider-fee, commission, merkaly-main-account]
+details: 'REFUND_FEE son las tarifas del reembolso cuando le tocan a la tienda: canceló el comerciante, canceló el proveedor por causa del vendedor, o el comprador no corrigió a tiempo los datos de entrega (Quien cancela paga las tarifas, 2026-12-20). REFUND_AFTER_WITHDRAWAL nace cuando se reembolsa una venta que ya entró en un pago mensual, aunque el Pix todavía no se haya mandado: vale lo que la tienda recibió por lo devuelto, no la ganancia entera, porque la comisión de esa parte vuelve a su favor. Ejemplo en Free: la venta ganó R$ 19,99, la comisión fue R$ 3,99 y la tienda recibió R$ 16,00; si se reembolsa, debe R$ 16,00. En Variable, el tope del producto pasa a las otras ventas de ese mes. Un contracargo perdido no genera deuda: lo asume Merkaly. RELEASE_UNRECOVERED y DISPUTE_LOST solo existen en registros viejos. Se descuentan la más vieja primero; si superan el próximo pago, el resto pasa al siguiente. Una tienda con deuda sigue vendiendo.'
 source: api.merkaly.io src/tenant/finance/entities/debt.entity.ts

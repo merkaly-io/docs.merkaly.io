@@ -53,7 +53,7 @@ steps:
     kind: http
     label: POST /charges (split_*)
     title: Se cobra el total con la Fee
-    description: 'Un solo cobro, solo con el método elegido. La metadata reparte el total entre el costo del proveedor (con flete e impuestos), la ganancia de la venta y la tarifa de procesamiento. La comisión de Merkaly no va ahí: se calcula cuando la venta se concluye.'
+    description: 'Un solo cobro, solo con el método elegido. La metadata reparte el total entre el costo del proveedor (con flete e impuestos), la ganancia de la venta y la tarifa de procesamiento. La comisión de Merkaly no va ahí: se calcula el día 1, al armar el pago mensual.'
     term: payment-charge-create
   - from: payments
     to: stripe

@@ -61,8 +61,8 @@ La home tiene bloques fijos en un orden fijo. El comerciante cambia textos, imá
 | Anuncio | hasta 3 mensajes de la barra superior (aparece en todas las páginas) |
 | Hero | banner y acción secundaria |
 | Destacados | hasta 4 ítems con ícono |
-| Colecciones | hasta 4 categorías |
-| Novedades | título y banner; los productos son los 8 últimos activos |
+| Colecciones | hasta 4 categorías; la que no tiene imagen muestra la foto de uno de sus productos, contando las subcategorías |
+| Novedades | título y banner; los productos son los 10 últimos activos |
 | Tendencias | título; 8 productos |
 | Liquidación | banner y código de cupón |
 | Ofertas | título y fecha de fin; 4 productos |

@@ -16,6 +16,7 @@ Los datos viven en dos capas, en la misma instancia de Mongo: `src/tenant` es la
 - [Business domain boundaries](/tecnico/api/architecture/domains)
 - [Tenants: store host -> Auth0 organization](/tecnico/api/architecture/tenants)
 - [Order lifecycle: finance, order and logistics](/tecnico/api/architecture/order-lifecycle)
+- [Billing: plans, commission and store payments](/tecnico/api/architecture/billing)
 
 ## Convenciones
 
@@ -44,6 +45,15 @@ Las conexiones del api se configuran con una URL cada una. En Railway, las que a
 | `PAYMENTS_URL` | `http://${{"payments.merkaly.io".RAILWAY_PRIVATE_DOMAIN}}:${{"payments.merkaly.io".PORT}}` | `http://localhost:6510` |
 
 Los nombres de nuestros servicios llevan puntos: la referencia necesita el nombre entre comillas, si no Railway la resuelve vacía (`http://:`). La red privada va por `http`, sin TLS.
+
+## Pago mensual a las tiendas
+
+| Variable | Valor |
+| --- | --- |
+| `R2_PRIVATE_BUCKET` | Bucket de R2 sin acceso público, para los comprobantes. Nunca el de `R2_BUCKET`; usa las mismas credenciales de R2. Sin él, los comprobantes responden `503` |
+| `STORE_WITHDRAWALS_DISABLED` | Opcional. Con `true`, el cálculo automático del día 1 se apaga; el dashboard lo puede calcular a mano |
+
+La colección `plans` de la base de la plataforma necesita sus dos documentos antes del deploy: ver [Billing](/tecnico/api/architecture/billing).
 
 ## PostHog
 

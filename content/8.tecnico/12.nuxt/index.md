@@ -10,3 +10,4 @@ El módulo Nuxt de Merkaly: sesión con Auth0, proxy `/api` hacia el api, proxy 
 
 - [Security: headers, proxies and the Auth0 session](/tecnico/nuxt/security)
 - [Cookie consent (LGPD): useConsent, MKConsentBanner and MKConsentModal](/tecnico/nuxt/consent)
+- [Product events: v-event and useEvent](/tecnico/nuxt/events)

@@ -50,7 +50,9 @@ Los nombres de nuestros servicios llevan puntos: la referencia necesita el nombr
 
 | Variable | Valor |
 | --- | --- |
-| `R2_PRIVATE_BUCKET` | Bucket de R2 para los comprobantes. Por ahora puede ser el mismo de `R2_BUCKET`; usa las mismas credenciales de R2. Sin él, los comprobantes responden `503` |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Cuenta y credenciales de R2, para las imágenes y los comprobantes. Sin ellas, los comprobantes responden `503` |
+| `R2_BUCKET` | Bucket de las imágenes y los comprobantes (por defecto `assets`) |
+| `R2_PUBLIC_URL` | Dominio público del bucket, para los enlaces de las imágenes |
 | `STORE_WITHDRAWALS_DISABLED` | Opcional. Con `true`, el cálculo automático del día 1 se apaga; el dashboard lo puede calcular a mano |
 
 La colección `plans` de la base de la plataforma necesita sus dos documentos antes del deploy: ver [Billing](/tecnico/api/architecture/billing).

@@ -57,7 +57,7 @@ steps:
     kind: event
     label: comprobante y CONFIRMED
     title: Adjunta el comprobante y lo confirma
-    description: 'El comprobante es privado: se guarda en un espacio sin acceso público y solo se abre con la sesión de la tienda o del equipo de Merkaly.'
+    description: 'Merkaly nunca comparte un enlace al comprobante: se abre con la sesión de la tienda o del equipo de Merkaly.'
     term: withdrawal
   - from: api
     to: admin

@@ -46,7 +46,7 @@ steps:
     kind: http
     label: GET /providers/aliexpress/categories/:category
     title: El api pide la categoría del producto
-    description: Con la categoría que trajo el producto, pide su camino completo (de la categoría raíz a la del producto) con los nombres en el idioma del mercado (pt). providers lo arma con ds.category.get, subiendo por cada padre. Si el producto no trae categoría o la lectura falla, el producto se importa igual, sin categoría, y el error queda en el log.
+    description: Con la categoría que trajo el producto, pide su camino completo (de la categoría raíz a la del producto) con los nombres en el idioma del mercado (pt). providers lo arma con el árbol completo de categorías y, si no está ahí, con ds.category.get, subiendo por cada padre. Si el producto no trae categoría o la lectura falla, el producto se importa igual, sin categoría, y el error queda en el log.
     term: category
   - node: api
     kind: command

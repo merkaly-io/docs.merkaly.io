@@ -49,7 +49,7 @@ entities:
     caption: asset
     col: 1
     row: 2
-    summary: Por ahora guarda la URL del proveedor, sin descargarla.
+    summary: Las fotos se copian a nuestro almacenamiento después de importar; los videos y las fotos que no se pudieron copiar siguen con el enlace del proveedor.
   - id: item
     label: Ítem de venta
     caption: pedidos

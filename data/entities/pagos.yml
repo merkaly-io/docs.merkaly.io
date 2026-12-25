@@ -97,7 +97,7 @@ entities:
       - name: sales, debts, amounts
         note: la copia fija de lo que entró, no cambia nunca
       - name: receipt
-        note: el comprobante del Pix, privado
+        note: el comprobante del Pix, con un nombre de archivo al azar; Merkaly nunca comparte su enlace
 relations:
   - { from: organization, to: account, label: tenía }
   - { from: sale, to: payment, label: se paga con }

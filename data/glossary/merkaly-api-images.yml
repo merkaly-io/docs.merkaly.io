@@ -1,0 +1,13 @@
+name: merkaly.api-images
+type: queue
+domain: catalogo
+summary: 'Cola del api para copiar a nuestro almacenamiento las fotos de los productos importados: un comando por producto.'
+owner: api
+relations:
+  - merkaly-api
+  - settings-provider-product-images
+  - merkaly-api-catalog
+  - retry-queue
+  - dead-letter-queue
+details: 'Se lee de a un producto. Está aparte de merkaly.api-catalog para que una importación nunca espere por las fotos. Una falla pasajera vuelve por la .retry cada 30 segundos, hasta 5 veces, y termina en la .dlq; una foto que ya no existe se vuelve a intentar en la siguiente sincronización.'
+source: api.merkaly.io src/infrastructure/controllers/broker.controller.ts

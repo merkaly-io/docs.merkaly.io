@@ -78,6 +78,14 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
       - exchange: merkaly.api
         keys: [settings.provider.product.refresh]
         publishers: [api]
+  - name: merkaly.api-images
+    consumer: api
+    retry: true
+    term: merkaly-api-images
+    bindings:
+      - exchange: merkaly.api
+        keys: [settings.provider.product.images]
+        publishers: [api]
   - name: merkaly.payments-charges
     consumer: api
     retry: true
@@ -175,6 +183,7 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
     hops:
       - { publisher: api, exchange: merkaly.api, queue: merkaly.api-catalog, message: settings.provider.product.sync }
       - { publisher: api, exchange: merkaly.api, queue: merkaly.api-refresh, message: settings.provider.product.refresh }
+      - { publisher: api, exchange: merkaly.api, queue: merkaly.api-images, message: settings.provider.product.images }
   - id: identidad
     title: Cambios de equipo en Auth0
     summary: Auth0 avisa por webhooks y el api actualiza los miembros y las organizaciones.

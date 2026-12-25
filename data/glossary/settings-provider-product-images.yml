@@ -1,0 +1,12 @@
+name: settings.provider.product.images
+type: command
+domain: catalogo
+summary: Pide copiar a nuestro almacenamiento las fotos de un producto importado. El api se lo manda a sí mismo después de cada importación y de cada sincronización.
+owner: api
+relations:
+  - merkaly-api-images
+  - settings-provider-product-import
+  - settings-provider-product-sync
+  - settings-provider-product-refresh
+details: 'Copia solo las fotos que todavía usan el enlace del proveedor. Una foto que falla sigue con ese enlace y no detiene a las demás. Los videos no se copian.'
+source: api.merkaly.io src/tenant/settings/types/provider.events.ts

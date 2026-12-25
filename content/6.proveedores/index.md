@@ -75,6 +75,7 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 - [Una cuenta de AliExpress por organización](/proveedores/decisiones/cuenta-por-organizacion) (reemplazada)
 - [Cuenta de catálogo de Merkaly](/proveedores/decisiones/cuenta-de-catalogo) (reemplazada)
 - [Servicio de proveedores separado y sin estado](/proveedores/decisiones/servicio-de-proveedores)
+- [Las fotos del proveedor se copian a nuestro almacenamiento](/proveedores/decisiones/copia-de-fotos)
 - [La sincronización de productos va por una cola](/proveedores/decisiones/sincronizacion-en-cola)
 - [Solo la cuenta propia del comerciante](/proveedores/decisiones/solo-cuenta-propia) (reemplazada)
 - [Un solo mercado por tienda](/proveedores/decisiones/mercado-unico)

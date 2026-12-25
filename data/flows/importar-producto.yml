@@ -55,6 +55,12 @@ steps:
     description: 'Una variante por cada combinación de opciones con entrega; la primera es la principal. El producto nace inactivo y pendiente de configurar; las variantes, activas. Precio = costo más el margen por defecto (10 %), sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El título y la descripción ya llegan limpios: providers quita el nombre de la tienda de AliExpress. El vendedor de AliExpress queda guardado aparte. Cada nivel del camino de categorías se busca primero por la categoría del proveedor de la que salió, después por nombre (una categoría que el comerciante ya tiene se reusa tal cual) y si no existe se crea debajo del nivel anterior; la última queda como categoría del producto.'
     term: product
   - node: api
+    kind: command
+    label: settings.provider.product.images
+    title: Copia las fotos después
+    description: 'El producto ya se puede usar con las fotos del proveedor. Por su propia cola, merkaly.api-images, el api copia cada foto a nuestro almacenamiento y cambia el enlace. Una que falla sigue con el enlace del proveedor y se vuelve a intentar.'
+    term: settings-provider-product-images
+  - node: api
     kind: event
     label: falla
     title: Si falla, queda en el log

@@ -65,6 +65,12 @@ steps:
     description: 'Solo cuando el producto no tiene categoría (importado antes de traer categorías, o porque falló la lectura). Se resuelve igual que al importar: se crean las que falten y el producto queda en la última. Una categoría ya puesta nunca se cambia. Si la lectura falla, la sincronización sigue sin categoría y queda en el log.'
     term: category
   - node: api
+    kind: command
+    label: settings.provider.product.images
+    title: Copia las fotos que faltan
+    description: 'Por la cola merkaly.api-images: las nuevas y las de productos importados antes de que existiera la copia. También cuando el proveedor ya no tiene el producto.'
+    term: settings-provider-product-images
+  - node: api
     kind: event
     label: faltan / nuevas
     title: Deja para revisar las variantes que cambiaron

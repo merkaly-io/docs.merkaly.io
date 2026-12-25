@@ -8,5 +8,6 @@ relations:
   - merkaly-api-procurement
   - merkaly-api-catalog
   - merkaly-api-refresh
+  - merkaly-api-images
   - merkaly-providers
 source: '@merkaly-io/nest docs/events.md'

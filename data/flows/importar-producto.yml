@@ -1,21 +1,21 @@
 title: Importar un producto
 domain: catalogo
-summary: El comerciante pega uno o varios links de AliExpress. El api avisa cuáles ya estaban importados, encola los demás, responde al instante y crea los productos en segundo plano, sin publicar. En el listado aparecen como "Configurar" para elegir la imagen principal y el margen; al guardar se publican.
+summary: El comerciante busca productos en el Marketplace o pega uno o varios links de AliExpress. El api avisa cuáles ya estaban importados, encola los demás, responde al instante y crea los productos en segundo plano, sin publicar. En el listado aparecen como "Configurar" para elegir la imagen principal y el margen; al guardar se publican.
 order: 1
 map: catalog
 steps:
   - from: merchant
     to: admin
     kind: http
-    label: links de los productos
-    title: El comerciante pega los links
-    description: Uno por línea, hasta 20. No hay vista previa; las variantes y el margen se ven al configurar.
+    label: productos elegidos o links
+    title: El comerciante elige los productos
+    description: 'En el Marketplace busca por texto o categoría, puede abrir el detalle de un producto y elige uno o varios; los que ya tiene salen marcados. También puede pegar links, uno por línea. Hasta 20 por vez en los dos casos. El margen se elige al configurar.'
   - from: admin
     to: api
     kind: http
     label: POST .../imports
     title: El admin envía los links
-    description: 'Antes de responder, el api busca en el catálogo el producto de cada link de producto (/item/<id>.html): los que ya están importados vuelven en la respuesta con su producto y no se encolan. Responde 202 al instante con los demás, sin esperar al proveedor; si todos ya estaban importados, 409. El admin avisa que los productos aparecen en unos segundos, recarga el listado y, si hubo links ya importados, los muestra con un enlace al producto. Los links cortos o de afiliado solo se resuelven en segundo plano.'
+    description: 'El Marketplace envía el link de cada producto elegido, igual que si se pegara. Antes de responder, el api busca en el catálogo el producto de cada link de producto (/item/<id>.html): los que ya están importados vuelven en la respuesta con su producto y no se encolan. Responde 202 al instante con los demás, sin esperar al proveedor; si todos ya estaban importados, 409. El admin avisa que los productos aparecen en unos segundos, recarga el listado y, si hubo links ya importados, los muestra con un enlace al producto. Los links cortos o de afiliado solo se resuelven en segundo plano.'
   - node: api
     kind: command
     label: settings.provider.product.import

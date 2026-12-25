@@ -7,9 +7,9 @@ const map = defineModel({ required: true, type: Object as PropType<EntityMapView
 
 const { localePath } = useDocusI18n();
 
-const getFirstEntityId = () => (map.value.entities.find(entity => !entity.outside) ?? map.value.entities[0])?.id;
+const firstEntityId = computed(() => (map.value.entities.find(entity => !entity.outside) ?? map.value.entities[0])?.id);
 
-const selectedId = ref(getFirstEntityId());
+const selectedId = ref(firstEntityId.value);
 
 const size = computed(() => getEntityMapSize(map.value.entities));
 
@@ -40,7 +40,7 @@ function selectEntity(id: string) {
   selectedId.value = id;
 }
 
-watch(() => map.value.entities, () => selectEntity(getFirstEntityId() ?? ''));
+watch(() => map.value.entities, () => selectEntity(firstEntityId.value ?? ''));
 </script>
 
 <template>

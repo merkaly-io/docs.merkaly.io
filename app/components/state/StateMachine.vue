@@ -7,9 +7,9 @@ const lifecycle = defineModel({ required: true, type: Object as PropType<StateMa
 
 const { localePath } = useDocusI18n();
 
-const getInitialStateId = () => (lifecycle.value.states.find(state => state.initial) ?? lifecycle.value.states[0])?.id;
+const initialStateId = computed(() => (lifecycle.value.states.find(state => state.initial) ?? lifecycle.value.states[0])?.id);
 
-const selectedId = ref(getInitialStateId());
+const selectedId = ref(initialStateId.value);
 
 const size = computed(() => getMachineSize(lifecycle.value.states));
 
@@ -44,7 +44,7 @@ function selectState(id: string) {
   selectedId.value = id;
 }
 
-watch(() => lifecycle.value.states, () => selectState(getInitialStateId() ?? ''));
+watch(() => lifecycle.value.states, () => selectState(initialStateId.value ?? ''));
 </script>
 
 <template>

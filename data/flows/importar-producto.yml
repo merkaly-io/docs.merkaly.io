@@ -9,7 +9,7 @@ steps:
     kind: http
     label: productos elegidos o links
     title: El comerciante elige los productos
-    description: 'En el Marketplace busca por texto o categoría, puede abrir el detalle de un producto y elige uno o varios; los que ya tiene salen marcados. También puede pegar links, uno por línea. Hasta 20 por vez en los dos casos. El margen se elige al configurar.'
+    description: 'En el Marketplace busca por texto o mira las sugerencias para su tienda, puede abrir el detalle de un producto y elige uno o varios; los que ya tiene salen marcados. También puede pegar links, uno por línea. Hasta 20 por vez en los dos casos. El margen se elige al configurar.'
   - from: admin
     to: api
     kind: http

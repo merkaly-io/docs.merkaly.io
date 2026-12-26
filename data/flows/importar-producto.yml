@@ -1,6 +1,6 @@
 title: Importar un producto
 domain: catalogo
-summary: El comerciante busca productos en el Marketplace o pega uno o varios links de AliExpress. El api avisa cuáles ya estaban importados, encola los demás, responde al instante y crea los productos en segundo plano, sin publicar. En el listado aparecen como "Configurar" para elegir la imagen principal y el margen; al guardar se publican.
+summary: El comerciante busca productos en el Marketplace o pega uno o varios links de AliExpress. El api avisa cuáles ya estaban importados, encola los demás, responde al instante y crea los productos en segundo plano. Con un margen elegido en el detalle del Marketplace nacen publicados; sin margen, en el listado aparecen como "Configurar" para elegir la imagen principal y el margen; al guardar se publican.
 order: 1
 map: catalog
 steps:
@@ -9,13 +9,13 @@ steps:
     kind: http
     label: productos elegidos o links
     title: El comerciante elige los productos
-    description: 'En el Marketplace busca por texto o mira las sugerencias para su tienda, puede abrir el detalle de un producto y elige uno o varios; los que ya tiene salen marcados. También puede pegar links, uno por línea. Hasta 20 por vez en los dos casos. El margen se elige al configurar.'
+    description: 'En el Marketplace busca por texto o mira las sugerencias para su tienda, puede abrir el detalle de un producto y elige uno o varios; los que ya tiene salen marcados. También puede pegar links, uno por línea. Hasta 20 por vez en los dos casos. En el detalle puede elegir un margen, ninguno viene marcado: con margen el producto se importa publicado, sin margen se configura después. Al importar varios a la vez o con links no hay margen.'
   - from: admin
     to: api
     kind: http
     label: POST .../imports
     title: El admin envía los links
-    description: 'El Marketplace envía el link de cada producto elegido, igual que si se pegara. Antes de responder, el api busca en el catálogo el producto de cada link de producto (/item/<id>.html): los que ya están importados vuelven en la respuesta con su producto y no se encolan. Responde 202 al instante con los demás, sin esperar al proveedor; si todos ya estaban importados, 409. El admin avisa que los productos aparecen en unos segundos, recarga el listado y, si hubo links ya importados, los muestra con un enlace al producto. Los links cortos o de afiliado solo se resuelven en segundo plano.'
+    description: 'El Marketplace envía el link de cada producto elegido, igual que si se pegara, y el margen si el comerciante lo eligió en el detalle. Antes de responder, el api busca en el catálogo el producto de cada link de producto (/item/<id>.html): los que ya están importados vuelven en la respuesta con su producto y no se encolan. Responde 202 al instante con los demás, sin esperar al proveedor; si todos ya estaban importados, 409. El admin avisa que los productos aparecen en unos segundos, recarga el listado y, si hubo links ya importados, los muestra con un enlace al producto. Los links cortos o de afiliado solo se resuelven en segundo plano.'
   - node: api
     kind: command
     label: settings.provider.product.import
@@ -51,8 +51,8 @@ steps:
   - node: api
     kind: command
     label: una transacción
-    title: Crea el producto sin publicar
-    description: 'Una variante por cada combinación de opciones con entrega; la primera es la principal. El producto nace inactivo y pendiente de configurar; las variantes, activas. Precio = costo más el margen por defecto (10 %), sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El título y la descripción ya llegan limpios: providers quita el nombre de la tienda de AliExpress. El vendedor de AliExpress queda guardado aparte. Cada nivel del camino de categorías se busca primero por la categoría del proveedor de la que salió, después por nombre (una categoría que el comerciante ya tiene se reusa tal cual) y si no existe se crea debajo del nivel anterior; la última queda como categoría del producto.'
+    title: Crea el producto
+    description: 'Una variante por cada combinación de opciones con entrega; la primera es la principal. Sin margen elegido, el producto nace inactivo, pendiente de configurar y al costo. Con margen, todas sus variantes quedan a su costo más ese margen y el producto se publica con las mismas reglas que desde Catálogo; si Catálogo lo rechaza, queda con su margen y sin publicar, y el admin lo avisa. Un comando repetido no cambia el margen ni vuelve a publicar. Las variantes nacen activas, sin conversión de moneda, imágenes con la URL del proveedor, descripción en texto plano. El título y la descripción ya llegan limpios: providers quita el nombre de la tienda de AliExpress. El vendedor de AliExpress queda guardado aparte. Cada nivel del camino de categorías se busca primero por la categoría del proveedor de la que salió, después por nombre (una categoría que el comerciante ya tiene se reusa tal cual) y si no existe se crea debajo del nivel anterior; la última queda como categoría del producto.'
     term: product
   - node: api
     kind: command
@@ -70,7 +70,7 @@ steps:
     kind: http
     label: Configurar
     title: El comerciante configura el producto
-    description: En el listado, el producto pendiente muestra "Configurar" en vez del interruptor de la tienda. Elige la imagen principal y el margen (por variante o el mismo para todas).
+    description: Solo si se importó sin margen. En el listado, el producto pendiente muestra "Configurar" en vez del interruptor de la tienda. Elige la imagen principal y el margen (por variante o el mismo para todas).
   - from: admin
     to: api
     kind: http

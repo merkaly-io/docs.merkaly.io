@@ -20,7 +20,7 @@ De dónde salen los productos y a quién se le compra cada venta.
 
 | Qué | Cómo |
 | --- | --- |
-| Buscar en su catálogo | Por texto, de 20 en 20; cada producto dice si la tienda ya lo tiene. Sin texto se sugieren productos de la categoría que más unidades vende la tienda (ventas pagadas); si aún no vende, de la que más productos tiene; si no tiene catálogo, o esa categoría no trae productos, se muestran las recomendaciones de AliExpress. El costo de la lista es aproximado: el real se lee en la vista previa |
+| Buscar en su catálogo | Por texto, de 20 en 20; cada producto dice si la tienda ya lo tiene. Sin texto se sugieren productos de hasta 4 categorías de la tienda, intercalados y sin repetir: primero las que más unidades venden (ventas pagadas) y luego las que más productos tienen. Si no llenan la primera página, se suma la categoría superior de las que traen pocos, y lo que falte se completa con las recomendaciones de AliExpress; una tienda sin catálogo ve solo esas recomendaciones. Si una categoría falla, se muestran las demás. El costo de la lista es aproximado: el real se lee en la vista previa |
 | Importar un producto | Vista previa y luego importación, siempre releyendo al proveedor. Solo entran las variantes con un origen que entrega en el país del mercado |
 | Sincronizar | En cola y en segundo plano: cuando un comprador agrega el producto al carrito, cuando el comerciante lo pide y [cada cierto tiempo](/proveedores/decisiones/sincronizacion-en-cola#sincronización-periódica) |
 | Cotizar | Costo, stock y flete por línea; el impuesto de importación sale de las reglas del proveedor |

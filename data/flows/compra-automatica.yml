@@ -30,6 +30,12 @@ steps:
     term: shipping-option
   - node: api
     kind: error
+    label: Provider cost exceeds the sale price
+    title: ¿Y si la compra queda en pérdida?
+    description: Si el proveedor ahora cobra el flete de un paquete que el checkout dio gratis, la compra sigue y Merkaly paga ese flete y el impuesto que agrega, sin tope. Si la pérdida viene del precio del producto, de los demás impuestos o de un flete que el comprador sí pagó, no se compra y el comerciante lo revisa en el admin.
+    term: procurement
+  - node: api
+    kind: error
     label: .retry → .dlq
     title: ¿Y si AliExpress limita al cotizar?
     description: Un límite de AliExpress (RATE_LIMITED de providers) o una falla pasajera (proveedor o providers caídos, red) vuelve a la cola cada 30 segundos, hasta 5 veces, y empieza de cero. Después el mensaje termina en la .dlq. Un rechazo definitivo (ninguna cuenta del pool para leer, cotización que no cierra) no se reintenta.

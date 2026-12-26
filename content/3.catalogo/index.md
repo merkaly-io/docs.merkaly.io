@@ -46,7 +46,7 @@ Es la que la tienda muestra primero: su precio es el del card del producto y su 
 | --- | --- |
 | Margen | se elige en el producto (de 0 a 1000 %) y se aplica a todas sus variantes. Cambiarlo recalcula todas, también las que tenían precio propio |
 | Precio propio | el comerciante puede fijar el precio de una sola variante, por ejemplo para redondearlo. La variante guarda el margen que ese precio implica |
-| Margen al importar | sin definir: el precio de venta es el costo hasta que el comerciante elige un margen. El admin muestra "Defina sua margem" mientras tanto |
+| Margen al importar | el que el comerciante eligió en el detalle del Marketplace (0 % vale), y el producto nace publicado. Si no eligió, o si importó varios a la vez o con un enlace, queda sin definir: el precio de venta es el costo hasta que el comerciante elige un margen. El admin muestra "Defina sua margem" mientras tanto |
 | Publicar | exige un margen elegido (0 % vale). Sin eso el producto sigue pendiente de configurar |
 | Precio de venta | costo de la variante más su margen, redondeado, en centavos |
 | Costo nuevo del proveedor | recalcula el precio de venta con el margen de la variante (un precio propio puede dejar de ser redondo), o al costo si sigue sin definir (sincronización, cotización y checkout). No es un estado del producto: se aplica y listo |

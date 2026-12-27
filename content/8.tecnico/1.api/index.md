@@ -61,3 +61,9 @@ El inicio del admin muestra las visitas de la tienda (`GET /admin/analytics/traf
 | --- | --- |
 | `POSTHOG_PERSONAL_API_KEY` | Personal API key con el permiso Query Read, limitada al proyecto del store |
 | `POSTHOG_HOST` | Opcional, por defecto `https://us.posthog.com` |
+
+El api también envía un evento al proyecto del admin: `product_imported`, cuando el producto importado ya se creó. Va con el id de Auth0 de quien pidió la importación y su organización, sin email ni nombre. Si PostHog falla, la importación sigue y el fallo queda en el log. Todos los eventos: [Product events](/tecnico/nuxt/events).
+
+| Variable | Valor |
+| --- | --- |
+| `POSTHOG_ADMIN_KEY` | Opcional. Project API key (`phc_...`) del proyecto del admin, la misma de su `POSTHOG_KEY`. Sin ella no se envía nada |

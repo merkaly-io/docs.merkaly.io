@@ -76,13 +76,6 @@ entities:
     row: 2
     term: team-member
     summary: AccountUser, la copia de cada miembro con su rol. La lista del equipo lee de acá.
-  - id: payment-account
-    label: Cuenta de pago
-    caption: pagos
-    outside: true
-    col: 0
-    row: 2
-    summary: 'La cuenta de la tienda en el proveedor de pagos. Ya no se abren nuevas: quedan para una fase futura.'
 relations:
   - { from: user, to: login, label: entra con, many: true }
   - { from: user, to: identity, label: tiene }

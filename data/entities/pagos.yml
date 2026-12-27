@@ -8,22 +8,11 @@ entities:
     summary: El comerciante. Merkaly le paga la ganancia de sus ventas entregadas cada mes, por Pix.
   - id: account
     label: Subcuenta
-    caption: fase futura
+    caption: settings.gateways, registro viejo
     col: 1
     row: 0
     term: payment-account
-    summary: La cuenta de la tienda en el proveedor de pagos. Ya no se abren nuevas; las que existen se conservan para esa fase.
-    fields:
-      - name: holder
-        note: el email de quien abrió la cuenta; los datos del titular viven solo en el proveedor
-      - name: bank
-        note: nombre del banco y últimos 4 dígitos de la cuenta a la que van las transferencias
-      - name: status
-        note: PENDING, ACTIVE, RESTRICTED_SOON, RESTRICTED o REJECTED
-      - name: requirements
-        note: lo que falta completar, con su urgencia
-      - name: deadline
-        note: el momento más próximo en que un requisito pendiente restringe la cuenta, vacío si no hay
+    summary: La cuenta que algunas tiendas abrieron en el proveedor de pagos. Ya no se abren nuevas; el api conserva su registro, solo de lectura.
   - id: debt
     label: Deuda
     caption: finance.debts

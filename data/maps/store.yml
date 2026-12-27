@@ -54,15 +54,6 @@ nodes:
     y: 40
     w: 200
     h: 490
-  - id: payments
-    label: payments
-    caption: cuenta de pago
-    kind: service
-    term: payments
-    x: 710
-    y: 250
-    w: 180
-    h: 70
   - id: aliexpress
     label: AliExpress
     caption: cuenta del comerciante

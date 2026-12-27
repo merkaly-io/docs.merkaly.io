@@ -1,6 +1,6 @@
 ---
 title: api.merkaly.io
-description: Arquitectura, convenciones y runbooks del api.
+description: Arquitectura y convenciones del api.
 navigation:
   title: Resumen
   icon: i-lucide-layers
@@ -28,10 +28,6 @@ Los datos viven en dos capas, en la misma instancia de Mongo: `src/tenant` es la
 - [Rate limiting](/tecnico/api/conventions/rate-limiting)
 - [Clients: which Auth0 app calls the api](/tecnico/api/conventions/clients)
 - [Flows: execute y helpers](/tecnico/api/conventions/flows)
-
-## Runbooks
-
-- [Asaas main account setup](/tecnico/api/runbooks/asaas-account-setup)
 
 ## Conexiones
 

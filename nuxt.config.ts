@@ -92,6 +92,7 @@ export default defineNuxtConfig({
     '/ciclos/billing-subscription-status': { redirect: { statusCode: 301, to: '/glosario/billing-subscription' } },
     '/flujos/cola-compartida': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } }, // one vhost per environment
     '/tecnico/api/test-data-seeding': { redirect: { statusCode: 301, to: '/tecnico/api' } }, // no seed commands
+    '/tecnico/api/runbooks/asaas-account-setup': { redirect: { statusCode: 301, to: '/tecnico/payments' } }, // previous provider
     '/tecnico/webhooks/asaas': { redirect: { statusCode: 301, to: '/tecnico/webhooks/stripe' } }, // Stripe replaced Asaas
     '/**': {
       headers: {

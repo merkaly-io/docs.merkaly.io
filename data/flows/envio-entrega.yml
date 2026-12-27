@@ -74,12 +74,6 @@ steps:
     title: El paquete queda entregado y la venta se recalcula
     description: 'Los envíos abiertos del paquete pasan a DELIVERED y los ya entregados quedan recibidos por el comprador (si no tenía ninguno se crea uno con sus ítems). La venta pasa a DELIVERED cuando llegaron todos sus paquetes y a COMPLETED cuando cada uno está confirmado, por el comprador o por su plazo (en SHIPPED guarda antes DELIVERED en su historial). El tracking del proveedor o el proveedor al informar recibidas todas las compras la dejan solo DELIVERED: desde ahí corren 7 días para que el comprador confirme o se arrepienta (el arrepentimiento hoy se atiende a mano). Cada envío guarda cuándo lo confirmó el comprador y el historial de la venta en el admin lo muestra ("Recebimento confirmado pelo comprador").'
     term: sale-status-completed
-  - from: api
-    to: providers
-    kind: http
-    label: POST .../orders/:order/receipts
-    title: Le avisa al proveedor
-    description: Solo por los pedidos del proveedor de ese paquete, cuando el comprador lo confirmó antes de que se entregara, y solo si el proveedor puede confirmar la recepción (sus capacidades, GET /providers/aliexpress). AliExpress no puede (la llamada responde UNSUPPORTED); el pedido se cierra allá solo. Un fallo nunca deshace la confirmación.
   - node: api
     kind: event
     label: order.sale.completion.due

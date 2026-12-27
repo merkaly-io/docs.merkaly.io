@@ -63,8 +63,10 @@ export const DOMAIN_ICONS: Record<Domain, string> = {
 };
 
 export const ISSUE_LABELS = {
+  entities: 'El mapa de entidades tiene referencias rotas',
   flow: 'El flujo tiene referencias rotas',
   lifecycle: 'El ciclo de vida tiene referencias rotas',
+  term: 'El término tiene referencias rotas',
 };
 
 export const TOPOLOGY_LABELS = {

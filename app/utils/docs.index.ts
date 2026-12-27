@@ -52,6 +52,22 @@ export const getFlowIssues = (flow: FlowsCollectionItem, index: DocsIndex) => { 
   return issues;
 };
 
+export const getEntityMapIssues = (map: EntitiesCollectionItem, index: DocsIndex) => { // broken references, shown loudly on the page
+  const stems = new Set(index.terms.map(term => term.stem));
+  const entityIds = new Set(map.entities.map(entity => entity.id));
+
+  return [
+    ...map.entities.filter(entity => entity.term && !stems.has(entity.term)).map(entity => `entidad "${entity.id}": el término "${entity.term}" no existe en el glosario`),
+    ...map.relations.flatMap(relation => [relation.from, relation.to]).filter(id => !entityIds.has(id)).map(id => `relación: la entidad "${id}" no existe`),
+  ];
+};
+
+export const getTermIssues = (term: GlossaryCollectionItem, index: DocsIndex) => { // broken references, shown loudly on the page
+  const stems = new Set(index.terms.map(item => item.stem));
+
+  return [term.owner, ...term.relations ?? []].filter(stem => stem && !stems.has(stem)).map(stem => `el término "${stem}" no existe en el glosario`);
+};
+
 export const getTermAppearances = (stem: string, index: DocsIndex) => ({
   flows: index.flows.filter(flow => getFlowTermStems(flow, index).has(stem)),
   lifecycles: index.lifecycles.filter(lifecycle => lifecycle.term === stem

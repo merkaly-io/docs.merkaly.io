@@ -9,4 +9,4 @@ relations:
   - user
   - organization
   - enforce-surface-access
-source: auth.merkaly.io docs/tenant-setup.md
+source: docs.merkaly.io/tecnico/auth/tenant-setup

@@ -7,4 +7,4 @@ relations:
   - auth0
   - merkaly-auth
   - www-onboarding
-source: '@merkaly-io/nest docs/events.md'
+source: docs.merkaly.io/tecnico/nest/events

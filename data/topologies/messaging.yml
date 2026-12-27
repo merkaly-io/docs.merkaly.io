@@ -68,7 +68,7 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
     term: merkaly-api-catalog
     bindings:
       - exchange: merkaly.api
-        keys: [settings.provider.product.sync]
+        keys: [settings.provider.product.sync, settings.provider.product.import]
         publishers: [api]
   - name: merkaly.api-refresh
     consumer: api
@@ -85,6 +85,15 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
     bindings:
       - exchange: merkaly.api
         keys: [settings.provider.product.images]
+        publishers: [api]
+  - name: merkaly.api-completion
+    consumer: api
+    note: Los mensajes esperan antes en merkaly.api-completion.delay.
+    retry: true
+    term: merkaly-api-completion
+    bindings:
+      - exchange: merkaly.api
+        keys: [order.sale.completion.due]
         publishers: [api]
   - name: merkaly.payments-charges
     consumer: api
@@ -149,6 +158,14 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
         keys: [provider.product.updated]
         publishers: [providers]
         origin: avisos ya traducidos
+  - name: merkaly.providers-sandbox
+    consumer: providers
+    note: Pasos de los pedidos simulados. Esperan antes en merkaly.providers-sandbox.delay.
+    retry: true
+    bindings:
+      - exchange: merkaly.providers
+        keys: [sandbox.order.step]
+        publishers: [providers]
   - name: merkaly.signals-emails
     consumer: signals
     retry: true

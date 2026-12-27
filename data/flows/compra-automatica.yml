@@ -51,7 +51,7 @@ steps:
     kind: http
     label: POST /providers/aliexpress/purchases
     title: El api pide la compra a providers
-    description: Una sola llamada con todas las líneas de la compra, la referencia de la compra, el destinatario y la dirección, con los tokens de la primera cuenta ACTIVE del pool que se puede usar (primero las que nunca se bloquearon, después la que se bloqueó hace más tiempo, al final la más antigua) y el modo de la tienda. Una tienda de prueba nunca crea un pedido real (providers lo simula). Una compra ya pedida o cancelada se salta.
+    description: Una sola llamada con todas las líneas de la compra, la referencia de la compra, el destinatario y la dirección, con los tokens de la primera cuenta ACTIVE del pool que se puede usar (primero las que nunca se bloquearon, después la que se bloqueó hace más tiempo, al final la más antigua). Una compra ya pedida o cancelada se salta.
     term: purchase
   - node: providers
     kind: command

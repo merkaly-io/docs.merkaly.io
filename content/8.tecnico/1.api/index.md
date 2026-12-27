@@ -29,10 +29,6 @@ Los datos viven en dos capas, en la misma instancia de Mongo: `src/tenant` es la
 - [Clients: which Auth0 app calls the api](/tecnico/api/conventions/clients)
 - [Flows: execute y helpers](/tecnico/api/conventions/flows)
 
-## Runbooks
-
-- [Asaas main account setup](/tecnico/api/runbooks/asaas-account-setup)
-
 ## Conexiones
 
 Las conexiones del api se configuran con una URL cada una. En Railway, las que apuntan a otro servicio del proyecto son [variables referenciadas](https://docs.railway.com/guides/variables#referencing-another-services-variable): si el servicio cambia de dominio o de puerto, el api lo toma en su próximo deploy.

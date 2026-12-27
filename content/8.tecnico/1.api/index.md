@@ -1,6 +1,6 @@
 ---
 title: api.merkaly.io
-description: Arquitectura, convenciones y runbooks del api.
+description: Arquitectura y convenciones del api.
 navigation:
   title: Resumen
   icon: i-lucide-layers

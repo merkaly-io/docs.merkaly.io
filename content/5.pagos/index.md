@@ -95,7 +95,7 @@ El comprador sí paga la [tarifa de procesamiento](/glosario/processing-fee) del
 
 ## Subcuentas
 
-Quedan para una fase futura: hoy no se abren nuevas y ninguna tienda las necesita para vender. Las [cuentas de pago](/glosario/payment-account) que ya existen se conservan como estaban, pero no reciben más ventas: el [api](/glosario/api) no las consulta, no las cambia ni las borra. El contrato de payments las conserva, y sus recorridos siguen documentados: [Cuenta de pago de la tienda](/ciclos/payment-account) y [Abrir la cuenta de pago de la tienda](/flujos/abrir-cuenta-pago).
+No se abren y ninguna tienda las necesita para vender. De las [cuentas de pago](/glosario/payment-account) que se abrieron antes queda solo su registro: no reciben ventas, y el [api](/glosario/api) no las consulta, no las cambia ni las borra.
 
 ## Lo que ve Merkaly
 
@@ -128,7 +128,7 @@ El reembolso de una venta pagada:
 - [Merkaly cobra todas las ventas y le paga al comerciante cada mes](/pagos/decisiones/merkaly-cobra-y-paga-cada-mes) (el modelo vigente: una sola cuenta, comisión sobre la ganancia y pago mensual por Pix)
 - [El proveedor no es una integración](/proveedores/decisiones/proveedor-no-es-integracion) (proveedor, gateway, integración y configuración)
 - [Los compradores son clientes de Merkaly](/pagos/decisiones/compradores-clientes-de-merkaly) (un cliente por comprador en la cuenta de la plataforma)
-- [Las cuentas de pago usan Accounts v2](/pagos/decisiones/cuentas-de-pago-accounts-v2) (para una fase futura)
+- [Las cuentas de pago usan Accounts v2](/pagos/decisiones/cuentas-de-pago-accounts-v2) (sin uso desde el 2026-12-23)
 - [payments no guarda estado](/pagos/decisiones/payments-sin-estado)
 - [Un solo estado del cobro](/pagos/decisiones/un-solo-estado-del-cobro)
 - [Un reembolso negado tiene su propio estado](/pagos/decisiones/reembolso-negado)

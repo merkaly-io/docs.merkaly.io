@@ -1,8 +1,0 @@
-name: 'POST /releases/:release/reversals'
-type: route
-domain: pagos
-summary: 'Revierte una liberación, entera o en parte. El api ya no la llama desde la decisión del 2026-12-23: queda para la fase futura de subcuentas.'
-owner: payments
-relations: [payments, payment-release-create, payment-account]
-details: 'Ruta HTTP de payments. El cuerpo lleva metadata (la de su liberación), idempotencyKey y amount. Si ese dinero ya se transfirió al banco de la tienda, falla con INSUFFICIENT_BALANCE.'
-source: payments.merkaly.io src/controllers/release.controller.ts

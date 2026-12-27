@@ -51,4 +51,4 @@ steps:
     kind: reply
     label: '200'
     title: Listo
-    description: 'Lo que sigue con el nombre viejo: links ya compartidos se rompen, los compradores del host viejo pierden sesión y carrito, y el sitio de la cuenta de pago se actualiza en el próximo guardado.'
+    description: 'Lo que sigue con el nombre viejo: links ya compartidos se rompen y los compradores del host viejo pierden sesión y carrito.'

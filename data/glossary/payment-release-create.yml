@@ -1,8 +1,0 @@
-name: 'POST /releases'
-type: route
-domain: pagos
-summary: 'Transfiere dinero de un cobro a la cuenta de pago de una tienda (una liberación). El api ya no la llama desde la decisión del 2026-12-23: queda para la fase futura de subcuentas.'
-owner: payments
-relations: [payments, payment-account, payment-release-reverse]
-details: 'Ruta HTTP de payments. Liberación es el nombre del modelo anterior: la ganancia salía a la subcuenta de la tienda apenas se pagaba el cobro. Hoy la ganancia queda en la cuenta de Merkaly y se paga una vez al mes. Los registros viejos (finance.releases) se conservan y nadie los lee ni los escribe.'
-source: payments.merkaly.io src/controllers/release.controller.ts

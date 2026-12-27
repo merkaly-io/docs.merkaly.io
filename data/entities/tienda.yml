@@ -45,14 +45,6 @@ entities:
     row: 2
     term: market
     summary: Un país, una moneda y un idioma por tienda (hoy Brasil).
-  - id: payment-account
-    label: Cuenta de pago
-    caption: settings.gateways
-    outside: true
-    col: 2
-    row: 2
-    term: payment-account
-    summary: 'Ya no hace falta para vender: las ventas se cobran en la cuenta de Merkaly. Queda para una fase futura.'
   - id: page
     label: Página de la tienda
     caption: catálogo
@@ -74,6 +66,5 @@ relations:
   - { from: organization, to: settings, label: se configura con }
   - { from: settings, to: profile, label: publica }
   - { from: settings, to: market, label: fija }
-  - { from: organization, to: payment-account, label: cobra con }
   - { from: organization, to: page, label: muestra, many: true }
   - { from: organization, to: connection, label: compra con }

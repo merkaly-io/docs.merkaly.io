@@ -3,5 +3,5 @@ type: concept
 domain: pagos
 summary: 'Lo que cobraba el plan VARIABLE con el medidor: cada producto con al menos una venta concluida en el mes contaba una vez, a R$ 10. Se retira con la decisión del 2026-12-23 (Merkaly cobra todas las ventas y le paga al comerciante cada mes).'
 owner: api
-relations: [commission, billing-meter, store-plan, sale-status-completed, product]
+relations: [commission, store-plan, sale-status-completed, product]
 details: 'La diferencia con la comisión: antes un producto vendido pagaba R$ 10 aunque hubiera ganado menos; ahora Merkaly nunca se queda con más de lo que el producto ganó. Queda como historia en las decisiones reemplazadas.'

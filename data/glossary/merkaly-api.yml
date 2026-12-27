@@ -10,4 +10,4 @@ relations:
   - merkaly-api-refresh
   - merkaly-api-images
   - merkaly-providers
-source: '@merkaly-io/nest docs/events.md'
+source: docs.merkaly.io/tecnico/nest/events

@@ -174,7 +174,7 @@ async function showNextStep() {
 }
 
 function showPreviousStep() {
-  nextIndex.value = Math.max(0, nextIndex.value - 2);
+  nextIndex.value = Math.max(0, currentIndex.value - 1); // the step on screen, finished or not
   showNextStep();
 }
 

@@ -12,6 +12,12 @@ const term = computed(() => findTerm(String(route.params.term), data.value!));
 
 if (!term.value) throw createError({ fatal: true, statusCode: 404, message: 'Término no encontrado' });
 
+const issues = computed(() => getTermIssues(term.value!, data.value!));
+
+if (import.meta.prerender && issues.value.length) { // a broken reference fails the build; at runtime the alert below shows it
+  throw createError({ fatal: true, message: `data/glossary/${term.value.stem}.yml: ${issues.value.join('; ')}`, statusCode: 500 });
+}
+
 const owner = computed(() => findTerm(term.value?.owner, data.value!));
 const related = computed(() => getRelatedTerms(term.value!, data.value!));
 const owned = computed(() => getOwnedTerms(term.value!.stem, data.value!));
@@ -28,6 +34,8 @@ useSeoMeta({
     <UPageHeader :title="term.name" :description="term.summary" :headline="`Glosario · ${TERM_TYPE_LABELS[term.type]}`" :ui="{ title: 'font-mono' }" />
 
     <UPageBody>
+      <UAlert v-if="issues.length" color="warning" icon="i-lucide-triangle-alert" :title="ISSUE_LABELS.term" :description="issues.join(' · ')" />
+
       <p v-if="term.details" class="docs-term__details" v-text="term.details" />
 
       <dl class="docs-term__facts">

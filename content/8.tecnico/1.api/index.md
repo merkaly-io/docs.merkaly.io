@@ -61,7 +61,12 @@ El bloque "Lo que pasó en tu tienda" usa `GET /admin/analytics/activity`: perso
 
 El admin lo pide cada 30 segundos mientras la pestaña está visible. Por eso una sola consulta responde por todas las tiendas y cada una recibe solo sus números: así el [límite de PostHog](https://posthog.com/docs/api/queries) (2.400 consultas por hora en el proyecto) no depende de cuántos admins estén abiertos. Lo de personas en línea queda 30 segundos en memoria y el resto, 5 minutos. Ese guardado es de cada proceso: con más de una copia del api, cada una hace sus propias consultas. Responde 503 en los mismos casos.
 
-El avance de cada tienda en el dashboard (`GET /dashboard/stores/progress`) reutiliza los visitantes de 7 días y lee la última actividad de los comerciantes en el proyecto del admin (id 824794), también sin el staff y con una sola consulta para todas las tiendas, 5 minutos en memoria. El origen de cada tienda (red y campaña) sale del evento `store_created` del proyecto de www (id 707265). Si PostHog falla, esos datos salen en `null` y el resto responde.
+El avance de cada tienda en el dashboard (`GET /dashboard/stores/progress`) reutiliza los visitantes de 7 días y lee la última actividad de los comerciantes en el proyecto del admin (id 824794), también sin el staff y con una sola consulta para todas las tiendas, 5 minutos en memoria. El origen de cada tienda (red y campaña) sale del evento `store_created` del proyecto de www (id 707265). La primera visita de cada tienda sale del proyecto del store, sin el staff ni las páginas abiertas desde el admin o el dashboard. Si PostHog falla, esos datos salen en `null` y el resto responde.
+
+Crecimiento usa dos lecturas más, de 90 días como máximo. Las dos responden 503 cuando PostHog no contesta:
+
+- `GET /dashboard/analytics/visits`: personas que entraron a www y, de ellas, las que vieron el formulario para crear una tienda, por red y campaña.
+- `GET /dashboard/analytics/searches`: los 20 textos que más buscaron los comerciantes en el Marketplace, del proyecto del admin.
 
 | Variable | Valor |
 | --- | --- |

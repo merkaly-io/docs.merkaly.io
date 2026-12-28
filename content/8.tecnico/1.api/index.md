@@ -57,6 +57,10 @@ La colección `plans` de la base de la plataforma necesita sus dos documentos an
 
 El inicio del admin muestra las visitas de la tienda (`GET /admin/analytics/traffic`). El api las lee en la [Query API](https://posthog.com/docs/api/queries) de PostHog con HogQL, sobre el proyecto del store (id 715159, fijo en `AppConfig.POSTHOG`), filtradas por `organization_id` y sin el staff (`internal`). La respuesta queda 15 minutos en memoria por tienda y rango. Sin la key, o si PostHog falla, ese endpoint responde 503 y el resto del inicio funciona.
 
+El bloque "Lo que pasó en tu tienda" usa `GET /admin/analytics/activity`: personas en línea (últimos 5 minutos) y personas por paso en 7 días (entraron, vieron un producto, agregaron al carrito, llegaron al checkout, hicieron un pedido). Cada persona cuenta una vez por paso. No es un embudo: se puede agregar al carrito desde la tarjeta, sin abrir el producto.
+
+El admin lo pide cada 30 segundos mientras la pestaña está visible. Por eso una sola consulta responde por todas las tiendas y cada una recibe solo sus números: así el [límite de PostHog](https://posthog.com/docs/api/queries) (2.400 consultas por hora en el proyecto) no depende de cuántos admins estén abiertos. Lo de personas en línea queda 30 segundos en memoria y el resto, 5 minutos. Ese guardado es de cada proceso: con más de una copia del api, cada una hace sus propias consultas. Responde 503 en los mismos casos.
+
 | Variable | Valor |
 | --- | --- |
 | `POSTHOG_PERSONAL_API_KEY` | Personal API key con el permiso Query Read, limitada al proyecto del store |

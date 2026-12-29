@@ -63,9 +63,12 @@ El admin lo pide cada 30 segundos mientras la pestaña está visible. Por eso un
 
 El avance de cada tienda en el dashboard (`GET /dashboard/stores/progress`) reutiliza los visitantes de 7 días y lee la última actividad de los comerciantes en el proyecto del admin (id 824794), también sin el staff y con una sola consulta para todas las tiendas, 5 minutos en memoria. El origen de cada tienda (red y campaña) sale del evento `store_created` del proyecto de www (id 707265). La primera visita de cada tienda sale del proyecto del store, sin el staff ni las páginas abiertas desde el admin o el dashboard. Si PostHog falla, esos datos salen en `null` y el resto responde.
 
-Crecimiento usa dos lecturas más, de 90 días como máximo. Las dos responden 503 cuando PostHog no contesta:
+El tráfico interno es el de quien abrió una tienda desde admin.merkaly.io o dashboard.merkaly.io: el comerciante, o la vista previa del editor. Esa persona no cuenta como visitante de esa tienda, tampoco si después vuelve directo. Se reconoce por la página de la que viene, así que quien solo escribe la dirección, o usa otro navegador, sí cuenta. Queda fuera de todas las lecturas del proyecto del store, menos de los pedidos: un pedido suyo es real. Por eso puede haber más compradores que personas en el checkout.
 
-- `GET /dashboard/analytics/visits`: personas que entraron a www y, de ellas, las que vieron el formulario para crear una tienda, por red y campaña.
+Crecimiento usa tres lecturas más, de 90 días como máximo. Las tres responden 503 cuando PostHog no contesta:
+
+- `GET /dashboard/analytics/visits`: personas que entraron a www y, de ellas, las que vieron el formulario para crear una tienda, por red y campaña. El staff no cuenta como visita, pero sí entre los que empezaron si creó una tienda en el período.
+- `GET /dashboard/analytics/buyers`: los compradores de todas las tiendas juntas, con los mismos pasos que ve cada comerciante en su admin, y de dónde vienen. Quien visita dos tiendas cuenta en las dos. El tráfico interno va aparte, en `internal`.
 - `GET /dashboard/analytics/searches`: los 20 textos que más buscaron los comerciantes en el Marketplace, del proyecto del admin.
 
 | Variable | Valor |

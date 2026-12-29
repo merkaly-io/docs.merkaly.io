@@ -1,0 +1,9 @@
+name: whatsapp.send
+type: command
+domain: plataforma
+summary: Pide enviar un WhatsApp con una plantilla aprobada por Meta. Lo consume signals; lo publica el api para avisarle al comerciante de una venta pagada.
+owner: signals
+relations:
+  - merkaly-signals-whatsapp
+  - paid-sale-notice
+source: docs.merkaly.io/tecnico/signals/whatsapp-channel

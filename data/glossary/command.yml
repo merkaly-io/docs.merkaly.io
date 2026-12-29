@@ -5,6 +5,7 @@ summary: 'Una orden para otro servicio, sin respuesta: se publica en el exchange
 relations:
   - emit
   - email-send
+  - whatsapp-send
   - order-purchase-place
   - settings-provider-product-sync
 details: 'Viaja y se reintenta igual que un evento (.retry y .dlq). La diferencia es de intención: un evento cuenta algo que pasó, un comando pide que pase algo.'

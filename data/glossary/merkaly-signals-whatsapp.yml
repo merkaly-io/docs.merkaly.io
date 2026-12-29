@@ -1,0 +1,8 @@
+name: merkaly.signals-whatsapp
+type: queue
+domain: plataforma
+summary: Cola de signals con los comandos whatsapp.send.
+owner: signals
+relations:
+  - merkaly-signals
+  - whatsapp-send

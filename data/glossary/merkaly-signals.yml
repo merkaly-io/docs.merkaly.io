@@ -5,5 +5,7 @@ summary: Exchange de signals. Recibe los comandos de notificación.
 owner: signals
 relations:
   - merkaly-signals-emails
+  - merkaly-signals-whatsapp
   - email-send
+  - whatsapp-send
 source: docs.merkaly.io/tecnico/nest/events

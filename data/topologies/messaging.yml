@@ -175,6 +175,15 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
         keys: [email.send]
         publishers: [api]
         origin: pedido creado al comprador
+  - name: merkaly.signals-whatsapp
+    consumer: signals
+    retry: true
+    term: merkaly-signals-whatsapp
+    bindings:
+      - exchange: merkaly.signals
+        keys: [whatsapp.send]
+        publishers: [api]
+        origin: venta pagada, al comerciante
 journeys: # each hop is one message: who publishes it, in which exchange and the queue that receives it
   - id: cobro
     title: Un comprador paga
@@ -211,3 +220,8 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
     summary: El api le ordena a signals enviar el email.
     hops:
       - { publisher: api, exchange: merkaly.signals, queue: merkaly.signals-emails, message: email.send }
+  - id: whatsapp
+    title: Aviso de venta al comerciante
+    summary: Con la venta pagada, el api le ordena a signals enviar el WhatsApp.
+    hops:
+      - { publisher: api, exchange: merkaly.signals, queue: merkaly.signals-whatsapp, message: whatsapp.send }

@@ -69,5 +69,5 @@ steps:
     kind: event
     label: '@HandleEvent'
     title: El api actualiza sus registros
-    description: Relee el cobro con payment.charge.read, marca el pago como confirmado y el pedido avanza. El api nunca vio el nombre del proveedor.
+    description: Relee el cobro en payments, marca el pago como confirmado y el pedido avanza. El api nunca vio el nombre del proveedor.
 map: messaging

@@ -4,5 +4,5 @@ domain: pagos
 summary: 'La comisión de una venta pagada que volvió al comprador: venta cancelada, cobro reembolsado entero (hecho o por hacer) o contracargo perdido.'
 owner: api
 relations: [merkaly-revenue, pending-revenue, commission, refund, chargeback]
-details: 'No suma en la receita Merkaly; el cockpit la muestra aparte. Un reembolso parcial descuenta solo la comisión de lo reembolsado.'
+details: 'No suma en la receita Merkaly. Un reembolso parcial descuenta solo la comisión de lo reembolsado.'
 source: api.merkaly.io src/application/dashboard/services/finance.period.service.ts

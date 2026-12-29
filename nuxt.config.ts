@@ -70,7 +70,7 @@ export default defineNuxtConfig({
     '/glosario/merkaly-payments-invokes': { redirect: { statusCode: 301, to: '/tecnico/payments/contract' } }, // the api calls payments over HTTP
     '/flujos/invoke-sin-respuesta': { redirect: { statusCode: 301, to: '/flujos/payments-sin-respuesta' } },
     '/decisiones/payments-sin-estado': { redirect: { statusCode: 301, to: '/pagos/decisiones/payments-sin-estado' } },
-    '/decisiones/un-mensaje-por-proveedor': { redirect: { statusCode: 301, to: '/pagos/decisiones/un-mensaje-por-proveedor' } },
+    '/decisiones/un-mensaje-por-proveedor': { redirect: { statusCode: 301, to: '/plataforma/decisiones/webhooks-puerta-sin-exchange' } },
     '/decisiones/un-solo-estado-del-cobro': { redirect: { statusCode: 301, to: '/pagos/decisiones/un-solo-estado-del-cobro' } },
     '/decisiones/webhooks-puerta-sin-exchange': { redirect: { statusCode: 301, to: '/plataforma/decisiones/webhooks-puerta-sin-exchange' } },
     '/glosario/catalog-account': { redirect: { statusCode: 301, to: '/glosario/account-pool' } }, // pool of Merkaly accounts, no catalog account (2026-12-04)
@@ -81,8 +81,8 @@ export default defineNuxtConfig({
     '/glosario/merkaly-api-invokes': { redirect: { statusCode: 301, to: '/tecnico/payments/contract' } }, // no invokes: HTTP to payments
     '/glosario/brand': { redirect: { statusCode: 301, to: '/catalogo/decisiones/sin-marcas' } }, // no product brands
     '/glosario/charge-reference': { redirect: { statusCode: 301, to: '/tecnico/payments/contract' } }, // the api idempotencyKey
-    '/glosario/payment-account-session-create': { redirect: { statusCode: 301, to: '/glosario/payment-account' } }, // no store account registration
-    '/glosario/payment-account-verification-create': { redirect: { statusCode: 301, to: '/glosario/payment-account' } },
+    '/glosario/payment-account-session-create': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } }, // no store account registration
+    '/glosario/payment-account-verification-create': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
     '/glosario/provider-order-index': { redirect: { statusCode: 301, to: '/glosario/provider-order-charge-key' } }, // provider orders found through the sale charge
     '/flujos/importar-pedido-externo': { redirect: { statusCode: 301, to: '/pedidos/decisiones/sin-ventas-importadas' } },
     '/flujos/comprador-paga-tarifa-servicio': { redirect: { statusCode: 301, to: '/flujos/comprador-paga-fee' } }, // no service fee, meter nor plan invoice (2026-12-23)
@@ -90,13 +90,15 @@ export default defineNuxtConfig({
     '/flujos/reportar-uso-medidor': { redirect: { statusCode: 301, to: '/flujos/pago-al-comerciante' } },
     '/flujos/factura-del-plan': { redirect: { statusCode: 301, to: '/tienda/planes' } },
     '/ciclos/billing-subscription-status': { redirect: { statusCode: 301, to: '/glosario/store-plan' } },
-    '/ciclos/payment-account': { redirect: { statusCode: 301, to: '/glosario/payment-account' } }, // no store accounts (2026-12-27)
-    '/flujos/abrir-cuenta-pago': { redirect: { statusCode: 301, to: '/glosario/payment-account' } },
-    '/flujos/cuenta-pago-desconectada': { redirect: { statusCode: 301, to: '/glosario/payment-account' } },
+    '/ciclos/payment-account': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } }, // no store accounts (2026-12-27)
+    '/flujos/abrir-cuenta-pago': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
+    '/flujos/cuenta-pago-desconectada': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
     '/flujos/cola-compartida': { redirect: { statusCode: 301, to: '/plataforma/mensajeria' } }, // one vhost per environment
     '/tecnico/api/test-data-seeding': { redirect: { statusCode: 301, to: '/tecnico/api' } }, // no seed commands
     '/tecnico/api/runbooks/asaas-account-setup': { redirect: { statusCode: 301, to: '/tecnico/payments' } }, // previous provider
     '/tecnico/webhooks/asaas': { redirect: { statusCode: 301, to: '/tecnico/webhooks/stripe' } }, // Stripe replaced Asaas
+    '/pagos/decisiones/plan-y-modo-en-el-directorio': { redirect: { statusCode: 301, to: '/pagos/decisiones/plan-en-el-directorio' } }, // stores have no mode
+    '/proveedores/decisiones/cuenta-por-organizacion': { redirect: { statusCode: 301, to: '/proveedores/decisiones/pool-de-cuentas' } }, // pool of Merkaly accounts
     '/**': {
       headers: {
         'referrer-policy': 'strict-origin-when-cross-origin',

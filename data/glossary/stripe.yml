@@ -1,7 +1,7 @@
 name: Stripe
 type: provider
 domain: pagos
-summary: 'Proveedor de pagos del modelo decidido el 2026-11-30. Cobra con tarjeta, boleto y Pix en la cuenta de Merkaly y avisa cada cambio por webhook. Ni el comprador ni el comerciante ven su nombre.'
+summary: 'El proveedor de pagos. Cobra con tarjeta, boleto y Pix en la cuenta de Merkaly y avisa cada cambio por webhook. Ni el comprador ni el comerciante ven su nombre.'
 owner: payments
-relations: [gateway, payments, webhooks, payment-notification-received, asaas]
-details: 'Solo payments habla con él. Está en producción desde el 2026-12-01. Cada objeto lleva los metadatos del api (organization_id, sale_id, sale_number...), así el panel de la plataforma se busca por organización o por venta. Los compradores son clientes (Customers) de la cuenta de la plataforma. Hay tres preguntas abiertas con Stripe: usar el saldo antes de los 30 días, emisión de tarjetas en Brasil y el plazo máximo de retención.'
+relations: [gateway, payments, webhooks, payment-notification-received]
+details: 'Solo payments habla con él. Cada objeto lleva los metadatos del api (organization_id, sale_id, sale_number...), así el panel de la plataforma se busca por organización o por venta. Los compradores son clientes (Customers) de la cuenta de la plataforma. Hay tres preguntas abiertas con Stripe: usar el saldo antes de los 30 días, emisión de tarjetas en Brasil y el plazo máximo de retención.'

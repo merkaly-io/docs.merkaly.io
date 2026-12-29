@@ -5,7 +5,6 @@ summary: 'Identidad: usuarios, organizaciones, membresías y roles. Hace el logi
 relations:
   - webhooks
   - merkaly-auth
-  - identity-signup-requested
   - user
   - organization
   - enforce-surface-access

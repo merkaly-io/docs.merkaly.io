@@ -3,4 +3,4 @@ type: concept
 domain: pagos
 summary: 'Lo que el proveedor de pagos se queda de cada cobro. Se conoce recién cuando el cobro está pagado. En una venta normal la paga el comprador como tarifa de procesamiento; si la venta se cancela, la paga quien canceló.'
 relations: [payment-charge, processing-fee, debt, refund]
-details: 'El proveedor la descuenta del saldo de la plataforma y no la devuelve en un reembolso. Desde el 2026-12-03 el comprador la paga en el checkout: el api calcula de antemano la tarifa de procesamiento con la tasa del método elegido, para que el neto del cobro sea el total base. La que cobra el proveedor de verdad se conoce al pagar y puede diferir en centavos.'
+details: 'El proveedor la descuenta del saldo de la plataforma y no la devuelve en un reembolso. El comprador la paga en el checkout: el api calcula de antemano la tarifa de procesamiento con la tasa del método elegido, para que el neto del cobro sea el total base. La que cobra el proveedor de verdad se conoce al pagar y puede diferir en centavos.'

@@ -3,4 +3,4 @@ type: concept
 domain: pedidos
 summary: 'CHECKOUT (el store) o ADMIN (reservado: no hay ventas manuales).'
 relations: [sale]
-details: 'No hay ventas importadas desde el 2026-12-04: toda venta nace en el checkout y se cobra con Stripe. Ver la decisión "Sin ventas importadas".'
+details: 'No hay ventas importadas: toda venta nace en el checkout y se cobra con Stripe. Ver la decisión "Sin ventas importadas".'

@@ -4,5 +4,5 @@ domain: tienda
 summary: 'La parte organización de la configuración: los valores de cada tienda, guardados en su propia base como documentos por clave (colección settings.organizations): perfil, marca, apariencia, contacto, localización, dirección, clave Pix, número y aviso de venta por WhatsApp, facturación, secuencias.'
 owner: api
 relations: [settings, pix-key, paid-sale-notice, store-profile, store-appearance, market, gateway, sale-sequence]
-details: 'Cada clave tiene un contrato con su forma. La cuenta del proveedor, las cuentas de pago y la configuración de gateways no viven acá: son otras partes de la configuración, cada una con su propia colección, porque tienen credenciales, tokens o estado operativo.'
+details: 'Cada clave tiene un contrato con su forma. El proveedor y la configuración de gateways no viven acá: son otras partes de la configuración, cada una con su propia colección, porque tienen credenciales, tokens o estado operativo.'
 source: api.merkaly.io src/tenant/settings

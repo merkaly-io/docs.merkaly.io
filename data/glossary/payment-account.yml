@@ -1,8 +1,0 @@
-name: cuenta de pago
-type: entity
-domain: pagos
-summary: 'La cuenta que algunas tiendas abrieron en el proveedor de pagos, una por organización. Desde la decisión del 2026-12-23 no se abren nuevas y ninguna tienda la necesita para vender: queda solo su registro, de lectura.'
-owner: api
-relations: [gateway, merkaly-main-account]
-details: 'El api conserva lo último que supo de cada una: el id, el email de quien la abrió, el tipo de titular, el estado (PENDING, ACTIVE, RESTRICTED_SOON, RESTRICTED o REJECTED), los requisitos pendientes y el banco (nombre y últimos 4 dígitos). No la consulta, no la cambia ni la borra. Las ventas se cobran en la cuenta de Merkaly.'
-source: api.merkaly.io src/tenant/settings

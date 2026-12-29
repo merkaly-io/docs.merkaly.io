@@ -4,5 +4,5 @@ domain: pagos
 summary: 'Estado actual de un cobro. Es la fuente de verdad: el api siempre relee antes de decidir.'
 owner: payments
 relations: [payments, payment-charge]
-details: 'Ruta HTTP de payments: el api la llama por la red privada de Railway. Hasta el 2026-12-01 era el invoke payment.charge.read por RabbitMQ.'
+details: 'Ruta HTTP de payments: el api la llama por la red privada de Railway.'
 source: payments.merkaly.io src/controllers/charge.controller.ts

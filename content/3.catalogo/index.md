@@ -96,6 +96,7 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 - [El catálogo solo nace de una importación](/catalogo/decisiones/catalogo-solo-por-importacion)
 - [La variante guarda el último stock visto en el proveedor](/catalogo/decisiones/ultimo-stock-visto)
 - [Se eliminan las marcas](/catalogo/decisiones/sin-marcas)
+- [El store salta una raíz de categorías única](/catalogo/decisiones/raiz-unica-de-categorias)
 - [El badge "Frete grátis" se muestra solo si todas las variantes salen gratis](/catalogo/decisiones/badge-frete-gratis)
 
 ## En el código

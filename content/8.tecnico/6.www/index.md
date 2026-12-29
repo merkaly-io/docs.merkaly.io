@@ -11,3 +11,4 @@ La landing pública de Merkaly: páginas de marketing, blog, pedido de demo y cr
 - [Conventions: theme, locales and components](/tecnico/www/conventions)
 - [Store creation (`/create`)](/tecnico/www/store-creation)
 - [Blog (`/pt/blog`)](/tecnico/www/blog)
+- [Meta pixel](/tecnico/www/meta-pixel)

@@ -73,20 +73,20 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 - [Pool de cuentas de AliExpress](/proveedores/decisiones/pool-de-cuentas)
 - [Pedido del proveedor por la cobranza](/proveedores/decisiones/pedido-por-la-cobranza)
 - [Control de costo antes de pagar al proveedor](/proveedores/decisiones/control-de-costo-antes-de-pagar)
-- [Una cuenta de AliExpress por organización](/proveedores/decisiones/cuenta-por-organizacion) (reemplazada)
-- [Cuenta de catálogo de Merkaly](/proveedores/decisiones/cuenta-de-catalogo) (reemplazada)
 - [Servicio de proveedores separado y sin estado](/proveedores/decisiones/servicio-de-proveedores)
 - [Las fotos del proveedor se copian a nuestro almacenamiento](/proveedores/decisiones/copia-de-fotos)
 - [La sincronización de productos va por una cola](/proveedores/decisiones/sincronizacion-en-cola)
-- [Solo la cuenta propia del comerciante](/proveedores/decisiones/solo-cuenta-propia) (reemplazada)
 - [Un solo mercado por tienda](/proveedores/decisiones/mercado-unico)
+- [Impuestos de importación con las reglas del proveedor](/proveedores/decisiones/impuestos-de-importacion)
 - [Solo se importan orígenes con entrega](/proveedores/decisiones/solo-origenes-con-entrega)
 
 ## En el código
 
 | Dónde | Qué hay |
 | --- | --- |
-| [api.merkaly.io `src/tenant/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/settings) | Archivos `provider.*`: pool de cuentas, lista de espera, importación de productos, sincronización, cotización y pedidos |
+| [api.merkaly.io `src/tenant/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/settings) | Archivos `provider.*`: lista de espera, importación de productos, sincronización, cotización y pedidos |
+| [api.merkaly.io `src/platform`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/platform) | Archivos `provider.account.*`: el pool de cuentas |
+| [providers.merkaly.io `src`](https://github.com/merkaly-io/providers.merkaly.io/tree/master/src) | El servicio que habla con AliExpress |
 | [api.merkaly.io `src/application/dashboard/controllers/settings.provider.account.controller.ts`](https://github.com/merkaly-io/api.merkaly.io/blob/master/src/application/dashboard/controllers/settings.provider.account.controller.ts) | Cuentas del pool desde el dashboard: listar, conectar, activar, desconectar (solo el equipo de Merkaly) |
 | [webhooks.merkaly.io `src`](https://github.com/merkaly-io/webhooks.merkaly.io/tree/master/src) | La puerta de los avisos de AliExpress |
 

@@ -6,13 +6,6 @@ entities:
     col: 0
     row: 0
     summary: El comerciante. Merkaly le paga la ganancia de sus ventas entregadas cada mes, por Pix.
-  - id: account
-    label: Subcuenta
-    caption: settings.gateways, registro viejo
-    col: 1
-    row: 0
-    term: payment-account
-    summary: La cuenta que algunas tiendas abrieron en el proveedor de pagos. Ya no se abren nuevas; el api conserva su registro, solo de lectura.
   - id: debt
     label: Deuda
     caption: finance.debts
@@ -88,7 +81,7 @@ entities:
       - name: receipt
         note: el comprobante del Pix; Merkaly nunca comparte su enlace
 relations:
-  - { from: organization, to: account, label: tenía }
+  - { from: organization, to: sale, label: vende, many: true }
   - { from: sale, to: payment, label: se paga con }
   - { from: payment, to: charge, label: intenta, many: true }
   - { from: payment, to: refund, label: devuelve, many: true }

@@ -1,6 +1,6 @@
 title: Plan de la tienda
 domain: pagos
-summary: 'El plan actual de una tienda. Define cómo se calcula la comisión de Merkaly. Vive en el directorio de tiendas de Merkaly (plan), la fuente de verdad, fuera de la base de la tienda, así sobrevive a un reset de esa base. Si falta, la tienda está en FREE. Cambiarlo no pide tarjeta ni suscripción (decisión del 2026-12-23).'
+summary: 'El plan actual de una tienda. Define cómo se calcula la comisión de Merkaly. Vive en el directorio de tiendas de Merkaly (plan), la fuente de verdad, fuera de la base de la tienda, así sobrevive a un reset de esa base. Si falta, la tienda está en FREE. Cambiarlo no pide tarjeta ni suscripción.'
 term: store-plan
 order: 9
 states:

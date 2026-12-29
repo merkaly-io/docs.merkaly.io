@@ -1,6 +1,6 @@
 title: Calcular los impuestos de importación
 domain: pedidos
-summary: Cada pedido que AliExpress va a crear (uno por tienda y servicio de envío) paga su impuesto. El api le pide la estimación a providers, que agrupa las líneas igual que AliExpress, calcula el II y el ICMS de cada pedido y los reparte entre sus líneas. El api ya no conoce la clave del agrupamiento ni las alícuotas.
+summary: Cada pedido que AliExpress va a crear (uno por tienda y servicio de envío) paga su impuesto. El api le pide la estimación a providers, que agrupa las líneas igual que AliExpress, calcula el II y el ICMS de cada pedido y los reparte entre sus líneas. El api no conoce la clave del agrupamiento ni las alícuotas.
 order: 6
 map: orders
 steps:

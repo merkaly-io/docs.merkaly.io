@@ -20,7 +20,7 @@ Quién es quién en Merkaly, y qué puede abrir cada uno.
 | App | Quién entra | Organización en el login | Quién lo controla |
 | --- | --- | --- | --- |
 | admin | miembros de la tienda (cualquier rol) | obligatoria: elige la tienda | Auth0 (membresía) y el api (`org_id` del token) |
-| dashboard | solo staff (`MK_*`), solo lectura | ninguna: trabaja sobre todas | Action [Enforce surface access](/glosario/enforce-surface-access) y el api |
+| dashboard | solo staff (`MK_*`) | ninguna: trabaja sobre todas | Action [Enforce surface access](/glosario/enforce-surface-access) y el api |
 | www | cualquiera; el login es opcional | ninguna: el registro pasa antes de tener tienda | nadie |
 | store | compradores; el login es opcional | permitida, sin pedirla | la tienda sale del host, nunca del cliente |
 | [mcp](/glosario/mcp) (Claude u otro cliente MCP) | staff (`MK_*`) cualquier tienda; comerciantes solo sus tiendas; solo lectura | ninguna: la tienda se elige en cada consulta | el api, en cada pedido (rol y membresía) |
@@ -57,6 +57,7 @@ El registro, de punta a punta:
 - [Auth0 manda en la identidad de la tienda](/identidad/decisiones/auth0-fuente-de-verdad)
 - [Un solo nombre por persona](/identidad/decisiones/un-solo-nombre)
 - [Un CPF rechazado no dice si ya existe](/identidad/decisiones/cpf-sin-confirmar-existencia)
+- [El MCP entra con login individual y elige la tienda en cada consulta](/identidad/decisiones/mcp-login-individual)
 
 ## En el código
 

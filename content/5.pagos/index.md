@@ -10,7 +10,7 @@ navigation:
 
 Cómo se cobra una venta, cuánto se queda Merkaly, cuándo le paga al comerciante y cómo se devuelve el dinero.
 
-- Todas las ventas se cobran en la [cuenta de Merkaly](/glosario/merkaly-main-account) en el [proveedor de pagos](/glosario/gateway). No hay subcuentas por tienda ni verificación del comerciante.
+- Todas las ventas se cobran en la [cuenta de Merkaly](/glosario/merkaly-main-account) en el [proveedor de pagos](/glosario/gateway). No hay una cuenta por tienda ni verificación del comerciante.
 - El comerciante da solo sus datos básicos (nombre, CPF o CNPJ y teléfono) y su [clave Pix](/glosario/pix-key).
 - Merkaly se queda con una [comisión](/glosario/commission) de la ganancia de cada venta entregada: el 20 % en Free, o los primeros R$ 10 de cada producto en el mes en Variable.
 - El día 1 de cada mes Merkaly le [paga al comerciante](/glosario/withdrawal) el resto, por Pix.
@@ -86,20 +86,16 @@ El comerciante puede [deber](/glosario/debt) dos cosas: las tarifas de un reembo
 
 ## Lo que Merkaly le cobra a la tienda
 
-Solo la [comisión](/glosario/commission), según su [plan](/glosario/store-plan) ([Planes](/tienda/planes)). No hay suscripción, tarjeta ni factura, y el comprador ya no paga tarifa de servicio.
+Solo la [comisión](/glosario/commission), según su [plan](/glosario/store-plan) ([Planes](/tienda/planes)). No hay suscripción, tarjeta ni factura.
 
-El comprador sí paga la [tarifa de procesamiento](/glosario/processing-fee) del método que elige, en la línea [Fee](/glosario/fee), en toda tienda y con cualquier plan.
+El comprador paga la [tarifa de procesamiento](/glosario/processing-fee) del método que elige, en la línea [Fee](/glosario/fee), en toda tienda y con cualquier plan.
 
 ::content-flow{flow="comprador-paga-fee"}
 ::
 
-## Subcuentas
-
-No se abren y ninguna tienda las necesita para vender. De las [cuentas de pago](/glosario/payment-account) que se abrieron antes queda solo su registro: no reciben ventas, y el [api](/glosario/api) no las consulta, no las cambia ni las borra.
-
 ## Lo que ve Merkaly
 
-El [cockpit financiero](/pagos/cockpit-financiero) del dashboard junta, para un período, el [volumen procesado](/glosario/processed-volume), la [receita Merkaly](/glosario/merkaly-revenue) (realizada, a realizar y perdida), el [dinero en riesgo](/glosario/money-at-risk) y la caja de la cuenta de la plataforma.
+La página [Dinheiro](/pagos/cockpit-financiero) del dashboard muestra, mes por mes, a quién va lo que pagaron los compradores, lo que ganó Merkaly, el [dinero en riesgo](/glosario/money-at-risk), los pagos a los comerciantes y la caja de la cuenta de la plataforma.
 
 ## Entidades
 
@@ -125,38 +121,20 @@ El reembolso de una venta pagada:
 
 ## Decisiones
 
-- [Merkaly cobra todas las ventas y le paga al comerciante cada mes](/pagos/decisiones/merkaly-cobra-y-paga-cada-mes) (el modelo vigente: una sola cuenta, comisión sobre la ganancia y pago mensual por Pix)
+- [Merkaly cobra todas las ventas y le paga al comerciante cada mes](/pagos/decisiones/merkaly-cobra-y-paga-cada-mes) (una sola cuenta, comisión sobre la ganancia y pago mensual por Pix)
 - [El proveedor no es una integración](/proveedores/decisiones/proveedor-no-es-integracion) (proveedor, gateway, integración y configuración)
 - [Los compradores son clientes de Merkaly](/pagos/decisiones/compradores-clientes-de-merkaly) (un cliente por comprador en la cuenta de la plataforma)
-- [Las cuentas de pago usan Accounts v2](/pagos/decisiones/cuentas-de-pago-accounts-v2) (sin uso desde el 2026-12-23)
 - [payments no guarda estado](/pagos/decisiones/payments-sin-estado)
 - [Un solo estado del cobro](/pagos/decisiones/un-solo-estado-del-cobro)
 - [Un reembolso negado tiene su propio estado](/pagos/decisiones/reembolso-negado)
 - [El comprador paga la tarifa de procesamiento, en una sola línea Fee](/pagos/decisiones/comprador-paga-la-fee) (la comisión del proveedor de pagos, por método)
-- [El plan y el modo de la tienda viven en el directorio](/pagos/decisiones/plan-y-modo-en-el-directorio)
-- [La receita transaccional se realiza a los 7 días de la entrega](/pagos/decisiones/receita-realizada-a-los-7-dias) (propuesta, el cockpit financiero del dashboard)
+- [El plan de la tienda vive en el directorio](/pagos/decisiones/plan-en-el-directorio)
+- [La receita transaccional se realiza a los 7 días de la entrega](/pagos/decisiones/receita-realizada-a-los-7-dias) (propuesta)
 - [Un cobro que llega disputado retiene la venta](/pagos/decisiones/cobro-disputado-retiene-la-venta) (el contracargo antes de confirmar el pago)
 - [Un cobro reembolsado antes de confirmar el pago cancela la venta](/pagos/decisiones/cobro-reembolsado-cancela-la-venta) (el reembolso en el proveedor antes de confirmar el pago)
 - [Toda operación se hace en Merkaly](/plataforma/decisiones/operaciones-solo-en-merkaly) (un reembolso en el panel de Stripe no se aplica a la venta)
 - [Los intentos de pago fallidos quedan en el historial de la venta](/pagos/decisiones/intentos-fallidos-en-el-historial) (la tarjeta rechazada o la autenticación fallida, sin datos de la tarjeta)
 - [Quien cancela paga las tarifas de una venta cancelada](/pagos/decisiones/quien-cancela-paga-las-tarifas) (comprador: descontadas del reembolso; comerciante: de su próximo pago; o Merkaly)
-
-Reemplazadas, se conservan como historia:
-
-- [Un mensaje por proveedor de pagos](/pagos/decisiones/un-mensaje-por-proveedor)
-- [Cobrar en la cuenta de Merkaly con split del 100 %](/pagos/decisiones/cobro-en-cuenta-merkaly)
-- [Retiros solo manuales](/pagos/decisiones/retiros-manuales)
-- [Merkaly presta lo que falta de un reembolso](/pagos/decisiones/merkaly-presta-reembolsos)
-- [El split manda a la tienda solo su lucro](/pagos/decisiones/split-solo-el-lucro)
-- [Quién absorbe la tarifa del Pix en un reembolso](/pagos/decisiones/tarifa-en-reembolsos)
-- [El plan actual de la tienda vive en Auth0](/pagos/decisiones/plan-en-auth0)
-- [La plataforma cobra y libera por paquete entregado](/pagos/decisiones/plataforma-cobra-y-libera)
-- [La ganancia de la tienda sale al pagar y espera 30 días en su cuenta](/pagos/decisiones/ganancia-al-pagar)
-- [Planes Free y Variable, con tarifa de servicio](/pagos/decisiones/planes-free-y-variable)
-- [El medidor del plan solo recibe uso si los entornos coinciden](/pagos/decisiones/medidor-con-entornos-iguales)
-- [La deuda de un contracargo perdido es lo que la plataforma perdió de verdad](/pagos/decisiones/deuda-del-contracargo-perdido)
-- [Las deudas de la tienda se cobran de su cuenta](/pagos/decisiones/deudas-se-cobran-de-la-cuenta)
-- [Un reconciliador recupera los avisos perdidos](/pagos/decisiones/reconciliador) (retirada)
 
 ## Por definir
 

@@ -3,6 +3,6 @@ type: concept
 domain: pagos
 summary: 'Quien procesa el cobro de una venta: el proveedor de pagos. Todas las tiendas cobran con uno solo, en la cuenta de Merkaly. No hay gateway de respaldo.'
 owner: api
-relations: [stripe, asaas, merkaly-main-account, payment-account, payment-charge, payments, settings, provider]
-details: 'El modelo decidido el 2026-11-30 usa Stripe; el anterior usaba Asaas. El api nunca habla con el gateway ni ve su nombre: lo hace payments.merkaly.io. El nombre del proveedor tampoco llega al comerciante ni al comprador.'
+relations: [stripe, merkaly-main-account, payment-charge, payments, settings, provider]
+details: 'Hoy es Stripe. El api nunca habla con el gateway ni ve su nombre: lo hace payments.merkaly.io. El nombre del proveedor tampoco llega al comerciante ni al comprador.'
 source: api.merkaly.io src/tenant/settings

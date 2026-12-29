@@ -1,6 +1,6 @@
 title: Estado del pago
 domain: pagos
-summary: 'El pago (finance.payments) dice si el comprador pagó la venta. Lo mueven solo los flujos de la venta y los avisos del cobro; no hay forma de cambiarlo a mano. Es el registro del api: sus nombres pueden cambiar mientras el api se pasa al modelo decidido el 2026-11-30.'
+summary: 'El pago (finance.payments) dice si el comprador pagó la venta. Lo mueven solo los flujos de la venta y los avisos del cobro; no hay forma de cambiarlo a mano.'
 term: finance-payment
 order: 1
 states:

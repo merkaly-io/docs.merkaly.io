@@ -1,6 +1,6 @@
 title: El comprador paga la Fee
 domain: pagos
-summary: En toda tienda el comprador paga encima del pedido la tarifa de procesamiento del método que elige, en la línea Fee. La tarifa de servicio de una tienda Free se retiró (decisión del 2026-12-23).
+summary: En toda tienda el comprador paga encima del pedido la tarifa de procesamiento del método que elige, en la línea Fee.
 order: 11
 map: money
 steps:

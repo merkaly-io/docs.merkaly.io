@@ -1,7 +1,7 @@
 name: receita Merkaly
 type: concept
 domain: pagos
-summary: 'Lo que gana Merkaly en un período: la comisión sobre la ganancia de las ventas. El dashboard la muestra por mes en la página Dinheiro.'
+summary: 'Lo que gana Merkaly en un período: la comisión sobre la ganancia de las ventas. La responde GET /dashboard/finance/summary. La página Dinheiro del dashboard muestra otra cifra: la comisión de las ventas entregadas en el mes, más el margen de flete e impuestos.'
 owner: api
 relations: [commission, store-plan, realized-revenue, pending-revenue, lost-revenue, processed-volume]
 details: 'Se divide en realizada, a realizar y perdida; la receita Merkaly suma realizada y a realizar, y resta las tarifas de reembolso que pagó Merkaly. Cada venta usa los valores del plan que tenía en el checkout. No hay facturas del plan, así que la receita recurrente queda en 0 hasta que exista el plan Fijo. Lo que Merkaly asume por contracargos y las deudas de las tiendas no se restan: son riesgo. Para comparar, la ventana anterior se calcula con la misma regla y las etapas como están hoy.'

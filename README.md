@@ -1,7 +1,8 @@
 # docs.merkaly.io
 
 Merkaly's documentation site: glossary, flows, lifecycles, architecture and decisions, explained visually and
-structured like a dictionary. Public, no login, Spanish only for now (an i18n selector comes later).
+structured like a dictionary. Public, no login, not listed in search engines (`noindex`), Spanish only for now (an
+i18n selector comes later).
 
 Built with [Docus](https://docus.dev) (Nuxt 4 + Nuxt Content v3 + Nuxt UI). Business and technical knowledge both
 live here; the code repos link to it.

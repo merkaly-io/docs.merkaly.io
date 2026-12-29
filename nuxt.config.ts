@@ -135,6 +135,7 @@ export default defineNuxtConfig({
         'x-content-type-options': 'nosniff',
         'x-frame-options': 'DENY', // nobody frames the docs
       },
+      robots: 'noindex', // out of search engines; robots.txt stays open so crawlers can read this
     },
   },
 

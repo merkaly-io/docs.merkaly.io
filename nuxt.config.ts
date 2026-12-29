@@ -99,6 +99,35 @@ export default defineNuxtConfig({
     '/tecnico/webhooks/asaas': { redirect: { statusCode: 301, to: '/tecnico/webhooks/stripe' } }, // Stripe replaced Asaas
     '/pagos/decisiones/plan-y-modo-en-el-directorio': { redirect: { statusCode: 301, to: '/pagos/decisiones/plan-en-el-directorio' } }, // stores have no mode
     '/proveedores/decisiones/cuenta-por-organizacion': { redirect: { statusCode: 301, to: '/proveedores/decisiones/pool-de-cuentas' } }, // pool of Merkaly accounts
+    '/pagos/decisiones/plataforma-cobra-y-libera': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } }, // replaced decisions and retired terms (2026-12-29)
+    '/pagos/decisiones/cuentas-de-pago-accounts-v2': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
+    '/pagos/decisiones/planes-free-y-variable': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
+    '/pagos/decisiones/ganancia-al-pagar': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
+    '/pagos/decisiones/medidor-con-entornos-iguales': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
+    '/pagos/decisiones/deuda-del-contracargo-perdido': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
+    '/pagos/decisiones/deudas-se-cobran-de-la-cuenta': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
+    '/pagos/decisiones/cobro-en-cuenta-merkaly': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
+    '/pagos/decisiones/retiros-manuales': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
+    '/pagos/decisiones/split-solo-el-lucro': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
+    '/pagos/decisiones/plan-en-auth0': { redirect: { statusCode: 301, to: '/pagos/decisiones/plan-en-el-directorio' } },
+    '/pagos/decisiones/reconciliador': { redirect: { statusCode: 301, to: '/pedidos/decisiones/relectura-de-pedidos-abiertos' } },
+    '/pagos/decisiones/un-mensaje-por-proveedor': { redirect: { statusCode: 301, to: '/plataforma/decisiones/webhooks-puerta-sin-exchange' } },
+    '/pagos/decisiones/merkaly-presta-reembolsos': { redirect: { statusCode: 301, to: '/pagos/decisiones/quien-cancela-paga-las-tarifas' } },
+    '/pagos/decisiones/tarifa-en-reembolsos': { redirect: { statusCode: 301, to: '/pagos/decisiones/quien-cancela-paga-las-tarifas' } },
+    '/pedidos/decisiones/flete-minimo-sin-frete-gratis': { redirect: { statusCode: 301, to: '/pedidos/decisiones/flete-gratis-cubierto-por-merkaly' } },
+    '/proveedores/decisiones/solo-cuenta-propia': { redirect: { statusCode: 301, to: '/proveedores/decisiones/pool-de-cuentas' } },
+    '/proveedores/decisiones/cuenta-de-catalogo': { redirect: { statusCode: 301, to: '/proveedores/decisiones/pool-de-cuentas' } },
+    '/tecnico/nest/proposal': { redirect: { statusCode: 301, to: '/tecnico/nest' } },
+    '/glosario/asaas': { redirect: { statusCode: 301, to: '/glosario/stripe' } },
+    '/glosario/invoke': { redirect: { statusCode: 301, to: '/tecnico/payments/contract' } },
+    '/glosario/identity-signup-requested': { redirect: { statusCode: 301, to: '/identidad/decisiones/registro-en-www' } },
+    '/glosario/payment-account': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
+    '/glosario/service-fee': { redirect: { statusCode: 301, to: '/glosario/fee' } },
+    '/glosario/unique-product-sold': { redirect: { statusCode: 301, to: '/glosario/commission' } },
+    '/glosario/merkaly-at-risk': { redirect: { statusCode: 301, to: '/pagos/cockpit-financiero' } },
+    '/glosario/merkaly-billed': { redirect: { statusCode: 301, to: '/pagos/cockpit-financiero' } },
+    '/glosario/merkaly-incoming': { redirect: { statusCode: 301, to: '/pagos/cockpit-financiero' } },
+    '/glosario/merkaly-result': { redirect: { statusCode: 301, to: '/pagos/cockpit-financiero' } },
     '/**': {
       headers: {
         'referrer-policy': 'strict-origin-when-cross-origin',

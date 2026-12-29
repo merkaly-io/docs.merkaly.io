@@ -108,6 +108,7 @@ La compra automática, paso a paso:
 - [Una venta con el contracargo perdido termina en CHARGED_BACK](/pedidos/decisiones/venta-contracargada) (fuera de las métricas de ingreso)
 - [Al vencer la corrección con otra compra pagada se cancela solo la compra rechazada](/pedidos/decisiones/vencer-correccion-cancela-la-compra) (reembolso de sus ítems)
 - [Los pedidos abiertos se releen solos](/pedidos/decisiones/relectura-de-pedidos-abiertos) (respaldo de los avisos perdidos)
+- [Aviso de venta por WhatsApp al comerciante](/pedidos/decisiones/aviso-de-venta-por-whatsapp)
 
 ## En el código
 

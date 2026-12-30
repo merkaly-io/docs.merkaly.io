@@ -14,7 +14,7 @@ Cómo se cobra una venta, cuánto se queda Merkaly, cuándo le paga al comercian
 - El comerciante da solo sus datos básicos (nombre, CPF o CNPJ y teléfono) y su [clave Pix](/glosario/pix-key).
 - Merkaly se queda con una [comisión](/glosario/commission) de la ganancia de cada venta entregada: el 20 % en Free, o los primeros R$ 10 de cada producto en el mes en Variable.
 - El día 1 de cada mes Merkaly le [paga al comerciante](/glosario/withdrawal) el resto, por Pix.
-- El comprador paga con [tarjeta](/glosario/charge-method-card) (una sola cuota), con [boleto](/glosario/charge-method-boleto) o con [Pix](/glosario/charge-method-pix). La tienda ofrece los métodos que tiene habilitados y que además están activos en la cuenta de Merkaly.
+- El comprador paga con [tarjeta](/glosario/charge-method-card) (una sola cuota), con [boleto](/glosario/charge-method-boleto) o con [Pix](/glosario/charge-method-pix). Todas las tiendas ofrecen los tres: son los de la cuenta de Merkaly.
 - En el extracto de la tarjeta aparece Merkaly con el nombre de la tienda. En Pix y boleto aparece solo Merkaly.
 - Los [reembolsos](/glosario/refund) los emite Merkaly en el momento. Los [contracargos](/glosario/chargeback) también los asume Merkaly.
 - El [api](/glosario/api) guarda todos los registros y las reglas. Solo [payments](/glosario/payments) habla con el proveedor, y no guarda estado.

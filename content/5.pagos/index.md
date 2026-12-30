@@ -148,9 +148,9 @@ El reembolso de una venta pagada:
 | --- | --- |
 | [Contrato de payments](/tecnico/payments/contract) | El contrato entre el api y payments: rutas HTTP, eventos y errores |
 | [Eventos de Stripe](/tecnico/webhooks/stripe) | Cómo entran los avisos del proveedor por webhooks |
-| [api.merkaly.io `src/tenant/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/settings) | Archivos `gateway.*`: los métodos de pago de la tienda y el cliente HTTP de payments |
+| [api.merkaly.io `src/domain/tenant/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/tenant/settings) | Archivos `gateway.*`: los métodos de pago de la tienda y el cliente HTTP de payments |
 | [api.merkaly.io `src/application/dashboard`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/application/dashboard) | Los reportes del dashboard, entre ellos el cockpit financiero |
-| [api.merkaly.io `src/tenant/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/finance) | Registros: pagos, reembolsos, contracargos, deudas y pagos mensuales al comerciante, y la regla de la comisión |
+| [api.merkaly.io `src/domain/tenant/finance`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/tenant/finance) | Registros: pagos, reembolsos, contracargos, deudas y pagos mensuales al comerciante, y la regla de la comisión |
 
 ## Glosario
 

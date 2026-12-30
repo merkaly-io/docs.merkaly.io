@@ -61,7 +61,7 @@ Las decisiones que tocan a la tienda viven en su dominio: [Cambiar el subdominio
 
 | Dónde | Qué hay |
 | --- | --- |
-| [api.merkaly.io `src/tenant/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/settings) | Configuración de cada tienda, perfil, marca y subdominio |
+| [api.merkaly.io `src/domain/tenant/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/tenant/settings) | Configuración de cada tienda, perfil, marca y subdominio |
 | [Tenants](/tecnico/api/architecture/tenants) | Cómo el host se convierte en la tienda |
 | [Applications](/tecnico/api/architecture/applications) | Dónde vive cada ruta según quién la llama |
 | [admin.merkaly.io](https://github.com/merkaly-io/admin.merkaly.io) | El panel de la tienda |

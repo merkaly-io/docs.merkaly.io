@@ -9,4 +9,4 @@ relations:
   - settings-provider-product-sync
   - settings-provider-product-refresh
 details: 'Copia solo las fotos que todavía usan el enlace del proveedor. Una foto que falla sigue con ese enlace y no detiene a las demás. Los videos no se copian.'
-source: api.merkaly.io src/tenant/settings/types/provider.events.ts
+source: api.merkaly.io src/domain/tenant/settings/types/provider.events.ts

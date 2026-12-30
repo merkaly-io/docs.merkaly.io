@@ -5,4 +5,4 @@ summary: 'Quien procesa el cobro de una venta: el proveedor de pagos. Todas las 
 owner: api
 relations: [stripe, merkaly-main-account, payment-charge, payments, settings, provider]
 details: 'Hoy es Stripe. El api nunca habla con el gateway ni ve su nombre: lo hace payments.merkaly.io. El nombre del proveedor tampoco llega al comerciante ni al comprador.'
-source: api.merkaly.io src/tenant/settings
+source: api.merkaly.io src/domain/tenant/settings

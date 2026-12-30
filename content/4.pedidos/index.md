@@ -113,9 +113,9 @@ La compra automática, paso a paso:
 
 | Dónde | Qué hay |
 | --- | --- |
-| [api.merkaly.io `src/tenant/order`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/order) | Ventas, compras, checkout, compra automática, cancelación y reembolsos |
-| [api.merkaly.io `src/tenant/order/flows`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/order/flows) | Un archivo por flujo de negocio |
-| [api.merkaly.io `src/tenant/logistics`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/logistics) | Envíos y sus eventos de seguimiento |
+| [api.merkaly.io `src/domain/tenant/order`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/tenant/order) | Ventas, compras, checkout, compra automática, cancelación y reembolsos |
+| [api.merkaly.io `src/domain/tenant/order/flows`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/tenant/order/flows) | Un archivo por flujo de negocio |
+| [api.merkaly.io `src/domain/tenant/logistics`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/tenant/logistics) | Envíos y sus eventos de seguimiento |
 | [Order lifecycle](/tecnico/api/architecture/order-lifecycle) | Lado técnico del ciclo: servicios, campos y disparadores |
 
 ## Glosario

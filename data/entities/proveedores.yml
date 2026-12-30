@@ -16,7 +16,7 @@ entities:
     summary: Una fuente de dropshipping de la tienda. Uno por proveedor en cada tienda; hoy AliExpress.
   - id: account
     label: Cuenta del pool
-    caption: platform providers.accounts, de Merkaly
+    caption: platform credentials, de Merkaly
     col: 2
     row: 0
     term: supplier-account

@@ -60,7 +60,7 @@ steps:
     kind: command
     label: guarda la cuenta ACTIVE
     title: La cuenta entra al pool
-    description: En la base de plataforma (providers.accounts), no en una tienda. Una cuenta que ya estaba en el pool solo recibe los tokens nuevos. Los tokens nunca salen en una respuesta a los frontends.
+    description: En la base de plataforma (tabla credentials), no en una tienda. Una cuenta que ya estaba en el pool solo recibe los tokens nuevos. Los tokens nunca salen en una respuesta a los frontends.
     term: supplier-account
   - node: api
     kind: command

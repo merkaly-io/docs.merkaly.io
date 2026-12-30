@@ -85,9 +85,9 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 | Dónde | Qué hay |
 | --- | --- |
 | [api.merkaly.io `src/domain/tenant/settings`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/tenant/settings) | Archivos `provider.*`: lista de espera, importación de productos, sincronización, cotización y pedidos |
-| [api.merkaly.io `src/domain/platform`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/platform) | Archivos `provider.account.*`: el pool de cuentas |
+| [api.merkaly.io `src/domain/platform`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/platform) | Archivos `credential.*`: el pool de cuentas |
 | [providers.merkaly.io `src`](https://github.com/merkaly-io/providers.merkaly.io/tree/master/src) | El servicio que habla con AliExpress |
-| [api.merkaly.io `src/application/dashboard/controllers/settings.provider.account.controller.ts`](https://github.com/merkaly-io/api.merkaly.io/blob/master/src/application/dashboard/controllers/settings.provider.account.controller.ts) | Cuentas del pool desde el dashboard: listar, conectar, activar, desconectar (solo el equipo de Merkaly) |
+| [api.merkaly.io `src/application/dashboard/controllers/settings.credential.controller.ts`](https://github.com/merkaly-io/api.merkaly.io/blob/master/src/application/dashboard/controllers/settings.credential.controller.ts) | Cuentas del pool desde el dashboard: listar, conectar, activar, desconectar (solo el equipo de Merkaly) |
 | [webhooks.merkaly.io `src`](https://github.com/merkaly-io/webhooks.merkaly.io/tree/master/src) | La puerta de los avisos de AliExpress |
 
 ## Glosario

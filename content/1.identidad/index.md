@@ -65,8 +65,8 @@ El registro, de punta a punta:
 | --- | --- |
 | [auth.merkaly.io `src/actions`](https://github.com/merkaly-io/auth.merkaly.io/tree/master/src/actions) | Actions de login: claim de rol, acceso por app, vincular por email |
 | [Auth0 tenant setup](/tecnico/auth/tenant-setup) | Configuración del tenant de Auth0: apps, roles, conexiones, tokens |
-| [api.merkaly.io `src/tenant/account`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/tenant/account) | Equipo, perfil, datos personales y el lado de la tienda del registro (dueño y perfil) |
-| [api.merkaly.io `src/platform`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/platform) | Ciclo de vida de la tienda en Auth0: alta de la organización, subdominio y discovery domains |
+| [api.merkaly.io `src/domain/tenant/account`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/tenant/account) | Equipo, perfil, datos personales y el lado de la tienda del registro (dueño y perfil) |
+| [api.merkaly.io `src/domain/platform`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/domain/platform) | Ciclo de vida de la tienda en Auth0: alta de la organización, subdominio y discovery domains |
 | [api.merkaly.io `src/application/auth`](https://github.com/merkaly-io/api.merkaly.io/tree/master/src/application/auth) | Rutas `/auth/*` que usan todas las apps |
 | [Tenants](/tecnico/api/architecture/tenants) | Mapa de tiendas: host a organización |
 | [Clients](/tecnico/api/conventions/clients) | Qué app puede llamar a qué rutas |

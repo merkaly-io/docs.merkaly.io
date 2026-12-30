@@ -4,4 +4,4 @@ domain: plataforma
 summary: Novedad de Merkaly que se le cuenta a todos los comerciantes en el inicio del admin. La escribe el equipo y se guarda en la base de plataforma (no es de ninguna tienda).
 relations: [api]
 details: 'Guarda título y texto en los idiomas del admin (en, es, pt, los tres obligatorios), la pantalla del admin donde está (path, opcional), la fecha de publicación (publishedAt; sin fecha es un borrador, con fecha futura espera a ese día) y la versión que la trajo (release, opcional, solo la ve el equipo). El admin lee las tres últimas publicadas con GET /admin/features y no muestra nada si no hay ninguna. El comerciante las cierra y no las vuelve a ver en ese navegador. El equipo las lista, crea y corrige con GET, POST y PATCH /dashboard/features. Solo se publica lo que le sirve al comerciante, no cada versión.'
-source: api.merkaly.io src/platform/services/feature.service.ts
+source: api.merkaly.io src/domain/platform/services/feature.service.ts

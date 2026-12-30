@@ -4,4 +4,4 @@ domain: identidad
 summary: Dirección de la persona (CEP, calle, número opcional, complemento, barrio, ciudad y UF), guardada en Auth0 junto a los datos personales. Solo el api la escribe; nunca viaja en los tokens.
 relations: [user, personal-identity]
 details: 'Se carga y se cambia desde el perfil (bloque Endereço del admin, con autocompletado por CEP).'
-source: api.merkaly.io src/tenant/account/services/user.service.ts
+source: api.merkaly.io src/domain/tenant/account/services/user.service.ts

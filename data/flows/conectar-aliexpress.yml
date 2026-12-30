@@ -13,7 +13,7 @@ steps:
   - from: dashboard
     to: api
     kind: http
-    label: GET /dashboard/providers/:provider/accounts
+    label: GET /dashboard/providers/:provider/credentials
     title: El api lista el pool y firma un state
     description: 'Devuelve las cuentas del pool en su orden (estado, nombre, sin tokens), cuántas compras esperan una cuenta activa y un state firmado (quien opera, proveedor, un valor al azar y vencimiento de 10 minutos). No se guarda nada.'
   - from: api
@@ -37,7 +37,7 @@ steps:
   - from: dashboard
     to: api
     kind: http
-    label: POST /dashboard/providers/:provider/accounts { code, state }
+    label: POST /dashboard/providers/:provider/credentials { code, state }
     title: El dashboard manda el código
     description: 'Primero verifica el state: firma, quien opera, proveedor y vencimiento; si algo no coincide responde 400 y el código no se usa.'
   - from: api

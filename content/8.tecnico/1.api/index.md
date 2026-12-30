@@ -8,7 +8,7 @@ navigation:
 
 El api guarda todos los registros y aplica las reglas de negocio. Código: [merkaly-io/api.merkaly.io](https://github.com/merkaly-io/api.merkaly.io). Los README de carpeta (`src/domain/tenant/**/README.md`, `src/infrastructure/README.md`) siguen en el repo, junto al código.
 
-Los datos viven en dos capas, en la misma instancia de Mongo: `src/domain/tenant` es la base de cada organización (cuenta, catálogo, pedidos, finanzas, configuración de la tienda y demás) y `src/domain/platform` (próxima, aún no existe) será la base global `platform`, con los datos de Merkaly. `src/domain/platform` nunca importa de `src/domain/tenant`. Detalle en [Business domain boundaries](/tecnico/api/architecture/domains#data-layers).
+Los datos viven en una base PostgreSQL, en dos capas: `src/domain/tenant` tiene lo de cada tienda (cuenta, catálogo, pedidos, finanzas, configuración y demás), en el esquema `tenant`, donde cada fila lleva el `org_id` de su tienda y PostgreSQL no deja que una vea las de otra; `src/domain/platform` tiene los datos de Merkaly, en el esquema `platform`, que comparten todas. `src/domain/platform` nunca importa de `src/domain/tenant`. Detalle en [Business domain boundaries](/tecnico/api/architecture/domains#data-layers).
 
 ## Arquitectura
 
@@ -21,7 +21,7 @@ Los datos viven en dos capas, en la misma instancia de Mongo: `src/domain/tenant
 ## Convenciones
 
 - [Layers and file roles](/tecnico/api/conventions/layers)
-- [Cross-collection access](/tecnico/api/conventions/cross-collection-access)
+- [Cross-table access](/tecnico/api/conventions/cross-collection-access)
 - [Search queries](/tecnico/api/conventions/search-queries)
 - [Money convention: integer cents](/tecnico/api/conventions/money)
 - [Async errors convention](/tecnico/api/conventions/async-errors)
@@ -35,7 +35,7 @@ Las conexiones del api se configuran con una URL cada una. En Railway, las que a
 
 | Variable | Railway | Local |
 | --- | --- | --- |
-| `MONGO_URL` | La cadena completa de Atlas (`mongodb+srv://<user>:<password>@<host>/?retryWrites=true&w=majority`, contraseña codificada). | La misma forma, con una base propia. Nunca la de producción |
+| `POSTGRES_URL` | `${{Postgres.DATABASE_URL}}` con un rol propio del api que no sea superusuario: uno que lo sea se salta el aislamiento entre tiendas. Obligatoria | Una base propia (PostgreSQL 18). Las tablas se crean con `pnpm console postgres schema`. Nunca la de producción |
 | `RABBITMQ_URL` | `${{RabbitMQ.RABBITMQ_PRIVATE_URL}}/production` | El proxy TCP público con `/development` ([vhosts](/plataforma/mensajeria#entornos-un-vhost-por-entorno)) |
 | `PROVIDERS_URL` | `http://${{"providers.merkaly.io".RAILWAY_PRIVATE_DOMAIN}}:${{"providers.merkaly.io".PORT}}` | `http://localhost:6511` |
 | `PAYMENTS_URL` | `http://${{"payments.merkaly.io".RAILWAY_PRIVATE_DOMAIN}}:${{"payments.merkaly.io".PORT}}` | `http://localhost:6510` |
@@ -51,7 +51,7 @@ Los nombres de nuestros servicios llevan puntos: la referencia necesita el nombr
 | `R2_PUBLIC_URL` | Dominio público del bucket, para los enlaces de las imágenes. Sin ella, la subida de imágenes también responde `503` |
 | `STORE_WITHDRAWALS_DISABLED` | Opcional. Con `true`, el cálculo automático del día 1 se apaga; el dashboard lo puede calcular a mano |
 
-La colección `plans` de la base de la plataforma necesita sus dos documentos antes del deploy: ver [Billing](/tecnico/api/architecture/billing).
+La tabla `platform.plans` necesita sus dos filas antes del deploy: ver [Billing](/tecnico/api/architecture/billing).
 
 ## PostHog
 
@@ -61,7 +61,7 @@ El bloque "Lo que pasó en tu tienda" usa `GET /admin/analytics/activity`: perso
 
 El admin lo pide cada 30 segundos mientras la pestaña está visible. Por eso una sola consulta responde por todas las tiendas y cada una recibe solo sus números: así el [límite de PostHog](https://posthog.com/docs/api/queries) (2.400 consultas por hora en el proyecto) no depende de cuántos admins estén abiertos. Lo de personas en línea queda 30 segundos en memoria y el resto, 5 minutos. Ese guardado es de cada proceso: con más de una copia del api, cada una hace sus propias consultas. Responde 503 en los mismos casos.
 
-La primera tarjeta del inicio usa `GET /admin/dashboard/month`: los pedidos del mes por el día en que se pagaron (hora de São Paulo), los del mes anterior completo, los compradores, cuántos de ellos repiten y el valor medio de un pedido. No cuentan los pedidos cancelados, reembolsados por completo ni perdidos en una disputa. Todo sale de la base de la tienda menos la conversión, que divide los compradores entre los visitantes del mes de PostHog: una sola consulta para todas las tiendas, 5 minutos en memoria. La conversión es aproximada, porque la visita y el pago pueden caer en meses distintos. Sale en `null`, y el resto responde igual, cuando PostHog falla o tarda más de 3 segundos, cuando hay menos visitantes que compradores y en los meses que empiezan antes del 17/12/2026, porque las visitas de antes no dicen de qué tienda son. También trae lo ganado cada día (`profit`), contado el día en que llega el último paquete de la venta, y cuántas ventas entregadas quedan fuera por no tener costo todavía (`withoutCost`). Es la misma regla de `GET /admin/dashboard/period`.
+La primera tarjeta del inicio usa `GET /admin/dashboard/month`: los pedidos del mes por el día en que se pagaron (hora de São Paulo), los del mes anterior completo, los compradores, cuántos de ellos repiten y el valor medio de un pedido. No cuentan los pedidos cancelados, reembolsados por completo ni perdidos en una disputa. Todo sale de los datos de la tienda menos la conversión, que divide los compradores entre los visitantes del mes de PostHog: una sola consulta para todas las tiendas, 5 minutos en memoria. La conversión es aproximada, porque la visita y el pago pueden caer en meses distintos. Sale en `null`, y el resto responde igual, cuando PostHog falla o tarda más de 3 segundos, cuando hay menos visitantes que compradores y en los meses que empiezan antes del 17/12/2026, porque las visitas de antes no dicen de qué tienda son. También trae lo ganado cada día (`profit`), contado el día en que llega el último paquete de la venta, y cuántas ventas entregadas quedan fuera por no tener costo todavía (`withoutCost`). Es la misma regla de `GET /admin/dashboard/period`.
 
 Las cinco cajas de "Dónde están tus pedidos" usan `GET /admin/dashboard/pipeline`: cuántos pedidos hay en cada paso y hasta 3 productos distintos de los más recientes. `preparing` junta lo ya pedido al proveedor, esté pagado o no, y `delivered` cuenta solo los que terminaron de llegar este mes.
 

@@ -8,7 +8,7 @@ navigation:
 
 El api guarda todos los registros y aplica las reglas de negocio. Código: [merkaly-io/api.merkaly.io](https://github.com/merkaly-io/api.merkaly.io). Los README de carpeta (`src/domain/tenant/**/README.md`, `src/infrastructure/README.md`) siguen en el repo, junto al código.
 
-Los datos viven en una base PostgreSQL, en dos capas: `src/domain/tenant` tiene lo de cada tienda (cuenta, catálogo, pedidos, finanzas, configuración y demás), donde cada fila lleva el `org_id` de su tienda y PostgreSQL no deja que una vea las de otra; `src/domain/platform` tiene los datos de Merkaly, en el esquema `platform`, que comparten todas. `src/domain/platform` nunca importa de `src/domain/tenant`. Detalle en [Business domain boundaries](/tecnico/api/architecture/domains#data-layers).
+Los datos viven en una base PostgreSQL, en dos capas: `src/domain/tenant` tiene lo de cada tienda (cuenta, catálogo, pedidos, finanzas, configuración y demás), en el esquema `tenant`, donde cada fila lleva el `org_id` de su tienda y PostgreSQL no deja que una vea las de otra; `src/domain/platform` tiene los datos de Merkaly, en el esquema `platform`, que comparten todas. `src/domain/platform` nunca importa de `src/domain/tenant`. Detalle en [Business domain boundaries](/tecnico/api/architecture/domains#data-layers).
 
 ## Arquitectura
 

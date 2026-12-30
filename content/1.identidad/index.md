@@ -58,6 +58,7 @@ El registro, de punta a punta:
 - [Un solo nombre por persona](/identidad/decisiones/un-solo-nombre)
 - [Un CPF rechazado no dice si ya existe](/identidad/decisiones/cpf-sin-confirmar-existencia)
 - [El MCP entra con login individual y elige la tienda en cada consulta](/identidad/decisiones/mcp-login-individual)
+- [Una tienda borrada conserva sus datos](/identidad/decisiones/tienda-borrada-conserva-sus-datos)
 
 ## En el código
 

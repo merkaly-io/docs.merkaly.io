@@ -12,7 +12,7 @@ steps:
     term: payment-charge-paid
   - node: api
     kind: error
-    label: error (Mongo caído)
+    label: error (base de datos caída)
     title: Falla pasajera
     description: 'El handler lanza un error que podría resolverse solo: base de datos, red, proveedor caído o un 5xx.'
   - from: api

@@ -71,7 +71,7 @@ entities:
     summary: CPF y fecha de nacimiento, sin nombre (el nombre es el del usuario). Se editan siempre desde el perfil y pre-llenan el checkout.
   - id: cache
     label: Miembro en caché
-    caption: Mongo, base de la tienda
+    caption: PostgreSQL, tabla de la tienda
     col: 2
     row: 2
     term: team-member

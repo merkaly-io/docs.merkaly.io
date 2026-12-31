@@ -87,7 +87,7 @@ const lifecycleSchema = z.object({
 
 const entityMapSchema = z.object({ // one per domain, the file stem is the domain
   entities: z.array(z.object({
-    caption: z.string().optional(), // where it lives: Auth0, Mongo, the provider
+    caption: z.string().optional(), // where it lives: Auth0, PostgreSQL, the provider
     col: z.number(), // grid position, 0 based
     fields: z.array(z.object({ name: z.string(), note: z.string().optional() })).optional(), // the fields worth knowing
     id: z.string(),

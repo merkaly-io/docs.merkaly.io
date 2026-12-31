@@ -13,7 +13,7 @@ Lo que la tienda vende y cómo lo muestra.
 - Un [producto](/glosario/product) solo nace de una importación del proveedor. Tiene una o más [variantes](/glosario/variant), una por combinación de opciones.
 - El precio vive en la variante: [costo, precio de venta y margen](/glosario/variant-price). Cuando el proveedor cambia el costo, el precio de venta se recalcula con el mismo margen.
 - El catálogo no tiene stock propio: el stock es el del proveedor. Cada variante guarda el [último stock visto](/catalogo/decisiones/ultimo-stock-visto) para no ofrecer lo que ya no hay.
-- El comprador nunca ve el costo, el margen ni los datos del proveedor. La respuesta de la api a la tienda trae el [precio original](/glosario/variant-price) solo de las variantes con descuento del proveedor, que la tienda todavía no muestra.
+- El comprador nunca ve el costo, el margen ni los datos del proveedor. La respuesta de la api a la tienda trae el [precio original](/glosario/variant-price) solo de las variantes con descuento del proveedor. La tarjeta de producto lo muestra tachado, con el porcentaje de descuento, solo si supera el precio de venta de la tienda; el porcentaje es entero y va contra ese precio de venta.
 - La home del store se arma con [páginas de la tienda](/glosario/store-page) que el comerciante edita.
 
 ## Qué edita cada uno

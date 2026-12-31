@@ -56,8 +56,8 @@ steps:
     kind: event
     label: '@HandleEvent'
     title: El api encuentra la tienda
-    term: provider-order-charge-key
-    description: 'Busca la organización y la venta en la cobranza que lleva el pedido (order_<pedido> = aliexpress, con payments) y la compra en esa organización. Un pedido que la búsqueda todavía no ve se reintenta (.retry cada 30 segundos, 10 veces, después .dlq).'
+    term: purchase
+    description: 'Encuentra la organización y la venta por la compra que guarda el pedido. Un pedido que ninguna compra tiene todavía se reintenta (.retry cada 30 segundos, 10 veces, después .dlq).'
   - from: api
     to: providers
     kind: http

@@ -112,7 +112,7 @@ steps:
     kind: reply
     label: requests + orders
     title: providers devuelve los pedidos creados
-    description: 'Una entrada por solicitud, con sus líneas y sus pedidos, en el orden en que se mandaron. Cada ítem queda en su propio pedido, con su estado (AWAITING_PAYMENT) y sus cargos. Cada solicitud trae la cuenta que la creó: el api la guarda en la compra y escribe cada pedido en la cobranza de la venta (order_<pedido> = aliexpress, con payments), porque AliExpress nunca devuelve la referencia. Una venta sin cobranza online no llega a crear pedidos. Si providers renovó el token en la llamada, la conexión nueva vuelve en x-provider-connection y el api la guarda antes que nada.'
+    description: 'Una entrada por solicitud, con sus líneas y sus pedidos, en el orden en que se mandaron. Cada ítem queda en su propio pedido, con su estado (AWAITING_PAYMENT) y sus cargos. Cada solicitud trae la cuenta que la creó: el api la guarda en la compra con los ids de sus pedidos, porque AliExpress nunca devuelve la referencia, y anota cada pedido en la cobranza de la venta (order_<pedido> = aliexpress, con payments). Una venta sin cobranza online no llega a crear pedidos. Si providers renovó el token en la llamada, la conexión nueva vuelve en x-provider-connection y el api la guarda antes que nada.'
     term: supplier-order
   - node: api
     kind: event
@@ -149,7 +149,7 @@ steps:
     kind: http
     label: POST .../purchases/syncs
     title: El api relee la compra
-    description: 'Busca con payments la cobranza que lleva el pedido (order_<pedido> = aliexpress): trae la tienda y la venta. Encuentra la compra en esa tienda por el id del pedido y relee con la cuenta que la creó, por el mismo camino que el botón Sincronizar del admin. Si la búsqueda todavía no ve el pedido (Stripe tarda en indexar), se reintenta cada 30 segundos hasta 10 veces y después va a la .dlq.'
+    description: 'Encuentra la tienda y la venta por la compra que guarda el pedido y relee con la cuenta que la creó, por el mismo camino que el botón Sincronizar del admin. Si ninguna compra lo tiene todavía (la compra no terminó de guardarse), se reintenta cada 30 segundos hasta 10 veces y después va a la .dlq.'
   - from: providers
     to: aliexpress
     kind: http

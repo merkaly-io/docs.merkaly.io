@@ -5,5 +5,5 @@ summary: El dispositivo ya no recibe avisos push (404 o 410 de su servicio de pu
 owner: signals
 relations:
   - merkaly-signals-devices
-  - sale-push-notice
+  - team-notification
 source: docs.merkaly.io/tecnico/signals/push-channel

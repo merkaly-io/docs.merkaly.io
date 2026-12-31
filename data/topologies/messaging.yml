@@ -183,7 +183,7 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
       - exchange: merkaly.signals
         keys: [whatsapp.send]
         publishers: [api]
-        origin: venta pagada, al comerciante
+        origin: notificaciones del equipo, a cada miembro
   - name: merkaly.signals-push
     consumer: signals
     retry: true
@@ -192,7 +192,7 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
       - exchange: merkaly.signals
         keys: [push.send]
         publishers: [api]
-        origin: venta pagada, a los dispositivos del equipo
+        origin: notificaciones del equipo, a cada dispositivo
   - name: merkaly.signals-devices
     consumer: api
     retry: true
@@ -239,13 +239,13 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
     hops:
       - { publisher: api, exchange: merkaly.signals, queue: merkaly.signals-emails, message: email.send }
   - id: whatsapp
-    title: Aviso de venta al comerciante
-    summary: Con la venta pagada, el api le ordena a signals enviar el WhatsApp.
+    title: Notificación por WhatsApp
+    summary: Con la venta pagada, el api le ordena a signals un WhatsApp por cada miembro que lo quiere.
     hops:
       - { publisher: api, exchange: merkaly.signals, queue: merkaly.signals-whatsapp, message: whatsapp.send }
   - id: push
-    title: Aviso push de venta
-    summary: Con la venta pagada, el api le ordena a signals un aviso por dispositivo. Si un dispositivo ya no existe, signals le avisa al api y se borra.
+    title: Notificación push
+    summary: Cuando una venta se paga, se cancela o reembolsa, o se entrega, y cuando se envía un retiro, el api le ordena a signals un aviso por dispositivo. Si un dispositivo ya no existe, signals le avisa al api y se borra.
     hops:
       - { publisher: api, exchange: merkaly.signals, queue: merkaly.signals-push, message: push.send }
       - { publisher: signals, exchange: merkaly.signals, queue: merkaly.signals-devices, message: push.device.expired }

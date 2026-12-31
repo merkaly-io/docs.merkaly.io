@@ -10,4 +10,4 @@ El panel de la tienda. Código: [merkaly-io/admin.merkaly.io](https://github.com
 
 - [Layout shell architecture](/tecnico/admin/layout-shell)
 - [Color variants](/tecnico/admin/color-variants)
-- [Push notices of paid sales](/tecnico/admin/push-notices)
+- [Notifications of the team](/tecnico/admin/push-notices)

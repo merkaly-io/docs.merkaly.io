@@ -32,14 +32,14 @@ steps:
     kind: command
     label: settings.provider.product.refresh
     title: O el api lo pide solo cada cierto tiempo
-    description: 'Tienda por tienda, hasta 50 productos: publicados con más de 6 horas sin pedirse, o 24 horas si no están publicados o están UNAVAILABLE. Van por su propia cola, merkaly.api-refresh, de a uno. Si el broker no responde, espera a la vuelta siguiente.'
+    description: 'Cada producto del proveedor una sola vez, aunque lo tengan varias tiendas, y el resultado se aplica en todas. Hasta 200 por vuelta entre todas las tiendas: publicados con más de 6 horas sin pedirse, o 24 horas si no están publicados o están UNAVAILABLE. Van por su propia cola, merkaly.api-refresh, de a uno. Si el broker no responde, los que faltan esperan a la vuelta siguiente.'
     term: settings-provider-product-refresh
   - from: api
     to: providers
     kind: http
     label: GET /providers/aliexpress/products/:product
     title: El api pide el producto a providers
-    description: Con las variantes ya importadas, que conservan su origen sin volver a comprobarlo.
+    description: 'Con las variantes ya importadas, que conservan su origen sin volver a comprobarlo. En la sincronización periódica, una lectura por cada grupo de tiendas del mismo mercado y con las mismas variantes importadas.'
   - from: providers
     to: aliexpress
     kind: http
@@ -55,7 +55,7 @@ steps:
     kind: command
     label: solo lo del proveedor
     title: Actualiza lo que es del proveedor
-    description: Costo (y el precio de venta con el mismo margen), stock, opciones, origen, imagen, atributos y datos del proveedor. Nunca toca nombre, descripción, activo, póster ni margen.
+    description: 'Costo (y el precio de venta con el mismo margen), stock, opciones, origen, imagen, atributos y datos del proveedor. Nunca toca nombre, descripción, activo, póster ni margen. Si el producto se sincronizó o se marcó UNAVAILABLE después de esta lectura, conserva lo más nuevo.'
     term: variant-price
   - from: api
     to: providers

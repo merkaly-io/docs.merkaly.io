@@ -1,0 +1,8 @@
+name: notificación del equipo
+type: concept
+domain: pedidos
+summary: 'El aviso que recibe un miembro de la tienda, por push o por WhatsApp, cuando una venta se paga, se cancela o reembolsa, o se entrega, y cuando Merkaly le envía un retiro. Al tocarlo se abre esa página en el admin.'
+owner: api
+relations: [sale, withdrawal, push-send, whatsapp-send, push-device-expired, paid-sale-notice]
+details: 'Cada miembro elige los avisos una vez por tienda, para los dos canales. Todos vienen activados. El push llega a los dispositivos con permiso y el WhatsApp al número del miembro. No lleva datos del comprador ni del proveedor. Ver la decisión Notificaciones del equipo.'
+source: api.merkaly.io src/domain/tenant/account/flows/notification.send.flow.ts

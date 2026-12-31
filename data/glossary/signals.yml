@@ -1,8 +1,9 @@
 name: signals
 type: service
 domain: plataforma
-summary: Envía notificaciones. Email y WhatsApp, con una cola por canal.
+summary: Envía notificaciones. Email, WhatsApp y push, con una cola por canal.
 relations:
   - merkaly-signals
   - email-send
   - whatsapp-send
+  - push-send

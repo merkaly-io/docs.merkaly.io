@@ -1,8 +1,8 @@
 name: aviso de venta
 type: concept
 domain: pedidos
-summary: 'El WhatsApp que recibe el comerciante cuando una venta queda pagada, con el nombre de la tienda, su ganancia y un botón a esa venta en el admin. Uno por venta.'
+summary: 'La notificación del equipo de una venta pagada, con el nombre de la tienda, su ganancia y un enlace a esa venta en el admin. Una por venta y miembro en cada canal.'
 owner: api
-relations: [sale, whatsapp-send, organization-settings]
-details: 'El comerciante carga su número en los ajustes del admin; viene activado y lo puede desactivar. No lleva datos del comprador. Solo avisan las ventas del checkout con el pago confirmado en la última hora. Ver la decisión Aviso de venta por WhatsApp al comerciante.'
-source: api.merkaly.io src/domain/tenant/order/flows/sale.paid.notice.flow.ts
+relations: [sale, team-notification, whatsapp-send, push-send]
+details: 'Es la única que hoy también sale por WhatsApp. No lleva datos del comprador. Solo avisan las ventas del checkout con el pago confirmado en la última hora. Ver la decisión Notificaciones del equipo.'
+source: api.merkaly.io src/domain/tenant/order/flows/sale.notice.flow.ts

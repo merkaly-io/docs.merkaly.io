@@ -1,0 +1,8 @@
+name: merkaly.signals-devices
+type: queue
+domain: plataforma
+summary: Cola del api con los dispositivos que ya no reciben avisos push.
+owner: api
+relations:
+  - merkaly-signals
+  - push-device-expired

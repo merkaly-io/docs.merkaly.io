@@ -1,11 +1,15 @@
 name: merkaly.signals
 type: exchange
 domain: plataforma
-summary: Exchange de signals. Recibe los comandos de notificación.
+summary: Exchange de signals. Recibe los comandos de notificación y publica los dispositivos vencidos.
 owner: signals
 relations:
   - merkaly-signals-emails
   - merkaly-signals-whatsapp
+  - merkaly-signals-push
+  - merkaly-signals-devices
   - email-send
   - whatsapp-send
+  - push-send
+  - push-device-expired
 source: docs.merkaly.io/tecnico/nest/events

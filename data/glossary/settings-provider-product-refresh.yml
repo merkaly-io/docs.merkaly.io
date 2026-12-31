@@ -1,12 +1,12 @@
 name: settings.provider.product.refresh
 type: command
 domain: catalogo
-summary: Pide releer en el proveedor un producto importado que lleva tiempo sin pedirse. El api se lo manda a sí mismo en la sincronización periódica.
+summary: Pide releer un producto del proveedor que lleva tiempo sin pedirse y actualizarlo en todas las tiendas que lo importaron. El api se lo manda a sí mismo en la sincronización periódica.
 owner: api
 relations:
   - merkaly-api-refresh
   - settings-provider-product-sync
   - product-supplier-state
   - variant-price
-details: 'Hace el mismo trabajo que settings.provider.product.sync, por otra cola. Un producto publicado se vuelve a pedir después de 6 horas; uno sin publicar o UNAVAILABLE, después de 24. Hasta 50 productos por tienda en cada vuelta, y la vuelta siguiente empieza 10 minutos después de terminar la anterior.'
+details: 'Lleva el id del producto en el proveedor y ninguna organización: quien lo lee busca qué tiendas lo tienen en ese momento y aplica en cada una las mismas reglas que settings.provider.product.sync. Las tiendas de otro mercado o con otras variantes importadas tienen su propia lectura. Un producto publicado se vuelve a pedir después de 6 horas; uno sin publicar o UNAVAILABLE, después de 24. Hasta 200 productos por vuelta entre todas las tiendas, y la vuelta siguiente empieza 10 minutos después de terminar la anterior. Repetir el mensaje no hace daño.'
 source: api.merkaly.io src/domain/tenant/settings/types/provider.events.ts

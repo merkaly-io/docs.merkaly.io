@@ -1,7 +1,7 @@
 name: merkaly.api-refresh
 type: queue
 domain: catalogo
-summary: 'Cola del api para la sincronización periódica: un comando por cada producto que lleva tiempo sin pedirse al proveedor.'
+summary: 'Cola del api para la sincronización periódica: un comando por cada producto del proveedor que lleva tiempo sin pedirse, aunque lo tengan varias tiendas.'
 owner: api
 relations:
   - merkaly-api

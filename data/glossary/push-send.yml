@@ -1,0 +1,9 @@
+name: push.send
+type: command
+domain: plataforma
+summary: Pide mostrar un aviso push en un dispositivo. Un comando por dispositivo; lo consume signals y lo publica el api para avisar de una venta pagada.
+owner: signals
+relations:
+  - merkaly-signals-push
+  - sale-push-notice
+source: docs.merkaly.io/tecnico/signals/push-channel

@@ -184,6 +184,24 @@ queues: # drawn top to bottom in this order; named by the owner (its exchange) a
         keys: [whatsapp.send]
         publishers: [api]
         origin: venta pagada, al comerciante
+  - name: merkaly.signals-push
+    consumer: signals
+    retry: true
+    term: merkaly-signals-push
+    bindings:
+      - exchange: merkaly.signals
+        keys: [push.send]
+        publishers: [api]
+        origin: venta pagada, a los dispositivos del equipo
+  - name: merkaly.signals-subscriptions
+    consumer: api
+    retry: true
+    term: merkaly-signals-subscriptions
+    bindings:
+      - exchange: merkaly.signals
+        keys: [push.subscription.expired]
+        publishers: [signals]
+        origin: el dispositivo ya no recibe avisos
 journeys: # each hop is one message: who publishes it, in which exchange and the queue that receives it
   - id: cobro
     title: Un comprador paga
@@ -225,3 +243,9 @@ journeys: # each hop is one message: who publishes it, in which exchange and the
     summary: Con la venta pagada, el api le ordena a signals enviar el WhatsApp.
     hops:
       - { publisher: api, exchange: merkaly.signals, queue: merkaly.signals-whatsapp, message: whatsapp.send }
+  - id: push
+    title: Aviso push de venta
+    summary: Con la venta pagada, el api le ordena a signals un aviso por dispositivo. Si un dispositivo ya no existe, signals le avisa al api y se borra.
+    hops:
+      - { publisher: api, exchange: merkaly.signals, queue: merkaly.signals-push, message: push.send }
+      - { publisher: signals, exchange: merkaly.signals, queue: merkaly.signals-subscriptions, message: push.subscription.expired }

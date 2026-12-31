@@ -1,0 +1,9 @@
+name: push.subscription.expired
+type: event
+domain: plataforma
+summary: El dispositivo ya no recibe avisos push (404 o 410 de su servicio de push). El api borra ese dispositivo.
+owner: signals
+relations:
+  - merkaly-signals-subscriptions
+  - sale-push-notice
+source: docs.merkaly.io/tecnico/signals/push-channel

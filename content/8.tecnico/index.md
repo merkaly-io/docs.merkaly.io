@@ -20,12 +20,12 @@ Cada repositorio conserva solo sus README de carpeta, junto al código que expli
 | [auth](/tecnico/auth) | Configuración del tenant de Auth0 y checklists de tenant y app nuevos. |
 | [payments](/tecnico/payments) | Contrato entre api, webhooks y payments: rutas HTTP del api a payments y eventos por RabbitMQ. |
 | [providers](/tecnico/providers) | Contrato entre api, webhooks y providers: rutas HTTP del api a providers, estados normalizados de la compra, eventos y errores. |
-| [admin](/tecnico/admin) | El layout del admin y cómo se relacionan las páginas con él. |
+| [admin](/tecnico/admin) | El layout del admin, cómo se relacionan las páginas con él y los avisos push. |
 | [dashboard](/tecnico/dashboard) | La convención de páginas del dashboard (la misma del admin). |
 | [nest](/tecnico/nest) | Mensajería entre servicios con `@merkaly-io/nest`. |
 | [nuxt](/tecnico/nuxt) | El módulo Nuxt de las apps: cabeceras de seguridad, proxys `/api` y `/phog` y la sesión de Auth0. |
 | [www](/tecnico/www) | Convenciones de la landing (tema, locales, componentes) y el flujo técnico de la creación de tienda. |
-| [signals](/tecnico/signals) | Los comandos `email.send` y `whatsapp.send`, sus colas y fallos, y el setup del servicio. |
+| [signals](/tecnico/signals) | Los comandos `email.send`, `whatsapp.send` y `push.send`, sus colas y fallos, y el setup del servicio. |
 | [webhooks](/tecnico/webhooks) | El gateway de proveedores: flujo, ruteo, logs y el contrato de AliExpress, Auth0 y Stripe. |
 | [mcp](/tecnico/mcp) | El servidor MCP: tools para un LLM sobre el api, con OAuth de Auth0 y el token del usuario. |
 

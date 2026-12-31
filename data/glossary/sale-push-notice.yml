@@ -1,0 +1,8 @@
+name: aviso push de venta
+type: concept
+domain: pedidos
+summary: 'El aviso que aparece en los dispositivos de los miembros de la tienda cuando una venta queda pagada, con el nombre de la tienda y su ganancia. Al tocarlo se abre esa venta en el admin.'
+owner: api
+relations: [sale, push-send, push-subscription-expired, paid-sale-notice]
+details: 'Cada miembro lo activa en cada dispositivo desde los ajustes del admin. No lleva datos del comprador. Es independiente del aviso por WhatsApp. Ver la decisión Aviso push de venta en los dispositivos del equipo.'
+source: api.merkaly.io src/domain/tenant/order/flows/sale.push.notice.flow.ts

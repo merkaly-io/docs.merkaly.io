@@ -7,9 +7,9 @@ relations:
   - merkaly-signals-emails
   - merkaly-signals-whatsapp
   - merkaly-signals-push
-  - merkaly-signals-subscriptions
+  - merkaly-signals-devices
   - email-send
   - whatsapp-send
   - push-send
-  - push-subscription-expired
+  - push-device-expired
 source: docs.merkaly.io/tecnico/nest/events

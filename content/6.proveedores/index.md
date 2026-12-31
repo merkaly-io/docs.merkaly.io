@@ -25,7 +25,7 @@ De dónde salen los productos y a quién se le compra cada venta.
 | Sincronizar | En cola y en segundo plano: cuando un comprador agrega el producto al carrito, cuando el comerciante lo pide y [cada cierto tiempo](/proveedores/decisiones/sincronizacion-en-cola#sincronización-periódica) |
 | Cotizar | Costo, stock y flete por línea; el impuesto de importación sale de las reglas del proveedor |
 | Comprar | Una solicitud sin pagar por grupo de envío de la compra (tienda, servicio y origen; Choice junto), con una cuenta activa del pool; Merkaly la paga en esa cuenta |
-| Seguir | Avisos de pedido (mensaje 53), que encuentran la tienda por la [clave del pedido en la cobranza](/glosario/provider-order-charge-key) de la venta, más la relectura del pedido y del tracking con la cuenta que lo creó |
+| Seguir | Avisos de pedido (mensaje 53), que encuentran la tienda por la [compra](/glosario/purchase) que guarda el pedido, más la relectura del pedido y del tracking con la cuenta que lo creó |
 | Cancelar | AliExpress no lo permite por api: el pedido queda sin pagar y se cierra solo |
 
 ## Lo que AliExpress no dice
@@ -71,7 +71,7 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 
 - [El proveedor no es una integración](/proveedores/decisiones/proveedor-no-es-integracion)
 - [Pool de cuentas de AliExpress](/proveedores/decisiones/pool-de-cuentas)
-- [Pedido del proveedor por la cobranza](/proveedores/decisiones/pedido-por-la-cobranza)
+- [Pedido del proveedor por la compra](/proveedores/decisiones/pedido-por-la-compra)
 - [Control de costo antes de pagar al proveedor](/proveedores/decisiones/control-de-costo-antes-de-pagar)
 - [Servicio de proveedores separado y sin estado](/proveedores/decisiones/servicio-de-proveedores)
 - [Las fotos del proveedor se copian a nuestro almacenamiento](/proveedores/decisiones/copia-de-fotos)

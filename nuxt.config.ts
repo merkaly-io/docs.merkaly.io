@@ -83,7 +83,9 @@ export default defineNuxtConfig({
     '/glosario/charge-reference': { redirect: { statusCode: 301, to: '/tecnico/payments/contract' } }, // the api idempotencyKey
     '/glosario/payment-account-session-create': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } }, // no store account registration
     '/glosario/payment-account-verification-create': { redirect: { statusCode: 301, to: '/pagos/decisiones/merkaly-cobra-y-paga-cada-mes' } },
-    '/glosario/provider-order-index': { redirect: { statusCode: 301, to: '/glosario/provider-order-charge-key' } }, // provider orders found through the sale charge
+    '/glosario/provider-order-index': { redirect: { statusCode: 301, to: '/proveedores/decisiones/pedido-por-la-compra' } }, // provider orders found by their purchase
+    '/glosario/provider-order-charge-key': { redirect: { statusCode: 301, to: '/proveedores/decisiones/pedido-por-la-compra' } },
+    '/proveedores/decisiones/pedido-por-la-cobranza': { redirect: { statusCode: 301, to: '/proveedores/decisiones/pedido-por-la-compra' } },
     '/flujos/importar-pedido-externo': { redirect: { statusCode: 301, to: '/pedidos/decisiones/sin-ventas-importadas' } },
     '/flujos/comprador-paga-tarifa-servicio': { redirect: { statusCode: 301, to: '/flujos/comprador-paga-fee' } }, // no service fee, meter nor plan invoice (2026-12-23)
     '/flujos/elegir-plan-variable': { redirect: { statusCode: 301, to: '/tienda/planes' } },

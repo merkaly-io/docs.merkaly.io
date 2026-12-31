@@ -1,8 +1,0 @@
-name: clave del pedido en la cobranza
-type: concept
-domain: proveedores
-summary: 'La clave order_<id del pedido> = aliexpress que el api escribe en la cobranza de la venta (Stripe) por cada pedido del proveedor. Un aviso del proveedor encuentra la tienda y la venta por la compra que guarda el pedido.'
-owner: api
-relations: [account-pool, supplier-order, purchase, provider-order-status-changed, sale]
-details: 'El api la escribe con payments (PATCH /charges/:charge/metadata, se fusiona con la metadata que ya tiene) apenas providers responde la compra, también para los pedidos ya creados de una falla parcial. Una clave por pedido porque una venta puede tener varios; el sellerId no va a Stripe, vive en la compra. El api no la vuelve a leer, pero si no la puede escribir la compra queda FAILED. Hasta 42 pedidos por venta (50 claves de Stripe menos las 8 de la cobranza). Ver la decisión "Pedido del proveedor por la cobranza".'
-source: api.merkaly.io src/domain/tenant/order/services/provider.order.charge.service.ts

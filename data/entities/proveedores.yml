@@ -59,7 +59,7 @@ entities:
     col: 3
     row: 0
     term: provider-order-charge-key
-    summary: order_<pedido> = aliexpress en la cobranza de la venta. Es informativo: los avisos encuentran la tienda por la compra.
+    summary: order_<pedido> = aliexpress en la cobranza de la venta. Nadie lo vuelve a leer: los avisos encuentran la tienda por la compra.
 relations:
   - { from: organization, to: supplier, label: compra en, many: true }
   - { from: supplier, to: account, label: compra con, many: true }

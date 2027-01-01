@@ -1,6 +1,6 @@
 title: Preparar la tienda para vender
 domain: tienda
-summary: El comerciante da sus datos básicos y su clave Pix, le pone nombre y dirección a la tienda y publica un producto. No hay documentos ni verificación. La tienda está lista cuando tiene productos activos y puede cotizar.
+summary: El comerciante da sus datos básicos y su clave Pix, le pone nombre y dirección a la tienda y publica un producto. No hay documentos ni verificación. La tienda está lista cuando tiene productos a la venta y puede cotizar.
 order: 1
 map: store
 steps:
@@ -32,7 +32,7 @@ steps:
     kind: event
     label: readiness
     title: El api calcula si está lista
-    description: 'Con datos guardados, sin llamar a nadie: productos activos y alguna cuenta del pool de Merkaly que pueda cotizar.'
+    description: 'Con datos guardados, sin llamar a nadie: productos a la venta y alguna cuenta del pool de Merkaly que pueda cotizar.'
     term: store-readiness
   - from: api
     to: admin

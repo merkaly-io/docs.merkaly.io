@@ -35,7 +35,7 @@ Las conexiones del api se configuran con una URL cada una. En Railway, las que a
 
 | Variable | Railway | Local |
 | --- | --- | --- |
-| `POSTGRES_URL` | `${{Postgres.DATABASE_URL}}` con un rol propio del api que no sea superusuario: uno que lo sea se salta el aislamiento entre tiendas. Obligatoria | Una base propia (PostgreSQL 18). Las tablas se crean con `pnpm console postgres schema`. Nunca la de producción |
+| `POSTGRES_URL` | `${{Postgres.DATABASE_URL}}` con un rol propio del api que no sea superusuario: uno que lo sea se salta el aislamiento entre tiendas. Obligatoria | Una base propia (PostgreSQL 18). Las tablas se crean y se actualizan con `pnpm console postgres migrate`, que corre las mismas migraciones que el deploy. Nunca la de producción |
 | `RABBITMQ_URL` | `${{RabbitMQ.RABBITMQ_PRIVATE_URL}}/production` | El proxy TCP público con `/development` ([vhosts](/plataforma/mensajeria#entornos-un-vhost-por-entorno)) |
 | `PROVIDERS_URL` | `http://${{"providers.merkaly.io".RAILWAY_PRIVATE_DOMAIN}}:${{"providers.merkaly.io".PORT}}` | `http://localhost:6511` |
 | `PAYMENTS_URL` | `http://${{"payments.merkaly.io".RAILWAY_PRIVATE_DOMAIN}}:${{"payments.merkaly.io".PORT}}` | `http://localhost:6510` |

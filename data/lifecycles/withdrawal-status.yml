@@ -8,13 +8,12 @@ flags:
     label: con comprobante
     description: 'SENT o CONFIRMED con un total mayor que 0: el equipo puede adjuntar el comprobante del Pix (PDF, PNG, JPEG o WebP, hasta 5 MB) y el comerciante lo abre en el admin.'
 states:
-  - { id: READY, col: 0, row: 1, initial: true, summary: 'Listo: calculado el día 1, con su copia fija de ventas y deudas. Falta hacer el Pix.' }
+  - { id: READY, col: 0, row: 1, initial: true, summary: 'Listo: calculado el día 1, con su copia fija de ventas y deudas. Falta hacer el Pix. Si el banco lo rechaza antes de salir, sigue en este estado.' }
   - { id: SENT, col: 1, row: 0, flags: [receipt], summary: 'Enviado: el Pix salió. Guarda la clave Pix a la que se mandó y la referencia, si la hay.' }
   - { id: CONFIRMED, col: 2, row: 0, flags: [receipt], summary: 'Confirmado: el comerciante lo recibió. Final. Un pago de total 0 nace acá.' }
-  - { id: NOT_SENT, col: 1, row: 2, summary: 'No enviado: el Pix no salió o volvió, con su motivo. Conserva las mismas ventas y se vuelve a mandar tal cual.' }
+  - { id: NOT_SENT, col: 1, row: 2, summary: 'Pix fallido: se marcó enviado, pero falló o volvió, con su motivo. Conserva las mismas ventas y se vuelve a mandar tal cual.' }
 transitions:
   - { from: READY, to: SENT, by: Merkaly, trigger: 'El equipo hace el Pix y lo marca enviado' }
-  - { from: READY, to: NOT_SENT, by: Merkaly, trigger: 'El Pix no se pudo hacer (por ejemplo, la clave no existe)' }
   - { from: SENT, to: CONFIRMED, by: Merkaly, trigger: 'El Pix llegó' }
-  - { from: SENT, to: NOT_SENT, by: Merkaly, trigger: 'El Pix volvió' }
+  - { from: SENT, to: NOT_SENT, by: Merkaly, trigger: 'El Pix falló o volvió' }
   - { from: NOT_SENT, to: SENT, by: Merkaly, trigger: 'Se vuelve a mandar, a la clave Pix de ese momento. Borra el motivo y el comprobante anteriores' }

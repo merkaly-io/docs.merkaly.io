@@ -6,5 +6,5 @@ owner: api
 relations:
   - variant-price
   - settings-provider-product-sync
-details: 'Hay un carrito por comprador y tienda. Nunca guarda precios: cada lectura trae el precio de venta actual de la variante. Los invitados solo tienen el del navegador. El checkout no lee el carrito guardado: recibe las líneas desde la tienda y siempre vuelve a cotizar.'
+details: 'Hay un carrito por comprador y tienda. Nunca guarda precios: cada lectura trae el precio de venta actual de la variante. Los invitados solo tienen el del navegador. El checkout no lee el carrito guardado: recibe las líneas desde la tienda y las vuelve a cotizar: con lo guardado en el producto cuando sirve, y siempre con el proveedor al confirmar.'
 source: api.merkaly.io src/domain/tenant/account/entities/cart.entity.ts

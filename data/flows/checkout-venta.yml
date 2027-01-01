@@ -19,8 +19,8 @@ steps:
     to: providers
     kind: http
     label: POST /providers/aliexpress/quotes
-    title: El api recotiza con el proveedor
-    description: Le pide a providers el costo, el stock y todas las opciones de flete de cada línea, en la moneda del mercado de la tienda.
+    title: El api cotiza con lo guardado o con el proveedor
+    description: Si el producto tiene guardados sus envíos de las últimas 24 horas y alcanza el stock, el api cotiza la línea con eso y no llama a nadie. Si no, le pide a providers el costo, el stock y todas las opciones de flete de cada línea, en la moneda del mercado de la tienda.
   - from: providers
     to: aliexpress
     kind: http
@@ -71,9 +71,9 @@ steps:
     description: 'El método de pago se elige dentro del checkout, solo entre los que la tienda ofrece. Con tarjeta, los datos se cargan ahí mismo. El pedido lleva la llave de idempotencia del checkout (idempotencyKey, una por cada vez que el comprador lo abre), el total que vio, el método y las opciones de envío elegidas. Si esa llave ya creó una venta del comprador (un reintento tras un corte o un 504), el api responde esa venta con su cobro vigente y no crea otra ni recotiza. Si la llave ya creó una venta pero el comprador ahora confirma otros datos, responde 409 CHECKOUT_ALREADY_PLACED con el número de esa venta, sin crear ni cobrar nada, y el store lo lleva a ella. Si la llave es nueva, recotiza: los montos del cliente nunca se usan. Si la tienda no puede vender (sin ninguna cuenta del pool de Merkaly que pueda cotizar), 503 STORE_NOT_SELLING antes de escribir nada. Un método que la tienda no ofrece, o un boleto sin la dirección completa, responde 422 y no crea nada.'
   - node: api
     kind: error
-    label: '409 si la opción ya no existe'
+    label: '409 si la opción ya no existe y el total cambió'
     title: ¿Sigue la opción de envío?
-    description: Si el proveedor ya no ofrece una opción elegida, no crea nada y responde CHECKOUT_SHIPPING_OPTION_UNAVAILABLE. El store vuelve al paso de entrega y el comprador elige de nuevo.
+    description: Si el proveedor ya no ofrece una opción elegida y el total es otro, no crea nada y responde CHECKOUT_SHIPPING_OPTION_UNAVAILABLE. El store vuelve al paso de entrega y el comprador elige de nuevo. Con el mismo total, sigue con la opción que marca la cotización nueva.
     term: shipping-option
   - node: api
     kind: error

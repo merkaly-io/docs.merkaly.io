@@ -34,7 +34,7 @@ steps:
     kind: http
     label: ds.product.get + flete
     title: providers lee el producto y comprueba la entrega
-    description: Consulta el flete una vez por país de origen (no por variante) para saber cuáles entregan en el país del mercado, y solo los orígenes que hacen falta. Si AliExpress no responde por su límite de consultas, reintenta.
+    description: Consulta el flete una vez por país de origen (no por variante) para saber cuáles entregan en el país del mercado, y solo los orígenes que hacen falta. Esos fletes también quedan guardados en el producto. Si AliExpress no responde por su límite de consultas, reintenta.
   - from: providers
     to: api
     kind: reply

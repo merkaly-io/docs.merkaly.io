@@ -15,7 +15,7 @@ steps:
     kind: http
     label: POST /providers/aliexpress/quotes
     title: El api pide la cotización a providers
-    description: Manda las líneas, el mercado de la tienda y el destino, con los tokens de la cuenta que eligió.
+    description: 'Solo por las líneas que no puede cotizar con lo guardado en el producto; al comprar, por todas. Manda las líneas, el mercado de la tienda y el destino, con los tokens de la cuenta que eligió.'
   - from: providers
     to: aliexpress
     kind: http

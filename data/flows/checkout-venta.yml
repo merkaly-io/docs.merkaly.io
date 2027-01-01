@@ -19,8 +19,8 @@ steps:
     to: providers
     kind: http
     label: POST /providers/aliexpress/quotes
-    title: El api recotiza con el proveedor
-    description: Le pide a providers el costo, el stock y todas las opciones de flete de cada línea, en la moneda del mercado de la tienda.
+    title: El api cotiza con lo guardado o con el proveedor
+    description: Si el producto tiene guardados sus envíos de las últimas 24 horas y alcanza el stock, el api cotiza la línea con eso y no llama a nadie. Si no, le pide a providers el costo, el stock y todas las opciones de flete de cada línea, en la moneda del mercado de la tienda.
   - from: providers
     to: aliexpress
     kind: http

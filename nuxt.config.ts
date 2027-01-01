@@ -12,7 +12,7 @@ export default defineNuxtConfig({
 
   modules: ['@nuxt/eslint', '@vueuse/nuxt'],
 
-  compatibilityDate: 'latest',
+  compatibilityDate: '2026-11-29',
 
   devServer: {
     port: Number(process.env.PORT || 6505),

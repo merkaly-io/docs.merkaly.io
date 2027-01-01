@@ -44,6 +44,8 @@ entities:
         note: id de la variante en el proveedor y desde dónde se envía
       - name: stock
         note: unidades vistas por última vez en el proveedor
+      - name: paused
+        note: si el precio está por debajo del costo; el store no la ofrece
   - id: asset
     label: Imagen o video
     caption: asset

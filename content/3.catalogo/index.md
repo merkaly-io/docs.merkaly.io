@@ -38,7 +38,7 @@ Es la que la tienda muestra primero: su precio es el del card del producto y su 
 | --- | --- |
 | Al importar | la variante más barata con stock (si ninguna tiene, la más barata; en empate, la primera del proveedor) |
 | Cambiarla | el comerciante la marca en la tabla de variantes, en Configurar o en la edición del producto |
-| Variante apagada | no puede ser la principal; si se apaga, pasa a la primera que sigue a la venta |
+| Variante apagada o [pausada](#precio-por-debajo-del-costo) | no puede ser la principal mientras haya otra a la venta: pasa a la más antigua que sí lo está, con las fotos del producto. No vuelve sola a la anterior |
 
 ## Precio
 
@@ -51,6 +51,18 @@ Es la que la tienda muestra primero: su precio es el del card del producto y su 
 | Precio de venta | costo de la variante más su margen, redondeado, en centavos |
 | Costo nuevo del proveedor | recalcula el precio de venta con el margen de la variante (un precio propio puede dejar de ser redondo), o al costo si sigue sin definir (sincronización, cotización y checkout). No es un estado del producto: se aplica y listo |
 | Ventas ya hechas | guardan su precio; un cambio del catálogo no las toca |
+
+### Precio por debajo del costo
+
+El precio siempre se guarda. Mientras sea menor que el costo del proveedor, la variante queda pausada: la tienda no la vende.
+
+| Pieza | Regla |
+| --- | --- |
+| Precio igual al costo | se vende |
+| Volver a la venta | sola, en cuanto el precio cubre el costo. El interruptor "a la venta" del comerciante no cambia |
+| Todas las variantes a la venta están pausadas | la tienda no muestra el producto: ni en listas y búsquedas, ni en su página, el carrito o los favoritos |
+| En el admin | la variante lleva la marca "Pausada" en la tabla de precios |
+| En el checkout | la cotización vuelve a comparar el precio con el costo del proveedor y rechaza la línea que se vendería por debajo |
 
 ## Páginas de la tienda
 

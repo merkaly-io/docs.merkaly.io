@@ -48,7 +48,7 @@ steps:
     kind: command
     label: precio al día
     title: Actualiza el precio de la variante
-    description: Si el costo del proveedor cambió, recalcula el precio de venta con el margen de la variante. Si el stock cambió, guarda el nuevo.
+    description: Si el costo del proveedor cambió, recalcula el precio de venta con el margen de la variante. Si el stock cambió, guarda el nuevo. Si el precio queda por debajo del costo, la línea no está disponible y el comprador no puede confirmar con ella.
     term: quoted-total
   - from: api
     to: store

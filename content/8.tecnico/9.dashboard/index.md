@@ -10,3 +10,4 @@ La consola interna del equipo de Merkaly. Código: [merkaly-io/dashboard.merkaly
 
 - [Pages](/tecnico/dashboard/pages)
 - [Finance](/tecnico/dashboard/finance)
+- [Push notices](/tecnico/dashboard/push-notices)

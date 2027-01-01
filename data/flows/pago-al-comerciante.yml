@@ -51,7 +51,7 @@ steps:
     kind: event
     label: SENT
     title: El equipo de Merkaly hace el Pix
-    description: 'A mano, a la clave Pix del comerciante, y lo marca enviado. Se paga aunque el proveedor de pagos no haya depositado todavía las tarjetas. Si el Pix no sale o vuelve, queda como no enviado (NOT_SENT), con su motivo, y se manda otra vez con las mismas ventas.'
+    description: 'A mano, a la clave Pix del comerciante, y lo marca enviado. Se paga aunque el proveedor de pagos no haya depositado todavía las tarjetas. Si después falla o vuelve, queda como Pix fallido (NOT_SENT), con su motivo, y se manda otra vez con las mismas ventas.'
     term: withdrawal
   - node: api
     kind: event

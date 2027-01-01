@@ -10,7 +10,7 @@ navigation:
 
 La [organización](/glosario/organization) vista como tienda.
 
-- Cada tienda tiene su propia base de datos y su [configuración](/glosario/organization-settings): perfil, marca, contacto, mercado y numeración.
+- Cada tienda tiene su propia base de datos y su [configuración](/glosario/organization-settings): perfil, marca, contacto y mercado.
 - El comerciante elige su [apariencia](/glosario/store-appearance) desde el admin: color secundario, encabezado, productos, categorías e idioma inicial.
 - Se ve en `<nombre>.merkaly.store` (o un dominio propio). El host dice qué tienda es; nunca el cliente.
 - Vende en un solo [mercado](/glosario/market) (hoy Brasil, BRL, pt).

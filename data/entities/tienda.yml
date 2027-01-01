@@ -29,8 +29,6 @@ entities:
         note: el mercado (país, moneda, idioma)
       - name: pix.key
         note: a dónde le paga Merkaly, privada
-      - name: sequence
-        note: numeración de ventas y compras
   - id: profile
     label: Perfil de la tienda
     caption: público

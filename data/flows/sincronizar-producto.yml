@@ -56,7 +56,7 @@ steps:
     kind: command
     label: solo lo del proveedor
     title: Actualiza lo que es del proveedor
-    description: 'Costo (y el precio de venta con el mismo margen), stock, opciones, origen, imagen, atributos, opciones de envío con su fecha y datos del proveedor. Si los envíos no se pudieron leer, deja los últimos. Nunca toca nombre, descripción, activo, póster ni margen. Si el producto se sincronizó o se marcó UNAVAILABLE después de esta lectura, conserva lo más nuevo.'
+    description: 'Costo (y el precio de venta con el mismo margen), stock, opciones, origen, imagen, atributos, opciones de envío con su fecha y datos del proveedor. Si no se pudo leer el envío de ningún origen, deja los últimos. Nunca toca nombre, descripción, activo, póster ni margen. Si el producto se sincronizó o se marcó UNAVAILABLE después de esta lectura, conserva lo más nuevo.'
     term: variant-price
   - from: api
     to: providers

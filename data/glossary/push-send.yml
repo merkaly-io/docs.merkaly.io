@@ -1,7 +1,7 @@
 name: push.send
 type: command
 domain: plataforma
-summary: Pide mostrar un aviso push en un dispositivo. Un comando por dispositivo; lo consume signals y lo publica el api para las notificaciones del equipo.
+summary: Pide mostrar un aviso push en un dispositivo. Un comando por dispositivo; lo consume signals y lo publica el api para las notificaciones del equipo y los avisos al comprador.
 owner: signals
 relations:
   - merkaly-signals-push

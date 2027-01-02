@@ -12,7 +12,7 @@ Lo que la tienda vende y cómo lo muestra.
 
 - Un [producto](/glosario/product) solo nace de una importación del proveedor. Tiene una o más [variantes](/glosario/variant), una por combinación de opciones.
 - El precio vive en la variante: [costo, precio de venta y margen](/glosario/variant-price). Cuando el proveedor cambia el costo, el precio de venta se recalcula con el mismo margen.
-- El catálogo no tiene stock propio: el stock es el del proveedor. Cada variante guarda el [último stock visto](/catalogo/decisiones/ultimo-stock-visto) para no ofrecer lo que ya no hay.
+- El catálogo no tiene stock propio: el stock es el del proveedor. Cada variante guarda el [último stock visto](/catalogo/decisiones/ultimo-stock-visto) para no ofrecer lo que ya no hay, y el [máximo por compra](/catalogo/decisiones/maximo-por-compra) cuando el proveedor lo informa.
 - El comprador nunca ve el costo, el margen ni los datos del proveedor. La respuesta de la api a la tienda trae el [precio original](/glosario/variant-price) solo de las variantes con descuento del proveedor. La tarjeta de producto lo muestra tachado, con el porcentaje de descuento, solo si supera el precio de venta de la tienda; el porcentaje es entero y va contra ese precio de venta.
 - La home del store se arma con [páginas de la tienda](/glosario/store-page) que el comerciante edita.
 
@@ -28,6 +28,7 @@ Lo que la tienda vende y cómo lo muestra.
 | Variante principal | la importación elige la más barata con stock; después, el comerciante (Configurar o edición del producto) |
 | Costo, imágenes, opciones, origen, atributos, rating y vendidos | el proveedor (importación y sincronización) |
 | Stock de la variante | el proveedor (importación, sincronización, cotización y checkout) |
+| Máximo por compra de la variante | el proveedor (importación y sincronización) |
 | Salud del producto (provider.state) | el proveedor |
 
 ## Variante principal
@@ -110,6 +111,7 @@ Toca una entidad para ver sus campos clave y con qué se relaciona. Las punteada
 - [Se eliminan las marcas](/catalogo/decisiones/sin-marcas)
 - [El store salta una raíz de categorías única](/catalogo/decisiones/raiz-unica-de-categorias)
 - [El badge "Frete grátis" se muestra solo si todas las variantes salen gratis](/catalogo/decisiones/badge-frete-gratis)
+- [La tienda no vende más unidades que el máximo del proveedor](/catalogo/decisiones/maximo-por-compra)
 
 ## En el código
 

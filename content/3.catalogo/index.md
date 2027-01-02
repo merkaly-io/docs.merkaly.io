@@ -28,7 +28,7 @@ Lo que la tienda vende y cómo lo muestra.
 | Variante principal | la importación elige la más barata con stock; después, el comerciante (Configurar o edición del producto) |
 | Costo, imágenes, opciones, origen, atributos, rating y vendidos | el proveedor (importación y sincronización) |
 | Stock de la variante | el proveedor (importación, sincronización, cotización y checkout) |
-| Máximo por compra de la variante | el proveedor (importación y sincronización) |
+| Máximo por compra de la variante | el proveedor (importación, sincronización, cotización y checkout) |
 | Salud del producto (provider.state) | el proveedor |
 
 ## Variante principal

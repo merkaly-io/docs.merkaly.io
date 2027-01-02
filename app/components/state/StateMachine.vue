@@ -19,15 +19,19 @@ const flagsById = computed(() => Object.fromEntries((lifecycle.value.flags ?? []
 
 const selectedState = computed<MachineState | undefined>(() => statesById.value[selectedId.value ?? '']);
 
+function getDirection(transition: StateMachineView['transitions'][number]) {
+  if (transition.from === selectedId.value) return 'out';
+
+  return transition.to === selectedId.value ? 'in' : 'idle';
+}
+
 const transitions = computed(() => lifecycle.value.transitions.flatMap((transition, index) => {
   const from = statesById.value[transition.from];
   const to = statesById.value[transition.to];
 
   if (!from || !to) return [];
 
-  const direction = transition.from === selectedId.value ? 'out' : transition.to === selectedId.value ? 'in' : 'idle';
-
-  return [{ ...getTransitionShape(from, to), direction, index, transition }];
+  return [{ ...getTransitionShape(from, to), direction: getDirection(transition), index, transition }];
 }));
 
 const outgoing = computed(() => lifecycle.value.transitions.filter(transition => transition.from === selectedId.value));

@@ -61,7 +61,29 @@ const finished = computed(() => currentIndex.value >= flow.value.steps.length);
 
 const getKindColor = (kind: StepKind) => `var(--mk-kind-${kind})`;
 
-const getLabelY = (node: FlowNode) => ['gate', 'service'].includes(node.kind) ? node.y + 24 : node.y + node.h / 2 - (node.h > 40 ? 3 : 1); // tall nodes keep it at the top
+const playLabel = computed(() => {
+  if (playing.value) {
+    return 'Pausa';
+  }
+
+  return finished.value ? 'Repetir' : 'Reproducir';
+});
+
+function getLabelY(node: FlowNode) {
+  if (['gate', 'service'].includes(node.kind)) {
+    return node.y + 24; // tall nodes keep it at the top
+  }
+
+  return node.y + node.h / 2 - (node.h > 40 ? 3 : 1);
+}
+
+function getCornerRadius(node: FlowNode) {
+  if (node.kind === 'actor') {
+    return node.h / 2;
+  }
+
+  return node.kind === 'queue' ? 8 : 12;
+}
 
 const isCancelled = (token: number) => token !== run;
 
@@ -266,7 +288,7 @@ onBeforeUnmount(pauseFlow);
               :points="getHexagonPoints(node)"
             />
 
-            <rect v-else :x="node.x" :y="node.y" :width="node.w" :height="node.h" :rx="node.kind === 'actor' ? node.h / 2 : node.kind === 'queue' ? 8 : 12" />
+            <rect v-else :x="node.x" :y="node.y" :width="node.w" :height="node.h" :rx="getCornerRadius(node)" />
 
             <text
               :x="node.x + node.w / 2"
@@ -325,7 +347,7 @@ onBeforeUnmount(pauseFlow);
     <div class="flow-player__panel">
       <div class="flow-player__controls">
         <UButton :icon="playing ? 'i-lucide-pause' : 'i-lucide-play'" size="sm" @click="togglePlay">
-          <span v-text="playing ? 'Pausa' : finished ? 'Repetir' : 'Reproducir'" />
+          <span v-text="playLabel" />
         </UButton>
 
         <UButton icon="i-lucide-skip-back" color="neutral" variant="outline" size="sm" title="Paso anterior" @click="showPreviousStep" />

@@ -23,7 +23,9 @@ const transitions = computed(() => lifecycle.value.transitions.flatMap((transiti
   const from = statesById.value[transition.from];
   const to = statesById.value[transition.to];
 
-  if (!from || !to) return [];
+  if (!from || !to) {
+    return [];
+  }
 
   const direction = transition.from === selectedId.value ? 'out' : transition.to === selectedId.value ? 'in' : 'idle';
 

@@ -29,7 +29,9 @@ export default defineNuxtConfig({
       nitro.hooks.hook('prerender:done', ({ failedRoutes }) => { // a page that answers 500 (broken data references) fails the build
         const broken = failedRoutes.filter(route => route.error?.statusCode === 500).map(route => route.route);
 
-        if (broken.length) throw new Error(`Prerender failed with 500: ${broken.join(', ')}`);
+        if (broken.length) {
+          throw new Error(`Prerender failed with 500: ${broken.join(', ')}`);
+        }
       });
     },
   },

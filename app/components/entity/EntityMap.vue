@@ -21,7 +21,9 @@ const relations = computed(() => map.value.relations.flatMap((relation, index) =
   const from = entitiesById.value[relation.from];
   const to = entitiesById.value[relation.to];
 
-  if (!from || !to) return [];
+  if (!from || !to) {
+    return [];
+  }
 
   const hot = relation.from === selectedId.value || relation.to === selectedId.value;
 

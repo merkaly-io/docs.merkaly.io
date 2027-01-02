@@ -13,7 +13,9 @@ const hasPath = (item: ContentNavigationItem, path: string): boolean => item.pat
 const markCollapsible = (items: ContentNavigationItem[], path: string): ContentNavigationItem[] => items.map((item) => {
   const children = item.children && markCollapsible(item.children, path);
 
-  if (item.defaultOpen !== false) return { ...item, children };
+  if (item.defaultOpen !== false) {
+    return { ...item, children };
+  }
 
   return { // `defaultOpen: false` in .navigation.yml: closed with a chevron, open when it holds the current page
     ...item,

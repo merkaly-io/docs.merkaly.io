@@ -11,7 +11,9 @@ const { data } = await useAsyncData('docs-index', loadDocsIndex);
 const flow = computed(() => data.value?.flows.find(item => item.stem === String(route.params.flow)));
 const map = computed(() => data.value?.maps.find(item => item.stem === flow.value?.map));
 
-if (!flow.value || !map.value) throw createError({ fatal: true, statusCode: 404, message: 'Flujo no encontrado' });
+if (!flow.value || !map.value) {
+  throw createError({ fatal: true, statusCode: 404, message: 'Flujo no encontrado' });
+}
 
 const view = computed(() => buildFlowView(flow.value!, map.value!));
 const issues = computed(() => getFlowIssues(flow.value!, data.value!));

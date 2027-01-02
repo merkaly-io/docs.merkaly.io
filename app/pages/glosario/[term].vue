@@ -10,7 +10,9 @@ const { data } = await useAsyncData('docs-index', loadDocsIndex);
 
 const term = computed(() => findTerm(String(route.params.term), data.value!));
 
-if (!term.value) throw createError({ fatal: true, statusCode: 404, message: 'Término no encontrado' });
+if (!term.value) {
+  throw createError({ fatal: true, statusCode: 404, message: 'Término no encontrado' });
+}
 
 const issues = computed(() => getTermIssues(term.value!, data.value!));
 

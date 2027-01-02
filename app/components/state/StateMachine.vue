@@ -20,7 +20,9 @@ const flagsById = computed(() => Object.fromEntries((lifecycle.value.flags ?? []
 const selectedState = computed<MachineState | undefined>(() => statesById.value[selectedId.value ?? '']);
 
 function getDirection(transition: StateMachineView['transitions'][number]) {
-  if (transition.from === selectedId.value) return 'out';
+  if (transition.from === selectedId.value) {
+    return 'out';
+  }
 
   return transition.to === selectedId.value ? 'in' : 'idle';
 }

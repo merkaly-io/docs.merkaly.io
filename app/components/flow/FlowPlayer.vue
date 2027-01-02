@@ -62,19 +62,25 @@ const finished = computed(() => currentIndex.value >= flow.value.steps.length);
 const getKindColor = (kind: StepKind) => `var(--mk-kind-${kind})`;
 
 const playLabel = computed(() => {
-  if (playing.value) return 'Pausa';
+  if (playing.value) {
+    return 'Pausa';
+  }
 
   return finished.value ? 'Repetir' : 'Reproducir';
 });
 
 function getLabelY(node: FlowNode) {
-  if (['gate', 'service'].includes(node.kind)) return node.y + 24; // tall nodes keep it at the top
+  if (['gate', 'service'].includes(node.kind)) {
+    return node.y + 24; // tall nodes keep it at the top
+  }
 
   return node.y + node.h / 2 - (node.h > 40 ? 3 : 1);
 }
 
 function getCornerRadius(node: FlowNode) {
-  if (node.kind === 'actor') return node.h / 2;
+  if (node.kind === 'actor') {
+    return node.h / 2;
+  }
 
   return node.kind === 'queue' ? 8 : 12;
 }

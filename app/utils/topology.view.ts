@@ -157,7 +157,9 @@ export const buildTopologyView = (topology: Topology, terms: GlossaryCollectionI
   const getBindingPublishers = (binding: Binding, consumer: string) => { // "webhooks (Auth0)", "el propio api"
     const names = getPublisherIds(binding).map(id => id === consumer ? TOPOLOGY_LABELS.self(getServiceLabel(id)) : getServiceLabel(id));
 
-    if (!names.length) return '';
+    if (!names.length) {
+      return '';
+    }
 
     return `${names.join(' y ')}${binding.origin ? ` (${binding.origin})` : ''}`;
   };

@@ -33,7 +33,9 @@ export const getFlowTermStems = (flow: FlowsCollectionItem, index: DocsIndex) =>
 export const getFlowIssues = (flow: FlowsCollectionItem, index: DocsIndex) => { // broken references, shown loudly on the page
   const map = index.maps.find(item => item.stem === flow.map);
 
-  if (!map) return [`el mapa "${flow.map}" no existe`];
+  if (!map) {
+    return [`el mapa "${flow.map}" no existe`];
+  }
 
   const issues: string[] = [];
   const stems = new Set(index.terms.map(term => term.stem));
@@ -46,7 +48,9 @@ export const getFlowIssues = (flow: FlowsCollectionItem, index: DocsIndex) => { 
 
     [step.from, step.to, step.node].filter(id => id && !nodeIds.has(id)).forEach(id => issues.push(`${where}: el nodo "${id}" no existe en el mapa "${flow.map}"`));
 
-    if (step.term && !stems.has(step.term)) issues.push(`${where}: el término "${step.term}" no existe en el glosario`);
+    if (step.term && !stems.has(step.term)) {
+      issues.push(`${where}: el término "${step.term}" no existe en el glosario`);
+    }
   });
 
   return issues;

@@ -51,14 +51,20 @@ export const getLifecycleIssues = (lifecycle: LifecyclesCollectionItem, index: D
   const stateIds = lifecycle.states.map(state => state.id);
   const flagIds = new Set((lifecycle.flags ?? []).map(flag => flag.id));
 
-  if (lifecycle.term && !stems.has(lifecycle.term)) issues.push(`el término "${lifecycle.term}" no existe en el glosario`);
+  if (lifecycle.term && !stems.has(lifecycle.term)) {
+    issues.push(`el término "${lifecycle.term}" no existe en el glosario`);
+  }
 
   stateIds.forEach((id, position) => {
-    if (stateIds.indexOf(id) !== position) issues.push(`estado repetido: ${id}`);
+    if (stateIds.indexOf(id) !== position) {
+      issues.push(`estado repetido: ${id}`);
+    }
   });
 
   lifecycle.states.forEach((state) => {
-    if (state.term && !stems.has(state.term)) issues.push(`${state.id}: el término "${state.term}" no existe en el glosario`);
+    if (state.term && !stems.has(state.term)) {
+      issues.push(`${state.id}: el término "${state.term}" no existe en el glosario`);
+    }
 
     (state.flags ?? []).filter(flag => !flagIds.has(flag)).forEach(flag => issues.push(`${state.id}: el grupo "${flag}" no existe`));
   });

@@ -89,11 +89,15 @@ export const getTopologyIssues = (topology: Topology, terms: GlossaryCollectionI
   const queues = new Map(topology.queues.map(queue => [queue.name, queue]));
 
   const checkTerm = (owner: string, term?: string) => {
-    if (term && !stems.has(term)) issues.push(`${owner}: el término "${term}" no existe en el glosario`);
+    if (term && !stems.has(term)) {
+      issues.push(`${owner}: el término "${term}" no existe en el glosario`);
+    }
   };
 
   const checkUnique = (kind: string, names: string[]) => names.forEach((name, index) => {
-    if (names.indexOf(name) !== index) issues.push(`${kind} repetido: ${name}`);
+    if (names.indexOf(name) !== index) {
+      issues.push(`${kind} repetido: ${name}`);
+    }
   });
 
   checkUnique('servicio', topology.services.map(service => service.id));
@@ -107,12 +111,20 @@ export const getTopologyIssues = (topology: Topology, terms: GlossaryCollectionI
   topology.queues.forEach((queue) => {
     checkTerm(queue.name, queue.term);
 
-    if (!serviceIds.has(queue.consumer)) issues.push(`${queue.name}: el servicio "${queue.consumer}" (consumer) no existe`);
-    if (!queue.bindings.length) issues.push(`${queue.name}: no está ligada a ningún exchange`);
-    if (getUnique(queue.bindings.map(binding => binding.exchange)).length > 1) issues.push(`${queue.name}: está ligada a más de un exchange`); // one owner per queue
+    if (!serviceIds.has(queue.consumer)) {
+      issues.push(`${queue.name}: el servicio "${queue.consumer}" (consumer) no existe`);
+    }
+    if (!queue.bindings.length) {
+      issues.push(`${queue.name}: no está ligada a ningún exchange`);
+    }
+    if (getUnique(queue.bindings.map(binding => binding.exchange)).length > 1) {
+      issues.push(`${queue.name}: está ligada a más de un exchange`); // one owner per queue
+    }
 
     queue.bindings.forEach((binding) => {
-      if (!exchangeNames.has(binding.exchange)) issues.push(`${queue.name}: el exchange "${binding.exchange}" no existe`);
+      if (!exchangeNames.has(binding.exchange)) {
+        issues.push(`${queue.name}: el exchange "${binding.exchange}" no existe`);
+      }
 
       getPublisherIds(binding).filter(id => !serviceIds.has(id)).forEach(id => issues.push(`${queue.name}: el servicio "${id}" (publisher) no existe`));
     });
@@ -126,11 +138,21 @@ export const getTopologyIssues = (topology: Topology, terms: GlossaryCollectionI
     const queue = queues.get(hop.queue);
     const binding = queue?.bindings.find(item => item.exchange === hop.exchange);
 
-    if (!serviceIds.has(hop.publisher)) issues.push(`${where}: el servicio "${hop.publisher}" no existe`);
-    if (!exchangeNames.has(hop.exchange)) issues.push(`${where}: el exchange "${hop.exchange}" no existe`);
-    if (!queue) issues.push(`${where}: la cola "${hop.queue}" no existe`);
-    if (queue && !binding) issues.push(`${where}: la cola "${hop.queue}" no está ligada a "${hop.exchange}"`);
-    if (binding && !getPublisherIds(binding).includes(hop.publisher)) issues.push(`${where}: "${hop.publisher}" no publica en "${hop.exchange}" para "${hop.queue}"`);
+    if (!serviceIds.has(hop.publisher)) {
+      issues.push(`${where}: el servicio "${hop.publisher}" no existe`);
+    }
+    if (!exchangeNames.has(hop.exchange)) {
+      issues.push(`${where}: el exchange "${hop.exchange}" no existe`);
+    }
+    if (!queue) {
+      issues.push(`${where}: la cola "${hop.queue}" no existe`);
+    }
+    if (queue && !binding) {
+      issues.push(`${where}: la cola "${hop.queue}" no está ligada a "${hop.exchange}"`);
+    }
+    if (binding && !getPublisherIds(binding).includes(hop.publisher)) {
+      issues.push(`${where}: "${hop.publisher}" no publica en "${hop.exchange}" para "${hop.queue}"`);
+    }
   }));
 
   return issues;
@@ -279,7 +301,9 @@ export const buildTopologyView = (topology: Topology, terms: GlossaryCollectionI
     const from = nodesById.get(link.from);
     const to = nodesById.get(link.to);
 
-    if (!from || !to) return []; // broken reference: listed in issues
+    if (!from || !to) {
+      return []; // broken reference: listed in issues
+    }
 
     const [x1, y1, x2, y2] = [from.x + from.w, from.y + from.h / 2, to.x, to.y + to.h / 2];
     const middle = (x1 + x2) / 2;

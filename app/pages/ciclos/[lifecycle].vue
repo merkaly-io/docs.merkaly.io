@@ -10,7 +10,9 @@ const { data } = await useAsyncData('docs-index', loadDocsIndex);
 
 const lifecycle = computed(() => data.value?.lifecycles.find(item => item.stem === String(route.params.lifecycle)));
 
-if (!lifecycle.value) throw createError({ fatal: true, statusCode: 404, message: 'Ciclo de vida no encontrado' });
+if (!lifecycle.value) {
+  throw createError({ fatal: true, statusCode: 404, message: 'Ciclo de vida no encontrado' });
+}
 
 const entity = computed(() => findTerm(lifecycle.value?.term, data.value!));
 const issues = computed(() => getLifecycleIssues(lifecycle.value!, data.value!));

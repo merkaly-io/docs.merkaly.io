@@ -83,7 +83,9 @@ async function moveMessage(step: FlowStep, token: number) {
   const from = nodesById.value[step.from!];
   const to = nodesById.value[step.to!];
 
-  if (!from || !to) return true; // unknown node: the step list still shows it
+  if (!from || !to) {
+    return true; // unknown node: the step list still shows it
+  }
 
   const segment = getSegment(from, to);
   const duration = (500 + Math.hypot(segment[2] - segment[0], segment[3] - segment[1]) * 1.6) / speed.value;
@@ -94,7 +96,9 @@ async function moveMessage(step: FlowStep, token: number) {
 
   await transition(progress, 0, 1, { abort: () => isCancelled(token), duration, easing: TransitionPresets.easeInOutQuad });
 
-  if (isCancelled(token)) return false;
+  if (isCancelled(token)) {
+    return false;
+  }
 
   lightNode(to.id, step.kind);
   burstNode(to, step.kind);
@@ -106,7 +110,9 @@ async function moveMessage(step: FlowStep, token: number) {
 async function pulseNode(step: FlowStep, token: number) {
   const node = nodesById.value[step.node!];
 
-  if (!node) return true;
+  if (!node) {
+    return true;
+  }
 
   lightNode(node.id, step.kind);
   hotEdge.value = null;
@@ -142,7 +148,9 @@ function pauseFlow() {
 }
 
 async function playFlow() {
-  if (nextIndex.value >= flow.value.steps.length) nextIndex.value = 0;
+  if (nextIndex.value >= flow.value.steps.length) {
+    nextIndex.value = 0;
+  }
 
   pauseFlow();
   playing.value = true;
@@ -151,11 +159,15 @@ async function playFlow() {
   while (nextIndex.value < flow.value.steps.length) {
     const step = flow.value.steps[nextIndex.value]!;
 
-    if (!await runStep(nextIndex.value, token)) return;
+    if (!await runStep(nextIndex.value, token)) {
+      return;
+    }
 
     nextIndex.value++;
 
-    if (!await waitFor(step.description ? 900 : 350, token)) return;
+    if (!await waitFor(step.description ? 900 : 350, token)) {
+      return;
+    }
   }
 
   playing.value = false;
@@ -165,12 +177,16 @@ async function playFlow() {
 }
 
 async function showNextStep() {
-  if (nextIndex.value >= flow.value.steps.length) return;
+  if (nextIndex.value >= flow.value.steps.length) {
+    return;
+  }
 
   pauseFlow();
   const token = run;
 
-  if (await runStep(nextIndex.value, token)) nextIndex.value++;
+  if (await runStep(nextIndex.value, token)) {
+    nextIndex.value++;
+  }
 }
 
 function showPreviousStep() {
@@ -192,19 +208,25 @@ function restartFlow() {
 }
 
 function togglePlay() {
-  if (playing.value) return pauseFlow();
+  if (playing.value) {
+    return pauseFlow();
+  }
 
   playFlow();
 }
 
 function openNodeTerm(node: FlowNode) {
-  if (node.term) navigateTo(localePath(getTermPath(node.term)));
+  if (node.term) {
+    navigateTo(localePath(getTermPath(node.term)));
+  }
 }
 
 watch(() => flow.value.steps, restartFlow);
 
 onMounted(() => {
-  if (props.autoplay && reducedMotion.value !== 'reduce') playFlow();
+  if (props.autoplay && reducedMotion.value !== 'reduce') {
+    playFlow();
+  }
 });
 
 onBeforeUnmount(pauseFlow);

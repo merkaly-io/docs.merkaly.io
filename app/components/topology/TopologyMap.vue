@@ -16,13 +16,17 @@ const selectedNode = computed(() => selection.value?.kind === 'node' ? view.valu
 const nodeEdges = computed(() => view.value.edges.filter(edge => edge.from === selectedNode.value?.id || edge.to === selectedNode.value?.id));
 
 const activeEdges = computed<Record<string, string> | null>(() => { // edge id -> color, null when nothing is selected
-  if (selectedJourney.value) return selectedJourney.value.colors;
+  if (selectedJourney.value) {
+    return selectedJourney.value.colors;
+  }
 
   return selectedNode.value ? Object.fromEntries(nodeEdges.value.map(edge => [edge.id, edge.color])) : null;
 });
 
 const activeNodes = computed(() => {
-  if (selectedJourney.value) return new Set(selectedJourney.value.nodeIds);
+  if (selectedJourney.value) {
+    return new Set(selectedJourney.value.nodeIds);
+  }
 
   return selectedNode.value ? new Set([selectedNode.value.id, ...nodeEdges.value.flatMap(edge => [edge.from, edge.to])]) : null;
 });

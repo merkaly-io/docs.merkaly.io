@@ -21,7 +21,7 @@ steps:
     kind: command
     label: día 1
     title: El api calcula el pago del mes
-    description: 'Tienda por tienda, con las ventas entregadas hasta el fin del mes anterior que todavía no se pagaron. Repetirlo no cambia un mes ya calculado. Con STORE_WITHDRAWALS_DISABLED el cálculo automático se apaga.'
+    description: 'Tienda por tienda, con las ventas entregadas hasta el fin del mes anterior que todavía no se pagaron. Corre una sola vez, a las 00:15 de São Paulo. El equipo puede repetirlo desde el dashboard: crea los pagos que faltan y suma lo nuevo a los que siguen listos para enviar. Con STORE_WITHDRAWALS_DISABLED el cálculo automático se apaga.'
     term: withdrawal
   - node: api
     kind: command
@@ -44,8 +44,8 @@ steps:
   - node: api
     kind: event
     label: READY
-    title: Guarda una copia fija
-    description: 'Las ventas con su ganancia y su comisión, las deudas descontadas y los totales. No cambia más, aunque después se reembolse una venta. Sin ventas no hay pago. Con total 0 nace confirmado.'
+    title: Guarda una copia
+    description: 'Las ventas con su ganancia y su comisión, las deudas descontadas y los totales. Una vez enviado no cambia más, aunque después se reembolse una venta. Sin ventas no hay pago. Con total 0 nace confirmado.'
     term: withdrawal
   - node: api
     kind: event
